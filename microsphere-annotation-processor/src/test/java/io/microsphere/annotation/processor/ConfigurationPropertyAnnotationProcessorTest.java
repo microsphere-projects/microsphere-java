@@ -19,14 +19,39 @@ package io.microsphere.annotation.processor;
 
 import io.microsphere.annotation.ConfigurationProperty;
 import io.microsphere.json.JSONArray;
+import io.microsphere.json.JSONObject;
 import io.microsphere.test.annotation.processing.AbstractAnnotationProcessingTest;
 
+import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.api.Test;
 
+import javax.annotation.processing.AbstractProcessor;
+import javax.annotation.processing.RoundEnvironment;
+import javax.annotation.processing.SupportedAnnotationTypes;
+import javax.lang.model.SourceVersion;
+import javax.lang.model.element.TypeElement;
+import javax.tools.JavaCompiler;
+import javax.tools.JavaFileObject;
+import javax.tools.SimpleJavaFileObject;
+import javax.tools.StandardJavaFileManager;
+import java.io.IOException;
+import java.io.Writer;
+import java.net.URI;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Set;
+
 import static io.microsphere.annotation.ConfigurationProperty.SYSTEM_PROPERTIES_SOURCE;
+import static io.microsphere.constants.ResourceConstants.CONFIGURATION_PROPERTY_METADATA_RESOURCE;
 import static java.util.Collections.emptySet;
-import static java.util.Collections.singleton;
+import static javax.tools.StandardLocation.CLASS_OUTPUT;
+import static javax.tools.ToolProvider.getSystemJavaCompiler;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * {@link ConfigurationPropertyAnnotationProcessor} Test
@@ -58,40 +83,85 @@ class ConfigurationPropertyAnnotationProcessorTest extends AbstractAnnotationPro
     }
 
     /**
-     * Simulates multiple annotation processing rounds — e.g. when another annotation processor
-     * (Lombok, AutoService, ...) generates new source files, javac runs additional rounds and
-     * {@link ConfigurationPropertyAnnotationProcessor#resolveMetadata(Set)} is invoked once per round.
-     * <p>
-     * The old implementation opened and closed the JSON array ('[' / ']') in every round and appended
-     * the SPI-generated metadata on every round, producing corrupted JSON like {@code [{...},][]}]}
-     * and duplicated SPI entries. The JSON must instead stay a valid array with exactly one entry
-     * per annotated element, no matter how many rounds occur.
+     * Compiles a generated annotated class to exercise metadata collection across processing rounds,
+     * then verifies the resource written in the final round.
      */
     @Test
-    void testResolveMetadataOnMultipleRounds() throws Exception {
-        ConfigurationPropertyAnnotationProcessor processor = newProcessor();
+    void testResolveMetadataOnMultipleRounds(@TempDir Path outputDirectory) throws Throwable {
+        JavaCompiler compiler = getSystemJavaCompiler();
+        JavaFileObject source = new SimpleJavaFileObject(URI.create("string:///generated/FirstRoundProperties.java"), JavaFileObject.Kind.SOURCE) {
+            @Override
+            public CharSequence getCharContent(boolean ignoreEncodingErrors) {
+                return "package generated;\n" +
+                        "public class FirstRoundProperties {\n" +
+                        "    @io.microsphere.annotation.ConfigurationProperty(name = \"first.round.property\", type = String.class)\n" +
+                        "    private String property;\n" +
+                        "}";
+            }
+        };
 
-        // Round 1 : the root elements, e.g. the test class being compiled
-        processor.resolveMetadata(singleton(this.testTypeElement));
-        // Round 2 : a round with no root elements
-        processor.resolveMetadata(emptySet());
-        // Round 3 : the same root elements again (e.g. re-resolved after generated sources)
-        processor.resolveMetadata(singleton(this.testTypeElement));
+        try (StandardJavaFileManager fileManager = compiler.getStandardFileManager(null, null, null)) {
+            fileManager.setLocation(CLASS_OUTPUT, Arrays.asList(outputDirectory.toFile()));
+            JavaCompiler.CompilationTask task = compiler.getTask(null, fileManager, null, null, null, Arrays.asList(source));
+            task.setProcessors(Arrays.asList(new ConfigurationPropertyAnnotationProcessor(), new SecondRoundSourceProcessor()));
+            assertTrue(task.call());
+        }
 
-        String json = processor.toJSON();
+        Path metadataResource = outputDirectory.resolve(CONFIGURATION_PROPERTY_METADATA_RESOURCE);
+        JSONArray jsonArray = new JSONArray(new String(Files.readAllBytes(metadataResource), StandardCharsets.UTF_8));
+        List<String> propertyNames = new ArrayList<>();
+        List<String> spiPropertyNames = new ArrayList<>();
 
-        // The JSON must remain a valid array across rounds
-        JSONArray jsonArray = new JSONArray(json);
-        // Exactly one entry per (element, round) pair, and NO SPI-generated metadata
-        // (TestConfigurationPropertyLoader) must be appended during the rounds
-        assertEquals(2, jsonArray.length());
-        assertEquals("test.metadata.property.name", jsonArray.getJSONObject(0).getString("name"));
-        assertEquals("test.metadata.property.name", jsonArray.getJSONObject(1).getString("name"));
+        for (int i = 0; i < jsonArray.length(); i++) {
+            JSONObject property = jsonArray.getJSONObject(i);
+            String name = property.getString("name");
+            propertyNames.add(name);
+            if ("io.microsphere.annotation.processor.TestConfigurationPropertyLoader".equals(
+                    property.getJSONObject("metadata").getString("declaredClass"))) {
+                spiPropertyNames.add(name);
+            }
+        }
+
+        assertEquals(1L, propertyNames.stream().filter("first.round.property"::equals).count());
+        assertEquals(1L, propertyNames.stream().filter("second.round.property"::equals).count());
+        assertEquals(new TestConfigurationPropertyLoader().load().size(), spiPropertyNames.size());
+        for (int i = 1; i <= spiPropertyNames.size(); i++) {
+            String expectedName = "test-name-" + i;
+            assertEquals(1L, spiPropertyNames.stream().filter(expectedName::equals).count());
+        }
     }
 
     private ConfigurationPropertyAnnotationProcessor newProcessor() {
         ConfigurationPropertyAnnotationProcessor processor = new ConfigurationPropertyAnnotationProcessor();
         processor.init(super.processingEnv);
         return processor;
+    }
+
+    @SupportedAnnotationTypes("*")
+    private static class SecondRoundSourceProcessor extends AbstractProcessor {
+
+        private boolean sourceGenerated;
+
+        @Override
+        public boolean process(Set<? extends TypeElement> annotations, RoundEnvironment roundEnv) {
+            if (!roundEnv.processingOver() && !this.sourceGenerated) {
+                this.sourceGenerated = true;
+                try (Writer writer = processingEnv.getFiler().createSourceFile("generated.SecondRoundProperties").openWriter()) {
+                    writer.write("package generated;\n" +
+                            "public class SecondRoundProperties {\n" +
+                            "    @io.microsphere.annotation.ConfigurationProperty(name = \"second.round.property\", type = String.class)\n" +
+                            "    private String property;\n" +
+                            "}");
+                } catch (IOException e) {
+                    throw new IllegalStateException(e);
+                }
+            }
+            return false;
+        }
+
+        @Override
+        public SourceVersion getSupportedSourceVersion() {
+            return SourceVersion.latestSupported();
+        }
     }
 }
