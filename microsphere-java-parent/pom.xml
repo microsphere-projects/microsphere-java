@@ -19,8 +19,8 @@
     <description>Microsphere Java Parent</description>
 
     <properties>
-        <microsphere-bom.version>0.3.17</microsphere-bom.version>
-        <spring-framework.version>7.0.10</spring-framework.version>
+        <microsphere-bom.version>0.3.18</microsphere-bom.version>
+        <spring-framework.version>7.1.0</spring-framework.version>
     </properties>
 
     <dependencyManagement>

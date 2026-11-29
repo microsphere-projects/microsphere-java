@@ -20,15 +20,15 @@ import java.util.concurrent.atomic.AtomicReference;
 import static io.microsphere.annotation.ConfigurationProperty.SYSTEM_PROPERTIES_SOURCE;
 import static io.microsphere.concurrent.CustomizedThreadFactory.newThreadFactory;
 import static io.microsphere.concurrent.ExecutorUtils.shutdownOnExit;
-import static io.microsphere.constants.SymbolConstants.SPACE_CHAR;
 import static io.microsphere.io.IOUtils.close;
 import static io.microsphere.io.IOUtils.copy;
 import static io.microsphere.logging.LoggerFactory.getLogger;
 import static io.microsphere.process.ProcessManager.INSTANCE;
 import static io.microsphere.text.FormatUtils.format;
 import static io.microsphere.util.ArrayUtils.arrayToString;
-import static io.microsphere.util.ArrayUtils.isNotEmpty;
-import static io.microsphere.util.Assert.assertNotNull;
+import static io.microsphere.util.ArrayUtils.combine;
+import static io.microsphere.util.Assert.assertNoNullElements;
+import static io.microsphere.util.Assert.assertNotBlank;
 import static io.microsphere.util.ExceptionUtils.wrap;
 import static java.lang.Long.getLong;
 import static java.lang.Long.parseLong;
@@ -107,10 +107,6 @@ public class ProcessExecutor {
      */
     private final String[] command;
 
-    private final String options;
-
-    private final String commandLine;
-
     private final ExecutorService executor;
 
     /**
@@ -121,25 +117,11 @@ public class ProcessExecutor {
      * @throws IllegalArgumentException if {@code command} or any element of {@code options} is {@code null}
      */
     public ProcessExecutor(@Nonnull String command, @Nullable String... options) {
-        int optionsLength = options == null ? 0 : options.length;
-        String[] commandArray = new String[1 + optionsLength];
-        commandArray[0] = command;
-        if (optionsLength > 0) {
-            System.arraycopy(options, 0, commandArray, 1, optionsLength);
-        }
-        for (String argument : commandArray) {
-            assertNotNull(argument, () -> "The command/option argument must not be null: " + arrayToString(commandArray));
-        }
+        assertNotBlank(command, () -> "The command must not be blank");
+        assertNoNullElements(options, () -> "The command options must not contain null elements");
+        String[] commandArray = combine(command, options);
         this.command = commandArray;
-        StringBuilder optionsBuilder = new StringBuilder();
-        if (isNotEmpty(options)) {
-            for (String argument : options) {
-                optionsBuilder.append(SPACE_CHAR).append(argument);
-            }
-        }
-        this.options = optionsBuilder.toString();
         this.executor = newSingleThreadExecutor(newThreadFactory("process-exec", true));
-        this.commandLine = command + this.options;
         shutdownOnExit(this.executor);
     }
 
@@ -197,7 +179,7 @@ public class ProcessExecutor {
             FastByteArrayOutputStream targetOutputStream = new FastByteArrayOutputStream();
             int exitValue = -1;
             try {
-                processManager.addUnfinishedProcess(process, options);
+                processManager.addUnfinishedProcess(process);
                 // Copy the merged standard + error output stream
                 copy(processInputStream, targetOutputStream);
 
@@ -214,15 +196,15 @@ public class ProcessExecutor {
                 // try to exit with value
                 exitValue = process.exitValue();
                 if (exitValue != 0) {
-                    String message = format("The command['{}'] execution is exited with invalid value : {}", commandLine, exitValue);
+                    String message = format("The command['{}'] execution is exited with invalid value : {}", arrayToString(this.command), exitValue);
                     throw new IOException(message);
                 }
             } finally {
-                processManager.removeUnfinishedProcess(process, options);
+                processManager.removeUnfinishedProcess(process);
                 // Release the file descriptor of the process input stream
                 close(processInputStream);
                 if (logger.isTraceEnabled()) {
-                    logger.trace("The command['{}'] is executed with exit value : {}", commandLine, exitValue);
+                    logger.trace("The command['{}'] is executed with exit value : {}", arrayToString(this.command), exitValue);
                 }
             }
             return targetOutputStream.toByteArray();
@@ -266,7 +248,7 @@ public class ProcessExecutor {
     }
 
     private String timeoutMessage(long timeout, @Nonnull TimeUnit timeUnit) {
-        return format("The command['{}'] execution is timed out : {} {}", commandLine, timeout, timeUnit);
+        return format("The command['{}'] execution is timed out : {} {}", arrayToString(this.command), timeout, timeUnit);
     }
 
     private static void destroyProcess(@Nullable Process process) {

@@ -21,6 +21,7 @@ import org.junit.jupiter.api.Test;
 
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
+import java.lang.invoke.MethodHandles.Lookup;
 
 import static io.microsphere.invoke.MethodHandleUtils.LookupKey.buildKey;
 import static io.microsphere.invoke.MethodHandleUtils.LookupMode.PROTECTED;
@@ -50,20 +51,20 @@ public class MethodHandleUtilsTest {
 
     @Test
     void testLookup() {
-        MethodHandles.Lookup lookup = lookup(String.class);
-        MethodHandles.Lookup lookup2 = lookup(String.class);
+        Lookup lookup = lookup(String.class);
+        Lookup lookup2 = lookup(String.class);
         assertSame(lookup, lookup2);
         assertSame(String.class, lookup.lookupClass());
     }
 
     /**
      * For a class on the classpath (unnamed module), the privileged lookup is created via the
-     * sanctioned {@link MethodHandles#privateLookupIn(Class, MethodHandles.Lookup)}, which
+     * sanctioned {@link MethodHandles#privateLookupIn(Class, Lookup)}, which
      * requires no '--add-opens' JVM option.
      */
     @Test
     void testLookupOnClassPathClass() {
-        MethodHandles.Lookup lookup = lookup(TestPojo.class);
+        Lookup lookup = lookup(TestPojo.class);
         assertSame(TestPojo.class, lookup.lookupClass());
         assertTrue((lookup.lookupModes() & PRIVATE) != 0);
         // cached
@@ -72,9 +73,9 @@ public class MethodHandleUtilsTest {
 
     @Test
     void testLookupWithRestrictedModes() {
-        MethodHandles.Lookup lookup = lookup(TestPojo.class, PUBLIC);
+        Lookup lookup = lookup(TestPojo.class, PUBLIC);
         assertSame(TestPojo.class, lookup.lookupClass());
-        assertTrue((lookup.lookupModes() & MethodHandles.Lookup.PUBLIC) != 0);
+        assertTrue((lookup.lookupModes() & Lookup.PUBLIC) != 0);
         assertTrue((lookup.lookupModes() & PRIVATE) == 0);
     }
 
@@ -84,7 +85,7 @@ public class MethodHandleUtilsTest {
      */
     @Test
     void testLookupFindsPrivateMethodOnTargetClass() throws Throwable {
-        MethodHandles.Lookup lookup = lookup(TestPojo.class);
+        Lookup lookup = lookup(TestPojo.class);
         MethodHandle methodHandle = lookup.findVirtual(TestPojo.class, "hidden", methodType(String.class));
         assertEquals("hidden", (String) methodHandle.invoke(new TestPojo()));
     }
