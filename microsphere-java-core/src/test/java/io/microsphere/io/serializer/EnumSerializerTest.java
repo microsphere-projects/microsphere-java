@@ -27,6 +27,8 @@ import static java.util.concurrent.TimeUnit.values;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * {@link EnumSerializer}
@@ -53,6 +55,62 @@ class EnumSerializerTest {
 
         assertNull(serializer.serialize(null));
         assertNull(serializer.deserialize(null));
+    }
+
+    /**
+     * {@link Enum#ordinal() ordinal}-based deserialization must validate the decoded ordinal:
+     * a signed byte (e.g. 0xFF) or a corrupted value must NOT cause an
+     * {@link ArrayIndexOutOfBoundsException} but a meaningful {@link IOException} instead.
+     */
+    @Test
+    void testDeserializeOnInvalidBytes() {
+        EnumSerializer<TimeUnit> serializer = new EnumSerializer<>(TimeUnit.class); // 7 constants, 1 byte
+
+        // 0xFF is a negative signed byte (-1), which used to cause ArrayIndexOutOfBoundsException
+        IOException e = assertThrows(IOException.class, () -> serializer.deserialize(new byte[]{(byte) 0xFF}));
+        assertTrue(e.getMessage().contains("ordinal"));
+
+        // out-of-bounds ordinal : 127 >= 7 constants
+        e = assertThrows(IOException.class, () -> serializer.deserialize(new byte[]{0x7F}));
+        assertTrue(e.getMessage().contains("ordinal"));
+
+        // just past the last constant index
+        e = assertThrows(IOException.class, () -> serializer.deserialize(new byte[]{(byte) values().length}));
+        assertTrue(e.getMessage().contains("ordinal"));
+
+        // the last valid constant still round-trips
+        // (validates that the bounds check does not reject the last constant)
+        try {
+            assertEquals(values()[values().length - 1], serializer.deserialize(new byte[]{(byte) (values().length - 1)}));
+        } catch (IOException unexpected) {
+            throw new AssertionError(unexpected);
+        }
+
+        // wrong bytes length
+        e = assertThrows(IOException.class, () -> serializer.deserialize(new byte[0]));
+        assertTrue(e.getMessage().contains("length"));
+        e = assertThrows(IOException.class, () -> serializer.deserialize(new byte[]{0, 1}));
+        assertTrue(e.getMessage().contains("length"));
+    }
+
+    /**
+     * The same validation for the two-bytes (short) representation.
+     */
+    @Test
+    void testDeserializeOnInvalidBytesForShortMode() {
+        EnumSerializer<E> serializer = new EnumSerializer<>(E.class); // 200 constants, 2 bytes
+
+        // 0xFFFF decodes to a negative short (-1)
+        IOException e = assertThrows(IOException.class, () -> serializer.deserialize(new byte[]{(byte) 0xFF, (byte) 0xFF}));
+        assertTrue(e.getMessage().contains("ordinal"));
+
+        // out-of-bounds ordinal : 200 >= 200 constants
+        e = assertThrows(IOException.class, () -> serializer.deserialize(new byte[]{0x00, (byte) 0xC8}));
+        assertTrue(e.getMessage().contains("ordinal"));
+
+        // wrong bytes length
+        e = assertThrows(IOException.class, () -> serializer.deserialize(new byte[]{0x00}));
+        assertTrue(e.getMessage().contains("length"));
     }
 
     @Test

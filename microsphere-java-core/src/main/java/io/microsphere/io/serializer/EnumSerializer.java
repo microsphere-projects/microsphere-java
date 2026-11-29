@@ -13,6 +13,11 @@ import static java.lang.Byte.MAX_VALUE;
 
 /**
  * {@link Enum} {@link Serializer} and {@link Deserializer} Class
+ * <p>
+ * The serialization is based on the {@link Enum#ordinal()} of the enum constant, which is
+ * compact but positional: if the enum constants are reordered or removed, the serialized bytes
+ * silently map to different constants. If the enum type evolves, the stability of the constant
+ * order must be guaranteed, or a name-based serialization should be used instead.
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
  * @since 1.0.0
@@ -71,7 +76,20 @@ public class EnumSerializer<E extends Enum> implements Serializer<E>, Deserializ
             return null;
         }
 
-        int ordinal = bytesLength == BYTE_BYTES_SIZE ? bytes[0] : SHORT_SERIALIZER.deserialize(bytes);
+        int bytesLength = this.bytesLength;
+        if (bytes.length != bytesLength) {
+            throw new IOException("The bytes length must be " + bytesLength + ", but the actual is " + bytes.length
+                    + " on the enum type : " + enumType.getName());
+        }
+
+        // bytes[0] is a signed byte, mask it to an unsigned value to avoid a negative ordinal
+        int ordinal = bytesLength == BYTE_BYTES_SIZE ? bytes[0] & 0xFF : SHORT_SERIALIZER.deserialize(bytes);
+
+        int enumsLength = this.enums.length;
+        if (ordinal < 0 || ordinal >= enumsLength) {
+            throw new IOException("The enum ordinal is out of bounds : " + ordinal
+                    + ", the enum type '" + enumType.getName() + "' has " + enumsLength + " constants");
+        }
         return enums[ordinal];
     }
 
