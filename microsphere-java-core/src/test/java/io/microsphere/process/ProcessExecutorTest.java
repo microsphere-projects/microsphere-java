@@ -7,10 +7,17 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
+import static io.microsphere.process.ProcessManager.INSTANCE;
+import static java.util.concurrent.TimeUnit.MILLISECONDS;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -87,5 +94,143 @@ class ProcessExecutorTest extends LoggingTest implements Loggable {
     void testExecuteOnNotFoundCommand() {
         ProcessExecutor processExecutor = new ProcessExecutor("not-found-command");
         assertThrows(IOException.class, () -> processExecutor.execute(this.outputStream));
+    }
+
+    /**
+     * When {@link Process#waitFor(long, TimeUnit)} returns {@code false} (the process does not
+     * finish within the timeout), the process must be destroyed forcibly (no orphan process),
+     * the process input stream must be closed (no fd leak), and a {@link TimeoutException} must
+     * be thrown instead of the obscure {@link IllegalThreadStateException} from
+     * {@link Process#exitValue()}.
+     */
+    @Test
+    void testExecuteOnInnerTimeoutDestroysProcess() throws Exception {
+        TrackingProcess process = new TrackingProcess(false, false);
+        ProcessExecutor processExecutor = new ProcessExecutor("any-command") {
+            @Override
+            Process startProcess() {
+                return process;
+            }
+        };
+        TimeoutException timeoutException = assertThrows(TimeoutException.class,
+                () -> processExecutor.execute(this.outputStream, 100, MILLISECONDS));
+        assertTrue(timeoutException.getMessage().contains("timed out"));
+        assertTrue(process.destroyedForcibly, "The orphan process must be destroyed forcibly");
+        assertTrue(process.inputStream.closed, "The process input stream must be closed");
+        assertFalse(INSTANCE.unfinishedProcessesMap().containsKey(process),
+                "The process must be removed from the ProcessManager");
+    }
+
+    /**
+     * When the worker thread hangs on draining the process output (a hung process), the caller's
+     * timeout must destroy the referenced process so that it does not become an orphan.
+     */
+    @Test
+    void testExecuteOnOuterTimeoutDestroysProcess() {
+        TrackingProcess process = new TrackingProcess(true, true);
+        ProcessExecutor processExecutor = new ProcessExecutor("any-command") {
+            @Override
+            Process startProcess() {
+                return process;
+            }
+        };
+        assertThrows(TimeoutException.class, () -> processExecutor.execute(this.outputStream, 50, MILLISECONDS));
+        assertTrue(process.destroyedForcibly, "The hung process must be destroyed forcibly");
+    }
+
+    /**
+     * A controllable {@link Process} to test the timeout semantics :
+     * {@link #waitFor(long, TimeUnit)} returns the configured result, and reads on the input
+     * stream either reach EOF immediately or block to simulate a hung process output.
+     */
+    static class TrackingProcess extends Process {
+
+        final TrackingInputStream inputStream;
+
+        final boolean waitForResult;
+
+        volatile boolean destroyedForcibly;
+
+        TrackingProcess(boolean waitForResult, boolean blockingOutput) {
+            this.waitForResult = waitForResult;
+            this.inputStream = new TrackingInputStream(blockingOutput);
+        }
+
+        @Override
+        public OutputStream getOutputStream() {
+            return new ByteArrayOutputStream();
+        }
+
+        @Override
+        public InputStream getInputStream() {
+            return this.inputStream;
+        }
+
+        @Override
+        public InputStream getErrorStream() {
+            return this.inputStream;
+        }
+
+        @Override
+        public int waitFor() {
+            return 0;
+        }
+
+        @Override
+        public boolean waitFor(long timeout, TimeUnit unit) {
+            return this.waitForResult;
+        }
+
+        @Override
+        public int exitValue() {
+            return 0;
+        }
+
+        @Override
+        public void destroy() {
+        }
+
+        @Override
+        public Process destroyForcibly() {
+            this.destroyedForcibly = true;
+            return this;
+        }
+
+        @Override
+        public boolean isAlive() {
+            return true;
+        }
+    }
+
+    /**
+     * An {@link InputStream} that tracks its close status, and optionally blocks the reads
+     * to simulate a hung process output.
+     */
+    static class TrackingInputStream extends InputStream {
+
+        private final boolean blocking;
+
+        volatile boolean closed;
+
+        TrackingInputStream(boolean blocking) {
+            this.blocking = blocking;
+        }
+
+        @Override
+        public int read() throws IOException {
+            if (this.blocking) {
+                try {
+                    Thread.sleep(60_000L); // simulate a hung process output
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt(); // restore the interrupt status
+                }
+            }
+            return -1; // EOF
+        }
+
+        @Override
+        public void close() {
+            this.closed = true;
+        }
     }
 }
