@@ -262,7 +262,7 @@ public abstract class ConstructorUtils implements Utils {
      */
     @Nullable
     public static <T> Constructor<T> findConstructor(@Nonnull Class<T> type, Class<?>... parameterTypes) {
-        return ThrowableSupplier.execute(() -> type.getDeclaredConstructor(parameterTypes), e -> {
+        return execute(() -> type.getDeclaredConstructor(parameterTypes), e -> {
             if (logger.isTraceEnabled()) {
                 logger.trace("The declared constructor of '{}' can't be found by parameter types : {}", type, arrayToString(parameterTypes));
             }
