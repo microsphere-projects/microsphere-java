@@ -10,7 +10,6 @@ import io.microsphere.logging.Logger;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-import java.util.Arrays;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
@@ -24,6 +23,7 @@ import static io.microsphere.io.IOUtils.copy;
 import static io.microsphere.logging.LoggerFactory.getLogger;
 import static io.microsphere.process.ProcessManager.INSTANCE;
 import static io.microsphere.text.FormatUtils.format;
+import static io.microsphere.util.ArrayUtils.arrayToString;
 import static io.microsphere.util.ArrayUtils.isNotEmpty;
 import static io.microsphere.util.Assert.assertNotNull;
 import static io.microsphere.util.ExceptionUtils.wrap;
@@ -125,7 +125,7 @@ public class ProcessExecutor {
             System.arraycopy(options, 0, commandArray, 1, optionsLength);
         }
         for (String argument : commandArray) {
-            assertNotNull(argument, () -> "The command/option argument must not be null: " + Arrays.toString(commandArray));
+            assertNotNull(argument, () -> "The command/option argument must not be null: " + arrayToString(commandArray));
         }
         this.command = commandArray;
         StringBuilder optionsBuilder = new StringBuilder();

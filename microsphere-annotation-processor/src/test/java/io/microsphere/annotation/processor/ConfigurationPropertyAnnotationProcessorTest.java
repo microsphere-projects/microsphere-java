@@ -41,12 +41,12 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
 
 import static io.microsphere.annotation.ConfigurationProperty.SYSTEM_PROPERTIES_SOURCE;
 import static io.microsphere.constants.ResourceConstants.CONFIGURATION_PROPERTY_METADATA_RESOURCE;
+import static java.util.Arrays.asList;
 import static java.util.Collections.emptySet;
 import static javax.tools.StandardLocation.CLASS_OUTPUT;
 import static javax.tools.ToolProvider.getSystemJavaCompiler;
@@ -101,9 +101,9 @@ class ConfigurationPropertyAnnotationProcessorTest extends AbstractAnnotationPro
         };
 
         try (StandardJavaFileManager fileManager = compiler.getStandardFileManager(null, null, null)) {
-            fileManager.setLocation(CLASS_OUTPUT, Arrays.asList(outputDirectory.toFile()));
-            JavaCompiler.CompilationTask task = compiler.getTask(null, fileManager, null, null, null, Arrays.asList(source));
-            task.setProcessors(Arrays.asList(new ConfigurationPropertyAnnotationProcessor(), new SecondRoundSourceProcessor()));
+            fileManager.setLocation(CLASS_OUTPUT, asList(outputDirectory.toFile()));
+            JavaCompiler.CompilationTask task = compiler.getTask(null, fileManager, null, null, null, asList(source));
+            task.setProcessors(asList(new ConfigurationPropertyAnnotationProcessor(), new SecondRoundSourceProcessor()));
             assertTrue(task.call());
         }
 
