@@ -31,6 +31,7 @@ import static io.microsphere.invoke.MethodHandleUtils.findVirtual;
 import static io.microsphere.invoke.MethodHandleUtils.handleInvokeExactFailure;
 import static io.microsphere.invoke.MethodHandleUtils.lookup;
 import static io.microsphere.invoke.MethodHandlesLookupUtils.NOT_FOUND_METHOD_HANDLE;
+import static java.lang.invoke.MethodType.methodType;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -83,7 +84,7 @@ public class MethodHandleUtilsTest {
     @Test
     void testLookupFindsPrivateMethodOnTargetClass() throws Throwable {
         MethodHandles.Lookup lookup = lookup(TestPojo.class);
-        MethodHandle methodHandle = lookup.findVirtual(TestPojo.class, "hidden", java.lang.invoke.MethodType.methodType(String.class));
+        MethodHandle methodHandle = lookup.findVirtual(TestPojo.class, "hidden", methodType(String.class));
         assertEquals("hidden", (String) methodHandle.invoke(new TestPojo()));
     }
 
