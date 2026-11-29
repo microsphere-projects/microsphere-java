@@ -113,7 +113,7 @@ class ProcessExecutorTest extends LoggingTest implements Loggable {
             }
         };
         TimeoutException timeoutException = assertThrows(TimeoutException.class,
-                () -> processExecutor.execute(this.outputStream, 100, MILLISECONDS));
+                () -> processExecutor.execute(this.outputStream, 10, TimeUnit.SECONDS));
         assertTrue(timeoutException.getMessage().contains("timed out"));
         assertTrue(process.destroyedForcibly, "The orphan process must be destroyed forcibly");
         assertTrue(process.inputStream.closed, "The process input stream must be closed");
