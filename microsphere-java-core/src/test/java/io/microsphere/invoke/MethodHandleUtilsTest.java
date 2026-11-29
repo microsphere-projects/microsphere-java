@@ -36,6 +36,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * {@link MethodHandleUtils} Test
@@ -50,6 +51,40 @@ public class MethodHandleUtilsTest {
         MethodHandles.Lookup lookup = lookup(String.class);
         MethodHandles.Lookup lookup2 = lookup(String.class);
         assertSame(lookup, lookup2);
+        assertSame(String.class, lookup.lookupClass());
+    }
+
+    /**
+     * For a class on the classpath (unnamed module), the privileged lookup is created via the
+     * sanctioned {@link MethodHandles#privateLookupIn(Class, MethodHandles.Lookup)}, which
+     * requires no '--add-opens' JVM option.
+     */
+    @Test
+    void testLookupOnClassPathClass() {
+        MethodHandles.Lookup lookup = lookup(TestPojo.class);
+        assertSame(TestPojo.class, lookup.lookupClass());
+        assertTrue((lookup.lookupModes() & MethodHandles.Lookup.PRIVATE) != 0);
+        // cached
+        assertSame(lookup, lookup(TestPojo.class));
+    }
+
+    @Test
+    void testLookupWithRestrictedModes() {
+        MethodHandles.Lookup lookup = lookup(TestPojo.class, PUBLIC);
+        assertSame(TestPojo.class, lookup.lookupClass());
+        assertTrue((lookup.lookupModes() & MethodHandles.Lookup.PUBLIC) != 0);
+        assertTrue((lookup.lookupModes() & MethodHandles.Lookup.PRIVATE) == 0);
+    }
+
+    /**
+     * The privileged lookup must be able to find the private method of the target class
+     * (cross-class deep reflection).
+     */
+    @Test
+    void testLookupFindsPrivateMethodOnTargetClass() throws Throwable {
+        MethodHandles.Lookup lookup = lookup(TestPojo.class);
+        MethodHandle methodHandle = lookup.findVirtual(TestPojo.class, "hidden", java.lang.invoke.MethodType.methodType(String.class));
+        assertEquals("hidden", (String) methodHandle.invoke(new TestPojo()));
     }
 
     @Test
@@ -163,5 +198,12 @@ public class MethodHandleUtilsTest {
 
     private static String privateStaticMethod() {
         return "privateStaticMethod";
+    }
+
+    static class TestPojo {
+
+        private String hidden() {
+            return "hidden";
+        }
     }
 }

@@ -27,6 +27,7 @@ import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodHandles.Lookup;
 import java.lang.invoke.MethodType;
 import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.util.Objects;
@@ -58,6 +59,14 @@ import static java.util.Objects.hash;
  * <p>
  * This class provides helper methods to simplify the usage of the {@link MethodHandles} API,
  * including creating lookups, finding methods, and handling invocation failures.
+ * </p>
+ *
+ * <p><b>Security Note</b>: {@link #lookup(Class)} and {@link #lookup(Class, LookupMode...)} create
+ * privileged {@link Lookup Lookup instances} that bypass the Java language access control (as if
+ * the calling code were inside the target class). They are powerful primitives intended for
+ * framework-internal deep reflection, and they must not be exposed to untrusted code. On JDK 16+,
+ * creating such a {@link Lookup} for a class in a non-open module requires the JVM option
+ * {@code --add-opens java.base/java.lang.invoke=ALL-UNNAMED}.
  * </p>
  *
  * <h3>Example Usage</h3>
@@ -148,10 +157,21 @@ public abstract class MethodHandleUtils implements Utils {
     public static final int ORIGINAL = PACKAGE << 3;
 
     /**
-     * A single-bit mask representing all accesses (public, private, protected and package)
-     * The value, 0x0f, happens to be the same as the value of the modifier bit.
+     * A single-bit mask representing all accesses :
+     * {@link #PUBLIC}, {@link #PRIVATE}, {@link #PROTECTED}, {@link #PACKAGE},
+     * {@link #MODULE}, {@link #UNCONDITIONAL} and {@link #ORIGINAL}.
+     * The value is {@code 0x7f}.
      */
     public static final int ALL_MODES = (PUBLIC | PRIVATE | PROTECTED | PACKAGE | MODULE | UNCONDITIONAL | ORIGINAL);
+
+    /**
+     * The lookup modes of the full privilege access :
+     * {@link Lookup#PUBLIC}, {@link Lookup#PRIVATE}, {@link Lookup#PROTECTED},
+     * {@link Lookup#PACKAGE} and {@link Lookup#MODULE}
+     *
+     * @see Lookup#hasFullPrivilegeAccess()
+     */
+    private static final int FULL_PRIVILEGE_ACCESS_MODES = (PUBLIC | PRIVATE | PROTECTED | PACKAGE | MODULE);
 
     /**
      * The {@link Constructor} for {@link Lookup#Lookup(Class)} since JDK 7
@@ -290,6 +310,17 @@ public abstract class MethodHandleUtils implements Utils {
      * Create an instance of {@link Lookup} by the specified lookup class
      * with {@link #ALL_MODES all accesses (public, private, protected and package)}
      *
+     * <p><b>Security Note</b>: the returned {@link Lookup} grants access to the private, protected
+     * and package members of the specified class — it bypasses the Java language access control,
+     * as if the calling code were inside that class. It's a powerful primitive intended for
+     * framework-internal deep reflection, and it must not be exposed to untrusted code.
+     *
+     * <p>For the classes in open modules (e.g. the unnamed module of the classpath),
+     * {@link MethodHandles#privateLookupIn(Class, Lookup)} is used first, which is the
+     * sanctioned way and requires no JVM options. Otherwise, the {@link Lookup} instance
+     * will be created reflectively, which requires the JVM option
+     * {@code --add-opens java.base/java.lang.invoke=ALL-UNNAMED} on JDK 16+ (JEP 396).
+     *
      * @param requestedClass the class to be looked up
      * @return non-null
      */
@@ -300,9 +331,21 @@ public abstract class MethodHandleUtils implements Utils {
 
     /**
      * Create an instance of {@link Lookup} by the specified lookup class
-     * with {@link #ALL_MODES all access (public, private, protected and package)}
+     * with the specified {@link LookupMode lookup modes}
+     *
+     * <p><b>Security Note</b>: if the {@link LookupMode#PRIVATE private} mode is involved,
+     * the returned {@link Lookup} grants access to the private members of the specified class,
+     * bypassing the Java language access control — a powerful primitive intended for
+     * framework-internal deep reflection, and it must not be exposed to untrusted code.
+     *
+     * <p>When the full privilege access is requested, {@link MethodHandles#privateLookupIn(Class, Lookup)}
+     * is used first for the classes in open modules (e.g. the unnamed module of the classpath),
+     * which requires no JVM options. Otherwise, the {@link Lookup} instance will be created
+     * reflectively, which requires the JVM option
+     * {@code --add-opens java.base/java.lang.invoke=ALL-UNNAMED} on JDK 16+ (JEP 396).
      *
      * @param requestedClass the class to be looked up
+     * @param lookupModes    the allowed {@link LookupMode lookup modes}
      * @return non-null
      */
     @Nonnull
@@ -363,11 +406,84 @@ public abstract class MethodHandleUtils implements Utils {
         return MethodHandlesLookupUtils.find(lookup, requestedClass, methodName, parameterTypes, function);
     }
 
+    /**
+     * The {@link MethodHandles#privateLookupIn(Class, Lookup)} method (JDK 9+) that creates a
+     * full-privilege {@link Lookup} without any JDK-internal reflection, or {@code null} on JDK 8
+     * where the method does not exist.
+     */
+    private static final Method privateLookupInMethod = findMethod(MethodHandles.class, "privateLookupIn", Class.class, Lookup.class);
+
     private static Lookup newLookup(LookupKey key) {
-        if (lookupConstructor3 != null) {
-            return newInstance(true, lookupConstructor3, key.requestedClass, key.requestedClass, key.allowedModes);
+        Class<?> requestedClass = key.requestedClass;
+        int allowedModes = key.allowedModes;
+
+        // Preferred : the sanctioned MethodHandles.privateLookupIn (JDK 9+) creates a
+        // full-privilege Lookup without any JDK-internal reflection. It works when the module
+        // of the requested class opens its package to the caller module, e.g. for the classes
+        // on the classpath, so no '--add-opens' JVM option is required in most scenarios.
+        if (hasFullPrivilegeModes(allowedModes)) {
+            Lookup lookup = tryPrivateLookupIn(requestedClass);
+            if (lookup != null && (lookup.lookupModes() & allowedModes) == allowedModes) {
+                return lookup;
+            }
         }
-        return newInstance(true, lookupConstructor2, key.requestedClass, key.allowedModes);
+
+        // Fallback : instantiate the private Lookup constructors reflectively, which requires
+        // the JVM option '--add-opens java.base/java.lang.invoke=ALL-UNNAMED' on JDK 16+ (JEP 396)
+        if (lookupConstructor3 != null) {
+            try {
+                return newInstance(true, lookupConstructor3, requestedClass, requestedClass, allowedModes);
+            } catch (RuntimeException e) {
+                throw newLookupFailure(e, requestedClass);
+            }
+        }
+        if (lookupConstructor2 != null) {
+            try {
+                return newInstance(true, lookupConstructor2, requestedClass, allowedModes);
+            } catch (RuntimeException e) {
+                throw newLookupFailure(e, requestedClass);
+            }
+        }
+        // Neither of the Lookup constructors can be found on the current JDK : fail explicitly
+        // instead of throwing an obscure NullPointerException
+        throw new IllegalStateException("The constructors of " + Lookup.class.getName()
+                + " can't be found on the current JDK, the privileged Lookup for the class '"
+                + requestedClass + "' can't be created");
+    }
+
+    @Nullable
+    private static Lookup tryPrivateLookupIn(@Nonnull Class<?> requestedClass) {
+        Method method = privateLookupInMethod;
+        if (method == null) { // JDK 8 : MethodHandles.privateLookupIn is not available
+            return null;
+        }
+        try {
+            return (Lookup) method.invoke(null, requestedClass, MethodHandles.lookup());
+        } catch (InvocationTargetException e) {
+            Throwable cause = e.getCause();
+            if (cause instanceof IllegalAccessException) {
+                // The module of the requested class does not open its package to the caller
+                // module (e.g. the class is in a JDK module) : the caller should fall back
+                // to the reflective construction of the Lookup instance
+                return null;
+            }
+            throw new IllegalStateException("It's failed to invoke MethodHandles.privateLookupIn for the class '"
+                    + requestedClass + "'", cause);
+        } catch (IllegalAccessException e) { // defensive : the method is public
+            throw new IllegalStateException("It's failed to invoke MethodHandles.privateLookupIn for the class '"
+                    + requestedClass + "'", e);
+        }
+    }
+
+    private static boolean hasFullPrivilegeModes(int allowedModes) {
+        return (allowedModes & FULL_PRIVILEGE_ACCESS_MODES) == FULL_PRIVILEGE_ACCESS_MODES;
+    }
+
+    private static IllegalStateException newLookupFailure(RuntimeException cause, Class<?> requestedClass) {
+        // JDK 16+ : JEP 396 Strongly Encapsulate JDK Internals by Default - https://openjdk.org/jeps/396
+        return new IllegalStateException("It's failed to create the privileged Lookup for the class '"
+                + requestedClass + "' : on JDK 16+ (JEP 396), it requires the JVM option"
+                + " '--add-opens java.base/java.lang.invoke=ALL-UNNAMED'", cause);
     }
 
     private static boolean isCandidateMethod(Method method) {
