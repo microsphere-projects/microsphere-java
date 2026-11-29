@@ -152,7 +152,7 @@ public interface ThrowableSupplier<T> {
      */
     @Nullable
     static <T> T execute(@Nonnull ThrowableSupplier<T> supplier, @Nonnull Function<Throwable, T> exceptionHandler) throws NullPointerException {
-        assertNotNull(supplier, "The supplier must not be null");
+        assertNotNull(supplier, () -> "The supplier must not be null");
         return supplier.execute(exceptionHandler);
     }
 }
