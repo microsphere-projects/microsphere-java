@@ -423,7 +423,7 @@ public abstract class MethodHandleUtils implements Utils {
         // on the classpath, so no '--add-opens' JVM option is required in most scenarios.
         if (hasFullPrivilegeModes(allowedModes)) {
             Lookup lookup = tryPrivateLookupIn(requestedClass);
-            if (lookup != null) {
+            if (lookup != null && (lookup.lookupModes() & allowedModes) == allowedModes) {
                 return lookup;
             }
         }
