@@ -10,14 +10,17 @@ import io.microsphere.logging.Logger;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicReference;
 
 import static io.microsphere.annotation.ConfigurationProperty.SYSTEM_PROPERTIES_SOURCE;
 import static io.microsphere.concurrent.CustomizedThreadFactory.newThreadFactory;
 import static io.microsphere.concurrent.ExecutorUtils.shutdownOnExit;
+import static io.microsphere.io.IOUtils.close;
 import static io.microsphere.io.IOUtils.copy;
 import static io.microsphere.logging.LoggerFactory.getLogger;
 import static io.microsphere.process.ProcessManager.INSTANCE;
@@ -156,14 +159,22 @@ public class ProcessExecutor {
      */
     public void execute(@Nonnull OutputStream outputStream, long timeout, @Nonnull TimeUnit timeUnit) throws IOException, TimeoutException {
 
+        // The reference to the running process, so that it can be destroyed on the caller's timeout
+        AtomicReference<Process> processReference = new AtomicReference<>();
+
         Future<byte[]> future = executor.submit(() -> {
             // Use ProcessBuilder with merged stderr so we only need to drain one stream,
             // avoiding the classic stdout/stderr deadlock caused by sequential draining.
             // The command array is passed as-is: arguments containing whitespace are NOT
             // joined and re-split, so each element stays a single argument.
-            Process process = new ProcessBuilder(this.command)
-                    .redirectErrorStream(true)
-                    .start();
+            Process process = startProcess();
+            processReference.set(process);
+            if (Thread.currentThread().isInterrupted()) {
+                // The caller has timed out before/while this process was started :
+                // destroy it immediately instead of leaving an orphan process behind
+                destroyProcess(process);
+                throw new TimeoutException(timeoutMessage(timeout, timeUnit));
+            }
             InputStream processInputStream = process.getInputStream();
             FastByteArrayOutputStream targetOutputStream = new FastByteArrayOutputStream();
             int exitValue = -1;
@@ -173,7 +184,14 @@ public class ProcessExecutor {
                 copy(processInputStream, targetOutputStream);
 
                 // wait for the process being executed
-                process.waitFor(timeout, timeUnit);
+                boolean finished = process.waitFor(timeout, timeUnit);
+                if (!finished) {
+                    // The process is not finished within the timeout : destroy the orphan process
+                    // and surface the timeout, instead of letting exitValue() throw an obscure
+                    // IllegalThreadStateException that masks the real cause
+                    destroyProcess(process);
+                    throw new TimeoutException(timeoutMessage(timeout, timeUnit));
+                }
 
                 // try to exit with value
                 exitValue = process.exitValue();
@@ -183,6 +201,8 @@ public class ProcessExecutor {
                 }
             } finally {
                 processManager.removeUnfinishedProcess(process);
+                // Release the file descriptor of the process input stream
+                close(processInputStream);
                 if (logger.isTraceEnabled()) {
                     logger.trace("The command['{}'] is executed with exit value : {}", arrayToString(this.command), exitValue);
                 }
@@ -194,10 +214,46 @@ public class ProcessExecutor {
             byte[] bytes = future.get(timeout, timeUnit);
             copy(new FastByteArrayInputStream(bytes), outputStream);
         } catch (TimeoutException e) {
+            // Interrupt the worker thread, and destroy the process (which becomes an orphan
+            // otherwise) referenced by the worker above
             future.cancel(true);
+            destroyProcess(processReference.get());
             throw e;
+        } catch (ExecutionException e) {
+            Throwable cause = e.getCause();
+            if (cause instanceof TimeoutException) {
+                // The inner waitFor() timed out, and the process was already destroyed there
+                throw (TimeoutException) cause;
+            }
+            throw wrap(e, IOException.class);
         } catch (Exception e) {
             throw wrap(e, IOException.class);
+        }
+    }
+
+    /**
+     * Starts the process for the execution : the command array is passed as-is, with the error
+     * stream redirected into the standard output stream.
+     * <p>
+     * Package-private for testability : a subclass in the same package may override it to
+     * substitute a controllable {@link Process} instance.
+     *
+     * @return the started {@link Process}
+     * @throws IOException if the process can't be started
+     */
+    Process startProcess() throws IOException {
+        return new ProcessBuilder(this.command)
+                .redirectErrorStream(true)
+                .start();
+    }
+
+    private String timeoutMessage(long timeout, @Nonnull TimeUnit timeUnit) {
+        return format("The command['{}'] execution is timed out : {} {}", arrayToString(this.command), timeout, timeUnit);
+    }
+
+    private static void destroyProcess(@Nullable Process process) {
+        if (process != null && process.isAlive()) {
+            process.destroyForcibly();
         }
     }
 }

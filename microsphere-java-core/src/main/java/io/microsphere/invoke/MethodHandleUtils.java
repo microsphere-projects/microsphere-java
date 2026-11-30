@@ -458,6 +458,8 @@ public abstract class MethodHandleUtils implements Utils {
             return null;
         }
         try {
+            // The qualified call is required : the single-static-import 'lookup' would be shadowed
+            // by the local lookup(Class...) methods declared in this class
             return (Lookup) method.invoke(null, requestedClass, MethodHandles.lookup());
         } catch (InvocationTargetException e) {
             Throwable cause = e.getCause();
