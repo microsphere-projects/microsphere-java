@@ -13,6 +13,7 @@ import io.microsphere.util.ArrayUtils;
 import io.microsphere.util.Utils;
 
 import java.io.File;
+import java.io.IOException;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.net.URLConnection;
@@ -295,12 +296,42 @@ public abstract class URLUtils implements Utils {
         Set<String> classPaths = getClassPaths();
         File archiveDirectory = null;
         for (String classPath : classPaths) {
-            if (resourcePath.contains(classPath)) {
+            if (isResourcePathOnClassPath(resourcePath, classPath)) {
                 archiveDirectory = new File(classPath);
                 break;
             }
         }
         return archiveDirectory;
+    }
+
+    /**
+     * Tests whether the resource path is located under the specified class path, based on
+     * their canonical paths and a path-separator boundary, instead of substring matching :
+     * {@code "/opt/app/classes/Foo.class"} matches the class path {@code "/opt/app"} while
+     * {@code "/opt/application/Foo.class"} does not, which substring matching would wrongly accept.
+     *
+     * @param resourcePath the path of the resource resolved from {@link URL}
+     * @param classPath    the class path entry from the "java.class.path" property
+     * @return {@code true} if the resource path is the class path itself or located under it
+     */
+    static boolean isResourcePathOnClassPath(@Nullable String resourcePath, @Nullable String classPath) {
+        if (isBlank(resourcePath) || isBlank(classPath)) {
+            return false;
+        }
+        String resourceCanonicalPath = resolveCanonicalPath(resourcePath);
+        String classCanonicalPath = resolveCanonicalPath(classPath);
+        return resourceCanonicalPath.equals(classCanonicalPath)
+                || resourceCanonicalPath.startsWith(classCanonicalPath + File.separatorChar);
+    }
+
+    @Nonnull
+    private static String resolveCanonicalPath(@Nonnull String path) {
+        File file = new File(path);
+        try {
+            return file.getCanonicalPath();
+        } catch (IOException e) {
+            return file.getAbsolutePath();
+        }
     }
 
     /**

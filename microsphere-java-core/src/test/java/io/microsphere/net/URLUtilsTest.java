@@ -9,6 +9,7 @@ import io.microsphere.util.StringUtils;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import javax.annotation.Nonnull;
 import java.io.File;
@@ -59,10 +60,12 @@ import static io.microsphere.net.URLUtils.isArchiveProtocol;
 import static io.microsphere.net.URLUtils.isArchiveURL;
 import static io.microsphere.net.URLUtils.isDirectoryURL;
 import static io.microsphere.net.URLUtils.isJarURL;
+import static io.microsphere.net.URLUtils.isResourcePathOnClassPath;
 import static io.microsphere.net.URLUtils.normalizePath;
 import static io.microsphere.net.URLUtils.ofURL;
 import static io.microsphere.net.URLUtils.registerURLStreamHandler;
 import static io.microsphere.net.URLUtils.resolveArchiveEntryPath;
+import static io.microsphere.net.URLUtils.resolveArchiveDirectory;
 import static io.microsphere.net.URLUtils.resolveArchiveFile;
 import static io.microsphere.net.URLUtils.resolveBasePath;
 import static io.microsphere.net.URLUtils.resolveMatrixParameters;
@@ -202,6 +205,70 @@ class URLUtilsTest extends LoggingTest {
     void testResolveArchiveFileOnNotFoundJar() {
         URL url = ofURL("jar:file:/not-found.jar!/com/acme");
         assertNull(resolveArchiveFile(url));
+    }
+
+    /**
+     * Regression test for issue #318 : the class path prefix must be matched on the
+     * canonical paths with a path-separator boundary, so that "/opt/app" will NOT
+     * match "/opt/application" (which substring matching would wrongly accept).
+     */
+    @Test
+    void testIsResourcePathOnClassPath() {
+        // The resource is the class path entry itself
+        assertTrue(isResourcePathOnClassPath("/opt/app", "/opt/app"));
+
+        // The resource is located under the class path
+        assertTrue(isResourcePathOnClassPath("/opt/app/classes/Foo.class", "/opt/app"));
+
+        // '.' and '..' segments are resolved by the canonical paths
+        assertTrue(isResourcePathOnClassPath("/opt/app/./classes/Foo.class", "/opt/app"));
+        assertTrue(isResourcePathOnClassPath("/opt/app/classes/../classes/Foo.class", "/opt/app"));
+
+        // A trailing separator on the class path does not break the boundary check
+        assertTrue(isResourcePathOnClassPath("/opt/app/classes/Foo.class", "/opt/app/"));
+
+        // False prefix match : "/opt/app" must NOT match "/opt/application"
+        assertFalse(isResourcePathOnClassPath("/opt/application/Foo.class", "/opt/app"));
+        assertFalse(isResourcePathOnClassPath("/opt/app2/classes/Foo.class", "/opt/app"));
+
+        // The class path is not a prefix of the resource path at all
+        assertFalse(isResourcePathOnClassPath("/classes/Foo.class", "/opt/app"));
+        assertFalse(isResourcePathOnClassPath("/opt/app/Foo.class", "/application"));
+
+        // Blank inputs
+        assertFalse(isResourcePathOnClassPath(null, "/opt/app"));
+        assertFalse(isResourcePathOnClassPath("/opt/app/Foo.class", null));
+        assertFalse(isResourcePathOnClassPath(StringUtils.EMPTY_STRING, StringUtils.EMPTY_STRING));
+        assertFalse(isResourcePathOnClassPath(" ", " "));
+    }
+
+    @Test
+    void testIsResourcePathOnClassPathWithRealPaths(@TempDir File tempDir) throws IOException {
+        File appDir = new File(tempDir, "app");
+        File applicationDir = new File(tempDir, "application");
+        assertTrue(appDir.mkdir());
+        assertTrue(applicationDir.mkdir());
+        File resourceFile = new File(appDir, "Foo.class");
+
+        assertTrue(isResourcePathOnClassPath(resourceFile.getPath(), appDir.getPath()));
+        // A sibling directory whose name merely starts with the class path's last segment
+        assertFalse(isResourcePathOnClassPath(new File(applicationDir, "Foo.class").getPath(), appDir.getPath()));
+    }
+
+    @Test
+    void testResolveArchiveDirectory() {
+        // The class file is under a class path directory (target/classes or a JAR)
+        File archiveDirectory = resolveArchiveDirectory(classFileURL);
+        assertNotNull(archiveDirectory);
+        assertTrue(archiveDirectory.exists());
+    }
+
+    @Test
+    void testResolveArchiveDirectoryOnNonClassPathResource(@TempDir File tempDir) throws IOException {
+        // A resource outside any class path entry resolves to null (no false prefix matches)
+        File resourceFile = new File(tempDir, "Foo.class");
+        URL resourceURL = resourceFile.toURI().toURL();
+        assertNull(resolveArchiveDirectory(resourceURL));
     }
 
     @Test
