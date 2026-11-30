@@ -321,7 +321,8 @@ public abstract class URLUtils implements Utils {
         String resourceCanonicalPath = resolveCanonicalPath(resourcePath);
         String classCanonicalPath = resolveCanonicalPath(classPath);
         return resourceCanonicalPath.equals(classCanonicalPath)
-                || resourceCanonicalPath.startsWith(classCanonicalPath + File.separatorChar);
+                || resourceCanonicalPath.startsWith(classCanonicalPath.endsWith(File.separator)
+                        ? classCanonicalPath : classCanonicalPath + File.separatorChar);
     }
 
     @Nonnull
