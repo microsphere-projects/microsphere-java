@@ -14,6 +14,7 @@ import java.io.OutputStream;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
+import static io.microsphere.process.ProcessExecutor.destroyProcess;
 import static io.microsphere.process.ProcessManager.INSTANCE;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -138,6 +139,15 @@ class ProcessExecutorTest extends LoggingTest implements Loggable {
         assertTrue(process.destroyedForcibly, "The hung process must be destroyed forcibly");
     }
 
+    @Test
+    void testDestroyProcess() {
+        TrackingProcess process = new TrackingProcess(true, true);
+        destroyProcess(process);
+        assertTrue(process.destroyedForcibly, "The process must be destroyed forcibly");
+        destroyProcess(process);
+        destroyProcess(null);
+    }
+
     /**
      * A controllable {@link Process} to test the timeout semantics :
      * {@link #waitFor(long, TimeUnit)} returns the configured result, and reads on the input
@@ -150,6 +160,8 @@ class ProcessExecutorTest extends LoggingTest implements Loggable {
         final boolean waitForResult;
 
         volatile boolean destroyedForcibly;
+
+        volatile boolean destroyed;
 
         TrackingProcess(boolean waitForResult, boolean blockingOutput) {
             this.waitForResult = waitForResult;
@@ -188,17 +200,19 @@ class ProcessExecutorTest extends LoggingTest implements Loggable {
 
         @Override
         public void destroy() {
+            this.destroyed = true;
         }
 
         @Override
         public Process destroyForcibly() {
+            this.destroy();
             this.destroyedForcibly = true;
             return this;
         }
 
         @Override
         public boolean isAlive() {
-            return true;
+            return !this.destroyed;
         }
     }
 
