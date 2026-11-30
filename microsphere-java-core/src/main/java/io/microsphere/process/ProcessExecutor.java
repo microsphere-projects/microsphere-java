@@ -251,7 +251,7 @@ public class ProcessExecutor {
         return format("The command['{}'] execution is timed out : {} {}", arrayToString(this.command), timeout, timeUnit);
     }
 
-    private static void destroyProcess(@Nullable Process process) {
+    static void destroyProcess(@Nullable Process process) {
         if (process != null && process.isAlive()) {
             process.destroyForcibly();
         }
