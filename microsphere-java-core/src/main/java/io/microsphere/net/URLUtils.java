@@ -292,7 +292,7 @@ public abstract class URLUtils implements Utils {
 
     @Nullable
     protected static File resolveArchiveDirectory(@Nonnull URL resourceURL) {
-        String resourcePath = buildPath(resourceURL);
+        String resourcePath = resolvePathFromFile(resourceURL);
         Set<String> classPaths = getClassPaths();
         File archiveDirectory = null;
         for (String classPath : classPaths) {

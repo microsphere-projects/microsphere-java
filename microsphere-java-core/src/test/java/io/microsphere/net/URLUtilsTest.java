@@ -752,6 +752,14 @@ class URLUtilsTest extends LoggingTest {
     }
 
     @Test
+    void testResolveWindowsFileURLOnClassPath() {
+        URL url = ofURL("file:/D:/app/classes/Foo.class");
+        String resourcePath = resolvePathFromFile(url, true);
+
+        assertTrue(isResourcePathOnClassPath(resourcePath, "D:/app/classes"));
+    }
+
+    @Test
     void testTruncateMatrixString() {
         assertEquals(TEST_HTTP_BASE, truncateMatrixString(TEST_HTTP_WITH_SP_MATRIX));
         assertEquals(TEST_HTTP_BASE, truncateMatrixString(TEST_HTTP_BASE));
