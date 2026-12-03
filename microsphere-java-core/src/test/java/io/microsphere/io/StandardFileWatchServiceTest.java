@@ -31,9 +31,12 @@ import org.junit.jupiter.api.Test;
 import java.io.File;
 import java.net.URL;
 import java.nio.file.Path;
+import java.util.Queue;
+import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 
 import static io.microsphere.AbstractTestCase.TEST_CLASS_LOADER;
@@ -53,6 +56,8 @@ import static io.microsphere.io.event.FileChangedEvent.Kind.values;
 import static io.microsphere.util.ArrayUtils.ofArray;
 import static io.microsphere.util.ClassLoaderUtils.getResource;
 import static io.microsphere.util.ExceptionUtils.wrap;
+import static java.lang.System.currentTimeMillis;
+import static java.lang.Thread.sleep;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.nio.file.Files.copy;
 import static java.nio.file.Files.write;
@@ -64,7 +69,9 @@ import static java.nio.file.StandardWatchEventKinds.OVERFLOW;
 import static java.util.concurrent.Executors.newSingleThreadExecutor;
 import static java.util.concurrent.ForkJoinPool.commonPool;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
+import static java.util.concurrent.TimeUnit.SECONDS;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -313,4 +320,124 @@ class StandardFileWatchServiceTest extends LoggingTest implements Loggable {
         }
     }
 
+    /**
+     * Regression test for issue #321 : stop() must be idempotent and safe to call
+     * before start() (no NPE, no pointless awaitTermination).
+     */
+    @Test
+    void testStopBeforeStart() throws Exception {
+        try (StandardFileWatchService fileWatchService = new StandardFileWatchService()) {
+            assertFalse(fileWatchService.isStarted());
+            assertDoesNotThrow(fileWatchService::stop);
+            assertFalse(fileWatchService.isStarted());
+        }
+    }
+
+    @Test
+    void testStopIsIdempotent() throws Exception {
+        try (StandardFileWatchService fileWatchService = new StandardFileWatchService()) {
+            fileWatchService.start();
+            assertTrue(fileWatchService.isStarted());
+            fileWatchService.stop();
+            assertFalse(fileWatchService.isStarted());
+            assertDoesNotThrow(fileWatchService::stop);
+            assertFalse(fileWatchService.isStarted());
+        }
+    }
+
+    /**
+     * Regression test for issue #321 : a watch() call AFTER start() must register the
+     * directory on the live WatchService, so that the new watch takes effect immediately.
+     */
+    @Test
+    void testWatchAfterStart() throws Exception {
+        AtomicReference<File> fileReference = new AtomicReference<>();
+        try (StandardFileWatchService fileWatchService = new StandardFileWatchService()) {
+            // Start BEFORE watch
+            fileWatchService.start();
+            assertTrue(fileWatchService.isStarted());
+
+            fileWatchService.watch(this.testDir, new FileChangedListener() {
+                @Override
+                public void onFileCreated(FileChangedEvent event) {
+                    fileReference.set(event.getFile());
+                }
+            }, CREATED);
+
+            File testFile = createRandomFile(testDir);
+            assertTrue(awaitFile(fileReference, testFile), "The file creation event was not received within 5 seconds");
+        }
+    }
+
+    /**
+     * Regression test for issue #321 : after stop() + start(), the watched directories must
+     * be re-registered on the newly created WatchService.
+     */
+    @Test
+    void testRestart() throws Exception {
+        AtomicReference<File> fileReference = new AtomicReference<>();
+        try (StandardFileWatchService fileWatchService = new StandardFileWatchService()) {
+            fileWatchService.watch(this.testDir, new FileChangedListener() {
+                @Override
+                public void onFileCreated(FileChangedEvent event) {
+                    fileReference.set(event.getFile());
+                }
+            }, CREATED);
+
+            fileWatchService.start();
+            assertTrue(fileWatchService.isStarted());
+
+            // Stop then restart
+            fileWatchService.stop();
+            assertFalse(fileWatchService.isStarted());
+            fileWatchService.start();
+            assertTrue(fileWatchService.isStarted());
+
+            File testFile = createRandomFile(testDir);
+            assertTrue(awaitFile(fileReference, testFile), "The file creation event was not received within 5 seconds after restart");
+        }
+    }
+
+    /**
+     * Regression test for issue #321 : concurrent watch() calls must not corrupt the
+     * metadata cache or register the directory more than once.
+     */
+    @Test
+    void testConcurrentWatch() throws Exception {
+        try (StandardFileWatchService fileWatchService = new StandardFileWatchService()) {
+            fileWatchService.start();
+
+            final int threads = 4, iterations = 50;
+            CountDownLatch done = new CountDownLatch(threads);
+            Queue<Throwable> errors = new ConcurrentLinkedQueue<>();
+            for (int i = 0; i < threads; i++) {
+                new Thread(() -> {
+                    try {
+                        for (int j = 0; j < iterations; j++) {
+                            File file = new File(testDir, "concurrent-" + j + ".txt");
+                            fileWatchService.watch(file, new LoggingFileChangedListener(), MODIFIED);
+                        }
+                    } catch (Throwable t) {
+                        errors.add(t);
+                    } finally {
+                        done.countDown();
+                    }
+                }, "file-watch-writer-" + i).start();
+            }
+
+            assertTrue(done.await(30, SECONDS));
+            assertTrue(errors.isEmpty(), "Concurrent watch failures : " + errors);
+        }
+    }
+
+    private static boolean awaitFile(AtomicReference<File> fileReference, File expected) throws InterruptedException {
+        long deadline = currentTimeMillis() + 5000L;
+        while (currentTimeMillis() < deadline) {
+            if (expected.equals(fileReference.get())) {
+                return true;
+            }
+            sleep(10L);
+        }
+        return expected.equals(fileReference.get());
+    }
 }
