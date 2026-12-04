@@ -73,14 +73,18 @@ public abstract class FormatUtils implements Utils {
         }
         int offset = placeholder.length();
         StringBuilder stringBuilder = new StringBuilder(pattern);
-        int index = -1;
+        // The search cursor tracks the position right after the replacement result,
+        // so that an argument value containing the placeholder itself (e.g. user input "a{}b")
+        // won't be corrupted by subsequent argument replacements.
+        int searchFrom = 0;
         for (int i = 0; i < argsLength; i++) {
-            index = stringBuilder.indexOf(placeholder);
+            int index = stringBuilder.indexOf(placeholder, searchFrom);
             if (index == -1) {
                 break;
             }
             String value = valueOf(args[i]);
             stringBuilder.replace(index, index + offset, value);
+            searchFrom = index + value.length();
         }
         return stringBuilder.toString();
     }

@@ -134,11 +134,18 @@ public class CompositeSubProtocolURLConnectionFactory implements SubProtocolURLC
     @Nullable
     public URLConnection create(@Nonnull URL url, @Nonnull List<String> subProtocols, @Nonnull Proxy proxy) throws IOException {
         SubProtocolURLConnectionFactory factory = selectFactory(url, subProtocols);
+        if (factory == null) {
+            throw new IOException("No SubProtocolURLConnectionFactory supports : " + url);
+        }
         return factory.create(url, subProtocols, proxy);
     }
 
+    @Nullable
     SubProtocolURLConnectionFactory selectFactory(URL url, List<String> subProtocols) {
         int index = selectFactoryIndex(url, subProtocols);
+        if (index < 0) {
+            return null;
+        }
         return factories.get(index);
     }
 
