@@ -217,7 +217,7 @@ public abstract class AbstractEventDispatcher implements EventDispatcher {
      * @see ServiceLoader#load(Class)
      */
     protected void loadEventListenerInstances() {
-        execute(() -> loadServicesList(EventListener.class, getClassLoader(this.type), true)
+        execute(() -> loadServicesList(EventListener.class, getDefaultClassLoader(), true)
                 .stream()
                 .sorted()
                 .forEach(this::addEventListener), e -> logger.trace(e.getMessage()));
