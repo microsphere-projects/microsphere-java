@@ -25,6 +25,8 @@ import io.microsphere.io.event.FileChangedListener;
 import io.microsphere.logging.Logger;
 
 import java.io.File;
+import java.io.IOException;
+import java.nio.file.ClosedWatchServiceException;
 import java.nio.file.FileSystem;
 import java.nio.file.Path;
 import java.nio.file.WatchEvent;
@@ -33,14 +35,15 @@ import java.nio.file.WatchService;
 import java.nio.file.Watchable;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ConcurrentSkipListMap;
+import java.util.concurrent.ConcurrentSkipListSet;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Future;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
 
 import static io.microsphere.annotation.ConfigurationProperty.SYSTEM_PROPERTIES_SOURCE;
-import static io.microsphere.collection.MapUtils.newTreeMap;
-import static io.microsphere.collection.SetUtils.newTreeSet;
 import static io.microsphere.concurrent.CustomizedThreadFactory.newThreadFactory;
 import static io.microsphere.concurrent.ExecutorUtils.shutdown;
 import static io.microsphere.concurrent.ExecutorUtils.shutdownOnExit;
@@ -62,7 +65,6 @@ import static java.nio.file.StandardWatchEventKinds.ENTRY_CREATE;
 import static java.nio.file.StandardWatchEventKinds.ENTRY_DELETE;
 import static java.nio.file.StandardWatchEventKinds.ENTRY_MODIFY;
 import static java.util.concurrent.Executors.newSingleThreadExecutor;
-import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
 /**
  * /**
@@ -136,13 +138,26 @@ public class StandardFileWatchService implements FileWatchService, AutoCloseable
             ENTRY_MODIFY
     };
 
-    private WatchService watchService;
+    /**
+     * The {@link WatchService} instance, which is created on {@link #start()} and closed on {@link #stop()}.
+     * <p>
+     * The field is {@code volatile} because it's written by the {@link #start()}-calling thread while
+     * it's read by other threads (e.g. {@link #watch(File, FileChangedListener, Kind...)} and {@link #stop()}),
+     * so that the cross-thread visibility is guaranteed.
+     * </p>
+     */
+    private volatile WatchService watchService;
 
     private final Executor eventHandlerExecutor;
 
     private final ExecutorService eventLoopExecutor;
 
-    private final Map<Path, FileChangedMetadata> fileChangedMetadataCache = newTreeMap();
+    /**
+     * The cache of the changed-file metadata, which is written by the {@link #watch(File, FileChangedListener, Kind...)}-calling
+     * threads and concurrently read by the event-loop thread, thus it's a {@link ConcurrentSkipListMap}
+     * instead of a non-thread-safe {@link java.util.TreeMap}.
+     */
+    private final Map<Path, FileChangedMetadata> fileChangedMetadataCache = new ConcurrentSkipListMap<>();
 
     private final AtomicBoolean started;
 
@@ -171,25 +186,44 @@ public class StandardFileWatchService implements FileWatchService, AutoCloseable
 
         logger.info("Start to watch the file system.");
 
-        FileSystem fileSystem = getDefault();
+        try {
+            FileSystem fileSystem = getDefault();
 
-        WatchService watchService = fileSystem.newWatchService();
+            WatchService watchService = fileSystem.newWatchService();
 
-        registerDirectoriesToWatchService(watchService);
+            registerDirectoriesToWatchService(watchService);
 
-        dispatchFileChangedEvents(watchService);
+            dispatchFileChangedEvents(watchService);
 
-        this.watchService = watchService;
-
+            this.watchService = watchService;
+        } catch (Throwable e) {
+            // Rollback the "started" state so that start() can be retried after a failure
+            this.started.compareAndSet(true, false);
+            throw e;
+        }
     }
 
+    /**
+     * Stops the file watching.
+     * <p>
+     * This method is idempotent : it's a no-op if the service is not started or already stopped,
+     * thus it's safe to call {@code stop()} before {@code start()} or multiple times.
+     * </p>
+     *
+     * @throws Exception if the WatchService failed to close
+     */
     public void stop() throws Exception {
-        // set the flag "started" to false
-        while (this.started.compareAndSet(true, false)) {
-            // wait for the event loop to complete
-            this.eventLoopExecutor.awaitTermination(100, MILLISECONDS);
-            // if the event loop is not done, try to cancel the task
-            this.eventLoopFuture.cancel(true);
+        // CAS(STARTED -> STOPPED) is done only once
+        if (this.started.compareAndSet(true, false)) {
+            // Interrupt the event-loop thread that may be blocked on WatchService#take()
+            Future eventLoopFuture = this.eventLoopFuture;
+            if (eventLoopFuture != null) {
+                eventLoopFuture.cancel(true);
+            }
+            // Close the WatchService to unblock WatchService#take() as well :
+            // take() then throws ClosedWatchServiceException and the event loop exits
+            IOUtils.close(this.watchService);
+            this.watchService = null;
         }
     }
 
@@ -230,6 +264,27 @@ public class StandardFileWatchService implements FileWatchService, AutoCloseable
                             }
                         }
                     }
+                } catch (InterruptedException e) {
+                    // Interrupted on stop() : trace ; otherwise the file watching would stop
+                    // silently with the exception swallowed into the Future, thus it's logged
+                    if (isStarted()) {
+                        logger.error("The event loop was interrupted unexpectedly, the file watching stops", e);
+                    } else {
+                        logger.trace("The event loop was interrupted on stopping");
+                    }
+                    break;
+                } catch (ClosedWatchServiceException e) {
+                    // The WatchService is closed on stop() : trace ; otherwise log the failure
+                    if (isStarted()) {
+                        logger.error("The WatchService was closed unexpectedly, the file watching stops", e);
+                    } else {
+                        logger.trace("The WatchService was closed on stopping");
+                    }
+                    break;
+                } catch (Throwable e) {
+                    // An unexpected failure (e.g. an OVERFLOW WatchEvent kind) must not silently
+                    // kill the event loop : log it and keep watching
+                    logger.error("The event loop failed to handle the WatchKey", e);
                 } finally {
                     if (watchKey != null) {
                         watchKey.reset();
@@ -250,15 +305,40 @@ public class StandardFileWatchService implements FileWatchService, AutoCloseable
         }
     }
 
-    private void registerDirectoriesToWatchService(WatchService watchService) throws Exception {
+    private void registerDirectoriesToWatchService(WatchService watchService) {
         for (Map.Entry<Path, FileChangedMetadata> entry : this.fileChangedMetadataCache.entrySet()) {
             Path directoryPath = entry.getKey();
             FileChangedMetadata metadata = entry.getValue();
-            WatchEvent.Kind[] kinds = metadata.watchEventKinds;
-            directoryPath.register(watchService, kinds);
-            if (logger.isTraceEnabled()) {
-                logger.trace("The directory[path : '{}' , event kinds : {}] registers the WatchService : {}",
-                        directoryPath, arrayToString(kinds), watchService);
+            registerDirectory(directoryPath, metadata, watchService);
+        }
+    }
+
+    /**
+     * Registers the directory on the given {@link WatchService}, only once per directory and
+     * per {@link WatchService} instance, so that the {@link #watch(File, FileChangedListener, Kind...)}
+     * calls concurrent with {@link #start()} won't create duplicate {@link WatchKey WatchKeys}
+     * (and thus duplicate events), while a restart re-registers on the new {@link WatchService}.
+     *
+     * @param directoryPath the directory path to register
+     * @param metadata      the {@link FileChangedMetadata} of the directory
+     * @param watchService  the {@link WatchService} to register on
+     */
+    private void registerDirectory(Path directoryPath, FileChangedMetadata metadata, WatchService watchService) {
+        WatchService registeredWatchService = metadata.registeredWatchService.get();
+        if (registeredWatchService == watchService) {
+            return; // already registered on the current WatchService
+        }
+        if (metadata.registeredWatchService.compareAndSet(registeredWatchService, watchService)) {
+            try {
+                directoryPath.register(watchService, metadata.watchEventKinds);
+                if (logger.isTraceEnabled()) {
+                    logger.trace("The directory[path : '{}' , event kinds : {}] registers the WatchService : {}",
+                            directoryPath, arrayToString(metadata.watchEventKinds), watchService);
+                }
+            } catch (IOException | ClosedWatchServiceException e) {
+                // Rollback so that the next start() or watch() can retry the registration
+                metadata.registeredWatchService.compareAndSet(watchService, registeredWatchService);
+                logger.error("Failed to register the directory '{}' on the WatchService", directoryPath, e);
             }
         }
     }
@@ -269,6 +349,13 @@ public class StandardFileWatchService implements FileWatchService, AutoCloseable
         FileChangedMetadata metadata = getMetadata(filePath, kinds);
         metadata.filePaths.add(filePath);
         metadata.eventDispatcher.addEventListener(listener);
+        // If the service is running, register the directory on the live WatchService so that
+        // a watch() call after start() takes effect immediately
+        WatchService watchService = this.watchService;
+        if (watchService != null) {
+            Path dirPath = isDirectory(filePath, NOFOLLOW_LINKS) ? filePath : filePath.getParent();
+            registerDirectory(dirPath, metadata, watchService);
+        }
     }
 
     private FileChangedMetadata getMetadata(Path filePath, Kind... kinds) {
@@ -330,11 +417,21 @@ public class StandardFileWatchService implements FileWatchService, AutoCloseable
 
     private static class FileChangedMetadata {
 
-        private final Set<Path> filePaths = newTreeSet();
+        /**
+         * The set of the watched file paths, which is written by the watch()-calling threads
+         * and concurrently read by the event-loop thread, thus it's a concurrent set.
+         */
+        private final Set<Path> filePaths = new ConcurrentSkipListSet<>();
 
         private EventDispatcher eventDispatcher;
 
         private WatchEvent.Kind<?>[] watchEventKinds;
+
+        /**
+         * The {@link WatchService} that the directory has registered on, used to deduplicate
+         * the registration among concurrent watch() calls and to re-register on restart.
+         */
+        private final AtomicReference<WatchService> registeredWatchService = new AtomicReference<>();
     }
 
 }

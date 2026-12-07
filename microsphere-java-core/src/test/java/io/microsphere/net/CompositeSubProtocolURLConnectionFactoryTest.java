@@ -31,6 +31,8 @@ import static java.net.Proxy.NO_PROXY;
 import static java.util.Collections.emptyList;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -92,5 +94,56 @@ class CompositeSubProtocolURLConnectionFactoryTest {
 
         composite.addInternal(factory);
         assertFalse(composite.supports(url, ofList("test")));
+    }
+
+    /**
+     * Regression test for issue #317 : create() must throw a contextual {@link IOException}
+     * when no factory supports the URL, instead of an obscure IndexOutOfBoundsException
+     * caused by {@code factories.get(-1)}.
+     */
+    @Test
+    void testCreateOnNoFactorySupports() throws MalformedURLException {
+        CompositeSubProtocolURLConnectionFactory composite = this.composite;
+        URL url = new URL("ftp://...");
+        List<String> subProtocols = emptyList();
+
+        // Empty composite
+        IOException thrown = assertThrows(IOException.class, () -> composite.create(url, subProtocols, NO_PROXY));
+        assertTrue(thrown.getMessage().contains(String.valueOf(url)));
+
+        // A factory exists but does not support the URL
+        composite.addInternal(new FalseSubProtocolURLConnectionFactory());
+        assertThrows(IOException.class, () -> composite.create(url, subProtocols, NO_PROXY));
+    }
+
+    @Test
+    void testCreate() throws IOException {
+        CompositeSubProtocolURLConnectionFactory composite = this.composite;
+        composite.add(new ConsoleSubProtocolURLConnectionFactory());
+
+        URL url = new URL("ftp://...");
+        List<String> subProtocols = emptyList();
+        URLConnection urlConnection = composite.create(url, subProtocols, NO_PROXY);
+        assertEquals(ConsoleURLConnection.class, urlConnection.getClass());
+    }
+
+    @Test
+    void testSelectFactory() throws MalformedURLException {
+        CompositeSubProtocolURLConnectionFactory composite = this.composite;
+        URL url = new URL("ftp://...");
+        List<String> subProtocols = ofList("test");
+
+        // No factories at all
+        assertNull(composite.selectFactory(url, subProtocols));
+
+        // Only a non-supporting factory
+        FalseSubProtocolURLConnectionFactory factory = new FalseSubProtocolURLConnectionFactory();
+        composite.addInternal(factory);
+        assertNull(composite.selectFactory(url, subProtocols));
+
+        // A supporting factory is selected (sorted after the non-supporting one)
+        composite.add(new ConsoleSubProtocolURLConnectionFactory());
+        SubProtocolURLConnectionFactory selected = composite.selectFactory(url, subProtocols);
+        assertEquals(ConsoleSubProtocolURLConnectionFactory.class, selected.getClass());
     }
 }
