@@ -356,16 +356,16 @@ public class TypeFinder<T> {
         }
     }
 
-    final static Function<Class, Class> classGetSuperClassFunction = Class::getSuperclass;
+    static final Function<Class, Class> classGetSuperClassFunction = Class::getSuperclass;
 
-    final static Function<Class, Class[]> classGetInterfacesFunction = Class::getInterfaces;
+    static final Function<Class, Class[]> classGetInterfacesFunction = Class::getInterfaces;
 
-    final static Function<Type, Type> genericTypeGetSuperClassFunction = type -> {
+    static final Function<Type, Type> genericTypeGetSuperClassFunction = type -> {
         Class<?> klass = asClass(type);
         return klass == null ? null : klass.getGenericSuperclass();
     };
 
-    final static Function<Type, Type[]> genericTypeGetInterfacesFunction = type -> {
+    static final Function<Type, Type[]> genericTypeGetInterfacesFunction = type -> {
         Class<?> klass = asClass(type);
         return klass == null ? null : klass.getGenericInterfaces();
     };

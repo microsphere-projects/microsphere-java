@@ -67,7 +67,7 @@ public class SimpleClassScanner {
     /**
      * Singleton
      */
-    public final static SimpleClassScanner INSTANCE = new SimpleClassScanner();
+    public static final SimpleClassScanner INSTANCE = new SimpleClassScanner();
 
     public SimpleClassScanner() {
     }

@@ -47,12 +47,12 @@ public abstract class StringUtils implements Utils {
     /**
      * Represents an empty string constant : ""
      */
-    public final static String EMPTY = "";
+    public static final String EMPTY = "";
 
     /**
      * Represents an empty string constant: ""
      */
-    public final static String EMPTY_STRING = EMPTY;
+    public static final String EMPTY_STRING = EMPTY;
 
     /**
      * An empty array of String.

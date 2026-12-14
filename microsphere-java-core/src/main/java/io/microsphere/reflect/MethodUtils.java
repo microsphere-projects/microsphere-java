@@ -129,46 +129,46 @@ public abstract class MethodUtils implements Utils {
      */
     @Nonnull
     @Immutable
-    public final static List<Method> OBJECT_PUBLIC_METHODS = of(Object.class.getMethods());
+    public static final List<Method> OBJECT_PUBLIC_METHODS = of(Object.class.getMethods());
 
     /**
      * The declared methods of {@link Object}
      */
     @Nonnull
     @Immutable
-    public final static List<Method> OBJECT_DECLARED_METHODS = of(Object.class.getDeclaredMethods());
+    public static final List<Method> OBJECT_DECLARED_METHODS = of(Object.class.getDeclaredMethods());
 
     /**
      * The {@link Predicate} reference to {@link MethodUtils#isObjectMethod(Method)}
      */
-    public final static Predicate<? super Method> OBJECT_METHOD_PREDICATE = MethodUtils::isObjectMethod;
+    public static final Predicate<? super Method> OBJECT_METHOD_PREDICATE = MethodUtils::isObjectMethod;
 
     /**
      * The {@link Predicate} reference to {@link MemberUtils#isPublic(Member)}
      */
-    public final static Predicate<? super Method> PUBLIC_METHOD_PREDICATE = MemberUtils::isPublic;
+    public static final Predicate<? super Method> PUBLIC_METHOD_PREDICATE = MemberUtils::isPublic;
 
     /**
      * The {@link Predicate} reference to {@link MemberUtils#isStatic(Member)}
      */
-    public final static Predicate<? super Method> STATIC_METHOD_PREDICATE = MemberUtils::isStatic;
+    public static final Predicate<? super Method> STATIC_METHOD_PREDICATE = MemberUtils::isStatic;
 
     /**
      * The {@link Predicate} reference to {@link MemberUtils#isNonStatic(Member)}
      */
-    public final static Predicate<? super Method> NON_STATIC_METHOD_PREDICATE = MemberUtils::isNonStatic;
+    public static final Predicate<? super Method> NON_STATIC_METHOD_PREDICATE = MemberUtils::isNonStatic;
 
     /**
      * The {@link Predicate} reference to {@link MemberUtils#isFinal(Member)}
      */
-    public final static Predicate<? super Method> FINAL_METHOD_PREDICATE = MemberUtils::isFinal;
+    public static final Predicate<? super Method> FINAL_METHOD_PREDICATE = MemberUtils::isFinal;
 
     /**
      * The {@link Predicate} reference to {@link MemberUtils#isNonPrivate(Member)}
      */
-    public final static Predicate<? super Method> NON_PRIVATE_METHOD_PREDICATE = MemberUtils::isNonPrivate;
+    public static final Predicate<? super Method> NON_PRIVATE_METHOD_PREDICATE = MemberUtils::isNonPrivate;
 
-    private final static ConcurrentMap<MethodKey, Method> methodsCache = newConcurrentHashMap(256);
+    private static final ConcurrentMap<MethodKey, Method> methodsCache = newConcurrentHashMap(256);
 
     /**
      * The cache to store the methods to be banned by the {@link #buildSignature(Class, String, Class[]) signatures}.
@@ -181,7 +181,7 @@ public abstract class MethodUtils implements Utils {
      * method = MethodUtils.findMethod(String.class, "substring", int.class); // returns non-null
      * }</pre>
      */
-    private final static ConcurrentMap<MethodKey, Method> bannedMethodsCache = newConcurrentHashMap(16);
+    private static final ConcurrentMap<MethodKey, Method> bannedMethodsCache = newConcurrentHashMap(16);
 
     private static final ConcurrentMap<Class<?>, Method[]> declaredMethodsCache = newConcurrentHashMap(256);
 

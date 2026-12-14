@@ -558,7 +558,7 @@ public abstract class UnsafeUtils implements Utils {
     /**
      * Offset Cache,
      */
-    private final static ConcurrentMap<String, Long> offsetCache = new ConcurrentHashMap<>();
+    private static final ConcurrentMap<String, Long> offsetCache = new ConcurrentHashMap<>();
 
     /**
      * @return the {@link sun.misc.Unsafe} instance
