@@ -46,6 +46,7 @@ import static java.util.concurrent.Executors.newFixedThreadPool;
 import static java.util.concurrent.Executors.newSingleThreadExecutor;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 import static java.util.concurrent.TimeUnit.SECONDS;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -268,6 +269,7 @@ class FileUtilsTest implements Loggable {
     void testForceDeleteOnExit() throws IOException {
         File tempFile = createRandomTempFile();
         forceDeleteOnExit(tempFile);
+        assertTrue(tempFile.exists());
     }
 
     @Test
@@ -292,7 +294,9 @@ class FileUtilsTest implements Loggable {
 
     @Test
     void testDeleteDirectoryOnExitOnNotExists() throws IOException {
-        deleteDirectoryOnExit(new File("not-exists"));
+        File notExists = new File("not-exists");
+        assertFalse(notExists.exists());
+        assertDoesNotThrow(() -> deleteDirectoryOnExit(notExists));
     }
 
     @Test

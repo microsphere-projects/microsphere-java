@@ -189,12 +189,12 @@ class DelegatingURLConnectionTest {
 
     @Test
     void testGetContent() throws IOException {
-        this.urlConnection.getContent();
+        assertNotNull(this.urlConnection.getContent());
     }
 
     @Test
     void testGetContentWithClassArray() throws IOException {
-        this.urlConnection.getContent(new Class[0]);
+        assertDoesNotThrow(() -> this.urlConnection.getContent(new Class[0]));
     }
 
     @Test

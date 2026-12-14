@@ -524,8 +524,10 @@ class ClassLoaderUtilsTest extends LoggingTest implements Loggable {
     @Test
     void testFindLoadedClassesInClassPath() {
         Set<Class<?>> allLoadedClasses = findLoadedClassesInClassPath(classLoader);
+        assertNotNull(allLoadedClasses);
 
         Set<Class<?>> classesSet = getAllLoadedClasses(classLoader);
+        assertNotNull(classesSet);
 
         LinkedHashSet<Class<?>> remainingClasses = new LinkedHashSet<>(allLoadedClasses);
 

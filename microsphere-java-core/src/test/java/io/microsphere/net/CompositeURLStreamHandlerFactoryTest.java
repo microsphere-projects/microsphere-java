@@ -42,12 +42,14 @@ class CompositeURLStreamHandlerFactoryTest {
 
     @Test
     void testAddURLStreamHandlerFactory() {
-        compositeFactory.addURLStreamHandlerFactory(compositeFactory);
+        assertSame(compositeFactory, compositeFactory.addURLStreamHandlerFactory(compositeFactory));
+        assertEquals(1, compositeFactory.getFactories().size());
     }
 
     @Test
     void testAddURLStreamHandlerFactoryOnNull() {
-        compositeFactory.addURLStreamHandlerFactory(null);
+        assertSame(compositeFactory, compositeFactory.addURLStreamHandlerFactory(null));
+        assertEquals(1, compositeFactory.getFactories().size());
     }
 
     @Test
@@ -55,6 +57,7 @@ class CompositeURLStreamHandlerFactoryTest {
         CompositeURLStreamHandlerFactory newCompositeFactory = new CompositeURLStreamHandlerFactory();
         newCompositeFactory.addURLStreamHandlerFactory(factory);
         compositeFactory.addURLStreamHandlerFactory(newCompositeFactory);
+        assertEquals(1, compositeFactory.getFactories().size());
     }
 
     @Test
