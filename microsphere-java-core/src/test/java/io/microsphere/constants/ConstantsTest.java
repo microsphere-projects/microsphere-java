@@ -161,7 +161,7 @@ class ConstantsTest {
         assertEquals("!/", ARCHIVE_ENTRY_SEPARATOR);
         assertEquals(separator, FILE_SEPARATOR);
         assertEquals(pathSeparator, PATH_SEPARATOR);
-        assertEquals(lineSeparator(), LINE_SEPARATOR);
+        assertEquals(LINE_SEPARATOR, lineSeparator());
 
         assertEquals(',', COMMA_CHAR);
         assertEquals(' ', SPACE_CHAR);

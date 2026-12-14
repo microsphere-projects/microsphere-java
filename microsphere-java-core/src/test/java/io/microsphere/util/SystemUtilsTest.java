@@ -208,33 +208,33 @@ class SystemUtilsTest extends LoggingTest {
 
     @Test
     void testSystemProperties() {
-        assertEquals(getProperty("java.version"), JAVA_VERSION);
-        assertEquals(getProperty("java.vendor"), JAVA_VENDOR);
-        assertEquals(getProperty("java.vendor.url"), JAVA_VENDOR_URL);
-        assertEquals(getProperty("java.home"), JAVA_HOME);
-        assertEquals(getProperty("java.vm.specification.version"), JAVA_VM_SPECIFICATION_VERSION);
-        assertEquals(getProperty("java.vm.specification.vendor"), JAVA_VM_SPECIFICATION_VENDOR);
-        assertEquals(getProperty("java.vm.specification.name"), JAVA_VM_SPECIFICATION_NAME);
-        assertEquals(getProperty("java.vm.version"), JAVA_VM_VERSION);
-        assertEquals(getProperty("java.vm.vendor"), JAVA_VM_VENDOR);
-        assertEquals(getProperty("java.vm.name"), JAVA_VM_NAME);
-        assertEquals(getProperty("java.specification.version"), JAVA_SPECIFICATION_VERSION);
-        assertEquals(getProperty("java.specification.vendor"), JAVA_SPECIFICATION_VENDOR);
-        assertEquals(getProperty("java.specification.name"), JAVA_SPECIFICATION_NAME);
-        assertEquals(getProperty("java.class.version"), JAVA_CLASS_VERSION);
-        assertEquals(getProperty("java.class.path"), JAVA_CLASS_PATH);
-        assertEquals(getProperty("java.library.path"), JAVA_LIBRARY_PATH);
-        assertEquals(getProperty("java.io.tmpdir"), JAVA_IO_TMPDIR);
-        assertEquals(getProperty("java.compiler"), JAVA_COMPILER);
-        assertEquals(getProperty("java.ext.dirs"), JAVA_EXT_DIRS);
-        assertEquals(getProperty("os.name"), OS_NAME);
-        assertEquals(getProperty("os.arch"), OS_ARCH);
-        assertEquals(getProperty("os.version"), OS_VERSION);
-        assertEquals(getProperty("user.name"), USER_NAME);
-        assertEquals(getProperty("user.home"), USER_HOME);
-        assertEquals(getProperty("user.dir"), USER_DIR);
-        assertEquals(getProperty("file.encoding"), FILE_ENCODING);
-        assertEquals(getProperty("native.encoding"), NATIVE_ENCODING);
+        assertEquals(JAVA_VERSION, getProperty("java.version"));
+        assertEquals(JAVA_VENDOR, getProperty("java.vendor"));
+        assertEquals(JAVA_VENDOR_URL, getProperty("java.vendor.url"));
+        assertEquals(JAVA_HOME, getProperty("java.home"));
+        assertEquals(JAVA_VM_SPECIFICATION_VERSION, getProperty("java.vm.specification.version"));
+        assertEquals(JAVA_VM_SPECIFICATION_VENDOR, getProperty("java.vm.specification.vendor"));
+        assertEquals(JAVA_VM_SPECIFICATION_NAME, getProperty("java.vm.specification.name"));
+        assertEquals(JAVA_VM_VERSION, getProperty("java.vm.version"));
+        assertEquals(JAVA_VM_VENDOR, getProperty("java.vm.vendor"));
+        assertEquals(JAVA_VM_NAME, getProperty("java.vm.name"));
+        assertEquals(JAVA_SPECIFICATION_VERSION, getProperty("java.specification.version"));
+        assertEquals(JAVA_SPECIFICATION_VENDOR, getProperty("java.specification.vendor"));
+        assertEquals(JAVA_SPECIFICATION_NAME, getProperty("java.specification.name"));
+        assertEquals(JAVA_CLASS_VERSION, getProperty("java.class.version"));
+        assertEquals(JAVA_CLASS_PATH, getProperty("java.class.path"));
+        assertEquals(JAVA_LIBRARY_PATH, getProperty("java.library.path"));
+        assertEquals(JAVA_IO_TMPDIR, getProperty("java.io.tmpdir"));
+        assertEquals(JAVA_COMPILER, getProperty("java.compiler"));
+        assertEquals(JAVA_EXT_DIRS, getProperty("java.ext.dirs"));
+        assertEquals(OS_NAME, getProperty("os.name"));
+        assertEquals(OS_ARCH, getProperty("os.arch"));
+        assertEquals(OS_VERSION, getProperty("os.version"));
+        assertEquals(USER_NAME, getProperty("user.name"));
+        assertEquals(USER_HOME, getProperty("user.home"));
+        assertEquals(USER_DIR, getProperty("user.dir"));
+        assertEquals(FILE_ENCODING, getProperty("file.encoding"));
+        assertEquals(NATIVE_ENCODING, getProperty("native.encoding"));
     }
 
     @Test

@@ -116,7 +116,7 @@ class SingletonDequeTest {
     @Test
     void testEquals() {
         assertEquals(singletonDeque, singletonDeque);
-        assertNotEquals(singletonDeque, null);
+        assertNotEquals(null, singletonDeque);
     }
 
     @Test

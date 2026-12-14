@@ -132,8 +132,8 @@ class MethodUtilsTest extends LoggingTest {
         assertEquals("is", IS_METHOD_NAME_PREFIX);
         assertEquals("microsphere.reflect.banned-methods", BANNED_METHODS_PROPERTY_NAME);
 
-        assertEquals(ofList(Object.class.getMethods()), OBJECT_PUBLIC_METHODS);
-        assertEquals(ofList(Object.class.getDeclaredMethods()), OBJECT_DECLARED_METHODS);
+        assertEquals(OBJECT_PUBLIC_METHODS, ofList(Object.class.getMethods()));
+        assertEquals(OBJECT_DECLARED_METHODS, ofList(Object.class.getDeclaredMethods()));
 
         assertNotNull(OBJECT_METHOD_PREDICATE);
         assertNotNull(PUBLIC_METHOD_PREDICATE);
