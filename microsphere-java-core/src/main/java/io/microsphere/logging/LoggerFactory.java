@@ -131,6 +131,7 @@ public abstract class LoggerFactory implements Prioritized {
         try {
             delegateLoggerClass = classLoader.loadClass(className);
         } catch (Throwable e) {
+            // Delegate logger class is not available on the classpath; return null
         }
         return delegateLoggerClass;
     }

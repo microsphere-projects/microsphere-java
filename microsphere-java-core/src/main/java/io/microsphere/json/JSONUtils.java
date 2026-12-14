@@ -1310,6 +1310,7 @@ public abstract class JSONUtils implements Utils {
                 targetClass = elementClass;
             } else {
                 if (elementClass == targetClass || targetClass.isAssignableFrom(elementClass)) {
+                    // Current target class already accommodates this element; nothing to do
                 } else if (elementClass.isAssignableFrom(targetClass)) {
                     targetClass = elementClass;
                 } else {

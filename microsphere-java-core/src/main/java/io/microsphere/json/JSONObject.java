@@ -881,6 +881,7 @@ public class JSONObject {
                 return new JSONObject(resolvePropertiesAsMap(o));
             }
         } catch (Exception ignored) {
+            // The value cannot be wrapped into a JSONObject; fall through and return null
         }
         return null;
     }

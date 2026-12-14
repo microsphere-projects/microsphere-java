@@ -58,6 +58,7 @@ class JSON {
             try {
                 return valueOf((String) value);
             } catch (NumberFormatException ignored) {
+                // Not a valid number; fall through and return null
             }
         }
         return null;
@@ -74,6 +75,7 @@ class JSON {
             try {
                 return (int) parseDouble((String) value);
             } catch (NumberFormatException ignored) {
+                // Not a valid number; fall through and return null
             }
         }
         return null;
@@ -90,6 +92,7 @@ class JSON {
             try {
                 return (long) parseDouble((String) value);
             } catch (NumberFormatException ignored) {
+                // Not a valid number; fall through and return null
             }
         }
         return null;

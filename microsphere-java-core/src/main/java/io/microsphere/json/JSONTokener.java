@@ -333,6 +333,7 @@ public class JSONTokener {
         try {
             return valueOf(literal);
         } catch (NumberFormatException ignored) {
+            // Not a floating point; fall through and return as an unquoted string
         }
 
         /* ... finally give up. We have an unquoted string */

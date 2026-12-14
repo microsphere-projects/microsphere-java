@@ -330,6 +330,7 @@ public abstract class ReflectionUtils implements Utils {
         try {
             return (Class<?>) getCallerClassMethodHandle.invokeExact(realFramesToSkip);
         } catch (Throwable ignored) {
+            // The reflective caller-class lookup is unavailable; fall through to null
         }
         return null;
     }

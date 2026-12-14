@@ -245,6 +245,7 @@ class FileUtilsTest implements Loggable {
 
         executor.submit(() -> {
             while (status.get() != writing) {
+                // Busy-wait until the main thread has started writing
             }
             assertThrows(IOException.class, () -> forceDelete(testFile));
             status.set(deleting);
@@ -253,6 +254,7 @@ class FileUtilsTest implements Loggable {
 
         executor.submit(() -> {
             while (status.get() != deleting) {
+                // Busy-wait until the forceDelete attempt has completed
             }
             synchronized (testFile) {
                 testFile.notify();
