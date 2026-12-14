@@ -26,6 +26,7 @@ import static io.microsphere.text.FormatUtils.format;
 import static io.microsphere.util.PropertyResourceBundleUtils.DEFAULT_ENCODING;
 import static java.nio.charset.Charset.forName;
 import static java.security.AccessController.doPrivileged;
+import static java.util.Objects.requireNonNull;
 
 /**
  * A {@link ResourceBundle.Control} implementation for loading property-based resource bundles with customizable
@@ -118,9 +119,7 @@ public class PropertyResourceBundleControl extends ResourceBundle.Control {
      */
     @Nonnull
     public final List<String> getFormats(@Nonnull String baseName) {
-        if (baseName == null) {
-            throw new NullPointerException();
-        }
+        requireNonNull(baseName);
         return FORMAT_PROPERTIES;
     }
 

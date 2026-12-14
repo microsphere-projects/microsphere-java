@@ -99,7 +99,7 @@ public abstract class ExecutableUtils implements Utils {
      *                                  throws an exception.
      */
     public static <E extends Executable & Member> void execute(@Nonnull E object, @Nonnull ThrowableConsumer<E> callback)
-            throws NullPointerException, IllegalStateException, IllegalArgumentException, RuntimeException {
+            throws IllegalStateException, IllegalArgumentException, RuntimeException {
         execute(object, a -> {
             callback.accept(a);
             return null;
@@ -157,7 +157,7 @@ public abstract class ExecutableUtils implements Utils {
      */
     @Nullable
     public static <E extends Executable & Member, R> R execute(@Nonnull E executable, @Nonnull ThrowableSupplier<R> supplier)
-            throws NullPointerException, IllegalStateException, IllegalArgumentException, RuntimeException {
+            throws IllegalStateException, IllegalArgumentException, RuntimeException {
         return execute(executable, (ThrowableFunction<E, R>) a -> supplier.execute());
     }
 
@@ -216,7 +216,7 @@ public abstract class ExecutableUtils implements Utils {
      */
     @Nullable
     public static <E extends Executable & Member, R> R execute(@Nonnull E executableMember, @Nonnull ThrowableFunction<E, R> callback)
-            throws NullPointerException, IllegalStateException, IllegalArgumentException, RuntimeException {
+            throws IllegalStateException, IllegalArgumentException, RuntimeException {
         R result = null;
         RuntimeException failure = null;
         try {

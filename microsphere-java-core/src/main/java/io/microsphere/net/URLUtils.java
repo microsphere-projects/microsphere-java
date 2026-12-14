@@ -209,7 +209,7 @@ public abstract class URLUtils implements Utils {
      * @throws NullPointerException if the provided URL is {@code null}
      */
     @Nullable
-    public static String resolveArchiveEntryPath(@Nonnull URL archiveFileURL) throws NullPointerException {
+    public static String resolveArchiveEntryPath(@Nonnull URL archiveFileURL) {
         // NPE check
         return doResolveArchiveEntryPath(archiveFileURL.getPath());
     }
@@ -243,7 +243,7 @@ public abstract class URLUtils implements Utils {
      * @throws NullPointerException if the provided URL is {@code null}
      */
     @Nonnull
-    public static String resolveBasePath(@Nonnull URL url) throws NullPointerException {
+    public static String resolveBasePath(@Nonnull URL url) {
         // NPE check
         return resolvePath(url, false);
     }
@@ -273,7 +273,7 @@ public abstract class URLUtils implements Utils {
      * @throws NullPointerException if the provided URL is {@code null}
      */
     @Nullable
-    public static File resolveArchiveFile(@Nonnull URL resourceURL) throws NullPointerException {
+    public static File resolveArchiveFile(@Nonnull URL resourceURL) {
         String protocol = resourceURL.getProtocol();
         if (FILE_PROTOCOL.equals(protocol)) {
             return resolveArchiveDirectory(resourceURL);
@@ -283,7 +283,7 @@ public abstract class URLUtils implements Utils {
     }
 
     @Nullable
-    protected static File doResolveArchiveFile(@Nonnull URL url) throws NullPointerException {
+    protected static File doResolveArchiveFile(@Nonnull URL url) {
         String basePath = resolveBasePath(url);
         File archiveFile = new File(basePath);
         return archiveFile.exists() ? archiveFile : null;
@@ -933,7 +933,7 @@ public abstract class URLUtils implements Utils {
      * @throws NullPointerException if the provided URL is null.
      */
     @Nonnull
-    public static String toExternalForm(@Nonnull URL url) throws NullPointerException {
+    public static String toExternalForm(@Nonnull URL url) {
         // pre-compute length of StringBuilder
         String protocol = url.getProtocol();
         String authority = url.getAuthority();

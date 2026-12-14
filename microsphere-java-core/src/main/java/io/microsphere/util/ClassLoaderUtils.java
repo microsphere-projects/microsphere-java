@@ -667,7 +667,7 @@ public abstract class ClassLoaderUtils implements Utils {
      */
     @Nonnull
     @Immutable
-    public static Set<URL> getResources(@Nullable ClassLoader classLoader, @Nonnull ResourceType resourceType, @Nonnull String resourceName) throws NullPointerException, IOException {
+    public static Set<URL> getResources(@Nullable ClassLoader classLoader, @Nonnull ResourceType resourceType, @Nonnull String resourceName) throws IOException {
         ClassLoader actualClassLoader = nullSafeClassLoader(classLoader);
         String normalizedResourceName = resourceType.resolve(resourceName);
         Enumeration<URL> resources = actualClassLoader.getResources(normalizedResourceName);
@@ -705,7 +705,7 @@ public abstract class ClassLoaderUtils implements Utils {
      */
     @Nonnull
     @Immutable
-    public static Set<URL> getResources(@Nullable ClassLoader classLoader, @Nonnull String resourceName) throws NullPointerException, IOException {
+    public static Set<URL> getResources(@Nullable ClassLoader classLoader, @Nonnull String resourceName) throws IOException {
         Set<URL> resourceURLs = emptySet();
         for (ResourceType resourceType : ResourceType.values()) {
             resourceURLs = getResources(classLoader, resourceType, resourceName);
@@ -740,7 +740,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * @throws NullPointerException if the resourceName is {@code null}
      */
     @Nullable
-    public static URL getResource(@Nonnull String resourceName) throws NullPointerException {
+    public static URL getResource(@Nonnull String resourceName) {
         return getResource(null, resourceName);
     }
 
@@ -781,7 +781,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * @throws NullPointerException if the resourceName is {@code null}
      */
     @Nullable
-    public static URL getResource(@Nullable ClassLoader classLoader, @Nonnull String resourceName) throws NullPointerException {
+    public static URL getResource(@Nullable ClassLoader classLoader, @Nonnull String resourceName) {
         URL resourceURL = null;
         for (ResourceType resourceType : values()) {
             resourceURL = getResource(classLoader, resourceType, resourceName);
@@ -841,7 +841,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * @throws NullPointerException if the resourceName is {@code null}
      */
     @Nullable
-    public static URL getResource(@Nullable ClassLoader classLoader, @Nonnull ResourceType resourceType, @Nonnull String resourceName) throws NullPointerException {
+    public static URL getResource(@Nullable ClassLoader classLoader, @Nonnull ResourceType resourceType, @Nonnull String resourceName) {
         String normalizedResourceName = resourceType.resolve(resourceName);
         URL resource = nullSafe(normalizedResourceName, name -> nullSafeClassLoader(classLoader).getResource(name));
         if (logger.isTraceEnabled()) {
@@ -874,7 +874,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * @throws IOException          if an I/O error occurs while reading the resource
      */
     @Nullable
-    public static String getResourceAsString(@Nonnull String resourceName) throws NullPointerException, IOException {
+    public static String getResourceAsString(@Nonnull String resourceName) throws IOException {
         return getResourceAsString(null, resourceName);
     }
 
@@ -913,7 +913,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * @throws IOException          if an I/O error occurs while reading the resource
      */
     @Nullable
-    public static String getResourceAsString(@Nullable ClassLoader classLoader, @Nonnull String resourceName) throws NullPointerException, IOException {
+    public static String getResourceAsString(@Nullable ClassLoader classLoader, @Nonnull String resourceName) throws IOException {
         URL resource = getResource(classLoader, resourceName);
         if (resource == null) {
             return null;
@@ -1068,7 +1068,7 @@ public abstract class ClassLoaderUtils implements Utils {
      */
     @Nonnull
     @Immutable
-    public static Set<ClassLoader> getInheritableClassLoaders(@Nullable ClassLoader classLoader) throws NullPointerException {
+    public static Set<ClassLoader> getInheritableClassLoaders(@Nullable ClassLoader classLoader) {
         ClassLoader actualClassLoader = nullSafeClassLoader(classLoader);
         return unmodifiableSet(doGetInheritableClassLoaders(actualClassLoader));
     }
@@ -1091,7 +1091,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * @throws NullPointerException if {@code classLoader} is {@code null}
      */
     @Nonnull
-    static Set<ClassLoader> doGetInheritableClassLoaders(ClassLoader classLoader) throws NullPointerException {
+    static Set<ClassLoader> doGetInheritableClassLoaders(ClassLoader classLoader) {
         LinkedHashSet<ClassLoader> classLoadersSet = newLinkedHashSet();
         classLoadersSet.add(classLoader);
         ClassLoader parentClassLoader = classLoader.getParent();

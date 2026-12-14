@@ -131,7 +131,7 @@ public interface ThrowableAction {
      * @param exceptionHandler the handler to manage any exceptions thrown by the action
      * @throws NullPointerException if the provided action is {@code null}
      */
-    static void execute(@Nonnull ThrowableAction action, @Nonnull Consumer<Throwable> exceptionHandler) throws NullPointerException {
+    static void execute(@Nonnull ThrowableAction action, @Nonnull Consumer<Throwable> exceptionHandler) {
         assertNotNull(action, () -> "The 'action' must not be null");
         action.execute(exceptionHandler);
     }

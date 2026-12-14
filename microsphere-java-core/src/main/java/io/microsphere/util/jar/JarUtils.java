@@ -83,7 +83,7 @@ public abstract class JarUtils implements Utils {
      * @throws IllegalArgumentException if the URL protocol is neither "jar" nor "file"
      */
     @Nullable
-    public static JarFile toJarFile(@Nonnull URL jarURL) throws NullPointerException, IllegalArgumentException {
+    public static JarFile toJarFile(@Nonnull URL jarURL) throws IllegalArgumentException {
         final String jarAbsolutePath = resolveJarAbsolutePath(jarURL);
         if (jarAbsolutePath == null) {
             return null;
@@ -108,7 +108,7 @@ public abstract class JarUtils implements Utils {
      * @throws IllegalArgumentException If {@link URL#getProtocol()} is not {@link ProtocolConstants#JAR_PROTOCOL jar} or {@link ProtocolConstants#FILE_PROTOCOL
      *                                  file}
      */
-    protected static void assertJarURLProtocol(@Nonnull URL jarURL) throws NullPointerException, IllegalArgumentException {
+    protected static void assertJarURLProtocol(@Nonnull URL jarURL) throws IllegalArgumentException {
         final String protocol = jarURL.getProtocol(); // NPE check
         if (!JAR_PROTOCOL.equals(protocol) && !FILE_PROTOCOL.equals(protocol)) {
             String message = format("the protocol['{}'] of 'jarURL' is unsupported, except '{}' and '{}' ", protocol, JAR_PROTOCOL, FILE_PROTOCOL);
@@ -135,7 +135,7 @@ public abstract class JarUtils implements Utils {
      * @throws IllegalArgumentException if the URL protocol is neither "jar" nor "file"
      */
     @Nullable
-    public static String resolveRelativePath(@Nonnull URL jarURL) throws NullPointerException, IllegalArgumentException {
+    public static String resolveRelativePath(@Nonnull URL jarURL) throws IllegalArgumentException {
         assertJarURLProtocol(jarURL);
         String form = jarURL.toExternalForm();
         String relativePath = substringAfter(form, ARCHIVE_ENTRY_SEPARATOR);
@@ -165,7 +165,7 @@ public abstract class JarUtils implements Utils {
      * @throws IllegalArgumentException if the URL protocol is neither "jar" nor "file"
      */
     @Nullable
-    public static String resolveJarAbsolutePath(@Nonnull URL jarURL) throws NullPointerException, IllegalArgumentException {
+    public static String resolveJarAbsolutePath(@Nonnull URL jarURL) throws IllegalArgumentException {
         assertJarURLProtocol(jarURL);
         File archiveFile = resolveArchiveFile(jarURL);
         return archiveFile == null ? null : archiveFile.getAbsolutePath();
@@ -379,7 +379,7 @@ public abstract class JarUtils implements Utils {
      * @throws IOException              if an I/O error occurs during extraction or resolving the JAR resource
      */
     public static void extract(@Nonnull URL jarResourceURL, @Nonnull File targetDirectory, @Nullable JarEntryFilter jarEntryFilter)
-            throws NullPointerException, IOException {
+            throws IOException {
         assertNotNull(jarResourceURL, () -> "The 'jarResourceURL' argument must not be null");
         assertNotNull(targetDirectory, () -> "The 'targetDirectory' argument must not be null");
         final JarFile jarFile = toJarFile(jarResourceURL);

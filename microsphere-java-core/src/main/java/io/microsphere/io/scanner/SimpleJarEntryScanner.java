@@ -78,7 +78,7 @@ public class SimpleJarEntryScanner {
      */
     @Nonnull
     @Immutable
-    public Set<JarEntry> scan(@Nonnull URL jarURL, final boolean recursive) throws NullPointerException, IllegalArgumentException, IOException {
+    public Set<JarEntry> scan(@Nonnull URL jarURL, final boolean recursive) throws IllegalArgumentException, IOException {
         return scan(jarURL, recursive, null);
     }
 
@@ -94,7 +94,7 @@ public class SimpleJarEntryScanner {
      */
     @Nonnull
     @Immutable
-    public Set<JarEntry> scan(@Nonnull URL jarURL, final boolean recursive, @Nullable JarEntryFilter jarEntryFilter) throws NullPointerException, IllegalArgumentException, IOException {
+    public Set<JarEntry> scan(@Nonnull URL jarURL, final boolean recursive, @Nullable JarEntryFilter jarEntryFilter) throws IllegalArgumentException, IOException {
         String relativePath = resolveRelativePath(jarURL);
         JarFile jarFile = toJarFile(jarURL);
         return scan(jarFile, relativePath, recursive, jarEntryFilter);
@@ -109,7 +109,7 @@ public class SimpleJarEntryScanner {
      * @throws IOException
      */
     @Nonnull
-    public Set<JarEntry> scan(@Nullable JarFile jarFile, final boolean recursive) throws NullPointerException, IllegalArgumentException, IOException {
+    public Set<JarEntry> scan(@Nullable JarFile jarFile, final boolean recursive) throws IllegalArgumentException, IOException {
         return scan(jarFile, recursive, null);
     }
 
@@ -124,13 +124,13 @@ public class SimpleJarEntryScanner {
      */
     @Nonnull
     @Immutable
-    public Set<JarEntry> scan(@Nullable JarFile jarFile, final boolean recursive, @Nullable JarEntryFilter jarEntryFilter) throws NullPointerException, IllegalArgumentException, IOException {
+    public Set<JarEntry> scan(@Nullable JarFile jarFile, final boolean recursive, @Nullable JarEntryFilter jarEntryFilter) throws IllegalArgumentException, IOException {
         return scan(jarFile, EMPTY, recursive, jarEntryFilter);
     }
 
     @Nonnull
     @Immutable
-    protected Set<JarEntry> scan(@Nullable JarFile jarFile, @Nonnull String relativePath, final boolean recursive, @Nullable JarEntryFilter jarEntryFilter) throws NullPointerException, IllegalArgumentException, IOException {
+    protected Set<JarEntry> scan(@Nullable JarFile jarFile, @Nonnull String relativePath, final boolean recursive, @Nullable JarEntryFilter jarEntryFilter) throws IllegalArgumentException, IOException {
         LinkedHashSet<JarEntry> jarEntriesSet = newLinkedHashSet();
         List<JarEntry> jarEntriesList = filter(jarFile, jarEntryFilter);
 

@@ -115,7 +115,7 @@ public interface ThrowableSupplier<T> {
      * @throws NullPointerException if the given supplier is {@code null}.
      */
     @Nullable
-    static <T> T execute(@Nonnull ThrowableSupplier<T> supplier) throws NullPointerException {
+    static <T> T execute(@Nonnull ThrowableSupplier<T> supplier) {
         return execute(supplier, supplier::handleException);
     }
 
@@ -151,7 +151,7 @@ public interface ThrowableSupplier<T> {
      * @throws NullPointerException if either the supplier or the exception handler is null.
      */
     @Nullable
-    static <T> T execute(@Nonnull ThrowableSupplier<T> supplier, @Nonnull Function<Throwable, T> exceptionHandler) throws NullPointerException {
+    static <T> T execute(@Nonnull ThrowableSupplier<T> supplier, @Nonnull Function<Throwable, T> exceptionHandler) {
         assertNotNull(supplier, () -> "The supplier must not be null");
         return supplier.execute(exceptionHandler);
     }

@@ -491,7 +491,7 @@ public abstract class Assert {
      * @throws NullPointerException     if the field cannot be found in the object's class
      * @throws IllegalArgumentException if the field's type does not match the expected type
      */
-    public static void assertFieldMatchType(@Nonnull Object object, @Nonnull String fieldName, @Nullable Class<?> expectedType) throws NullPointerException, IllegalArgumentException {
+    public static void assertFieldMatchType(@Nonnull Object object, @Nonnull String fieldName, @Nullable Class<?> expectedType) throws IllegalArgumentException {
         Class<?> type = object.getClass();
         Field field = findField(type, fieldName);
         Class<?> fieldType = field.getType();
