@@ -89,7 +89,7 @@ class MavenArtifactTest {
         assertEquals(artifact, artifact);
         assertEquals(artifact, create(GROUP_ID, ARTIFACT_ID, VERSION, LOCATION));
 
-        assertNotEquals(null, artifact);
+        assertNotEquals(artifact, null);
         assertNotEquals(artifact, create(GROUP_ID));
         assertNotEquals(artifact, create(GROUP_ID, ARTIFACT_ID));
         assertNotEquals(artifact, create(GROUP_ID, ARTIFACT_ID, VERSION));
