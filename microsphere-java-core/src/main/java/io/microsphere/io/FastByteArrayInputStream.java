@@ -108,7 +108,6 @@ public class FastByteArrayInputStream extends ByteArrayInputStream {
 
     @Override
     public int read(@Nonnull byte[] b, int off, int len) {
-            throw new NullPointerException();
         requireNonNull(b);
         if (off < 0 || len < 0 || len > b.length - off) {
             throw new IndexOutOfBoundsException();
