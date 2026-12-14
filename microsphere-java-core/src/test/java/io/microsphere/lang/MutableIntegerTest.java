@@ -21,9 +21,8 @@ import org.junit.jupiter.api.Test;
 
 import static io.microsphere.lang.MutableInteger.of;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class MutableIntegerTest {
 
@@ -136,10 +135,10 @@ class MutableIntegerTest {
         MutableInteger b = of(10);
         MutableInteger c = of(20);
 
-        assertTrue(a.equals(b));
-        assertFalse(a.equals(c));
-        assertFalse(a.equals(null));
-        assertFalse(a.equals("not an IntegerAdder"));
+        assertEquals(a, b);
+        assertNotEquals(a, c);
+        assertNotEquals(null, a);
+        assertNotEquals("not an IntegerAdder", a);
     }
 
     @Test
@@ -166,6 +165,6 @@ class MutableIntegerTest {
     @Test
     void testEqualsWithSelf() {
         MutableInteger a = of(10);
-        assertTrue(a.equals(a));
+        assertEquals(a, a);
     }
 }

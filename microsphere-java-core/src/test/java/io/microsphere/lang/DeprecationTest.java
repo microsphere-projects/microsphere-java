@@ -25,11 +25,9 @@ import static io.microsphere.lang.Deprecation.Level.DEFAULT;
 import static io.microsphere.lang.Deprecation.Level.REMOVAL;
 import static io.microsphere.lang.Deprecation.of;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * {@link Deprecation} Test
@@ -56,8 +54,8 @@ public class DeprecationTest {
     void test() {
         Deprecation deprecation = of(SINCE, REPLACEMENT, REASON, LINK, LEVEL);
 
-        assertTrue(deprecation.equals(deprecation));
-        assertFalse(deprecation.equals(LEVEL));
+        assertEquals(deprecation, deprecation);
+        assertNotEquals(deprecation, LEVEL);
 
         assertObjectMethods(deprecation);
         assertEquals(Version.of(SINCE), deprecation.getSince());
