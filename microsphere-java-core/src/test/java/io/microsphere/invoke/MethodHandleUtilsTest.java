@@ -142,7 +142,7 @@ public class MethodHandleUtilsTest {
     @Test
     void testLookupKeyEquals() {
         LookupKey key = buildKey(getClass(), getModes(PUBLIC));
-        assertNotEquals(null, key);
+        assertNotEquals(key, null);
         assertNotEquals(key, this);
 
         assertNotEquals(key, buildKey(String.class, getModes(PUBLIC)));
