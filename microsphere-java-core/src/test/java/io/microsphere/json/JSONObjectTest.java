@@ -422,7 +422,7 @@ class JSONObjectTest {
 
     @Test
     void testEquals() {
-        assertNotEquals(null, jsonObject);
+        assertFalse(jsonObject.equals(null));
         assertNotEquals(jsonObject, new Object());
         assertEquals(jsonObject, jsonObject);
         assertEquals(jsonObject, new JSONObject());
