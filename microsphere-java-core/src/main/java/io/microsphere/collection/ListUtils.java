@@ -39,6 +39,7 @@ import static io.microsphere.util.ArrayUtils.length;
 import static io.microsphere.util.Assert.assertTrue;
 import static io.microsphere.util.ClassUtils.isAssignableFrom;
 import static java.util.Arrays.asList;
+import static java.util.Collections.addAll;
 import static java.util.Collections.emptyList;
 import static java.util.Collections.unmodifiableList;
 
@@ -603,9 +604,7 @@ public abstract class ListUtils implements Utils {
         int length = length(array);
         assertTrue(length > 0, () -> "The array length must be greater than 0");
         LinkedList<E> list = newLinkedList();
-        for (int i = 0; i < length; i++) {
-            list.add(array[i]);
-        }
+        addAll(list, array);
         return list;
     }
 
