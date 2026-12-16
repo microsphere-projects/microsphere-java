@@ -133,18 +133,18 @@ public class DelegatingURLConnection extends URLConnection {
     }
 
     @Override
-    public int getHeaderFieldInt(@Nullable String name, int Default) {
-        return delegate.getHeaderFieldInt(name, Default);
+    public int getHeaderFieldInt(@Nullable String name, int defaultValue) {
+        return delegate.getHeaderFieldInt(name, defaultValue);
     }
 
     @Override
-    public long getHeaderFieldLong(@Nullable String name, long Default) {
-        return delegate.getHeaderFieldLong(name, Default);
+    public long getHeaderFieldLong(@Nullable String name, long defaultValue) {
+        return delegate.getHeaderFieldLong(name, defaultValue);
     }
 
     @Override
-    public long getHeaderFieldDate(@Nullable String name, long Default) {
-        return delegate.getHeaderFieldDate(name, Default);
+    public long getHeaderFieldDate(@Nullable String name, long defaultValue) {
+        return delegate.getHeaderFieldDate(name, defaultValue);
     }
 
     @Override
