@@ -124,55 +124,61 @@ public class JSONTokener {
     int nextCleanInternal() throws JSONException {
         while (hasNext()) {
             int c = nextChar();
-            switch (c) {
-                case '\t':
-                case ' ':
-                case '\n':
-                case '\r':
-                    continue;
-
-                case '/':
-                    if (this.pos == this.in.length()) {
-                        return c;
-                    }
-
-                    char peek = currentChar();
-                    switch (peek) {
-                        case '*':
-                            // skip a /* c-style comment */
-                            this.pos++;
-                            int commentEnd = this.in.indexOf("*/", this.pos);
-                            if (commentEnd == -1) {
-                                throw syntaxError("Unterminated comment");
-                            }
-                            this.pos = commentEnd + 2;
-                            continue;
-
-                        case '/':
-                            // skip a // end-of-line comment
-                            this.pos++;
-                            skipToEndOfLine();
-                            continue;
-
-                        default:
-                            return c;
-                    }
-
-                case '#':
-                    /*
-                     * Skip a # hash end-of-line comment. The JSON RFC doesn't specify
-                     * this behavior, but it's required to parse existing documents. See
-                     * https://b/2571423.
-                     */
-                    skipToEndOfLine();
-                    continue;
-
-                default:
-                    return c;
+            if (!skipIgnoredCharacter(c)) {
+                return c;
             }
         }
 
         return -1;
+    }
+
+    private boolean skipIgnoredCharacter(int c) throws JSONException {
+        switch (c) {
+            case '\t':
+            case ' ':
+            case '\n':
+            case '\r':
+                return true;
+
+            case '/':
+                if (this.pos == this.in.length()) {
+                    return false;
+                }
+
+                char peek = currentChar();
+                switch (peek) {
+                    case '*':
+                        // skip a /* c-style comment */
+                        this.pos++;
+                        int commentEnd = this.in.indexOf("*/", this.pos);
+                        if (commentEnd == -1) {
+                            throw syntaxError("Unterminated comment");
+                        }
+                        this.pos = commentEnd + 2;
+                        return true;
+
+                    case '/':
+                        // skip a // end-of-line comment
+                        this.pos++;
+                        skipToEndOfLine();
+                        return true;
+
+                    default:
+                        return false;
+                }
+
+            case '#':
+                /*
+                 * Skip a # hash end-of-line comment. The JSON RFC doesn't specify
+                 * this behavior, but it's required to parse existing documents. See
+                 * https://b/2571423.
+                 */
+                skipToEndOfLine();
+                return true;
+
+            default:
+                return false;
+        }
     }
 
     /**
@@ -468,7 +474,7 @@ public class JSONTokener {
                 case ',':
                 case ';':
                     hasTrailingSeparator = true;
-                    continue;
+                    break;
                 default:
                     throw syntaxError("Unterminated array");
             }

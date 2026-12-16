@@ -1101,22 +1101,17 @@ public class JavaType implements Serializable {
             return null;
         }
         Type targetType = null;
-        while (!matches(Object.class, superType)) {
+        while (!matches(Object.class, superType) && targetType == null) {
             if (matches(targetClass, superType)) {
                 // super type matched
                 targetType = superType;
-                break;
-            }
-
-            // To search interface type from super type
-            targetType = searchInterfaceType(targetClass, superType);
-
-            if (targetType == null) {
-                superType = getSuperType(superType);
             } else {
-                break;
+                // To search interface type from super type
+                targetType = searchInterfaceType(targetClass, superType);
+                if (targetType == null) {
+                    superType = getSuperType(superType);
+                }
             }
-
         }
 
         return targetType;
@@ -1128,12 +1123,11 @@ public class JavaType implements Serializable {
         for (Type interfaceType : interfaces) {
             if (matches(targetClass, interfaceType)) {
                 targetType = interfaceType;
-                break;
             } else {
                 targetType = searchInterfaceType(targetClass, interfaceType);
-                if (targetType != null) {
-                    break;
-                }
+            }
+            if (targetType != null) {
+                break;
             }
         }
         return targetType;
