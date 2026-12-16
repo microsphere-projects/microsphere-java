@@ -676,11 +676,9 @@ public abstract class MethodUtils implements Utils {
             }
         }
         // Finally, log if the method was not found
-        if (method == null) {
-            if (logger.isTraceEnabled()) {
-                logger.trace("The declared method was not found in the target class[name : '{}'] by name['{}'] and parameter types['{}']",
-                        targetClass, methodName, arrayToString(parameterTypes));
-            }
+        if (method == null && logger.isTraceEnabled()) {
+            logger.trace("The declared method was not found in the target class[name : '{}'] by name['{}'] and parameter types['{}']",
+                    targetClass, methodName, arrayToString(parameterTypes));
         }
         return method;
     }
@@ -1555,10 +1553,8 @@ public abstract class MethodUtils implements Utils {
      * @return true if the method is an "is" getter; false otherwise or if the method is null
      */
     public static boolean isIsMethod(@Nullable Method method) {
-        if (startsWith(getMethodName(method), IS_METHOD_NAME_PREFIX)) {
-            if (isNoArgMethod(method)) {
-                return matchesReturnType(method, boolean.class);
-            }
+        if (startsWith(getMethodName(method), IS_METHOD_NAME_PREFIX) && isNoArgMethod(method)) {
+            return matchesReturnType(method, boolean.class);
         }
         return false;
     }
@@ -1587,10 +1583,8 @@ public abstract class MethodUtils implements Utils {
      * @return true if the method is a getter; false otherwise or if the method is null
      */
     public static boolean isGetterMethod(@Nullable Method method) {
-        if (startsWith(getMethodName(method), GET_METHOD_NAME_PREFIX)) {
-            if (isNoArgMethod(method)) {
-                return !matchesReturnType(method, void.class);
-            }
+        if (startsWith(getMethodName(method), GET_METHOD_NAME_PREFIX) && isNoArgMethod(method)) {
+            return !matchesReturnType(method, void.class);
         }
         return false;
     }
@@ -1619,10 +1613,8 @@ public abstract class MethodUtils implements Utils {
      * @return true if the method is a setter; false otherwise or if the method is null
      */
     public static boolean isSetterMethod(@Nullable Method method) {
-        if (startsWith(getMethodName(method), SET_METHOD_NAME_PREFIX)) {
-            if (matchesParameterCount(method, 1)) {
-                return matchesReturnType(method, void.class);
-            }
+        if (startsWith(getMethodName(method), SET_METHOD_NAME_PREFIX) && matchesParameterCount(method, 1)) {
+            return matchesReturnType(method, void.class);
         }
         return false;
     }

@@ -464,10 +464,8 @@ public abstract class ReflectionUtils implements Utils {
             String fieldName = field.getName();
             Class<?> fieldValueType = field.getType();
             Object fieldValue = getFieldValue(true, object, field);
-            if (fieldValue != null) {
-                if (!visitedInstances.add(fieldValue)) {
-                    continue;
-                }
+            if (fieldValue != null && !visitedInstances.add(fieldValue)) {
+                continue;
             }
 
             if (!isPrimitive(fieldValueType) && !isSimpleType(fieldValueType)) {
