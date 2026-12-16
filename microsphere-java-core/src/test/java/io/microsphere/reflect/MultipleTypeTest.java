@@ -31,7 +31,7 @@ class MultipleTypeTest {
     @Test
     void testEquals() {
         assertEquals(this.multipleType, this.multipleType);
-        assertNotEquals(null, this.multipleType);
+        assertNotEquals(this.multipleType, null);
         assertEquals(of(String.class, Object.class), this.multipleType);
         assertEquals(of(String.class, Object.class, Integer.class), of(String.class, Object.class, Integer.class));
         assertNotEquals(of(String.class, Object.class, Integer.class), this.multipleType);
