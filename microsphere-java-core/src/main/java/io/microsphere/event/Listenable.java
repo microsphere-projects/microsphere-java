@@ -79,14 +79,6 @@ public interface Listenable<E extends EventListener<?>> {
      */
     static void assertListener(@Nonnull EventListener<?> listener) throws IllegalArgumentException {
         assertNotNull(listener, () -> "The 'listener' must not be null.");
-
-//        Class<?> listenerClass = listener.getClass();
-//
-//        int modifiers = listenerClass.getModifiers();
-//
-//        if (isFinal(modifiers)) {
-//            throw new IllegalArgumentException(format("The listener[class : '{}'] must be non-final class", getTypeName(listenerClass)));
-//        }
     }
 
     /**

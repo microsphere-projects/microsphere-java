@@ -1718,7 +1718,7 @@ public abstract class URLUtils implements Utils {
         StringBuilder stringBuilder = new StringBuilder(capacity);
 
         for (int i = 0; i < len; i++) {
-            // ;{name}={value}
+            // Append each name/value pair with the configured separators.
             stringBuilder.append(separator).append(name).append(joiner).append(values[i]);
         }
 

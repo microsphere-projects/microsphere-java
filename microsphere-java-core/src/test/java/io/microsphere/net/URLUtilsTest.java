@@ -385,16 +385,6 @@ class URLUtilsTest extends LoggingTest {
     void testIsArchiveURLOnJar() {
         assertTrue(isArchiveURL(classArchiveEntryURL));
     }
-//
-//    @Test
-//    void testIsArchiveURLOnWar() {
-//        testIsArchiveURL(WAR_PROTOCOL);
-//    }
-//
-//    @Test
-//    void testIsArchiveURLOnEar() {
-//        testIsArchiveURL(EAR_PROTOCOL);
-//    }
 
     @Test
     void testIsArchiveURLOnFile() {
