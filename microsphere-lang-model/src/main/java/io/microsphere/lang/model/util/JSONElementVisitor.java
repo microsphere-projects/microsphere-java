@@ -58,7 +58,7 @@ import static java.lang.Boolean.FALSE;
  */
 public abstract class JSONElementVisitor extends ElementKindVisitor6<Boolean, StringBuilder> {
 
-    public JSONElementVisitor() {
+    protected JSONElementVisitor() {
         super(FALSE);
     }
 

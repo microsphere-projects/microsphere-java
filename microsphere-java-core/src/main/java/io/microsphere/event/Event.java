@@ -43,7 +43,7 @@ public abstract class Event extends EventObject {
      * @param source The object on which the Event initially occurred.
      * @throws IllegalArgumentException if source is null.
      */
-    public Event(@Nonnull Object source) {
+    protected Event(@Nonnull Object source) {
         super(source);
         this.timestamp = currentTimeMillis();
     }
