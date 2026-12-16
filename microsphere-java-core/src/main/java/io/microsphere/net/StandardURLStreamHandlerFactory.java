@@ -95,7 +95,6 @@ public class StandardURLStreamHandlerFactory implements URLStreamHandlerFactory 
             return null;
         }
         URLStreamHandlerFactory factory = getStaticFieldValue(true, defaultFactoryField);
-        URLStreamHandler handler = factory.createURLStreamHandler(protocol);
-        return handler;
+        return factory.createURLStreamHandler(protocol);
     }
 }

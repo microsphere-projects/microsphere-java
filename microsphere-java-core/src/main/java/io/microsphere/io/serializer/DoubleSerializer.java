@@ -36,7 +36,6 @@ public final class DoubleSerializer extends AbstractSerializer<Double> {
     @Nonnull
     protected Double doDeserialize(@Nonnull byte[] bytes) throws IOException {
         long longValue = LONG_SERIALIZER.deserialize(bytes);
-        double doubleValue = longBitsToDouble(longValue);
-        return doubleValue;
+        return longBitsToDouble(longValue);
     }
 }

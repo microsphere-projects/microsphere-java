@@ -1217,8 +1217,7 @@ public class JavaType implements Serializable {
             @Nullable
             public Type getRawType(@Nullable Type type) {
                 ParameterizedType pType = as(type);
-                Type rawType = pType.getRawType();
-                return rawType;
+                return pType.getRawType();
             }
 
             @Override

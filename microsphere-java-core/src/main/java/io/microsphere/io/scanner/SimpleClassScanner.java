@@ -181,8 +181,7 @@ public class SimpleClassScanner {
 
     private Set<String> filterClassNames(Set<String> classNames, String packageName, boolean recursive) {
         PackageNameClassNameFilter packageNameClassNameFilter = new PackageNameClassNameFilter(packageName, recursive);
-        LinkedHashSet<String> filterClassNames = new LinkedHashSet(filter(classNames, packageNameClassNameFilter));
-        return filterClassNames;
+        return new LinkedHashSet(filter(classNames, packageNameClassNameFilter));
     }
 
     private URL resolveClassPathURL(URL resourceURL, String packageResourceName) {
