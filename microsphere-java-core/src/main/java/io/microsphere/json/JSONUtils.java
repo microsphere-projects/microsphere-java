@@ -1349,29 +1349,15 @@ public abstract class JSONUtils implements Utils {
         int afterReplacement = 0;
         StringBuilder builder = null;
         for (int i = 0; i < length; i++) {
-            char c = v.charAt(i);
-            String replacement;
-            if (c < 0x80) {
-                replacement = REPLACEMENT_CHARS[c];
-                if (replacement == null) {
-                    continue;
-                }
-            } else if (c == '\u2028') {
-                replacement = U2028;
-            } else if (c == '\u2029') {
-                replacement = U2029;
-            } else {
+            String replacement = getReplacement(v.charAt(i));
+            if (replacement == null) {
                 continue;
-            }
-            if (afterReplacement < i) { // write characters between the last replacement
-                // and now
-                if (builder == null) {
-                    builder = new StringBuilder(length);
-                }
-                builder.append(v, afterReplacement, i);
             }
             if (builder == null) {
                 builder = new StringBuilder(length);
+            }
+            if (afterReplacement < i) { // write characters between the last replacement and now
+                builder.append(v, afterReplacement, i);
             }
             builder.append(replacement);
             afterReplacement = i + 1;
@@ -1384,6 +1370,19 @@ public abstract class JSONUtils implements Utils {
             builder.append(v, afterReplacement, length);
         }
         return builder.toString();
+    }
+
+    private static String getReplacement(char c) {
+        if (c < 0x80) {
+            return REPLACEMENT_CHARS[c];
+        }
+        if (c == '\u2028') {
+            return U2028;
+        }
+        if (c == '\u2029') {
+            return U2029;
+        }
+        return null;
     }
 
     static void appendMap(StringBuilder jsonBuilder, Map<String, Object> map) {

@@ -303,30 +303,9 @@ public class JSONTokener {
         }
 
         /* try to parse as an integral type... */
-        if (literal.indexOf('.') == -1) {
-            int base = 10;
-            String number = literal;
-            if (number.startsWith("0x") || number.startsWith("0X")) {
-                number = number.substring(2);
-                base = 16;
-            } else if (number.startsWith("0") && number.length() > 1) {
-                number = number.substring(1);
-                base = 8;
-            }
-            try {
-                long longValue = parseLong(number, base);
-                if (longValue <= MAX_VALUE && longValue >= MIN_VALUE) {
-                    return (int) longValue;
-                } else {
-                    return longValue;
-                }
-            } catch (NumberFormatException e) {
-                /*
-                 * This only happens for integral numbers greater than Long.MAX_VALUE,
-                 * numbers in exponential form (5e-10) and unquoted strings. Fall through
-                 * to try floating point.
-                 */
-            }
+        Object integralValue = parseIntegralLiteral(literal);
+        if (integralValue != null) {
+            return integralValue;
         }
 
         /* ...next try to parse as a floating point... */
@@ -338,6 +317,35 @@ public class JSONTokener {
 
         /* ... finally give up. We have an unquoted string */
         return new String(literal); // a new string avoids leaking memory
+    }
+
+    private Object parseIntegralLiteral(String literal) {
+        if (literal.indexOf('.') != -1) {
+            return null;
+        }
+        int base = 10;
+        String number = literal;
+        if (number.startsWith("0x") || number.startsWith("0X")) {
+            number = number.substring(2);
+            base = 16;
+        } else if (number.startsWith("0") && number.length() > 1) {
+            number = number.substring(1);
+            base = 8;
+        }
+        try {
+            long longValue = parseLong(number, base);
+            if (longValue <= MAX_VALUE && longValue >= MIN_VALUE) {
+                return (int) longValue;
+            }
+            return longValue;
+        } catch (NumberFormatException e) {
+            /*
+             * This only happens for integral numbers greater than Long.MAX_VALUE,
+             * numbers in exponential form (5e-10) and unquoted strings. Fall through
+             * to try floating point.
+             */
+            return null;
+        }
     }
 
     /**
@@ -377,29 +385,9 @@ public class JSONTokener {
         }
 
         while (true) {
-            Object name = nextValue();
-            if (!(name instanceof String)) {
-                if (name == NULL) {
-                    throw syntaxError("Names cannot be null");
-                } else {
-                    throw syntaxError("Names must be strings, but " + name + " is of type " + name.getClass().getName());
-                }
-            }
-
-            /*
-             * Expect the name/value separator to be either a colon ':', an equals sign
-             * '=', or an arrow "=>". The last two are bogus but we include them because
-             * that's what the original implementation did.
-             */
-            int separator = nextCleanInternal();
-            if (separator != ':' && separator != '=') {
-                throw syntaxError("Expected ':' after " + name);
-            }
-            if (hasNext() && currentChar() == '>') {
-                this.pos++;
-            }
-
-            result.put((String) name, nextValue());
+            String name = readName();
+            readNameValueSeparator(name);
+            result.put(name, nextValue());
 
             switch (nextCleanInternal()) {
                 case '}':
@@ -410,6 +398,32 @@ public class JSONTokener {
                 default:
                     throw syntaxError("Unterminated object");
             }
+        }
+    }
+
+    private String readName() throws JSONException {
+        Object name = nextValue();
+        if (name == NULL) {
+            throw syntaxError("Names cannot be null");
+        }
+        if (!(name instanceof String)) {
+            throw syntaxError("Names must be strings, but " + name + " is of type " + name.getClass().getName());
+        }
+        return (String) name;
+    }
+
+    private void readNameValueSeparator(Object name) throws JSONException {
+        /*
+         * Expect the name/value separator to be either a colon ':', an equals sign
+         * '=', or an arrow "=>". The last two are bogus but we include them because
+         * that's what the original implementation did.
+         */
+        int separator = nextCleanInternal();
+        if (separator != ':' && separator != '=') {
+            throw syntaxError("Expected ':' after " + name);
+        }
+        if (hasNext() && currentChar() == '>') {
+            this.pos++;
         }
     }
 

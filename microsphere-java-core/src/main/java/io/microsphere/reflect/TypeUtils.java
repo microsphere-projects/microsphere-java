@@ -585,53 +585,59 @@ public abstract class TypeUtils implements Utils {
         if (type == null || baseClass == null) { // the raw class of type or baseType is null
             return emptyList();
         }
-        return resolvedGenericTypesCache.computeIfAbsent(of(type, baseClass), mt -> {
+        return resolvedGenericTypesCache.computeIfAbsent(of(type, baseClass),
+                mt -> resolveActualTypeArgumentsList(type, baseClass));
+    }
 
-            TypeVariable<Class>[] baseTypeParameters = baseClass.getTypeParameters();
-            int baseTypeParametersLength = baseTypeParameters.length;
-            if (baseTypeParametersLength == 0) { // No type-parameter in the base class
-                return emptyList();
-            }
+    private static List<Type> resolveActualTypeArgumentsList(Type type, Class baseClass) {
+        TypeVariable<Class>[] baseTypeParameters = baseClass.getTypeParameters();
+        int baseTypeParametersLength = baseTypeParameters.length;
+        if (baseTypeParametersLength == 0) { // No type-parameter in the base class
+            return emptyList();
+        }
 
-            Class klass = asClass(type);
+        Class klass = asClass(type);
 
-            boolean sameClass = baseClass.equals(klass);
+        boolean sameClass = baseClass.equals(klass);
 
-            if (sameClass) { // Fast Path
-                return doResolveActualTypeArgumentsInFastPath(type);
-            } else if (!baseClass.isAssignableFrom(klass)) {
-                // No hierarchical relationship between type and baseType
-                return emptyList();
-            }
+        if (sameClass) { // Fast Path
+            return doResolveActualTypeArgumentsInFastPath(type);
+        } else if (!baseClass.isAssignableFrom(klass)) {
+            // No hierarchical relationship between type and baseType
+            return emptyList();
+        }
 
-            Predicate<? super Type> baseClassFilter = t -> isAssignableFrom(baseClass, t);
+        Predicate<? super Type> baseClassFilter = t -> isAssignableFrom(baseClass, t);
 
-            List<Type> hierarchicalTypes = filterList(doGetHierarchicalTypes(type), baseClassFilter);
+        List<Type> hierarchicalTypes = filterList(doGetHierarchicalTypes(type), baseClassFilter);
 
-            int hierarchicalTypesSize = hierarchicalTypes.size();
+        int hierarchicalTypesSize = hierarchicalTypes.size();
 
-            Map<Class, TypeArgument[]> typeArgumentsMap = resolveTypeArgumentsMap(type, hierarchicalTypes, hierarchicalTypesSize, baseClass, baseTypeParameters);
+        Map<Class, TypeArgument[]> typeArgumentsMap = resolveTypeArgumentsMap(type, hierarchicalTypes, hierarchicalTypesSize, baseClass, baseTypeParameters);
 
-            Type[] actualTypeArguments = new Type[baseTypeParametersLength];
+        return resolveActualTypeArguments(typeArgumentsMap, baseTypeParametersLength);
+    }
 
-            int actualTypeArgumentsCount = 0;
+    private static List<Type> resolveActualTypeArguments(Map<Class, TypeArgument[]> typeArgumentsMap,
+                                                         int baseTypeParametersLength) {
+        Type[] actualTypeArguments = new Type[baseTypeParametersLength];
+        int actualTypeArgumentsCount = 0;
 
-            for (TypeArgument[] typeArguments : typeArgumentsMap.values()) {
-                for (int i = 0; i < baseTypeParametersLength; i++) {
-                    TypeArgument typeArgument = typeArguments[i];
-                    if (typeArgument != null) {
-                        Type actualTypeArgument = typeArgument.getType();
-                        actualTypeArguments[i] = actualTypeArgument;
-                        actualTypeArgumentsCount++;
-                    }
+        for (TypeArgument[] typeArguments : typeArgumentsMap.values()) {
+            for (int i = 0; i < baseTypeParametersLength; i++) {
+                TypeArgument typeArgument = typeArguments[i];
+                if (typeArgument != null) {
+                    Type actualTypeArgument = typeArgument.getType();
+                    actualTypeArguments[i] = actualTypeArgument;
+                    actualTypeArgumentsCount++;
                 }
-                if (actualTypeArgumentsCount == baseTypeParametersLength) {
-                    break;
-                }
             }
+            if (actualTypeArgumentsCount == baseTypeParametersLength) {
+                break;
+            }
+        }
 
-            return ofList(actualTypeArguments);
-        });
+        return ofList(actualTypeArguments);
     }
 
     static List<Type> doResolveActualTypeArgumentsInFastPath(Type type) {
@@ -686,14 +692,22 @@ public abstract class TypeUtils implements Utils {
 
         int baseTypeArgumentsLength = baseTypeParameters.length;
         TypeArgument[] typeArguments = newTypeArguments(klass, typeArgumentsMap, baseTypeArgumentsLength);
+        int actualTypesCount = mapActualTypeArguments(type.getActualTypeArguments(), typeArguments, baseTypeArgumentsLength);
 
-        Type[] actualTypeArguments = type.getActualTypeArguments();
-        int actualTypeArgumentsLength = actualTypeArguments.length;
+        if (klass == baseClass) { // 'klass' is same as baseClass
+            return;
+        }
 
-        int length = min(actualTypeArgumentsLength, baseTypeArgumentsLength);
+        if (actualTypesCount < baseTypeArgumentsLength) { // To find actual types from the hierarchical types of 'type'
+            resolveHierarchicalTypeArguments(klass, hierarchicalTypes, index, hierarchicalTypesSize,
+                    typeArgumentsMap, typeArguments);
+        }
+    }
 
+    private static int mapActualTypeArguments(Type[] actualTypeArguments, TypeArgument[] typeArguments,
+                                              int baseTypeArgumentsLength) {
+        int length = min(actualTypeArguments.length, baseTypeArgumentsLength);
         int actualTypesCount = 0;
-
         for (int i = 0; i < length; i++) {
             Type actualTypeArgument = actualTypeArguments[i];
             if (isActualType(actualTypeArgument)) {
@@ -701,32 +715,35 @@ public abstract class TypeUtils implements Utils {
                 typeArguments[i] = create(actualTypeArgument, i);
             }
         }
+        return actualTypesCount;
+    }
 
-        if (klass == baseClass) { // 'klass' is same as baseClass
+    private static void resolveHierarchicalTypeArguments(Class klass, List<Type> hierarchicalTypes, int index,
+                                                         int hierarchicalTypesSize,
+                                                         Map<Class, TypeArgument[]> typeArgumentsMap,
+                                                         TypeArgument[] typeArguments) {
+        TypeVariable<Class>[] typeParameters = klass.getTypeParameters();
+        for (int superTypeIndex = index + 1; superTypeIndex < hierarchicalTypesSize; superTypeIndex++) {
+            Type superType = hierarchicalTypes.get(superTypeIndex);
+            Class superClass = asClass(superType);
+            TypeVariable<Class>[] superTypeParameters = superClass.getTypeParameters();
+            TypeArgument[] superTypeArguments = getTypeArguments(superClass, typeArgumentsMap);
+            mapSuperTypeArguments(typeParameters, superTypeParameters, typeArguments, superTypeArguments);
+        }
+    }
+
+    private static void mapSuperTypeArguments(TypeVariable<Class>[] typeParameters,
+                                              TypeVariable<Class>[] superTypeParameters,
+                                              TypeArgument[] typeArguments, TypeArgument[] superTypeArguments) {
+        if (superTypeArguments == null) {
             return;
         }
-
-        if (actualTypesCount < baseTypeArgumentsLength) { // To find actual types from the hierarchical types of 'type'
-            TypeVariable<Class>[] typeParameters = klass.getTypeParameters();
-            int typeParametersLength = typeParameters.length;
-            for (int superTypeIndex = index + 1; superTypeIndex < hierarchicalTypesSize; superTypeIndex++) {
-                Type superType = hierarchicalTypes.get(superTypeIndex);
-                Class superClass = asClass(superType);
-                TypeVariable<Class>[] superTypeParameters = superClass.getTypeParameters();
-                int superTypeParametersLength = superTypeParameters.length;
-                TypeArgument[] superTypeArguments = getTypeArguments(superClass, typeArgumentsMap);
-                if (superTypeArguments != null) {
-                    for (int typeParameterIndex = 0; typeParameterIndex < typeParametersLength; typeParameterIndex++) {
-                        TypeVariable<Class> typeParameter = typeParameters[typeParameterIndex];
-                        String typeParameterName = typeParameter.getName();
-                        for (int superTypeParameterIndex = 0; superTypeParameterIndex < superTypeParametersLength; superTypeParameterIndex++) {
-                            TypeVariable<Class> superTypeParameter = superTypeParameters[superTypeParameterIndex];
-                            String superTypeParameterName = superTypeParameter.getName();
-                            if (typeParameterName.equals(superTypeParameterName)) {
-                                superTypeArguments[superTypeParameterIndex] = typeArguments[typeParameterIndex];
-                            }
-                        }
-                    }
+        for (int typeParameterIndex = 0; typeParameterIndex < typeParameters.length; typeParameterIndex++) {
+            String typeParameterName = typeParameters[typeParameterIndex].getName();
+            for (int superTypeParameterIndex = 0; superTypeParameterIndex < superTypeParameters.length; superTypeParameterIndex++) {
+                String superTypeParameterName = superTypeParameters[superTypeParameterIndex].getName();
+                if (typeParameterName.equals(superTypeParameterName)) {
+                    superTypeArguments[superTypeParameterIndex] = typeArguments[typeParameterIndex];
                 }
             }
         }
