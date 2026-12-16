@@ -43,6 +43,6 @@ public class ClassFileJarEntryFilter implements JarEntryFilter {
 
     @Override
     public boolean accept(@Nullable JarEntry jarEntry) {
-        return jarEntry == null ? false : !jarEntry.isDirectory() && jarEntry.getName().endsWith(CLASS_EXTENSION);
+        return jarEntry != null && !jarEntry.isDirectory() && jarEntry.getName().endsWith(CLASS_EXTENSION);
     }
 }

@@ -1678,7 +1678,7 @@ public abstract class MethodUtils implements Utils {
      * @return true if the method has the specified number of parameters; false if the method is null or does not match
      */
     public static boolean matchesParameterCount(@Nullable Method method, int parameterCount) {
-        return method == null ? false : method.getParameterCount() == parameterCount;
+        return method != null && method.getParameterCount() == parameterCount;
     }
 
     /**
@@ -1707,7 +1707,7 @@ public abstract class MethodUtils implements Utils {
      * @return true if the method has the specified return type; false if the method is null or does not match
      */
     public static boolean matchesReturnType(@Nullable Method method, @Nullable Class<?> returnType) {
-        return method == null ? false : Objects.equals(returnType, method.getReturnType());
+        return method != null && Objects.equals(returnType, method.getReturnType());
     }
 
     /**

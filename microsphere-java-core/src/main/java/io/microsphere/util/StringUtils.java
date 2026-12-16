@@ -220,7 +220,7 @@ public abstract class StringUtils implements Utils {
      */
     public static boolean contains(@Nullable String value, @Nullable CharSequence part) {
         if (value != null && part != null) {
-            return value == part ? true : value.contains(part);
+            return value == part || value.contains(part);
         }
         return false;
     }
@@ -250,7 +250,7 @@ public abstract class StringUtils implements Utils {
      */
     public static boolean startsWith(@Nullable String value, @Nullable String part) {
         if (value != null && part != null) {
-            return value == part ? true : value.startsWith(part);
+            return value == part || value.startsWith(part);
         }
         return false;
     }
@@ -281,7 +281,7 @@ public abstract class StringUtils implements Utils {
      */
     public static boolean endsWith(@Nullable String value, @Nullable String part) {
         if (value != null && part != null) {
-            return value == part ? true : value.endsWith(part);
+            return value == part || value.endsWith(part);
         }
         return false;
     }
@@ -642,7 +642,7 @@ public abstract class StringUtils implements Utils {
             return false;
         }
         for (int i = 0; i < sz; i++) {
-            if (isDigit(str.charAt(i)) == false) {
+            if (!isDigit(str.charAt(i))) {
                 return false;
             }
         }
