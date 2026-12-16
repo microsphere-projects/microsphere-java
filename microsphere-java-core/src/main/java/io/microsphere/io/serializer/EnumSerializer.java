@@ -104,6 +104,6 @@ public class EnumSerializer<E extends Enum> implements Serializer<E>, Deserializ
 
     @Nonnull
     public Class<E> getTargetType() {
-        return enumType;
+        return getEnumType();
     }
 }
