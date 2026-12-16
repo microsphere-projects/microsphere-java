@@ -52,7 +52,7 @@ import static io.microsphere.collection.CollectionUtils.unmodifiableIterator;
  *  }</pre>
  *
  * <p>
- * This class is serializable if the underlying queue is serializable.
+ * The underlying queue is transient and is not serialized.
  * </p>
  *
  * @param <E> the type of elements held in this queue

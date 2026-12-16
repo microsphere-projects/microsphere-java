@@ -47,7 +47,7 @@ import static io.microsphere.collection.CollectionUtils.unmodifiableIterator;
  *  }</pre>
  *
  * <p>
- * This class is serializable if the underlying deque is serializable.
+ * The underlying deque is transient and is not serialized.
  * </p>
  *
  * @param <E> the type of elements held in this deque
