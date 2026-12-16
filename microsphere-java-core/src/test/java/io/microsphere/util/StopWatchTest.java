@@ -94,7 +94,7 @@ class StopWatchTest implements Loggable {
     @Test
     void testTaskOnNotEquals() {
         Task task = start(testName);
-        assertNotEquals(testName, task);
+        assertFalse(task.equals(testName));
     }
 
     @Test
