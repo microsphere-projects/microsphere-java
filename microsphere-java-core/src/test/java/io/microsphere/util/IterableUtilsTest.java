@@ -72,7 +72,7 @@ class IterableUtilsTest {
     }
 
     @Test
-    public void testIterate() {
+    void testIterate() {
         List<Object> visited = new ArrayList<>();
         iterate(ofList(1, 2, 3), i -> {
             visited.add(i);
@@ -81,7 +81,7 @@ class IterableUtilsTest {
     }
 
     @Test
-    public void testIterateWithNullElements() {
+    void testIterateWithNullElements() {
         List<Object> visited = new ArrayList<>();
         iterate(null, i -> {
             visited.add(i);
@@ -90,7 +90,7 @@ class IterableUtilsTest {
     }
 
     @Test
-    public void testForEach() {
+    void testForEach() {
         List<Object> visited = new ArrayList<>();
         forEach(ofList(1, 2, 3), i -> {
             visited.add(i);
@@ -99,7 +99,7 @@ class IterableUtilsTest {
     }
 
     @Test
-    public void testForEachWithNullElements() {
+    void testForEachWithNullElements() {
         List<Object> visited = new ArrayList<>();
         forEach(null, i -> {
             visited.add(i);

@@ -36,39 +36,39 @@ class MemberUtilsTest {
 
     @Test
     void testSTATIC_METHOD_PREDICATE() {
-        assertTrue(STATIC_MEMBER_PREDICATE.test(findMethod(ReflectionTest.class, "staticMethod")));
+        assertTrue(STATIC_MEMBER_PREDICATE.test(findMethod(ReflectionTestFixture.class, "staticMethod")));
     }
 
     @Test
     void testNON_STATIC_METHOD_PREDICATE() {
-        assertTrue(NON_STATIC_MEMBER_PREDICATE.test(findMethod(ReflectionTest.class, "privateMethod")));
+        assertTrue(NON_STATIC_MEMBER_PREDICATE.test(findMethod(ReflectionTestFixture.class, "privateMethod")));
     }
 
     @Test
     void testFINAL_METHOD_PREDICATE() {
-        assertTrue(FINAL_MEMBER_PREDICATE.test(findMethod(ReflectionTest.class, "errorMethod")));
+        assertTrue(FINAL_MEMBER_PREDICATE.test(findMethod(ReflectionTestFixture.class, "errorMethod")));
     }
 
     @Test
     void testPUBLIC_METHOD_PREDICATE() {
-        assertTrue(PUBLIC_MEMBER_PREDICATE.test(findMethod(ReflectionTest.class, "publicMethod", int.class)));
+        assertTrue(PUBLIC_MEMBER_PREDICATE.test(findMethod(ReflectionTestFixture.class, "publicMethod", int.class)));
     }
 
     @Test
     void testNON_PRIVATE_METHOD_PREDICATE() {
-        assertTrue(NON_PRIVATE_MEMBER_PREDICATE.test(findMethod(ReflectionTest.class, "publicMethod", int.class)));
-        assertTrue(NON_PRIVATE_MEMBER_PREDICATE.test(findMethod(ReflectionTest.class, "protectedMethod", Object[].class)));
-        assertTrue(NON_PRIVATE_MEMBER_PREDICATE.test(findMethod(ReflectionTest.class, "packagePrivateMethod", String.class)));
+        assertTrue(NON_PRIVATE_MEMBER_PREDICATE.test(findMethod(ReflectionTestFixture.class, "publicMethod", int.class)));
+        assertTrue(NON_PRIVATE_MEMBER_PREDICATE.test(findMethod(ReflectionTestFixture.class, "protectedMethod", Object[].class)));
+        assertTrue(NON_PRIVATE_MEMBER_PREDICATE.test(findMethod(ReflectionTestFixture.class, "packagePrivateMethod", String.class)));
     }
 
     @Test
     void testIsStatic() {
-        assertTrue(isStatic(findField(ReflectionTest.class, "staticField")));
+        assertTrue(isStatic(findField(ReflectionTestFixture.class, "staticField")));
     }
 
     @Test
     void testIsStaticOnNonStaticField() {
-        assertFalse(isStatic(findField(ReflectionTest.class, "field")));
+        assertFalse(isStatic(findField(ReflectionTestFixture.class, "field")));
     }
 
     @Test
@@ -83,7 +83,7 @@ class MemberUtilsTest {
 
     @Test
     void testIsAbstractOnNonAbstract() {
-        assertFalse(isAbstract(findMethod(ReflectionTest.class, "privateMethod")));
+        assertFalse(isAbstract(findMethod(ReflectionTestFixture.class, "privateMethod")));
     }
 
     @Test
@@ -93,12 +93,12 @@ class MemberUtilsTest {
 
     @Test
     void testIsNonStatic() {
-        assertTrue(isNonStatic(findField(ReflectionTest.class, "privateField")));
+        assertTrue(isNonStatic(findField(ReflectionTestFixture.class, "privateField")));
     }
 
     @Test
     void testIsNonStaticOnStaticField() {
-        assertFalse(isNonStatic(findField(ReflectionTest.class, "staticField")));
+        assertFalse(isNonStatic(findField(ReflectionTestFixture.class, "staticField")));
     }
 
     @Test
@@ -108,12 +108,12 @@ class MemberUtilsTest {
 
     @Test
     void testIsFinal() {
-        assertTrue(isFinal(findField(ReflectionTest.class, "privateField")));
+        assertTrue(isFinal(findField(ReflectionTestFixture.class, "privateField")));
     }
 
     @Test
     void testIsFinalOnNonFinalField() {
-        assertFalse(isFinal(findField(ReflectionTest.class, "packagePrivateField")));
+        assertFalse(isFinal(findField(ReflectionTestFixture.class, "packagePrivateField")));
     }
 
     @Test
@@ -123,12 +123,12 @@ class MemberUtilsTest {
 
     @Test
     void testIsPrivate() {
-        assertTrue(isPrivate(findField(ReflectionTest.class, "privateField")));
+        assertTrue(isPrivate(findField(ReflectionTestFixture.class, "privateField")));
     }
 
     @Test
     void testIsPrivateOnNonPrivateField() {
-        assertFalse(isPrivate(findField(ReflectionTest.class, "packagePrivateField")));
+        assertFalse(isPrivate(findField(ReflectionTestFixture.class, "packagePrivateField")));
     }
 
     @Test
@@ -138,12 +138,12 @@ class MemberUtilsTest {
 
     @Test
     void testIsPublic() {
-        assertTrue(isPublic(findField(ReflectionTest.class, "publicField")));
+        assertTrue(isPublic(findField(ReflectionTestFixture.class, "publicField")));
     }
 
     @Test
     void testIsPublicOnNonPublicField() {
-        assertFalse(isPublic(findField(ReflectionTest.class, "packagePrivateField")));
+        assertFalse(isPublic(findField(ReflectionTestFixture.class, "packagePrivateField")));
     }
 
     @Test
@@ -153,14 +153,14 @@ class MemberUtilsTest {
 
     @Test
     void testIsNonPrivate() {
-        assertTrue(isNonPrivate(findField(ReflectionTest.class, "publicField")));
-        assertTrue(isNonPrivate(findField(ReflectionTest.class, "packagePrivateField")));
-        assertTrue(isNonPrivate(findField(ReflectionTest.class, "protectedField")));
+        assertTrue(isNonPrivate(findField(ReflectionTestFixture.class, "publicField")));
+        assertTrue(isNonPrivate(findField(ReflectionTestFixture.class, "packagePrivateField")));
+        assertTrue(isNonPrivate(findField(ReflectionTestFixture.class, "protectedField")));
     }
 
     @Test
     void testIsNonPrivateOnPrivateField() {
-        assertFalse(isNonPrivate(findField(ReflectionTest.class, "privateField")));
+        assertFalse(isNonPrivate(findField(ReflectionTestFixture.class, "privateField")));
     }
 
     @Test
@@ -170,7 +170,7 @@ class MemberUtilsTest {
 
     @Test
     void testAsMember() {
-        assertNotNull(asMember(findField(ReflectionTest.class, "publicField")));
+        assertNotNull(asMember(findField(ReflectionTestFixture.class, "publicField")));
     }
 
     @Test
@@ -187,6 +187,6 @@ class MemberUtilsTest {
     void testIsInvalidDeclaringClass() {
         assertTrue(isInvalidDeclaringClass(null));
         assertTrue(isInvalidDeclaringClass(int.class));
-        assertFalse(isInvalidDeclaringClass(ReflectionTest.class));
+        assertFalse(isInvalidDeclaringClass(ReflectionTestFixture.class));
     }
 }

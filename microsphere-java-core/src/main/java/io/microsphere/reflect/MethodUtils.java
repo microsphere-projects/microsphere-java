@@ -1776,7 +1776,7 @@ public abstract class MethodUtils implements Utils {
             return false;
         }
         int parameterCount = length(parameterTypes);
-        if (!(method.getParameterCount() == parameterCount)) {
+        if (method.getParameterCount() != parameterCount) {
             return false;
         }
         return matchesParameterTypes(method.getParameterTypes(), parameterTypes, parameterCount);

@@ -76,14 +76,14 @@ public class EnumSerializer<E extends Enum> implements Serializer<E>, Deserializ
             return null;
         }
 
-        int bytesLength = this.bytesLength;
-        if (bytes.length != bytesLength) {
-            throw new IOException("The bytes length must be " + bytesLength + ", but the actual is " + bytes.length
+        int expectedBytesLength = this.bytesLength;
+        if (bytes.length != expectedBytesLength) {
+            throw new IOException("The bytes length must be " + expectedBytesLength + ", but the actual is " + bytes.length
                     + " on the enum type : " + enumType.getName());
         }
 
         // bytes[0] is a signed byte, mask it to an unsigned value to avoid a negative ordinal
-        int ordinal = bytesLength == BYTE_BYTES_SIZE ? bytes[0] & 0xFF : SHORT_SERIALIZER.deserialize(bytes);
+        int ordinal = expectedBytesLength == BYTE_BYTES_SIZE ? bytes[0] & 0xFF : SHORT_SERIALIZER.deserialize(bytes);
 
         int enumsLength = this.enums.length;
         if (ordinal < 0 || ordinal >= enumsLength) {

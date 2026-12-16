@@ -36,7 +36,7 @@ import java.util.concurrent.TimeUnit;
 public interface TestService {
 
     @GET
-    <T> String echo(@PathParam("message") @DefaultValue("mercyblitz") String message);
+    String echo(@PathParam("message") @DefaultValue("mercyblitz") String message);
 
     @POST
     Model model(@PathParam("model") Model model);

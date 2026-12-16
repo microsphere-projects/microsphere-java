@@ -75,7 +75,7 @@ class DelegatingURLConnectionTest {
     @Test
     void testConnect() throws IOException {
         this.urlConnection.connect();
-        assertTrue(copyToString(this.urlConnection.getInputStream()).length() > 0);
+        assertFalse(copyToString(this.urlConnection.getInputStream()).isEmpty());
     }
 
     @Test

@@ -128,7 +128,6 @@ class JSONObjectTest {
                 .put("salary", 1000.0)
                 .put("salary", null)
                 .put("salary", Double.valueOf(1000.0));
-        ;
         assertEquals("Mercy", jsonObject.get("name"));
         assertEquals(18, jsonObject.getInt("age"));
         assertEquals(time, jsonObject.getLong("workingTime"));

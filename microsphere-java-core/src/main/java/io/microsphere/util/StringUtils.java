@@ -478,7 +478,7 @@ public abstract class StringUtils implements Utils {
         if (isEmpty(str) || separator == null) {
             return str;
         }
-        if (separator.length() == 0) {
+        if (separator.isEmpty()) {
             return EMPTY;
         }
         int pos = str.indexOf(separator);
