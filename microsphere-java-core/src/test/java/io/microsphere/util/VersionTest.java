@@ -179,7 +179,7 @@ class VersionTest {
     @Test
     void testEqualsOnNull() {
         assertFalse(TEST_VERSION.equals(null));
-        assertNotEquals((Object) null, TEST_VERSION);
+        assertFalse(TEST_VERSION.equals((Object) null));
     }
 
     @Test
