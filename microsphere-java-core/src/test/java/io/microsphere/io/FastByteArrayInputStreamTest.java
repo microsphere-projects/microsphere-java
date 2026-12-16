@@ -127,8 +127,8 @@ class FastByteArrayInputStreamTest {
 
     @Test
     void testEquals() {
-        assertNotEquals(null, inputStream);
-        assertNotEquals("test", inputStream);
+        assertNotEquals(inputStream, null);
+        assertNotEquals(inputStream, "test");
         assertEquals(inputStream, inputStream2);
         assertEquals(inputStream, inputStream);
     }
