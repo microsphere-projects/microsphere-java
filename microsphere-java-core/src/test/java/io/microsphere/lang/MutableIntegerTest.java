@@ -137,8 +137,8 @@ class MutableIntegerTest {
 
         assertEquals(a, b);
         assertNotEquals(a, c);
-        assertNotEquals(null, a);
-        assertNotEquals("not an IntegerAdder", a);
+        assertNotEquals(a, null);
+        assertNotEquals(a, "not an IntegerAdder");
     }
 
     @Test
