@@ -163,7 +163,7 @@ class VersionTest {
         assertTrue(TEST_ALPHA_PRE_RELEASE_VERSION.equals(of(MAJOR, MINOR, PATCH, ALPHA_PRE_RELEASE)));
         assertTrue(TEST_BETA_PRE_RELEASE_VERSION.equals(of(MAJOR, MINOR, PATCH, BETA_PRE_RELEASE)));
 
-        assertNotEquals("test", TEST_VERSION);
+        assertNotEquals(TEST_VERSION, "test");
         assertNotEquals(TEST_VERSION, (Object) of(MAJOR));
         assertNotEquals(TEST_VERSION, (Object) of(MAJOR, MINOR));
         assertNotEquals(TEST_VERSION, (Object) TEST_ALPHA_PRE_RELEASE_VERSION);
