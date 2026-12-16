@@ -22,9 +22,10 @@ import io.microsphere.util.StopWatch.Task;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.concurrent.locks.LockSupport;
+
 import static io.microsphere.constants.SymbolConstants.SPACE;
 import static io.microsphere.util.StopWatch.Task.start;
-import static java.lang.Thread.sleep;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -52,11 +53,11 @@ class StopWatchTest implements Loggable {
     }
 
     @Test
-    void test() throws InterruptedException {
+    void test() {
         this.stopWatch.start("1");
-        sleep(100);
+        LockSupport.parkNanos(100_000_000L);
         this.stopWatch.start("2");
-        sleep(10);
+        LockSupport.parkNanos(10_000_000L);
         this.stopWatch.stop();
         this.stopWatch.stop();
         Task currentTask = this.stopWatch.getCurrentTask();

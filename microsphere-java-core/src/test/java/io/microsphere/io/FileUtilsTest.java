@@ -12,6 +12,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.concurrent.locks.LockSupport;
 
 import static io.microsphere.AbstractTestCase.TEST_CLASS_LOADER;
 import static io.microsphere.AbstractTestCase.createRandomDirectory;
@@ -41,7 +42,6 @@ import static io.microsphere.util.ClassLoaderUtils.getResource;
 import static io.microsphere.util.ExceptionUtils.wrap;
 import static io.microsphere.util.StringUtils.EMPTY_STRING;
 import static io.microsphere.util.SystemUtils.JAVA_IO_TMPDIR;
-import static java.lang.Thread.sleep;
 import static java.util.concurrent.Executors.newFixedThreadPool;
 import static java.util.concurrent.Executors.newSingleThreadExecutor;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
@@ -353,7 +353,7 @@ class FileUtilsTest implements Loggable {
             while (deletingDirectory.get()) {
                 try {
                     directoryHandler.accept(testDir);
-                    sleep(waitTime / 10);
+                    LockSupport.parkNanos(MILLISECONDS.toNanos(waitTime / 10));
                 } catch (IOException e) {
                     ioExceptionReference.set(e);
                     creatingFile.set(false);
@@ -369,7 +369,7 @@ class FileUtilsTest implements Loggable {
 
         for (int i = 0; i < 100; i++) {
             if (creatingFile.get()) {
-                sleep(waitTime);
+                LockSupport.parkNanos(MILLISECONDS.toNanos(waitTime));
             }
         }
 
