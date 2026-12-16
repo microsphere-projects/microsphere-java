@@ -294,8 +294,7 @@ class DelegatingURLConnectionTest {
 
     @Test
     void testGetDefaultUseCaches() {
-        this.urlConnection.setDefaultUseCaches(true);
-        assertTrue(this.urlConnection.getDefaultUseCaches());
+        testSetDefaultUseCaches();
     }
 
     @Test
