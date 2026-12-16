@@ -283,7 +283,10 @@ public class Compiler {
     public static File detectRootDirectory(@Nonnull Class<?> sourceClass) {
         File classPath = detectClassPath(sourceClass);
         // classPath : "${rootDirectory}/target/classes"
-        File rootDirectory = classPath.getParentFile().getParentFile();
+        File classesDirectory = Objects.requireNonNull(classPath.getParentFile(),
+                "The parent directory of the class path can't be detected.");
+        File rootDirectory = Objects.requireNonNull(classesDirectory.getParentFile(),
+                "The root directory of the class path can't be detected.");
         logger.trace("The root directory[path : '{}'] was found by the source class[name : '{}']",
                 rootDirectory.getAbsolutePath(), getTypeName(sourceClass));
         return rootDirectory;
