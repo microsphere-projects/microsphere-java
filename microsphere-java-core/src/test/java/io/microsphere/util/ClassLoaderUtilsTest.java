@@ -102,9 +102,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 class ClassLoaderUtilsTest extends LoggingTest implements Loggable {
 
-    private static final boolean isLessThanJava12 = testCurrentJavaVersion("<", JAVA_VERSION_12);
+    private static final boolean LESS_THAN_JAVA_12 = testCurrentJavaVersion("<", JAVA_VERSION_12);
 
-    private static final boolean verbose = isVerbose();
+    private static final boolean VERBOSE = isVerbose();
 
     private static final Class<?> currentClass = ClassLoaderUtilsTest.class;
 
@@ -123,7 +123,7 @@ class ClassLoaderUtilsTest extends LoggingTest implements Loggable {
 
     @AfterAll
     static void afterAll() {
-        setVerbose(verbose);
+        setVerbose(VERBOSE);
     }
 
     @AfterEach
@@ -313,7 +313,7 @@ class ClassLoaderUtilsTest extends LoggingTest implements Loggable {
     @Test
     void testFindLoadedClass() {
         Class<?> type = null;
-        if (isLessThanJava12) {
+        if (LESS_THAN_JAVA_12) {
             for (Class<?> class_ : getAllLoadedClasses(classLoader)) {
                 type = findLoadedClass(classLoader, class_.getName());
                 assertEquals(class_, type);
@@ -486,7 +486,7 @@ class ClassLoaderUtilsTest extends LoggingTest implements Loggable {
 
     @Test
     void testGetAllLoadedClassesMap() {
-        if (isLessThanJava12) {
+        if (LESS_THAN_JAVA_12) {
             Map<ClassLoader, Set<Class<?>>> allLoadedClassesMap = getAllLoadedClassesMap(classLoader);
             assertNotNull(allLoadedClassesMap);
             assertFalse(allLoadedClassesMap.isEmpty());
@@ -495,7 +495,7 @@ class ClassLoaderUtilsTest extends LoggingTest implements Loggable {
 
     @Test
     void testGetAllLoadedClasses() {
-        if (isLessThanJava12) {
+        if (LESS_THAN_JAVA_12) {
             Set<Class<?>> classesSet = getAllLoadedClasses(classLoader);
             assertNotNull(classesSet);
             assertFalse(classesSet.isEmpty());
@@ -509,7 +509,7 @@ class ClassLoaderUtilsTest extends LoggingTest implements Loggable {
 
     @Test
     void testGetLoadedClasses() {
-        if (isLessThanJava12) {
+        if (LESS_THAN_JAVA_12) {
             Set<Class<?>> classesSet = getLoadedClasses(classLoader);
             assertNotNull(classesSet);
             assertFalse(classesSet.isEmpty());

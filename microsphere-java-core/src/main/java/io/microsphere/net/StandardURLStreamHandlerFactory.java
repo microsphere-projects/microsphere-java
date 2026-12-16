@@ -62,12 +62,12 @@ public class StandardURLStreamHandlerFactory implements URLStreamHandlerFactory 
     /**
      * The field name of {@link URL#defaultFactory}
      */
-    private static final String defaultFactoryFieldName = "defaultFactory";
+    private static final String DEFAULT_FACTORY_FIELD_NAME = "defaultFactory";
 
     /**
      * {@link URL#defaultFactory} static field since JDK 9+
      */
-    private static final Field defaultFactoryField = findField(URL.class, defaultFactoryFieldName); // JDK 9+
+    private static final Field defaultFactoryField = findField(URL.class, DEFAULT_FACTORY_FIELD_NAME); // JDK 9+
 
     @Override
     @Nullable

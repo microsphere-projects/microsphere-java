@@ -23,7 +23,7 @@ class ModernProcessIdResolverTest extends LoggingTest {
 
     private ModernProcessIdResolver resolver;
 
-    private static final boolean isGEJava9 = testCurrentJavaVersion(GE, JAVA_VERSION_9);
+    private static final boolean GE_JAVA_9 = testCurrentJavaVersion(GE, JAVA_VERSION_9);
 
     @BeforeEach
     void setUp() {
@@ -32,12 +32,12 @@ class ModernProcessIdResolverTest extends LoggingTest {
 
     @Test
     void testSupports() {
-        assertEquals(isGEJava9, resolver.supports());
+        assertEquals(GE_JAVA_9, resolver.supports());
     }
 
     @Test
     void testCurrent() {
-        if (isGEJava9) {
+        if (GE_JAVA_9) {
             assertNotNull(resolver.current());
         } else {
             assertThrows(IllegalArgumentException.class, resolver::current);

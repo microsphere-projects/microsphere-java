@@ -110,7 +110,7 @@ class URLUtilsTest extends LoggingTest {
 
     private static final String UTF8_ENCODED_TEST_PATH = "%2Fabc%2Fdef";
 
-    private static final String userDirURLString = FILE_URL_PREFIX + USER_DIR;
+    private static final String USER_DIR_URL_STRING = FILE_URL_PREFIX + USER_DIR;
 
     private static final String TEST_HTTP_BASE = "http://localhost/";
 
@@ -153,7 +153,7 @@ class URLUtilsTest extends LoggingTest {
 
     @Test
     void testOfURL() throws MalformedURLException {
-        assertEquals(new URL(userDirURLString), ofURL(userDirURLString));
+        assertEquals(new URL(USER_DIR_URL_STRING), ofURL(USER_DIR_URL_STRING));
     }
 
     @Test

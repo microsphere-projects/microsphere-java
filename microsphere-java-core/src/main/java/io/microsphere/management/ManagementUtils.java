@@ -19,7 +19,7 @@ import static io.microsphere.util.ServiceLoaderUtils.loadServicesList;
  */
 public abstract class ManagementUtils implements Utils {
 
-    static final long currentProcessId = resolveCurrentProcessId();
+    static final long CURRENT_PROCESS_ID = resolveCurrentProcessId();
 
     private static long resolveCurrentProcessId() {
         return loadServicesList(ProcessIdResolver.class)
@@ -54,7 +54,7 @@ public abstract class ManagementUtils implements Utils {
      * @return If can't get the process ID , return <code>-1</code>
      */
     public static long getCurrentProcessId() {
-        return currentProcessId;
+        return CURRENT_PROCESS_ID;
     }
 
     private ManagementUtils() {
