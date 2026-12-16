@@ -66,7 +66,7 @@ public class UnmodifiableQueue<E> implements Queue<E>, Serializable {
 
     private static final long serialVersionUID = -1L;
 
-    private final Queue<E> delegate;
+    private final transient Queue<E> delegate;
 
     UnmodifiableQueue(Queue<E> queue) {
         this.delegate = queue;

@@ -59,7 +59,7 @@ import static io.microsphere.collection.CollectionUtils.unmodifiableIterator;
 @Immutable
 public class UnmodifiableDeque<E> extends UnmodifiableQueue<E> implements Deque<E>, Serializable {
 
-    private final Deque<E> delegate;
+    private final transient Deque<E> delegate;
 
     public UnmodifiableDeque(Deque<E> deque) {
         super(deque);
