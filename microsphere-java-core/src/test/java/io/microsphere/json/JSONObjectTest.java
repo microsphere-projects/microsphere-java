@@ -464,7 +464,7 @@ class JSONObjectTest {
     }
 
     @Test
-    void testWrap() throws JSONException {
+    void testWrapNullAndCollections() throws JSONException {
         // null
         assertEquals(NULL, wrap(null));
         // NULL
@@ -483,6 +483,10 @@ class JSONObjectTest {
         assertEquals(new JSONArray(ofEnumeration(values)), wrap(ofEnumeration((values))));
         // Map
         assertEquals(new JSONObject(ofMap("name", "Mercy")), wrap(ofMap("name", "Mercy")));
+    }
+
+    @Test
+    void testWrapPrimitives() throws JSONException {
         // Wrapper
         assertWrap(TRUE);
         assertWrap(FALSE);
@@ -499,6 +503,10 @@ class JSONObjectTest {
         assertWrap(Float.MIN_VALUE);
         assertWrap(Double.MAX_VALUE);
         assertWrap(Double.MIN_VALUE);
+    }
+
+    @Test
+    void testWrapOtherTypes() throws JSONException {
         // CharSequence(String)
         assertWrap("Hello");
         // CharSequence

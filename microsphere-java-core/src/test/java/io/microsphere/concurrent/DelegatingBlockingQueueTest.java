@@ -53,7 +53,7 @@ class DelegatingBlockingQueueTest extends MutableQueueTest<DelegatingBlockingQue
     }
 
     @Test
-    void test() throws Throwable {
+    void testCollectionOperations() {
         this.queue.clear();
 
         // test add
@@ -94,7 +94,11 @@ class DelegatingBlockingQueueTest extends MutableQueueTest<DelegatingBlockingQue
 
         // test clear
         queue.clear();
+    }
 
+    @Test
+    void testEqualsAndHashCode() {
+        this.queue.clear();
         // test equals
         assertEquals(queue, queue);
         assertEquals(queue, delegate);
@@ -103,7 +107,11 @@ class DelegatingBlockingQueueTest extends MutableQueueTest<DelegatingBlockingQue
 
         // test hashCode
         assertEquals(System.identityHashCode(delegate), queue.hashCode());
+    }
 
+    @Test
+    void testBlockingOperations() throws Throwable {
+        this.queue.clear();
         // test offer
         assertTrue(queue.offer(1));
         assertTrue(queue.offer(2, 1, SECONDS));
@@ -123,7 +131,11 @@ class DelegatingBlockingQueueTest extends MutableQueueTest<DelegatingBlockingQue
         // test poll
         assertEquals(2, queue.poll());
         assertEquals(3, queue.poll(1, SECONDS));
+    }
 
+    @Test
+    void testRemoveAndRemainingCapacity() {
+        this.queue.clear();
         // test remove
         assertThrows(NoSuchElementException.class, queue::remove);
         assertFalse(queue.remove(1));
@@ -132,7 +144,11 @@ class DelegatingBlockingQueueTest extends MutableQueueTest<DelegatingBlockingQue
 
         // test remainingCapacity
         assertEquals(MAX_VALUE, queue.remainingCapacity());
+    }
 
+    @Test
+    void testDrainTo() {
+        this.queue.clear();
         // test drainTo
         queue.offer(1);
         queue.offer(2);
@@ -148,13 +164,24 @@ class DelegatingBlockingQueueTest extends MutableQueueTest<DelegatingBlockingQue
         queue.offer(3);
         assertEquals(1, queue.drainTo(values, 1));
         assertEquals(ofList(1), values);
+    }
+
+    @Test
+    void testSpliterator() {
+        this.queue.clear();
+        queue.offer(2);
+        queue.offer(3);
 
         // test spliterator
         Spliterator<Integer> spliterator = queue.spliterator();
         spliterator.tryAdvance(i -> assertEquals(2, i));
         spliterator.forEachRemaining(i -> assertEquals(3, i));
         queue.clear();
+    }
 
+    @Test
+    void testStreamOperations() {
+        this.queue.clear();
         // test stream()
         queue.offer(1);
         Stream<Integer> stream = queue.stream();
@@ -166,12 +193,22 @@ class DelegatingBlockingQueueTest extends MutableQueueTest<DelegatingBlockingQue
 
         // test forEach
         queue.forEach(i -> assertEquals(1, i));
+    }
+
+    @Test
+    void testIterator() {
+        this.queue.clear();
+        queue.offer(1);
 
         // test iterator
         Iterator<Integer> iterator = queue.iterator();
         assertTrue(iterator.hasNext());
         assertEquals(1, iterator.next());
+    }
 
+    @Test
+    void testToString() {
+        this.queue.clear();
         // test toString
         assertEquals(queue.toString(), delegate.toString());
     }

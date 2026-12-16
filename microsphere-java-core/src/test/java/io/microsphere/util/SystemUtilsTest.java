@@ -173,7 +173,7 @@ class SystemUtilsTest extends LoggingTest {
     }
 
     @Test
-    void testSystemPropertyKeys() {
+    void testJavaPropertyKeys() {
         assertEquals("java.version", JAVA_VERSION_PROPERTY_KEY);
         assertEquals("java.vendor", JAVA_VENDOR_PROPERTY_KEY);
         assertEquals("java.vendor.url", JAVA_VENDOR_URL_PROPERTY_KEY);
@@ -193,6 +193,10 @@ class SystemUtilsTest extends LoggingTest {
         assertEquals("java.io.tmpdir", JAVA_IO_TMPDIR_PROPERTY_KEY);
         assertEquals("java.compiler", JAVA_COMPILER_PROPERTY_KEY);
         assertEquals("java.ext.dirs", JAVA_EXT_DIRS_PROPERTY_KEY);
+    }
+
+    @Test
+    void testOsAndFileAndUserPropertyKeys() {
         assertEquals("os.name", OS_NAME_PROPERTY_KEY);
         assertEquals("os.arch", OS_ARCH_PROPERTY_KEY);
         assertEquals("os.version", OS_VERSION_PROPERTY_KEY);
@@ -207,7 +211,7 @@ class SystemUtilsTest extends LoggingTest {
     }
 
     @Test
-    void testSystemProperties() {
+    void testJavaSystemProperties() {
         assertEquals(JAVA_VERSION, getProperty("java.version"));
         assertEquals(JAVA_VENDOR, getProperty("java.vendor"));
         assertEquals(JAVA_VENDOR_URL, getProperty("java.vendor.url"));
@@ -227,6 +231,10 @@ class SystemUtilsTest extends LoggingTest {
         assertEquals(JAVA_IO_TMPDIR, getProperty("java.io.tmpdir"));
         assertEquals(JAVA_COMPILER, getProperty("java.compiler"));
         assertEquals(JAVA_EXT_DIRS, getProperty("java.ext.dirs"));
+    }
+
+    @Test
+    void testOsAndUserSystemProperties() {
         assertEquals(OS_NAME, getProperty("os.name"));
         assertEquals(OS_ARCH, getProperty("os.arch"));
         assertEquals(OS_VERSION, getProperty("os.version"));
