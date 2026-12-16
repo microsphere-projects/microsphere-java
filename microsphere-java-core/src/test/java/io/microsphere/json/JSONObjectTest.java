@@ -525,7 +525,7 @@ class JSONObjectTest {
     void testNULLEquals() {
         assertEquals(NULL, NULL);
         assertTrue(NULL.equals(null));
-        assertNotEquals("null", NULL);
+        assertFalse(NULL.equals("null"));
     }
 
     @Test
