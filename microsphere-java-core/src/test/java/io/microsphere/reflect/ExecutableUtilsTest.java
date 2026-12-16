@@ -56,7 +56,7 @@ class ExecutableUtilsTest {
     void testExecuteWithThrowableConsumerOnProtectedMethod() {
         Method method = findMethod(ReflectionTest.class, "protectedMethod", Object[].class);
         execute(method, m -> {
-            Object[] args = new Object[]{1};
+            Object[] args = {1};
             Object arg = args;
             assertArrayEquals(args, (Object[]) method.invoke(test, arg));
         });
