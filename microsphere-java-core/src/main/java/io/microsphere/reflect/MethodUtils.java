@@ -825,12 +825,8 @@ public abstract class MethodUtils implements Utils {
      */
     @Nullable
     public static <R> R invokeMethod(boolean forceAccess, @Nullable Object object, @Nonnull Class<?> type, @Nonnull String methodName, @Nonnull Object... arguments) {
-        List<Method> allDeclaredMethods = findAllDeclaredMethods(type, method -> {
-            if (Objects.equals(methodName, method.getName()) && matchParameterTypes(method, arguments)) {
-                return true;
-            }
-            return false;
-        });
+        List<Method> allDeclaredMethods = findAllDeclaredMethods(type,
+                method -> Objects.equals(methodName, method.getName()) && matchParameterTypes(method, arguments));
         if (allDeclaredMethods.isEmpty()) {
             String message = format("No method was not matched by the declared type : {} , name : '{}' , arguments : {}",
                     type, methodName, arrayToString(arguments));
@@ -1367,10 +1363,7 @@ public abstract class MethodUtils implements Utils {
 
     static boolean isFunctionalInterfaceMethod(Method method) {
         int modifiers = method.getModifiers();
-        if (matchesAny(modifiers, STATIC, BRIDGE, SYNTHETIC) || method.isDefault() || isOverridenObjectMethod(method)) {
-            return false;
-        }
-        return true;
+        return !matchesAny(modifiers, STATIC, BRIDGE, SYNTHETIC) && !method.isDefault() && !isOverridenObjectMethod(method);
     }
 
     /**
