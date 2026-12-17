@@ -431,7 +431,7 @@ public class JSONObject {
      * coerced to a boolean. Returns false otherwise.
      *
      * @param name the name of the property
-     * @return the value or {@code null}
+     * @return the value, or {@code false} if it does not exist or cannot be coerced to a boolean
      */
     public boolean optBoolean(String name) {
         return optBoolean(name, false);
@@ -516,7 +516,7 @@ public class JSONObject {
      * coerced to an int. Returns 0 otherwise.
      *
      * @param name the name of the property
-     * @return the value of {@code 0}
+     * @return the value, or {@code 0} if it does not exist or cannot be coerced to an int
      */
     public int optInt(String name) {
         return optInt(name, 0);

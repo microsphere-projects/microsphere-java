@@ -405,7 +405,7 @@ public class JSONArray {
      *
      * @param index    the index to get the value from
      * @param fallback the fallback value
-     * @return the value at {@code index} of {@code fallback}
+     * @return the value at {@code index}, or {@code fallback} if it does not exist or cannot be coerced
      */
     public boolean optBoolean(int index, boolean fallback) {
         Object object = opt(index);
@@ -448,7 +448,7 @@ public class JSONArray {
      *
      * @param index    the index to get the value from
      * @param fallback the fallback value
-     * @return the value at {@code index} of {@code fallback}
+     * @return the value at {@code index}, or {@code fallback} if it does not exist or cannot be coerced
      */
     public double optDouble(int index, double fallback) {
         Object object = opt(index);
@@ -491,7 +491,7 @@ public class JSONArray {
      *
      * @param index    the index to get the value from
      * @param fallback the fallback value
-     * @return the value at {@code index} of {@code fallback}
+     * @return the value at {@code index}, or {@code fallback} if it does not exist or cannot be coerced
      */
     public int optInt(int index, int fallback) {
         Object object = opt(index);
@@ -534,7 +534,7 @@ public class JSONArray {
      *
      * @param index    the index to get the value from
      * @param fallback the fallback value
-     * @return the value at {@code index} of {@code fallback}
+     * @return the value at {@code index}, or {@code fallback} if it does not exist or cannot be coerced
      */
     public long optLong(int index, long fallback) {
         Object object = opt(index);
@@ -575,7 +575,7 @@ public class JSONArray {
      *
      * @param index    the index to get the value from
      * @param fallback the fallback value
-     * @return the value at {@code index} of {@code fallback}
+     * @return the value at {@code index}, or {@code fallback} if it does not exist or cannot be coerced
      */
     public String optString(int index, String fallback) {
         Object object = opt(index);
