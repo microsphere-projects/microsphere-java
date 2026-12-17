@@ -115,7 +115,6 @@ public class PropertyResourceBundleControl extends ResourceBundle.Control {
      *
      * @param baseName the base name of the resource bundle
      * @return a list containing the properties format
-     * @throws NullPointerException if {@code baseName} is {@code null}
      */
     @Nonnull
     public final List<String> getFormats(@Nonnull String baseName) {

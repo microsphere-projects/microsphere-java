@@ -62,7 +62,6 @@ public interface ThrowableAction {
      * Executes {@link #execute()} with the customized {@link Throwable exception} handling
      *
      * @param exceptionHandler the handler to handle any {@link Throwable exception} that the {@link #execute()} method throws
-     * @throws NullPointerException if <code>exceptionHandler</code> is <code>null</code>
      */
     default void execute(@Nonnull Consumer<Throwable> exceptionHandler) {
         assertNotNull(exceptionHandler, () -> "The 'exceptionHandler' must not be null");
@@ -102,7 +101,6 @@ public interface ThrowableAction {
      * }</pre>
      *
      * @param action the {@link ThrowableAction} to execute
-     * @throws NullPointerException if the provided action is {@code null}
      */
     static void execute(@Nonnull ThrowableAction action) {
         execute(action, action::handleException);
@@ -129,7 +127,6 @@ public interface ThrowableAction {
      *
      * @param action           the {@link ThrowableAction} to execute
      * @param exceptionHandler the handler to manage any exceptions thrown by the action
-     * @throws NullPointerException if the provided action is {@code null}
      */
     static void execute(@Nonnull ThrowableAction action, @Nonnull Consumer<Throwable> exceptionHandler) {
         assertNotNull(action, () -> "The 'action' must not be null");

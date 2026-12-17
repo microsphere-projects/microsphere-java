@@ -97,7 +97,6 @@ public interface ThrowableBiFunction<T, U, R> {
      * @param <U>      the type of the second argument
      * @param <R>      the type of the result
      * @return the result of the function after successful execution
-     * @throws NullPointerException if the given function is null
      */
     @Nullable
     static <T, U, R> R execute(@Nullable T first, @Nullable U second, @Nonnull ThrowableBiFunction<T, U, R> function) {
@@ -132,7 +131,6 @@ public interface ThrowableBiFunction<T, U, R> {
      * @param <U>              the type of the second argument
      * @param <R>              the type of the result
      * @return the result of the function after execution (either successful or recovered via exception handling)
-     * @throws NullPointerException if either the function or exceptionHandler is null
      */
     @Nullable
     static <T, U, R> R execute(@Nullable T first, @Nullable U second, @Nonnull ThrowableBiFunction<T, U, R> function, @Nonnull ExceptionHandler<T, U, R> exceptionHandler) {

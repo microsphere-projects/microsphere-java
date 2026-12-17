@@ -81,7 +81,6 @@ public abstract class ExecutableUtils implements Utils {
      * @param object   The executable member to be executed, such as a {@link Method}, {@link Constructor}, or {@link Field}.
      * @param callback The callback that defines the operation to perform on the executable.
      * @param <E>      The type or subtype of {@link Executable}.
-     * @throws NullPointerException     If <code>executableMember</code> is <code>null</code>
      * @throws IllegalStateException    if this {@code executableMember} object
      *                                  is enforcing Java language access control and the underlying
      *                                  executable member is inaccessible.
@@ -138,7 +137,6 @@ public abstract class ExecutableUtils implements Utils {
      * @param <E>        The type or subtype of {@link Executable}.
      * @param <R>        The type of the result expected from the supplier.
      * @return The result of the supplier execution.
-     * @throws NullPointerException     If <code>executableMember</code> is <code>null</code>
      * @throws IllegalStateException    if this {@code executableMember} object
      *                                  is enforcing Java language access control and the underlying
      *                                  executable member is inaccessible.
@@ -197,7 +195,6 @@ public abstract class ExecutableUtils implements Utils {
      * @param <E>              The type or subtype of {@link Executable}.
      * @param <R>              The type of the result of the callback function.
      * @return The result of the callback execution.
-     * @throws NullPointerException     If <code>executableMember</code> is <code>null</code>
      * @throws IllegalStateException    if this {@code executableMember} object
      *                                  is enforcing Java language access control and the underlying
      *                                  executable member is inaccessible.

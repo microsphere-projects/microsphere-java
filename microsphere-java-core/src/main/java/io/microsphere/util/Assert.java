@@ -488,7 +488,6 @@ public abstract class Assert {
      * @param object       the object whose class is to be checked
      * @param fieldName    the name of the field
      * @param expectedType the expected type of the field
-     * @throws NullPointerException     if the field cannot be found in the object's class
      * @throws IllegalArgumentException if the field's type does not match the expected type
      */
     public static void assertFieldMatchType(@Nonnull Object object, @Nonnull String fieldName, @Nullable Class<?> expectedType) throws IllegalArgumentException {

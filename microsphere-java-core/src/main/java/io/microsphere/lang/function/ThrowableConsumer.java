@@ -87,7 +87,6 @@ public interface ThrowableConsumer<T> {
      * @param t                the function argument
      * @param exceptionHandler the handler to handle the function argument and
      *                         the exception that the {@link #accept(T)} method throws
-     * @throws NullPointerException if <code>exceptionHandler</code> is <code>null</code>
      */
     default void execute(@Nullable T t, @Nonnull BiConsumer<T, Throwable> exceptionHandler) {
         assertNotNull(exceptionHandler, () -> "The 'exceptionHandler' must not be null");
@@ -115,7 +114,6 @@ public interface ThrowableConsumer<T> {
      * @param consumer {@link ThrowableConsumer}
      * @param <T>      the source type
      * @return the result after execution
-     * @throws NullPointerException if <code>consumer</code> is <code>null</code>
      */
     /**
      * Executes the given {@link ThrowableConsumer} with the default exception handling.
@@ -149,7 +147,6 @@ public interface ThrowableConsumer<T> {
      * @param t        the input argument to be consumed
      * @param consumer the instance of {@link ThrowableConsumer} to execute
      * @param <T>      the type of the input argument
-     * @throws NullPointerException if the given consumer is null
      */
     static <T> void execute(@Nullable T t, @Nonnull ThrowableConsumer<T> consumer) {
         consumer.execute(t, consumer::handleException);
@@ -188,7 +185,6 @@ public interface ThrowableConsumer<T> {
      * @param consumer         the instance of {@link ThrowableConsumer} to execute
      * @param exceptionHandler the handler to manage exceptions thrown during execution
      * @param <T>              the type of the input argument
-     * @throws NullPointerException if the given {@code consumer} or {@code exceptionHandler} is null
      */
     static <T> void execute(@Nullable T t, @Nonnull ThrowableConsumer<T> consumer, @Nonnull BiConsumer<T, Throwable> exceptionHandler) {
         assertNotNull(consumer, "The 'consumer' must not be null");

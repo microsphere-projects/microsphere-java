@@ -79,7 +79,6 @@ public abstract class JarUtils implements Utils {
      *
      * @param jarURL the URL pointing to a JAR file or entry; must not be {@code null}
      * @return a new {@link JarFile} instance if resolved successfully, or {@code null} if resolution fails
-     * @throws NullPointerException     if the provided {@code jarURL} is {@code null}
      * @throws IllegalArgumentException if the URL protocol is neither "jar" nor "file"
      */
     @Nullable
@@ -104,7 +103,6 @@ public abstract class JarUtils implements Utils {
      * {@link ProtocolConstants#FILE_PROTOCOL file}
      *
      * @param jarURL {@link URL} of {@link JarFile} or {@link JarEntry}
-     * @throws NullPointerException     If <code>jarURL</code> is <code>null</code>
      * @throws IllegalArgumentException If {@link URL#getProtocol()} is not {@link ProtocolConstants#JAR_PROTOCOL jar} or {@link ProtocolConstants#FILE_PROTOCOL
      *                                  file}
      */
@@ -131,7 +129,6 @@ public abstract class JarUtils implements Utils {
      *
      * @param jarURL the URL pointing to a resource within a JAR file; must not be {@code null}
      * @return the resolved relative path within the JAR archive
-     * @throws NullPointerException     if the provided {@code jarURL} is {@code null}
      * @throws IllegalArgumentException if the URL protocol is neither "jar" nor "file"
      */
     @Nullable
@@ -161,7 +158,6 @@ public abstract class JarUtils implements Utils {
      *
      * @param jarURL the URL pointing to a JAR file or entry; must not be {@code null}
      * @return the resolved absolute path of the JAR file if successful, or {@code null} if resolution fails
-     * @throws NullPointerException     if the provided {@code jarURL} is {@code null}
      * @throws IllegalArgumentException if the URL protocol is neither "jar" nor "file"
      */
     @Nullable
@@ -470,7 +466,6 @@ public abstract class JarUtils implements Utils {
      * @param jarFile         the source JAR file; if {@code null}, no extraction is performed
      * @param jarEntries      the collection of entries to extract; if empty or {@code null}, no extraction is performed
      * @param targetDirectory the target directory for extraction; must not be {@code null}
-     * @throws NullPointerException if {@code targetDirectory} is {@code null}
      * @throws IOException          if an I/O error occurs during extraction
      */
     protected static void doExtract(@Nullable JarFile jarFile, @Nullable Collection<JarEntry> jarEntries, @Nonnull File targetDirectory) throws IOException {

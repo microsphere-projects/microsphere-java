@@ -206,7 +206,6 @@ public abstract class URLUtils implements Utils {
      *
      * @param archiveFileURL the URL to resolve the archive entry path from
      * @return the resolved archive entry path if present, or {@code null} otherwise
-     * @throws NullPointerException if the provided URL is {@code null}
      */
     @Nullable
     public static String resolveArchiveEntryPath(@Nonnull URL archiveFileURL) {
@@ -240,7 +239,6 @@ public abstract class URLUtils implements Utils {
      *
      * @param url the specified URL
      * @return the resolved base path
-     * @throws NullPointerException if the provided URL is {@code null}
      */
     @Nonnull
     public static String resolveBasePath(@Nonnull URL url) {
@@ -270,7 +268,6 @@ public abstract class URLUtils implements Utils {
      *
      * @param resourceURL the URL to resolve the archive file from
      * @return the resolved archive file if found and exists; otherwise, returns null
-     * @throws NullPointerException if the provided URL is {@code null}
      */
     @Nullable
     public static File resolveArchiveFile(@Nonnull URL resourceURL) {
@@ -620,7 +617,6 @@ public abstract class URLUtils implements Utils {
      *
      * @param url the URL to check
      * @return {@code true} if the URL refers to a directory; otherwise, {@code false}
-     * @throws NullPointerException if the provided URL is {@code null}
      */
     public static boolean isDirectoryURL(@Nullable URL url) {
         if (url == null) {
@@ -665,7 +661,6 @@ public abstract class URLUtils implements Utils {
      *
      * @param url The URL to check.
      * @return {@code true} if the URL refers to a valid JAR file; otherwise, returns {@code false}.
-     * @throws NullPointerException if the provided URL is {@code null}.
      */
     public static boolean isJarURL(@Nonnull URL url) {
         String protocol = url.getProtocol();
@@ -717,7 +712,6 @@ public abstract class URLUtils implements Utils {
      *
      * @param url The URL to check.
      * @return {@code true} if the URL refers to a valid archive; otherwise, returns {@code false}.
-     * @throws NullPointerException if the provided URL is {@code null}.
      */
     public static boolean isArchiveURL(@Nonnull URL url) {
         if (isJarURL(url)) {
@@ -930,7 +924,6 @@ public abstract class URLUtils implements Utils {
      *
      * @param url The non-null {@link URL} object to convert to an external form string.
      * @return A non-null string representing the full external form of the URL, including all components.
-     * @throws NullPointerException if the provided URL is null.
      */
     @Nonnull
     public static String toExternalForm(@Nonnull URL url) {
@@ -1083,7 +1076,6 @@ public abstract class URLUtils implements Utils {
      *
      * @param url The non-null {@link URL} object to extract sub-protocols from.
      * @return A non-null list of sub-protocol strings. If no sub-protocols are found, returns an empty list.
-     * @throws NullPointerException if the provided URL is null.
      */
     @Nonnull
     @Immutable
@@ -1245,7 +1237,6 @@ public abstract class URLUtils implements Utils {
      *
      * @param url The non-null {@link URL} object to extract the authority from.
      * @return A non-null string representing the resolved authority part of the URL.
-     * @throws NullPointerException if the provided URL is null.
      */
     @Nullable
     public static String resolveAuthority(@Nonnull URL url) {
@@ -1314,7 +1305,6 @@ public abstract class URLUtils implements Utils {
      *
      * @param url the URL to extract and resolve the path from
      * @return the resolved path as a string, excluding matrix parameters
-     * @throws NullPointerException if the provided URL is null
      */
     @Nonnull
     public static String resolvePath(@Nonnull URL url) {
@@ -1460,7 +1450,6 @@ public abstract class URLUtils implements Utils {
      * }</pre>
      *
      * @param handler the handler to register for its protocol
-     * @throws NullPointerException if the provided handler is null
      */
     public static void registerURLStreamHandler(@Nonnull ExtendableProtocolURLStreamHandler handler) {
         registerURLStreamHandler(handler.getProtocol(), handler);

@@ -2200,7 +2200,6 @@ public abstract class UnsafeUtils implements Utils {
      * @param fieldName the name of {@link Field}
      * @return offset
      * @throws IllegalArgumentException If the class is null, or the field name is blank or empty or is matched at multiple places in the inheritance hierarchy
-     * @throws NullPointerException     If any argument is <code>null</code>
      */
     public static long objectFieldOffset(@Nonnull Object object, @Nonnull String fieldName) throws IllegalArgumentException {
         Class<?> type = object.getClass();
