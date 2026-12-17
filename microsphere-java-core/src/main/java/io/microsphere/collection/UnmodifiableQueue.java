@@ -52,7 +52,7 @@ import static io.microsphere.collection.CollectionUtils.unmodifiableIterator;
  *  }</pre>
  *
  * <p>
- * The underlying queue is transient and is not serialized.
+ * This class is serializable if the underlying queue is serializable.
  * </p>
  *
  * @param <E> the type of elements held in this queue
@@ -66,7 +66,7 @@ public class UnmodifiableQueue<E> implements Queue<E>, Serializable {
 
     private static final long serialVersionUID = -1L;
 
-    private final transient Queue<E> delegate;
+    private final Queue<E> delegate;
 
     UnmodifiableQueue(Queue<E> queue) {
         this.delegate = queue;

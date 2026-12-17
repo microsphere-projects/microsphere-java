@@ -30,6 +30,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import static io.microsphere.AbstractTestCase.serializeAndDeserialize;
 import static io.microsphere.reflect.ConstructorUtils.newInstance;
 import static io.microsphere.reflect.JavaType.EMPTY_JAVA_TYPE_ARRAY;
 import static io.microsphere.reflect.JavaType.Kind.CLASS;
@@ -320,5 +321,13 @@ class JavaTypeTest {
         Type superType = superJavaType.getType();
 
         assertTrue(ParameterizedType.class.isInstance(superType));
+    }
+
+    @Test
+    void testSerialization() throws Exception {
+        JavaType copy = serializeAndDeserialize(from(String.class));
+        assertEquals(String.class, copy.getType());
+        assertEquals(CLASS, copy.getKind());
+        assertEquals(String.class, copy.toClass());
     }
 }

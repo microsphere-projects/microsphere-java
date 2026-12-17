@@ -23,6 +23,7 @@ import org.junit.jupiter.api.Test;
 import java.util.Iterator;
 
 import static io.microsphere.AbstractTestCase.TEST_ELEMENT;
+import static io.microsphere.AbstractTestCase.serializeAndDeserialize;
 import static io.microsphere.collection.Lists.ofList;
 import static io.microsphere.collection.QueueUtils.singletonQueue;
 import static io.microsphere.util.ArrayUtils.EMPTY_STRING_ARRAY;
@@ -173,5 +174,13 @@ class UnmodifiableQueueTest {
     @Test
     void testToString() {
         assertEquals(queue.toString(), singletonQueue(TEST_ELEMENT).toString());
+    }
+
+    @Test
+    void testSerialization() throws Exception {
+        UnmodifiableQueue<String> copy = serializeAndDeserialize(this.queue);
+        assertEquals(1, copy.size());
+        assertEquals(TEST_ELEMENT, copy.peek());
+        assertEquals(this.queue.toString(), copy.toString());
     }
 }

@@ -22,6 +22,7 @@ import java.lang.reflect.Proxy;
 import java.util.AbstractList;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.AbstractQueuedSynchronizer;
+import java.util.function.Supplier;
 
 import static io.microsphere.reflect.FieldUtils.getStaticFieldValue;
 import static io.microsphere.reflect.Modifier.FINAL;
@@ -221,6 +222,13 @@ class ModifierTest {
 
         assertTrue(matchesAll(String.class::getModifiers, PUBLIC, FINAL));
         assertFalse(matchesAll(Object.class::getModifiers, PUBLIC, FINAL));
+    }
+
+    @Test
+    void testSupplierCompatibility() {
+        Supplier<Integer> modifiersSupplier = String.class::getModifiers;
+        assertTrue(matchesAny(modifiersSupplier, PUBLIC));
+        assertTrue(matchesAll(modifiersSupplier, PUBLIC, FINAL));
     }
 
     private int findModifierValue(String name) {

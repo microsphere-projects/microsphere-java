@@ -23,6 +23,7 @@ import org.junit.jupiter.api.Test;
 import java.util.Iterator;
 
 import static io.microsphere.AbstractTestCase.TEST_ELEMENT;
+import static io.microsphere.AbstractTestCase.serializeAndDeserialize;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -123,5 +124,13 @@ class SingletonDequeTest {
     void testHashCode() {
         assertEquals(singletonDeque.hashCode(), singletonDeque.hashCode());
         assertEquals(TEST_ELEMENT.hashCode(), singletonDeque.hashCode());
+    }
+
+    @Test
+    void testSerialization() throws Exception {
+        SingletonDeque copy = serializeAndDeserialize(this.singletonDeque);
+        assertEquals(1, copy.size());
+        assertEquals(TEST_ELEMENT, copy.getFirst());
+        assertEquals(TEST_ELEMENT, copy.getLast());
     }
 }

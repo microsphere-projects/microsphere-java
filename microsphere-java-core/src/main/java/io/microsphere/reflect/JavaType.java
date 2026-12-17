@@ -109,9 +109,9 @@ public class JavaType implements Serializable {
      */
     public static final JavaType NULL_JAVA_TYPE = from(null, UNKNOWN);
 
-    private final transient Type type;
+    private final Type type;
 
-    private final transient Kind kind;
+    private final Kind kind;
 
     private final JavaType source;
 

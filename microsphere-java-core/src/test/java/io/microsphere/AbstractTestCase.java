@@ -7,8 +7,12 @@ import io.microsphere.lang.function.ThrowableAction;
 import io.microsphere.process.ProcessExecutor;
 import org.junit.jupiter.api.Disabled;
 
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.lang.annotation.Annotation;
 import java.lang.management.RuntimeMXBean;
 import java.lang.reflect.Type;
@@ -173,6 +177,18 @@ public abstract class AbstractTestCase implements Loggable {
         }
         processExecutor.execute(System.out);
         return linkFile;
+    }
+
+    @SuppressWarnings("unchecked")
+    public static <T> T serializeAndDeserialize(T object) throws IOException, ClassNotFoundException {
+        ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+        try (ObjectOutputStream objectOutputStream = new ObjectOutputStream(outputStream)) {
+            objectOutputStream.writeObject(object);
+        }
+        ByteArrayInputStream inputStream = new ByteArrayInputStream(outputStream.toByteArray());
+        try (ObjectInputStream objectInputStream = new ObjectInputStream(inputStream)) {
+            return (T) objectInputStream.readObject();
+        }
     }
 
     public static void assertThrowable(ThrowableAction action, Consumer<Throwable> failureHandler) {

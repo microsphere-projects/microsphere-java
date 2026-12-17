@@ -42,6 +42,7 @@ import java.util.EventListener;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
+import java.util.function.Function;
 import java.util.function.Predicate;
 
 import static io.microsphere.collection.ListUtils.ofList;
@@ -50,6 +51,7 @@ import static io.microsphere.lang.function.Predicates.alwaysTrue;
 import static io.microsphere.lang.model.util.FieldUtils.findField;
 import static io.microsphere.lang.model.util.FieldUtils.getDeclaredFields;
 import static io.microsphere.lang.model.util.MethodUtils.findMethod;
+import static io.microsphere.lang.model.util.TypeUtils.TYPE_ELEMENT_GET_SUPERCLASS;
 import static io.microsphere.lang.model.util.TypeUtils.findAllDeclaredTypes;
 import static io.microsphere.lang.model.util.TypeUtils.findAllDeclaredTypesOfInterfaces;
 import static io.microsphere.lang.model.util.TypeUtils.findAllDeclaredTypesOfSuperTypes;
@@ -1815,6 +1817,12 @@ class TypeUtilsTest extends UtilTest {
         assertToString(getFieldType(MapTypeModel.class, "primitiveTypeModels"));
         assertToString(getFieldType(MapTypeModel.class, "models"));
         assertToString(getFieldType(MapTypeModel.class, "modelArrays"));
+    }
+
+    @Test
+    void testTypeElementGetSuperclassFunctionCompatibility() {
+        Function<TypeElement, TypeElement> getSuperclass = TYPE_ELEMENT_GET_SUPERCLASS;
+        assertEquals(getTypeElement(Object.class), getSuperclass.apply(getTypeElement(String.class)));
     }
 
     private void assertToStringOnCollectionTypes() {

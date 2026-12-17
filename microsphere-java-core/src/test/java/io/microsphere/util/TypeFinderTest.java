@@ -15,6 +15,7 @@ import java.lang.reflect.TypeVariable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BiFunction;
+import java.util.function.Function;
 
 import static io.microsphere.AbstractTestCase.assertValues;
 import static io.microsphere.collection.ListUtils.newArrayList;
@@ -194,6 +195,16 @@ class TypeFinderTest {
         assertEquals(6, types.size());
         assertEquals(StringIntegerToBooleanClass.class, types.get(0));
         assertGenericInterfaces(types);
+    }
+
+    @Test
+    void testConstructorWithFunctions() {
+        Function<Class<?>, Class<?>> superClassFunction = Class::getSuperclass;
+        Function<Class<?>, Class<?>[]> interfacesFunction = Class::getInterfaces;
+        TypeFinder<Class<?>> typeFinder = new TypeFinder<>(String.class, superClassFunction, interfacesFunction,
+                true, true, true, true);
+        assertTrue(typeFinder.getTypes().contains(String.class));
+        assertTrue(typeFinder.getTypes().contains(Object.class));
     }
 
     @Test

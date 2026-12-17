@@ -21,6 +21,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static io.microsphere.AbstractTestCase.TEST_ELEMENT;
+import static io.microsphere.AbstractTestCase.serializeAndDeserialize;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -124,5 +125,13 @@ class UnmodifiableDequeTest {
     @Test
     void testDescendingIterator() {
         assertTrue(deque.descendingIterator() instanceof UnmodifiableIterator);
+    }
+
+    @Test
+    void testSerialization() throws Exception {
+        UnmodifiableDeque copy = serializeAndDeserialize(this.deque);
+        assertEquals(1, copy.size());
+        assertEquals(TEST_ELEMENT, copy.getFirst());
+        assertEquals(TEST_ELEMENT, copy.getLast());
     }
 }
