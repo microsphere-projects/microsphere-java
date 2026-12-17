@@ -688,6 +688,9 @@ public abstract class TypeUtils implements Utils {
     private static void resolveTypeArgumentsMap(ParameterizedType type, List<Type> hierarchicalTypes, int index,
                                                 int hierarchicalTypesSize, Map<Class, TypeArgument[]> typeArgumentsMap,
                                                 Class baseClass, TypeVariable<Class>[] baseTypeParameters) {
+        if (type == null) {
+            return;
+        }
         Class klass = asClass(type);
 
         int baseTypeArgumentsLength = baseTypeParameters.length;
