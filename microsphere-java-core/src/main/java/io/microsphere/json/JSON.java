@@ -17,6 +17,8 @@
 package io.microsphere.json;
 
 
+import io.microsphere.annotation.Nullable;
+
 import static java.lang.Double.isInfinite;
 import static java.lang.Double.isNaN;
 import static java.lang.Double.parseDouble;
@@ -31,6 +33,7 @@ class JSON {
         return d;
     }
 
+    @Nullable
     static Boolean toBoolean(Object value) {
         if (value instanceof Boolean) {
             return (Boolean) value;
