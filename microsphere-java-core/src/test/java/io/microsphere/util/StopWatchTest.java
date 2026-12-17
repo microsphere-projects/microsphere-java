@@ -22,9 +22,10 @@ import io.microsphere.util.StopWatch.Task;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.concurrent.locks.LockSupport;
+
 import static io.microsphere.constants.SymbolConstants.SPACE;
 import static io.microsphere.util.StopWatch.Task.start;
-import static java.lang.Thread.sleep;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -42,26 +43,26 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 class StopWatchTest implements Loggable {
 
-    private static final String testName = "test";
+    private static final String TEST_NAME = "test";
 
     private StopWatch stopWatch;
 
     @BeforeEach
     void setUp() {
-        this.stopWatch = new StopWatch(testName);
+        this.stopWatch = new StopWatch(TEST_NAME);
     }
 
     @Test
-    void test() throws InterruptedException {
+    void test() {
         this.stopWatch.start("1");
-        sleep(100);
+        LockSupport.parkNanos(100_000_000L);
         this.stopWatch.start("2");
-        sleep(10);
+        LockSupport.parkNanos(10_000_000L);
         this.stopWatch.stop();
         this.stopWatch.stop();
         Task currentTask = this.stopWatch.getCurrentTask();
         assertNull(currentTask);
-        assertEquals(testName, this.stopWatch.getId());
+        assertEquals(TEST_NAME, this.stopWatch.getId());
         assertEquals(0, this.stopWatch.getRunningTasks().size());
         assertEquals(2, this.stopWatch.getCompletedTasks().size());
         Task task = this.stopWatch.getCompletedTasks().get(1);
@@ -76,9 +77,9 @@ class StopWatchTest implements Loggable {
 
     @Test
     void testTask() {
-        Task task = start(testName);
+        Task task = start(TEST_NAME);
         task.stop();
-        assertSame(testName, task.getTaskName());
+        assertSame(TEST_NAME, task.getTaskName());
         assertFalse(task.isReentrant());
         assertTrue(task.getStartTimeNanos() > 0);
         assertTrue(task.getElapsedNanos() > 0);
@@ -86,21 +87,21 @@ class StopWatchTest implements Loggable {
 
     @Test
     void testTaskOnEquals() {
-        Task task = start(testName);
+        Task task = start(TEST_NAME);
         assertEquals(task, task);
-        assertEquals(task, start(testName));
+        assertEquals(task, start(TEST_NAME));
     }
 
     @Test
     void testTaskOnNotEquals() {
-        Task task = start(testName);
-        assertNotEquals(task, testName);
+        Task task = start(TEST_NAME);
+        assertFalse(task.equals(TEST_NAME));
     }
 
     @Test
     void testTaskHashCode() {
-        Task task = start(testName);
-        assertEquals(task.hashCode(), start(testName).hashCode());
+        Task task = start(TEST_NAME);
+        assertEquals(task.hashCode(), start(TEST_NAME).hashCode());
     }
 
     @Test

@@ -208,36 +208,50 @@ public class StandardFileWatchService implements FileWatchService, AutoCloseable
 
     private void dispatchFileChangedEvents(WatchService watchService) {
         this.eventLoopFuture = this.eventLoopExecutor.submit(() -> {
-            while (isStarted()) {
-                WatchKey watchKey = null;
-                try {
-                    watchKey = watchService.take();
-                    if (watchKey.isValid()) {
-                        for (WatchEvent event : watchKey.pollEvents()) {
-                            Watchable watchable = watchKey.watchable();
-                            Path dirPath = (Path) watchable;
-                            Path fileRelativePath = (Path) event.context();
-
-                            FileChangedMetadata metadata = this.fileChangedMetadataCache.get(dirPath);
-
-                            if (metadata != null) {
-                                Path filePath = dirPath.resolve(fileRelativePath);
-                                if (isDirectory(dirPath, NOFOLLOW_LINKS) || metadata.filePaths.contains(filePath)) {
-                                    EventDispatcher eventDispatcher = metadata.eventDispatcher;
-                                    WatchEvent.Kind watchEventKind = event.kind();
-                                    dispatchFileChangedEvent(filePath, watchEventKind, eventDispatcher);
-                                }
-                            }
-                        }
-                    }
-                } finally {
-                    if (watchKey != null) {
-                        watchKey.reset();
-                    }
-                }
-            }
+            runEventLoop(watchService);
             return null;
         });
+    }
+
+    private void runEventLoop(WatchService watchService) throws InterruptedException {
+        while (isStarted()) {
+            WatchKey watchKey = null;
+            try {
+                watchKey = watchService.take();
+                processWatchKey(watchKey);
+            } finally {
+                if (watchKey != null) {
+                    watchKey.reset();
+                }
+            }
+        }
+    }
+
+    private void processWatchKey(WatchKey watchKey) {
+        if (!watchKey.isValid()) {
+            return;
+        }
+        for (WatchEvent event : watchKey.pollEvents()) {
+            processWatchEvent(watchKey, event);
+        }
+    }
+
+    private void processWatchEvent(WatchKey watchKey, WatchEvent event) {
+        Watchable watchable = watchKey.watchable();
+        Path dirPath = (Path) watchable;
+        Path fileRelativePath = (Path) event.context();
+
+        FileChangedMetadata metadata = this.fileChangedMetadataCache.get(dirPath);
+        if (metadata == null) {
+            return;
+        }
+
+        Path filePath = dirPath.resolve(fileRelativePath);
+        if (isDirectory(dirPath, NOFOLLOW_LINKS) || metadata.filePaths.contains(filePath)) {
+            EventDispatcher eventDispatcher = metadata.eventDispatcher;
+            WatchEvent.Kind watchEventKind = event.kind();
+            dispatchFileChangedEvent(filePath, watchEventKind, eventDispatcher);
+        }
     }
 
     private void dispatchFileChangedEvent(Path filePath, WatchEvent.Kind watchEventKind, EventDispatcher eventDispatcher) {

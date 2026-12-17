@@ -28,6 +28,7 @@ import static io.microsphere.constants.SymbolConstants.HYPHEN;
 import static io.microsphere.util.ClassLoaderUtils.getClassResource;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -85,16 +86,16 @@ class MavenArtifactTest {
 
     @Test
     void testEquals() {
-        assertTrue(artifact.equals(artifact));
-        assertTrue(artifact.equals(create(GROUP_ID, ARTIFACT_ID, VERSION, LOCATION)));
+        assertEquals(artifact, artifact);
+        assertEquals(artifact, create(GROUP_ID, ARTIFACT_ID, VERSION, LOCATION));
 
-        assertFalse(artifact.equals(null));
-        assertFalse(artifact.equals(create(GROUP_ID)));
-        assertFalse(artifact.equals(create(GROUP_ID, ARTIFACT_ID)));
-        assertFalse(artifact.equals(create(GROUP_ID, ARTIFACT_ID, VERSION)));
-        assertFalse(artifact.equals(create(GROUP_ID, ARTIFACT_ID, HYPHEN)));
-        assertFalse(artifact.equals(create(GROUP_ID, HYPHEN, HYPHEN)));
-        assertFalse(artifact.equals(create(HYPHEN, HYPHEN, HYPHEN)));
+        assertNotEquals(artifact, null);
+        assertNotEquals(artifact, create(GROUP_ID));
+        assertNotEquals(artifact, create(GROUP_ID, ARTIFACT_ID));
+        assertNotEquals(artifact, create(GROUP_ID, ARTIFACT_ID, VERSION));
+        assertNotEquals(artifact, create(GROUP_ID, ARTIFACT_ID, HYPHEN));
+        assertNotEquals(artifact, create(GROUP_ID, HYPHEN, HYPHEN));
+        assertNotEquals(artifact, create(HYPHEN, HYPHEN, HYPHEN));
     }
 
     @Test

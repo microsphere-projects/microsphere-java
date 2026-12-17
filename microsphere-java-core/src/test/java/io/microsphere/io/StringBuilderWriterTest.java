@@ -128,6 +128,7 @@ class StringBuilderWriterTest {
     void testAppendWithCharSequenceOnEmpty() {
         writer.append(TEST_NULL_STRING);
         writer.append(EMPTY_STRING);
+        assertEquals("", writer.toString());
     }
 
     @Test
@@ -140,6 +141,7 @@ class StringBuilderWriterTest {
     void testAppendWithCharSequenceAndRangeOnEmpty() {
         writer.append(TEST_NULL_STRING, 0, 0);
         writer.append(EMPTY_STRING, 0, 0);
+        assertEquals("", writer.toString());
     }
 
     @Test

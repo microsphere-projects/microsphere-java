@@ -35,6 +35,7 @@ import static io.microsphere.util.Version.ofVersion;
 import static io.microsphere.util.VersionUtils.CURRENT_JAVA_VERSION;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -157,16 +158,16 @@ class VersionTest {
     @Test
     void testEquals() {
         assertTrue(TEST_VERSION.equals(TEST_VERSION));
-        assertTrue(TEST_VERSION.equals((Object) TEST_VERSION));
+        assertEquals(TEST_VERSION, (Object) TEST_VERSION);
         assertTrue(TEST_VERSION.equals(of(MAJOR, MINOR, PATCH)));
         assertTrue(TEST_ALPHA_PRE_RELEASE_VERSION.equals(of(MAJOR, MINOR, PATCH, ALPHA_PRE_RELEASE)));
         assertTrue(TEST_BETA_PRE_RELEASE_VERSION.equals(of(MAJOR, MINOR, PATCH, BETA_PRE_RELEASE)));
 
-        assertFalse(TEST_VERSION.equals("test"));
-        assertFalse(TEST_VERSION.equals((Object) of(MAJOR)));
-        assertFalse(TEST_VERSION.equals((Object) of(MAJOR, MINOR)));
-        assertFalse(TEST_VERSION.equals((Object) TEST_ALPHA_PRE_RELEASE_VERSION));
-        assertFalse(TEST_BETA_PRE_RELEASE_VERSION.equals((Object) TEST_ALPHA_PRE_RELEASE_VERSION));
+        assertNotEquals(TEST_VERSION, "test");
+        assertNotEquals(TEST_VERSION, (Object) of(MAJOR));
+        assertNotEquals(TEST_VERSION, (Object) of(MAJOR, MINOR));
+        assertNotEquals(TEST_VERSION, (Object) TEST_ALPHA_PRE_RELEASE_VERSION);
+        assertNotEquals(TEST_BETA_PRE_RELEASE_VERSION, (Object) TEST_ALPHA_PRE_RELEASE_VERSION);
     }
 
     @Test
@@ -178,7 +179,7 @@ class VersionTest {
     @Test
     void testEqualsOnNull() {
         assertFalse(TEST_VERSION.equals(null));
-        assertFalse(TEST_VERSION.equals((Object) null));
+        assertNotEquals((Object) null, TEST_VERSION);
     }
 
     @Test

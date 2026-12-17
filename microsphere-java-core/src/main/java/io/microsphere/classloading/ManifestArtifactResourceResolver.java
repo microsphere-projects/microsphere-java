@@ -218,20 +218,18 @@ public class ManifestArtifactResourceResolver extends StreamArtifactResourceReso
     }
 
     private String resolveArtifactId(Attributes attributes) {
-        String artifactId = of(ARTIFACT_ID_ATTRIBUTE_NAMES)
+        return of(ARTIFACT_ID_ATTRIBUTE_NAMES)
                 .map(attributes::getValue)
                 .filter(Objects::nonNull)
                 .findFirst()
                 .orElse(null);
-        return artifactId;
     }
 
     private String resolveVersion(Attributes attributes) {
-        String version = of(VERSION_ATTRIBUTE_NAMES)
+        return of(VERSION_ATTRIBUTE_NAMES)
                 .map(attributes::getValue)
                 .filter(Objects::nonNull)
                 .findFirst()
                 .orElse(null);
-        return version;
     }
 }

@@ -52,11 +52,11 @@ class FieldUtilsTest extends LoggingTest {
 
     private static String value = "1";
 
-    private final ReflectionTest test = new ReflectionTest();
+    private final ReflectionTestFixture test = new ReflectionTestFixture();
 
     @AfterEach
     void tearDown() {
-        ReflectionTest.staticField = "staticField";
+        ReflectionTestFixture.staticField = "staticField";
     }
 
     @Test
@@ -72,39 +72,39 @@ class FieldUtilsTest extends LoggingTest {
 
     @Test
     void testFindFieldOnClass() {
-        assertFindField(ReflectionTest.class, "privateField");
-        assertFindField(ReflectionTest.class, "packagePrivateField");
-        assertFindField(ReflectionTest.class, "protectedField");
-        assertFindField(ReflectionTest.class, "publicField");
-        assertFindField(ReflectionTest.class, "staticField");
+        assertFindField(ReflectionTestFixture.class, "privateField");
+        assertFindField(ReflectionTestFixture.class, "packagePrivateField");
+        assertFindField(ReflectionTestFixture.class, "protectedField");
+        assertFindField(ReflectionTestFixture.class, "publicField");
+        assertFindField(ReflectionTestFixture.class, "staticField");
 
-        assertNull(findField(ReflectionTest.class, "unknownField"));
+        assertNull(findField(ReflectionTestFixture.class, "unknownField"));
     }
 
     @Test
     void testFindFieldOnClassAndFieldType() {
-        assertFindField(ReflectionTest.class, "privateField", String.class);
-        assertFindField(ReflectionTest.class, "packagePrivateField", String.class);
-        assertFindField(ReflectionTest.class, "protectedField", String.class);
-        assertFindField(ReflectionTest.class, "publicField", String.class);
-        assertFindField(ReflectionTest.class, "staticField", String.class);
+        assertFindField(ReflectionTestFixture.class, "privateField", String.class);
+        assertFindField(ReflectionTestFixture.class, "packagePrivateField", String.class);
+        assertFindField(ReflectionTestFixture.class, "protectedField", String.class);
+        assertFindField(ReflectionTestFixture.class, "publicField", String.class);
+        assertFindField(ReflectionTestFixture.class, "staticField", String.class);
 
-        assertNull(findField(ReflectionTest.class, "staticField", Object.class));
+        assertNull(findField(ReflectionTestFixture.class, "staticField", Object.class));
     }
 
     @Test
     void testFindFieldOnPredicate() {
-        assertFindField(ReflectionTest.class, "privateField", true);
-        assertFindField(ReflectionTest.class, "packagePrivateField", true);
-        assertFindField(ReflectionTest.class, "protectedField", true);
-        assertFindField(ReflectionTest.class, "publicField", true);
-        assertFindField(ReflectionTest.class, "staticField", true);
+        assertFindField(ReflectionTestFixture.class, "privateField", true);
+        assertFindField(ReflectionTestFixture.class, "packagePrivateField", true);
+        assertFindField(ReflectionTestFixture.class, "protectedField", true);
+        assertFindField(ReflectionTestFixture.class, "publicField", true);
+        assertFindField(ReflectionTestFixture.class, "staticField", true);
 
-        assertFindField(ReflectionTest.class, "privateField", false);
-        assertFindField(ReflectionTest.class, "packagePrivateField", false);
-        assertFindField(ReflectionTest.class, "protectedField", false);
-        assertFindField(ReflectionTest.class, "publicField", false);
-        assertFindField(ReflectionTest.class, "staticField", false);
+        assertFindField(ReflectionTestFixture.class, "privateField", false);
+        assertFindField(ReflectionTestFixture.class, "packagePrivateField", false);
+        assertFindField(ReflectionTestFixture.class, "protectedField", false);
+        assertFindField(ReflectionTestFixture.class, "publicField", false);
+        assertFindField(ReflectionTestFixture.class, "staticField", false);
     }
 
     @Test
@@ -119,66 +119,66 @@ class FieldUtilsTest extends LoggingTest {
 
     @Test
     void testFindAllFields() {
-        Set<Field> fields = findAllFields(ReflectionTest.class, p -> false);
+        Set<Field> fields = findAllFields(ReflectionTestFixture.class, p -> false);
         assertEquals(0, fields.size());
 
-        fields = findAllFields(ReflectionTestExt.class, p -> false);
+        fields = findAllFields(ReflectionTestFixtureExt.class, p -> false);
         assertEquals(0, fields.size());
     }
 
     @Test
     void testFindAllFieldsWithoutPredicate() {
-        Set<Field> fields = findAllFields(ReflectionTest.class);
+        Set<Field> fields = findAllFields(ReflectionTestFixture.class);
         assertEquals(1, fields.size());
 
-        fields = findAllFields(ReflectionTestExt.class);
+        fields = findAllFields(ReflectionTestFixtureExt.class);
         assertEquals(1, fields.size());
     }
 
     @Test
     void testFindAllDeclaredFieldsWithoutPredicate() {
-        Set<Field> fields = findAllDeclaredFields(ReflectionTest.class);
+        Set<Field> fields = findAllDeclaredFields(ReflectionTestFixture.class);
         assertTrue(fields.size() >= 5);
 
-        fields = findAllDeclaredFields(ReflectionTestExt.class);
+        fields = findAllDeclaredFields(ReflectionTestFixtureExt.class);
         assertTrue(fields.size() >= 7);
     }
 
     @Test
     void testGetDeclaredField() {
-        assertGetDeclaredField(ReflectionTest.class, "privateField");
-        assertGetDeclaredField(ReflectionTest.class, "packagePrivateField");
-        assertGetDeclaredField(ReflectionTest.class, "protectedField");
-        assertGetDeclaredField(ReflectionTest.class, "publicField");
-        assertGetDeclaredField(ReflectionTest.class, "staticField");
+        assertGetDeclaredField(ReflectionTestFixture.class, "privateField");
+        assertGetDeclaredField(ReflectionTestFixture.class, "packagePrivateField");
+        assertGetDeclaredField(ReflectionTestFixture.class, "protectedField");
+        assertGetDeclaredField(ReflectionTestFixture.class, "publicField");
+        assertGetDeclaredField(ReflectionTestFixture.class, "staticField");
 
-        assertThrows(RuntimeException.class, () -> getDeclaredField(ReflectionTestExt.class, "unknownField"));
+        assertThrows(RuntimeException.class, () -> getDeclaredField(ReflectionTestFixtureExt.class, "unknownField"));
 
-        assertGetDeclaredField(ReflectionTestExt.class, "integerField");
-        assertGetDeclaredField(ReflectionTestExt.class, "stringField");
+        assertGetDeclaredField(ReflectionTestFixtureExt.class, "integerField");
+        assertGetDeclaredField(ReflectionTestFixtureExt.class, "stringField");
 
-        assertThrows(RuntimeException.class, () -> getDeclaredField(ReflectionTestExt.class, "privateField"));
-        assertThrows(RuntimeException.class, () -> getDeclaredField(ReflectionTestExt.class, "packagePrivateField"));
-        assertThrows(RuntimeException.class, () -> getDeclaredField(ReflectionTestExt.class, "protectedField"));
-        assertThrows(RuntimeException.class, () -> getDeclaredField(ReflectionTestExt.class, "publicField"));
-        assertThrows(RuntimeException.class, () -> getDeclaredField(ReflectionTestExt.class, "staticField"));
-        assertThrows(RuntimeException.class, () -> getDeclaredField(ReflectionTestExt.class, "unknownField"));
+        assertThrows(RuntimeException.class, () -> getDeclaredField(ReflectionTestFixtureExt.class, "privateField"));
+        assertThrows(RuntimeException.class, () -> getDeclaredField(ReflectionTestFixtureExt.class, "packagePrivateField"));
+        assertThrows(RuntimeException.class, () -> getDeclaredField(ReflectionTestFixtureExt.class, "protectedField"));
+        assertThrows(RuntimeException.class, () -> getDeclaredField(ReflectionTestFixtureExt.class, "publicField"));
+        assertThrows(RuntimeException.class, () -> getDeclaredField(ReflectionTestFixtureExt.class, "staticField"));
+        assertThrows(RuntimeException.class, () -> getDeclaredField(ReflectionTestFixtureExt.class, "unknownField"));
     }
 
     @Test
     void testGetStaticFieldValue() {
         assertSame(System.in, getStaticFieldValue(System.class, "in"));
         assertSame(System.out, getStaticFieldValue(System.class, "out"));
-        assertSame(ReflectionTest.staticField, getStaticFieldValue(ReflectionTest.class, "staticField"));
+        assertSame(ReflectionTestFixture.staticField, getStaticFieldValue(ReflectionTestFixture.class, "staticField"));
 
-        assertGetStaticFieldValue(ReflectionTest.class, "staticField");
+        assertGetStaticFieldValue(ReflectionTestFixture.class, "staticField");
     }
 
     @Test
     void testGetStaticFieldValueOnField() {
-        Field field = findField(ReflectionTest.class, "staticField");
+        Field field = findField(ReflectionTestFixture.class, "staticField");
         assertSame("staticField", getStaticFieldValue(field));
-        assertSame(ReflectionTest.staticField, getStaticFieldValue(field));
+        assertSame(ReflectionTestFixture.staticField, getStaticFieldValue(field));
     }
 
     @Test
@@ -202,7 +202,7 @@ class FieldUtilsTest extends LoggingTest {
 
     @Test
     void testGetFieldValueWithDefaultValue() {
-        ReflectionTestExt testExt = new ReflectionTestExt();
+        ReflectionTestFixtureExt testExt = new ReflectionTestFixtureExt();
         assertGetFieldValue(testExt, "integerField", 0, true);
         assertGetFieldValue(testExt, "stringField", "test", true);
     }
@@ -250,7 +250,7 @@ class FieldUtilsTest extends LoggingTest {
         setStaticFieldValue(true, getClass(), "value", "abc");
         assertEquals("abc", value);
 
-        assertSetStaticFieldValue(ReflectionTest.class, "staticField", "test", false);
+        assertSetStaticFieldValue(ReflectionTestFixture.class, "staticField", "test", false);
     }
 
     @Test
@@ -260,8 +260,8 @@ class FieldUtilsTest extends LoggingTest {
         assertFieldMatchType(test, "protectedField", String.class);
         assertFieldMatchType(test, "publicField", String.class);
         assertFieldMatchType(test, "staticField", String.class);
-        assertFieldMatchType(ReflectionTestExt.class, "integerField", Integer.class);
-        assertFieldMatchType(ReflectionTestExt.class, "stringField", String.class);
+        assertFieldMatchType(ReflectionTestFixtureExt.class, "integerField", Integer.class);
+        assertFieldMatchType(ReflectionTestFixtureExt.class, "stringField", String.class);
     }
 
     @Test
@@ -290,7 +290,7 @@ class FieldUtilsTest extends LoggingTest {
         assertEquals(fieldName, getStaticFieldValue(klass, fieldName));
     }
 
-    private void assertGetFieldValue(ReflectionTest test, String fieldName, boolean forceAccess) {
+    private void assertGetFieldValue(ReflectionTestFixture test, String fieldName, boolean forceAccess) {
         if (forceAccess) {
             assertEquals(fieldName, getFieldValue(true, test, fieldName));
             assertEquals(fieldName, getFieldValue(true, test, fieldName, (Object) null));
@@ -300,7 +300,7 @@ class FieldUtilsTest extends LoggingTest {
         }
     }
 
-    private void assertGetFieldValue(ReflectionTest test, String fieldName, Object defaultValue, boolean forceAccess) {
+    private void assertGetFieldValue(ReflectionTestFixture test, String fieldName, Object defaultValue, boolean forceAccess) {
         if (forceAccess) {
             assertEquals(defaultValue, getFieldValue(true, test, fieldName, defaultValue));
         } else {
@@ -308,7 +308,7 @@ class FieldUtilsTest extends LoggingTest {
         }
     }
 
-    private void assertSetFieldValue(ReflectionTest test, String fieldName, String fieldValue, boolean forceAccess) {
+    private void assertSetFieldValue(ReflectionTestFixture test, String fieldName, String fieldValue, boolean forceAccess) {
         Field field = findField(test, fieldName);
         if (forceAccess) {
             assertEquals(fieldName, setFieldValue(true, test, fieldName, fieldValue));
@@ -331,7 +331,7 @@ class FieldUtilsTest extends LoggingTest {
         assertNotNull(getDeclaredField(klass, fieldName));
     }
 
-    static class ReflectionTestExt extends ReflectionTest {
+    static class ReflectionTestFixtureExt extends ReflectionTestFixture {
 
         private Integer integerField;
 

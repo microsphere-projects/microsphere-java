@@ -21,6 +21,8 @@ import io.microsphere.Loggable;
 
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+
 /**
  * {@link ThrowableBiConsumer} Test
  *
@@ -35,7 +37,7 @@ class ThrowableBiConsumerTest implements Loggable {
         ThrowableBiConsumer<String, Integer> consumer = (s, i) -> {
             log("The String is : {}, the Integer is : {}", s, i);
         };
-        consumer.accept("Mercy", 1);
+        assertDoesNotThrow(() -> consumer.accept("Mercy", 1));
     }
 
     @Test
@@ -43,8 +45,8 @@ class ThrowableBiConsumerTest implements Loggable {
         ThrowableBiConsumer<String, Integer> consumer = (s, i) -> {
             log("The String is : {}, the Integer is : {}", s, i);
         };
-        consumer.andThen((s, i) -> {
+        assertDoesNotThrow(() -> consumer.andThen((s, i) -> {
             log("andThen -> The String is : {}, the Integer is : {}", s, i);
-        }).accept("Mercy", 1);
+        }).accept("Mercy", 1));
     }
 }

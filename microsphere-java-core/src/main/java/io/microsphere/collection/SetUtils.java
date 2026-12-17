@@ -37,6 +37,7 @@ import static io.microsphere.collection.CollectionUtils.size;
 import static io.microsphere.collection.MapUtils.FIXED_LOAD_FACTOR;
 import static io.microsphere.util.ArrayUtils.length;
 import static io.microsphere.util.ClassUtils.isAssignableFrom;
+import static java.util.Collections.addAll;
 import static java.util.Collections.emptySet;
 import static java.util.Collections.singleton;
 import static java.util.Collections.unmodifiableSet;
@@ -161,10 +162,7 @@ public abstract class SetUtils implements Utils {
         }
 
         LinkedHashSet<E> set = newFixedLinkedHashSet(size);
-
-        for (int i = 0; i < size; i++) {
-            set.add(elements[i]);
-        }
+        addAll(set, elements);
         return unmodifiableSet(set);
     }
 
@@ -310,8 +308,8 @@ public abstract class SetUtils implements Utils {
         set.addAll(elements);
 
         // add others
-        for (int i = 0; i < othersSize; i++) {
-            set.add(others[i]);
+        if (othersSize > 0) {
+            addAll(set, others);
         }
 
         return unmodifiableSet(set);
@@ -400,8 +398,8 @@ public abstract class SetUtils implements Utils {
     public static <E> HashSet<E> newHashSet(E... elements) {
         int length = length(elements);
         HashSet<E> set = newHashSet(length);
-        for (int i = 0; i < length; i++) {
-            set.add(elements[i]);
+        if (length > 0) {
+            addAll(set, elements);
         }
         return set;
     }
@@ -568,8 +566,8 @@ public abstract class SetUtils implements Utils {
     public static <E> LinkedHashSet<E> newLinkedHashSet(E... elements) {
         int length = length(elements);
         LinkedHashSet<E> set = newLinkedHashSet(length);
-        for (int i = 0; i < length; i++) {
-            set.add(elements[i]);
+        if (length > 0) {
+            addAll(set, elements);
         }
         return set;
     }

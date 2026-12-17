@@ -47,12 +47,12 @@ public abstract class StringUtils implements Utils {
     /**
      * Represents an empty string constant : ""
      */
-    public final static String EMPTY = "";
+    public static final String EMPTY = "";
 
     /**
      * Represents an empty string constant: ""
      */
-    public final static String EMPTY_STRING = EMPTY;
+    public static final String EMPTY_STRING = EMPTY;
 
     /**
      * An empty array of String.
@@ -220,7 +220,7 @@ public abstract class StringUtils implements Utils {
      */
     public static boolean contains(@Nullable String value, @Nullable CharSequence part) {
         if (value != null && part != null) {
-            return value == part ? true : value.contains(part);
+            return value == part || value.contains(part);
         }
         return false;
     }
@@ -250,7 +250,7 @@ public abstract class StringUtils implements Utils {
      */
     public static boolean startsWith(@Nullable String value, @Nullable String part) {
         if (value != null && part != null) {
-            return value == part ? true : value.startsWith(part);
+            return value == part || value.startsWith(part);
         }
         return false;
     }
@@ -281,7 +281,7 @@ public abstract class StringUtils implements Utils {
      */
     public static boolean endsWith(@Nullable String value, @Nullable String part) {
         if (value != null && part != null) {
-            return value == part ? true : value.endsWith(part);
+            return value == part || value.endsWith(part);
         }
         return false;
     }
@@ -364,7 +364,13 @@ public abstract class StringUtils implements Utils {
         int replLength = searchString.length();
         int increase = replacement.length() - replLength;
         increase = (increase < 0 ? 0 : increase);
-        increase *= (max < 0 ? 16 : (max > 64 ? 64 : max));
+        int replacementCount = max;
+        if (replacementCount < 0) {
+            replacementCount = 16;
+        } else if (replacementCount > 64) {
+            replacementCount = 64;
+        }
+        increase *= replacementCount;
         StringBuffer buf = new StringBuffer(text.length() + increase);
         while (end != INDEX_NOT_FOUND) {
             buf.append(text, start, end).append(replacement);
@@ -478,7 +484,7 @@ public abstract class StringUtils implements Utils {
         if (isEmpty(str) || separator == null) {
             return str;
         }
-        if (separator.length() == 0) {
+        if (separator.isEmpty()) {
             return EMPTY;
         }
         int pos = str.indexOf(separator);
@@ -642,7 +648,7 @@ public abstract class StringUtils implements Utils {
             return false;
         }
         for (int i = 0; i < sz; i++) {
-            if (isDigit(str.charAt(i)) == false) {
+            if (!isDigit(str.charAt(i))) {
                 return false;
             }
         }

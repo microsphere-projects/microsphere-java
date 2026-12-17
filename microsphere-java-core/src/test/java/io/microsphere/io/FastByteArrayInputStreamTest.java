@@ -9,7 +9,7 @@ import java.io.InputStream;
 
 import static java.lang.Integer.MAX_VALUE;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
@@ -127,8 +127,8 @@ class FastByteArrayInputStreamTest {
 
     @Test
     void testEquals() {
-        assertFalse(inputStream.equals(null));
-        assertFalse(inputStream.equals("test"));
+        assertNotEquals(inputStream, null);
+        assertNotEquals(inputStream, "test");
         assertEquals(inputStream, inputStream2);
         assertEquals(inputStream, inputStream);
     }

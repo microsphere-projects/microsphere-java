@@ -64,7 +64,7 @@ public class SingletonDeque<E> extends AbstractDeque<E> implements Serializable 
 
     private static final long serialVersionUID = -1L;
 
-    private final E element;
+    private final transient E element;
 
     public SingletonDeque(E element) {
         this.element = element;
@@ -112,7 +112,7 @@ public class SingletonDeque<E> extends AbstractDeque<E> implements Serializable 
 
     @Override
     public E getLast() {
-        return element;
+        return getFirst();
     }
 
     @Override

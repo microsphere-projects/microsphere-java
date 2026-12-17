@@ -84,24 +84,6 @@ public interface MessagerUtils extends Utils {
      * @param pattern  the message pattern to format (supports {@link String#format} syntax)
      * @param args     the arguments for the message pattern
      */
-    /**
-     * Prints a note message using the provided {@link Messager}.
-     *
-     * <p>
-     * This method formats the message using the provided pattern and arguments,
-     * and forwards it to the underlying {@link Messager}.
-     * </p>
-     *
-     * <h3>Example Usage</h3>
-     * <pre>
-     * Messager messager = processingEnv.getMessager();
-     * printNote(messager, "Found {0} elements matching criteria", count);
-     * </pre>
-     *
-     * @param messager the messager to use for printing the message
-     * @param pattern  the message pattern to format (supports {@link String#format} syntax)
-     * @param args     the arguments for the message pattern
-     */
     static void printNote(@Nonnull Messager messager, @Nullable String pattern, Object... args) {
         printMessage(messager, NOTE, pattern, args);
     }

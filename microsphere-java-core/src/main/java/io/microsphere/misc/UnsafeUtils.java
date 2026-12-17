@@ -558,7 +558,7 @@ public abstract class UnsafeUtils implements Utils {
     /**
      * Offset Cache,
      */
-    private final static ConcurrentMap<String, Long> offsetCache = new ConcurrentHashMap<>();
+    private static final ConcurrentMap<String, Long> offsetCache = new ConcurrentHashMap<>();
 
     /**
      * @return the {@link sun.misc.Unsafe} instance
@@ -724,7 +724,7 @@ public abstract class UnsafeUtils implements Utils {
      * @param index     the index
      * @return the <code>long<code> value
      */
-    public static long getLongVolatileFromArray(@Nonnull Object object, @Nonnull String fieldName, int index) throws IllegalArgumentException, ArrayIndexOutOfBoundsException, NullPointerException {
+    public static long getLongVolatileFromArray(@Nonnull Object object, @Nonnull String fieldName, int index) throws IllegalArgumentException, ArrayIndexOutOfBoundsException {
         Object array = getFieldValue(true, object, fieldName);
         assertArrayIndex(array, index);
         long offset = longArrayIndexOffset(index);
@@ -739,7 +739,7 @@ public abstract class UnsafeUtils implements Utils {
      * @param index     the index
      * @return the <code>int<code> value
      */
-    public static int getIntVolatileFromArray(@Nonnull Object object, @Nonnull String fieldName, int index) throws IllegalArgumentException, ArrayIndexOutOfBoundsException, NullPointerException {
+    public static int getIntVolatileFromArray(@Nonnull Object object, @Nonnull String fieldName, int index) throws IllegalArgumentException, ArrayIndexOutOfBoundsException {
         Object array = getFieldValue(true, object, fieldName);
         assertArrayIndex(array, index);
         long offset = intArrayIndexOffset(index);
@@ -754,7 +754,7 @@ public abstract class UnsafeUtils implements Utils {
      * @param index     the index
      * @return the <code>short<code> value
      */
-    public static short getShortVolatileFromArray(@Nonnull Object object, @Nonnull String fieldName, int index) throws IllegalArgumentException, ArrayIndexOutOfBoundsException, NullPointerException {
+    public static short getShortVolatileFromArray(@Nonnull Object object, @Nonnull String fieldName, int index) throws IllegalArgumentException, ArrayIndexOutOfBoundsException {
         Object array = getFieldValue(true, object, fieldName);
         assertArrayIndex(array, index);
         long offset = shortArrayIndexOffset(index);
@@ -769,7 +769,7 @@ public abstract class UnsafeUtils implements Utils {
      * @param index     the index
      * @return the <code>byte<code> value
      */
-    public static byte getByteVolatileFromArray(@Nonnull Object object, @Nonnull String fieldName, int index) throws IllegalArgumentException, ArrayIndexOutOfBoundsException, NullPointerException {
+    public static byte getByteVolatileFromArray(@Nonnull Object object, @Nonnull String fieldName, int index) throws IllegalArgumentException, ArrayIndexOutOfBoundsException {
         Object array = getFieldValue(true, object, fieldName);
         assertArrayIndex(array, index);
         long offset = byteArrayIndexOffset(index);
@@ -784,7 +784,7 @@ public abstract class UnsafeUtils implements Utils {
      * @param index     the index
      * @return the <code>boolean<code> value
      */
-    public static boolean getBooleanVolatileFromArray(@Nonnull Object object, @Nonnull String fieldName, int index) throws IllegalArgumentException, ArrayIndexOutOfBoundsException, NullPointerException {
+    public static boolean getBooleanVolatileFromArray(@Nonnull Object object, @Nonnull String fieldName, int index) throws IllegalArgumentException, ArrayIndexOutOfBoundsException {
         Object array = getFieldValue(true, object, fieldName);
         assertArrayIndex(array, index);
         long offset = booleanArrayIndexOffset(index);
@@ -799,7 +799,7 @@ public abstract class UnsafeUtils implements Utils {
      * @param index     the index
      * @return the <code>double<code> value
      */
-    public static double getDoubleVolatileFromArray(@Nonnull Object object, @Nonnull String fieldName, int index) throws IllegalArgumentException, ArrayIndexOutOfBoundsException, NullPointerException {
+    public static double getDoubleVolatileFromArray(@Nonnull Object object, @Nonnull String fieldName, int index) throws IllegalArgumentException, ArrayIndexOutOfBoundsException {
         Object array = getFieldValue(true, object, fieldName);
         assertArrayIndex(array, index);
         long offset = doubleArrayIndexOffset(index);
@@ -814,7 +814,7 @@ public abstract class UnsafeUtils implements Utils {
      * @param index     the index
      * @return the target index
      */
-    public static float getFloatVolatileFromArray(@Nonnull Object object, @Nonnull String fieldName, int index) throws IllegalArgumentException, ArrayIndexOutOfBoundsException, NullPointerException {
+    public static float getFloatVolatileFromArray(@Nonnull Object object, @Nonnull String fieldName, int index) throws IllegalArgumentException, ArrayIndexOutOfBoundsException {
         Object array = getFieldValue(true, object, fieldName);
         assertArrayIndex(array, index);
         long offset = floatArrayIndexOffset(index);
@@ -831,7 +831,7 @@ public abstract class UnsafeUtils implements Utils {
      * @throws IllegalArgumentException       See {@link Assert#assertArrayType(Object)}
      * @throws ArrayIndexOutOfBoundsException If <code>index<code> is less than 0, or greater than or equal to the Array length
      */
-    public static char getCharVolatileFromArray(@Nonnull Object object, @Nonnull String fieldName, int index) throws IllegalArgumentException, ArrayIndexOutOfBoundsException, NullPointerException {
+    public static char getCharVolatileFromArray(@Nonnull Object object, @Nonnull String fieldName, int index) throws IllegalArgumentException, ArrayIndexOutOfBoundsException {
         Object array = getFieldValue(true, object, fieldName);
         assertArrayIndex(array, index);
         long offset = charArrayIndexOffset(index);
@@ -849,7 +849,7 @@ public abstract class UnsafeUtils implements Utils {
      * @throws ArrayIndexOutOfBoundsException If <code>index<code> is less than 0, or greater than or equal to the Array length
      */
     @Nullable
-    public static Object getObjectVolatileFromArray(@Nonnull Object object, @Nonnull String fieldName, int index) throws IllegalArgumentException, ArrayIndexOutOfBoundsException, NullPointerException {
+    public static Object getObjectVolatileFromArray(@Nonnull Object object, @Nonnull String fieldName, int index) throws IllegalArgumentException, ArrayIndexOutOfBoundsException {
         Object array = getFieldValue(true, object, fieldName);
         assertArrayIndex(array, index);
         long offset = objectArrayIndexOffset(index);
@@ -1139,7 +1139,7 @@ public abstract class UnsafeUtils implements Utils {
      * @throws IllegalArgumentException       see {@link Assert#assertArrayType(Object)}
      * @throws ArrayIndexOutOfBoundsException If <code>index<code> is less than 0, or greater than or equal to the Array length
      */
-    public static void putLongVolatileIntoArray(@Nonnull Object object, @Nonnull String fieldName, int index, long value) throws IllegalArgumentException, ArrayIndexOutOfBoundsException, NullPointerException {
+    public static void putLongVolatileIntoArray(@Nonnull Object object, @Nonnull String fieldName, int index, long value) throws IllegalArgumentException, ArrayIndexOutOfBoundsException {
         Object array = getFieldValue(true, object, fieldName);
         assertArrayIndex(array, index);
         long offset = longArrayIndexOffset(index);
@@ -1156,7 +1156,7 @@ public abstract class UnsafeUtils implements Utils {
      * @throws IllegalArgumentException       see {@link Assert#assertArrayType(Object)}
      * @throws ArrayIndexOutOfBoundsException If <code>index<code> is less than 0, or greater than or equal to the Array length
      */
-    public static void putOrderedLongIntoArray(@Nonnull Object object, @Nonnull String fieldName, int index, long value) throws IllegalArgumentException, ArrayIndexOutOfBoundsException, NullPointerException {
+    public static void putOrderedLongIntoArray(@Nonnull Object object, @Nonnull String fieldName, int index, long value) throws IllegalArgumentException, ArrayIndexOutOfBoundsException {
         Object array = getFieldValue(true, object, fieldName);
         assertArrayIndex(array, index);
         long offset = longArrayIndexOffset(index);
@@ -1173,7 +1173,7 @@ public abstract class UnsafeUtils implements Utils {
      * @throws IllegalArgumentException       see {@link Assert#assertArrayType(Object)}
      * @throws ArrayIndexOutOfBoundsException If <code>index<code> is less than 0, or greater than or equal to the Array length
      */
-    public static void putIntVolatileIntoArray(@Nonnull Object object, @Nonnull String fieldName, int index, int value) throws IllegalArgumentException, ArrayIndexOutOfBoundsException, NullPointerException {
+    public static void putIntVolatileIntoArray(@Nonnull Object object, @Nonnull String fieldName, int index, int value) throws IllegalArgumentException, ArrayIndexOutOfBoundsException {
         Object array = getFieldValue(true, object, fieldName);
         assertArrayIndex(array, index);
         long offset = intArrayIndexOffset(index);
@@ -1190,7 +1190,7 @@ public abstract class UnsafeUtils implements Utils {
      * @throws IllegalArgumentException       see {@link Assert#assertArrayType(Object)}
      * @throws ArrayIndexOutOfBoundsException If <code>index<code> is less than 0, or greater than or equal to the Array length
      */
-    public static void putOrderedIntIntoArray(@Nonnull Object object, @Nonnull String fieldName, int index, int value) throws IllegalArgumentException, ArrayIndexOutOfBoundsException, NullPointerException {
+    public static void putOrderedIntIntoArray(@Nonnull Object object, @Nonnull String fieldName, int index, int value) throws IllegalArgumentException, ArrayIndexOutOfBoundsException {
         Object array = getFieldValue(true, object, fieldName);
         assertArrayIndex(array, index);
         long offset = intArrayIndexOffset(index);
@@ -1207,7 +1207,7 @@ public abstract class UnsafeUtils implements Utils {
      * @throws IllegalArgumentException       see {@link Assert#assertArrayType(Object)}
      * @throws ArrayIndexOutOfBoundsException If <code>index<code> is less than 0, or greater than or equal to the Array length
      */
-    public static void putShortVolatileIntoArray(@Nonnull Object object, @Nonnull String fieldName, int index, short value) throws IllegalArgumentException, ArrayIndexOutOfBoundsException, NullPointerException {
+    public static void putShortVolatileIntoArray(@Nonnull Object object, @Nonnull String fieldName, int index, short value) throws IllegalArgumentException, ArrayIndexOutOfBoundsException {
         Object array = getFieldValue(true, object, fieldName);
         assertArrayIndex(array, index);
         long offset = shortArrayIndexOffset(index);
@@ -1224,7 +1224,7 @@ public abstract class UnsafeUtils implements Utils {
      * @throws IllegalArgumentException       see {@link Assert#assertArrayType(Object)}
      * @throws ArrayIndexOutOfBoundsException If <code>index<code> is less than 0, or greater than or equal to the Array length
      */
-    public static void putByteVolatileIntoArray(@Nonnull Object object, @Nonnull String fieldName, int index, byte value) throws IllegalArgumentException, ArrayIndexOutOfBoundsException, NullPointerException {
+    public static void putByteVolatileIntoArray(@Nonnull Object object, @Nonnull String fieldName, int index, byte value) throws IllegalArgumentException, ArrayIndexOutOfBoundsException {
         Object array = getFieldValue(true, object, fieldName);
         assertArrayIndex(array, index);
         long offset = byteArrayIndexOffset(index);
@@ -1241,7 +1241,7 @@ public abstract class UnsafeUtils implements Utils {
      * @throws IllegalArgumentException       see {@link Assert#assertArrayType(Object)}
      * @throws ArrayIndexOutOfBoundsException If <code>index<code> is less than 0, or greater than or equal to the Array length
      */
-    public static void putBooleanVolatileIntoArray(@Nonnull Object object, @Nonnull String fieldName, int index, boolean value) throws IllegalArgumentException, ArrayIndexOutOfBoundsException, NullPointerException {
+    public static void putBooleanVolatileIntoArray(@Nonnull Object object, @Nonnull String fieldName, int index, boolean value) throws IllegalArgumentException, ArrayIndexOutOfBoundsException {
         Object array = getFieldValue(true, object, fieldName);
         assertArrayIndex(array, index);
         long offset = booleanArrayIndexOffset(index);
@@ -1258,7 +1258,7 @@ public abstract class UnsafeUtils implements Utils {
      * @throws IllegalArgumentException       see {@link Assert#assertArrayType(Object)}
      * @throws ArrayIndexOutOfBoundsException If <code>index<code> is less than 0, or greater than or equal to the Array length
      */
-    public static void putDoubleVolatileIntoArray(@Nonnull Object object, @Nonnull String fieldName, int index, double value) throws IllegalArgumentException, ArrayIndexOutOfBoundsException, NullPointerException {
+    public static void putDoubleVolatileIntoArray(@Nonnull Object object, @Nonnull String fieldName, int index, double value) throws IllegalArgumentException, ArrayIndexOutOfBoundsException {
         Object array = getFieldValue(true, object, fieldName);
         assertArrayIndex(array, index);
         long offset = doubleArrayIndexOffset(index);
@@ -1275,7 +1275,7 @@ public abstract class UnsafeUtils implements Utils {
      * @throws IllegalArgumentException       see {@link Assert#assertArrayType(Object)}
      * @throws ArrayIndexOutOfBoundsException If <code>index<code> is less than 0, or greater than or equal to the Array length
      */
-    public static void putFloatVolatileIntoArray(@Nonnull Object object, @Nonnull String fieldName, int index, float value) throws IllegalArgumentException, ArrayIndexOutOfBoundsException, NullPointerException {
+    public static void putFloatVolatileIntoArray(@Nonnull Object object, @Nonnull String fieldName, int index, float value) throws IllegalArgumentException, ArrayIndexOutOfBoundsException {
         Object array = getFieldValue(true, object, fieldName);
         assertArrayIndex(array, index);
         long offset = floatArrayIndexOffset(index);
@@ -1292,7 +1292,7 @@ public abstract class UnsafeUtils implements Utils {
      * @throws IllegalArgumentException       see {@link Assert#assertArrayType(Object)}
      * @throws ArrayIndexOutOfBoundsException If <code>index<code> is less than 0, or greater than or equal to the Array length
      */
-    public static void putCharVolatileIntoArray(@Nonnull Object object, @Nonnull String fieldName, int index, char value) throws IllegalArgumentException, ArrayIndexOutOfBoundsException, NullPointerException {
+    public static void putCharVolatileIntoArray(@Nonnull Object object, @Nonnull String fieldName, int index, char value) throws IllegalArgumentException, ArrayIndexOutOfBoundsException {
         Object array = getFieldValue(true, object, fieldName);
         assertArrayIndex(array, index);
         long offset = charArrayIndexOffset(index);
@@ -1309,7 +1309,7 @@ public abstract class UnsafeUtils implements Utils {
      * @throws IllegalArgumentException       see {@link Assert#assertArrayType(Object)}
      * @throws ArrayIndexOutOfBoundsException If <code>index<code> is less than 0, or greater than or equal to the Array length
      */
-    public static void putObjectVolatileIntoArray(@Nonnull Object object, @Nonnull String fieldName, int index, @Nullable Object value) throws IllegalArgumentException, ArrayIndexOutOfBoundsException, NullPointerException {
+    public static void putObjectVolatileIntoArray(@Nonnull Object object, @Nonnull String fieldName, int index, @Nullable Object value) throws IllegalArgumentException, ArrayIndexOutOfBoundsException {
         Object array = getFieldValue(true, object, fieldName);
         assertArrayIndex(array, index);
         long offset = objectArrayIndexOffset(index);
@@ -1326,7 +1326,7 @@ public abstract class UnsafeUtils implements Utils {
      * @throws IllegalArgumentException       see {@link Assert#assertArrayType(Object)}
      * @throws ArrayIndexOutOfBoundsException If <code>index<code> is less than 0, or greater than or equal to the Array length
      */
-    public static void putOrderedObjectIntoArray(@Nonnull Object object, @Nonnull String fieldName, int index, @Nullable Object value) throws IllegalArgumentException, ArrayIndexOutOfBoundsException, NullPointerException {
+    public static void putOrderedObjectIntoArray(@Nonnull Object object, @Nonnull String fieldName, int index, @Nullable Object value) throws IllegalArgumentException, ArrayIndexOutOfBoundsException {
         Object array = getFieldValue(true, object, fieldName);
         assertArrayIndex(array, index);
         long offset = objectArrayIndexOffset(index);
@@ -2200,9 +2200,8 @@ public abstract class UnsafeUtils implements Utils {
      * @param fieldName the name of {@link Field}
      * @return offset
      * @throws IllegalArgumentException If the class is null, or the field name is blank or empty or is matched at multiple places in the inheritance hierarchy
-     * @throws NullPointerException     If any argument is <code>null</code>
      */
-    public static long objectFieldOffset(@Nonnull Object object, @Nonnull String fieldName) throws IllegalArgumentException, NullPointerException {
+    public static long objectFieldOffset(@Nonnull Object object, @Nonnull String fieldName) throws IllegalArgumentException {
         Class<?> type = object.getClass();
         Long offsetFromCache = getOffsetFromCache(type, fieldName);
         if (offsetFromCache != null) {

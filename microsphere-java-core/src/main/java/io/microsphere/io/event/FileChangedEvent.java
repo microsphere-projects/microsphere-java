@@ -70,10 +70,9 @@ public class FileChangedEvent extends Event {
     @Override
     @Nonnull
     public String toString() {
-        String sb = "FileChangedEvent{" + "kind=" + kind +
+        return "FileChangedEvent{" + "kind=" + kind +
                 ", file=" + getFile() +
                 '}';
-        return sb;
     }
 
     /**

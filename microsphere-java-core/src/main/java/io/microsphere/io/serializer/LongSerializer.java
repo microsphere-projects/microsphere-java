@@ -23,7 +23,7 @@ public final class LongSerializer extends AbstractSerializer<Long> {
     @Nonnull
     protected byte[] doSerialize(@Nonnull Long aLong) {
         long longValue = aLong.longValue();
-        byte[] bytes = new byte[]{
+        return new byte[]{
                 (byte) longValue,
                 (byte) (longValue >> 8),
                 (byte) (longValue >> 16),
@@ -33,13 +33,12 @@ public final class LongSerializer extends AbstractSerializer<Long> {
                 (byte) (longValue >> 48),
                 (byte) (longValue >> 56)
         };
-        return bytes;
     }
 
     @Override
     @Nonnull
     protected Long doDeserialize(@Nonnull byte[] bytes) {
-        long longValue = ((long) bytes[7] << 56)
+        return ((long) bytes[7] << 56)
                 | ((long) bytes[6] & 0xff) << 48
                 | ((long) bytes[5] & 0xff) << 40
                 | ((long) bytes[4] & 0xff) << 32
@@ -47,6 +46,5 @@ public final class LongSerializer extends AbstractSerializer<Long> {
                 | ((long) bytes[2] & 0xff) << 16
                 | ((long) bytes[1] & 0xff) << 8
                 | ((long) bytes[0] & 0xff);
-        return longValue;
     }
 }

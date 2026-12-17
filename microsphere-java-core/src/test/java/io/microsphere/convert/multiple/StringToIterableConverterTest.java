@@ -86,8 +86,7 @@ class StringToIterableConverterTest {
 
     @Test
     void testConvertOnNonCollectionIterable() {
-        // When createMultiValue returns a non-Collection Iterable, the elements are not added;
-        // the iterable is returned as-is once a StringConverter is found for the element type.
+        // A non-Collection Iterable is returned unchanged after resolving the element converter.
         StringToIterableConverter<Iterable> iterableConverter = new StringToIterableConverter<Iterable>() {
             @Override
             protected Iterable createMultiValue(int size, Class<?> multiValueType) {

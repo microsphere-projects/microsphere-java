@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
 import java.util.function.Predicate;
+import java.util.function.UnaryOperator;
 
 import static io.microsphere.collection.ListUtils.addIfAbsent;
 import static io.microsphere.collection.ListUtils.newArrayList;
@@ -89,7 +90,7 @@ public class TypeFinder<T> {
     /**
      * The enumeration for the type finder includes
      */
-    public static enum Include {
+    public enum Include {
 
         SELF,
 
@@ -110,7 +111,7 @@ public class TypeFinder<T> {
 
     private final boolean includeInterfaces;
 
-    private final Function<T, ? super T> getSuperClassFunction;
+    private final UnaryOperator<T> getSuperClassFunction;
 
     private final Function<T, ? super T[]> getInterfacesFunction;
 
@@ -121,7 +122,7 @@ public class TypeFinder<T> {
      * <pre>{@code
      *   TypeFinder<Class<?>> finder = new TypeFinder<>(
      *       ArrayList.class,
-     *       (Function) Class::getSuperclass,
+     *       (UnaryOperator) Class::getSuperclass,
      *       (Function) Class::getInterfaces,
      *       true,  // includeSelf
      *       true,  // includeHierarchicalTypes
@@ -138,7 +139,7 @@ public class TypeFinder<T> {
      * @param includeSuperclass        whether to include the direct superclass
      * @param includeInterfaces        whether to include the directly implemented interfaces
      */
-    public TypeFinder(@Nonnull T type, @Nonnull Function<T, T> getSuperClassFunction,
+    public TypeFinder(@Nonnull T type, @Nonnull UnaryOperator<T> getSuperClassFunction,
                       @Nonnull Function<T, T[]> getInterfacesFunction, boolean includeSelf,
                       boolean includeHierarchicalTypes, boolean includeSuperclass, boolean includeInterfaces) {
         assertNotNull(type, () -> "The 'type' must not be null");
@@ -356,16 +357,16 @@ public class TypeFinder<T> {
         }
     }
 
-    final static Function<Class, Class> classGetSuperClassFunction = Class::getSuperclass;
+    static final UnaryOperator<Class> classGetSuperClassFunction = Class::getSuperclass;
 
-    final static Function<Class, Class[]> classGetInterfacesFunction = Class::getInterfaces;
+    static final Function<Class, Class[]> classGetInterfacesFunction = Class::getInterfaces;
 
-    final static Function<Type, Type> genericTypeGetSuperClassFunction = type -> {
+    static final UnaryOperator<Type> genericTypeGetSuperClassFunction = type -> {
         Class<?> klass = asClass(type);
         return klass == null ? null : klass.getGenericSuperclass();
     };
 
-    final static Function<Type, Type[]> genericTypeGetInterfacesFunction = type -> {
+    static final Function<Type, Type[]> genericTypeGetInterfacesFunction = type -> {
         Class<?> klass = asClass(type);
         return klass == null ? null : klass.getGenericInterfaces();
     };

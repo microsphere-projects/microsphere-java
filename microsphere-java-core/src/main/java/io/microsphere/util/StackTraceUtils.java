@@ -112,11 +112,6 @@ public abstract class StackTraceUtils implements Utils {
     }
 
     /**
-     * Get the {@link StackTraceElement} array on the current thread
-     *
-     * @return non-null
-     */
-    /**
      * Retrieves the stack trace elements for the current thread's call stack.
      *
      * <p>This method is useful for inspecting the sequence of method calls that led to the current point of execution.

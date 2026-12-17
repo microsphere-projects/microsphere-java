@@ -170,9 +170,9 @@ class ResourceProcessorTest extends AbstractAnnotationProcessingTest {
 
     @Test
     void testProcessInResourceOnWriter() {
-        this.classOutputProcessor.processInResourceWriter(randomResourceName, writer -> {
+        assertDoesNotThrow(() -> this.classOutputProcessor.processInResourceWriter(randomResourceName, writer -> {
             writer.write(randomResourceName);
-        });
+        }));
     }
 
     @Test

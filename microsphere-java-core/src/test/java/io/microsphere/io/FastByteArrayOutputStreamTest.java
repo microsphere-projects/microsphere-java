@@ -45,13 +45,13 @@ class FastByteArrayOutputStreamTest {
         for (byte b : TEST_BYTES) {
             this.outputStream.write(b);
         }
-        assertArrayEquals(this.outputStream.toByteArray(), TEST_BYTES);
+        assertArrayEquals(TEST_BYTES, this.outputStream.toByteArray());
     }
 
     @Test
     void testWrite0() throws IOException {
         this.outputStream.write(TEST_BYTES);
-        assertArrayEquals(this.outputStream.toByteArray(), TEST_BYTES);
+        assertArrayEquals(TEST_BYTES, this.outputStream.toByteArray());
     }
 
     @Test

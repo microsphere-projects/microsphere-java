@@ -36,10 +36,8 @@ import static java.lang.invoke.MethodHandles.Lookup.PRIVATE;
 import static java.lang.invoke.MethodType.methodType;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * {@link MethodHandleUtils} Test
@@ -66,7 +64,7 @@ public class MethodHandleUtilsTest {
     void testLookupOnClassPathClass() {
         Lookup lookup = lookup(TestPojo.class);
         assertSame(TestPojo.class, lookup.lookupClass());
-        assertTrue((lookup.lookupModes() & PRIVATE) != 0);
+        assertNotEquals(0, (lookup.lookupModes() & PRIVATE));
         // cached
         assertSame(lookup, lookup(TestPojo.class));
     }
@@ -75,8 +73,8 @@ public class MethodHandleUtilsTest {
     void testLookupWithRestrictedModes() {
         Lookup lookup = lookup(TestPojo.class, PUBLIC);
         assertSame(TestPojo.class, lookup.lookupClass());
-        assertTrue((lookup.lookupModes() & Lookup.PUBLIC) != 0);
-        assertTrue((lookup.lookupModes() & PRIVATE) == 0);
+        assertNotEquals(0, (lookup.lookupModes() & Lookup.PUBLIC));
+        assertEquals(0, (lookup.lookupModes() & PRIVATE));
     }
 
     /**
@@ -144,8 +142,8 @@ public class MethodHandleUtilsTest {
     @Test
     void testLookupKeyEquals() {
         LookupKey key = buildKey(getClass(), getModes(PUBLIC));
-        assertFalse(key.equals(null));
-        assertFalse(key.equals(this));
+        assertNotEquals(key, null);
+        assertNotEquals(key, this);
 
         assertNotEquals(key, buildKey(String.class, getModes(PUBLIC)));
         assertNotEquals(key, buildKey(getClass(), getModes(PROTECTED)));

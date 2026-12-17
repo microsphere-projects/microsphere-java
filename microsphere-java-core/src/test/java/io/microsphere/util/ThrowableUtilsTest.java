@@ -53,7 +53,7 @@ class ThrowableUtilsTest {
             try {
                 ThrowableAction a = () -> {
                     String s = null;
-                    s.toString();
+                    s.length();
                 };
                 a.execute();
             } catch (Throwable e) {

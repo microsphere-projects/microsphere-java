@@ -112,10 +112,9 @@ public interface ThrowableSupplier<T> {
      * @param supplier The supplier to execute.
      * @param <T>      The type of result supplied by the supplier.
      * @return The result of the supplier after successful execution.
-     * @throws NullPointerException if the given supplier is {@code null}.
      */
     @Nullable
-    static <T> T execute(@Nonnull ThrowableSupplier<T> supplier) throws NullPointerException {
+    static <T> T execute(@Nonnull ThrowableSupplier<T> supplier) {
         return execute(supplier, supplier::handleException);
     }
 
@@ -148,10 +147,9 @@ public interface ThrowableSupplier<T> {
      * @param exceptionHandler The handler to manage any exception thrown by the supplier. Must not be null.
      * @param <T>              The type of result supplied by the supplier.
      * @return The result of the supplier after execution or after handling an exception.
-     * @throws NullPointerException if either the supplier or the exception handler is null.
      */
     @Nullable
-    static <T> T execute(@Nonnull ThrowableSupplier<T> supplier, @Nonnull Function<Throwable, T> exceptionHandler) throws NullPointerException {
+    static <T> T execute(@Nonnull ThrowableSupplier<T> supplier, @Nonnull Function<Throwable, T> exceptionHandler) {
         assertNotNull(supplier, () -> "The supplier must not be null");
         return supplier.execute(exceptionHandler);
     }

@@ -124,55 +124,61 @@ public class JSONTokener {
     int nextCleanInternal() throws JSONException {
         while (hasNext()) {
             int c = nextChar();
-            switch (c) {
-                case '\t':
-                case ' ':
-                case '\n':
-                case '\r':
-                    continue;
-
-                case '/':
-                    if (this.pos == this.in.length()) {
-                        return c;
-                    }
-
-                    char peek = currentChar();
-                    switch (peek) {
-                        case '*':
-                            // skip a /* c-style comment */
-                            this.pos++;
-                            int commentEnd = this.in.indexOf("*/", this.pos);
-                            if (commentEnd == -1) {
-                                throw syntaxError("Unterminated comment");
-                            }
-                            this.pos = commentEnd + 2;
-                            continue;
-
-                        case '/':
-                            // skip a // end-of-line comment
-                            this.pos++;
-                            skipToEndOfLine();
-                            continue;
-
-                        default:
-                            return c;
-                    }
-
-                case '#':
-                    /*
-                     * Skip a # hash end-of-line comment. The JSON RFC doesn't specify
-                     * this behavior, but it's required to parse existing documents. See
-                     * https://b/2571423.
-                     */
-                    skipToEndOfLine();
-                    continue;
-
-                default:
-                    return c;
+            if (!skipIgnoredCharacter(c)) {
+                return c;
             }
         }
 
         return -1;
+    }
+
+    private boolean skipIgnoredCharacter(int c) throws JSONException {
+        switch (c) {
+            case '\t':
+            case ' ':
+            case '\n':
+            case '\r':
+                return true;
+
+            case '/':
+                if (this.pos == this.in.length()) {
+                    return false;
+                }
+
+                char peek = currentChar();
+                switch (peek) {
+                    case '*':
+                        // skip a /* c-style comment */
+                        this.pos++;
+                        int commentEnd = this.in.indexOf("*/", this.pos);
+                        if (commentEnd == -1) {
+                            throw syntaxError("Unterminated comment");
+                        }
+                        this.pos = commentEnd + 2;
+                        return true;
+
+                    case '/':
+                        // skip a // end-of-line comment
+                        this.pos++;
+                        skipToEndOfLine();
+                        return true;
+
+                    default:
+                        return false;
+                }
+
+            case '#':
+                /*
+                 * Skip a # hash end-of-line comment. The JSON RFC doesn't specify
+                 * this behavior, but it's required to parse existing documents. See
+                 * https://b/2571423.
+                 */
+                skipToEndOfLine();
+                return true;
+
+            default:
+                return false;
+        }
     }
 
     /**
@@ -303,40 +309,49 @@ public class JSONTokener {
         }
 
         /* try to parse as an integral type... */
-        if (literal.indexOf('.') == -1) {
-            int base = 10;
-            String number = literal;
-            if (number.startsWith("0x") || number.startsWith("0X")) {
-                number = number.substring(2);
-                base = 16;
-            } else if (number.startsWith("0") && number.length() > 1) {
-                number = number.substring(1);
-                base = 8;
-            }
-            try {
-                long longValue = parseLong(number, base);
-                if (longValue <= MAX_VALUE && longValue >= MIN_VALUE) {
-                    return (int) longValue;
-                } else {
-                    return longValue;
-                }
-            } catch (NumberFormatException e) {
-                /*
-                 * This only happens for integral numbers greater than Long.MAX_VALUE,
-                 * numbers in exponential form (5e-10) and unquoted strings. Fall through
-                 * to try floating point.
-                 */
-            }
+        Object integralValue = parseIntegralLiteral(literal);
+        if (integralValue != null) {
+            return integralValue;
         }
 
         /* ...next try to parse as a floating point... */
         try {
             return valueOf(literal);
         } catch (NumberFormatException ignored) {
+            // Not a floating point; fall through and return as an unquoted string
         }
 
         /* ... finally give up. We have an unquoted string */
         return new String(literal); // a new string avoids leaking memory
+    }
+
+    private Object parseIntegralLiteral(String literal) {
+        if (literal.indexOf('.') != -1) {
+            return null;
+        }
+        int base = 10;
+        String number = literal;
+        if (number.startsWith("0x") || number.startsWith("0X")) {
+            number = number.substring(2);
+            base = 16;
+        } else if (number.startsWith("0") && number.length() > 1) {
+            number = number.substring(1);
+            base = 8;
+        }
+        try {
+            long longValue = parseLong(number, base);
+            if (longValue <= MAX_VALUE && longValue >= MIN_VALUE) {
+                return (int) longValue;
+            }
+            return longValue;
+        } catch (NumberFormatException e) {
+            /*
+             * This only happens for integral numbers greater than Long.MAX_VALUE,
+             * numbers in exponential form (5e-10) and unquoted strings. Fall through
+             * to try floating point.
+             */
+            return null;
+        }
     }
 
     /**
@@ -376,29 +391,9 @@ public class JSONTokener {
         }
 
         while (true) {
-            Object name = nextValue();
-            if (!(name instanceof String)) {
-                if (name == NULL) {
-                    throw syntaxError("Names cannot be null");
-                } else {
-                    throw syntaxError("Names must be strings, but " + name + " is of type " + name.getClass().getName());
-                }
-            }
-
-            /*
-             * Expect the name/value separator to be either a colon ':', an equals sign
-             * '=', or an arrow "=>". The last two are bogus but we include them because
-             * that's what the original implementation did.
-             */
-            int separator = nextCleanInternal();
-            if (separator != ':' && separator != '=') {
-                throw syntaxError("Expected ':' after " + name);
-            }
-            if (hasNext() && currentChar() == '>') {
-                this.pos++;
-            }
-
-            result.put((String) name, nextValue());
+            String name = readName();
+            readNameValueSeparator(name);
+            result.put(name, nextValue());
 
             switch (nextCleanInternal()) {
                 case '}':
@@ -409,6 +404,32 @@ public class JSONTokener {
                 default:
                     throw syntaxError("Unterminated object");
             }
+        }
+    }
+
+    private String readName() throws JSONException {
+        Object name = nextValue();
+        if (name == NULL) {
+            throw syntaxError("Names cannot be null");
+        }
+        if (!(name instanceof String)) {
+            throw syntaxError("Names must be strings, but " + name + " is of type " + name.getClass().getName());
+        }
+        return (String) name;
+    }
+
+    private void readNameValueSeparator(Object name) throws JSONException {
+        /*
+         * Expect the name/value separator to be either a colon ':', an equals sign
+         * '=', or an arrow "=>". The last two are bogus but we include them because
+         * that's what the original implementation did.
+         */
+        int separator = nextCleanInternal();
+        if (separator != ':' && separator != '=') {
+            throw syntaxError("Expected ':' after " + name);
+        }
+        if (hasNext() && currentChar() == '>') {
+            this.pos++;
         }
     }
 
@@ -453,7 +474,7 @@ public class JSONTokener {
                 case ',':
                 case ';':
                     hasTrailingSeparator = true;
-                    continue;
+                    break;
                 default:
                     throw syntaxError("Unterminated array");
             }

@@ -24,6 +24,7 @@ import static io.microsphere.json.JSONTokener.dehexchar;
 import static io.microsphere.util.ClassLoaderUtils.getResourceAsString;
 import static java.lang.Boolean.FALSE;
 import static java.lang.Boolean.TRUE;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -47,7 +48,7 @@ class JSONTokenerTest {
 
     @Test
     void testConstrcutorWithNull() {
-        new JSONTokener(null);
+        assertNotNull(new JSONTokener(null));
     }
 
     @Test
@@ -152,10 +153,11 @@ class JSONTokenerTest {
     @Test
     void testNextCleanInternal() throws Throwable {
         JSONTokener jsonTokener = getJSONTokener("test/json/clean.txt");
-        int c = 0;
+        int c;
         do {
             c = jsonTokener.nextCleanInternal();
         } while (c != 'a');
+        assertEquals('a', c);
     }
 
     @Test
@@ -188,14 +190,15 @@ class JSONTokenerTest {
     void testSkipToEndOfLine() {
         String input = "// This is a comment\r\nMore text";
         JSONTokener t = new JSONTokener(input);
-        t.skipToEndOfLine();
+        assertDoesNotThrow(t::skipToEndOfLine);
 
-        new JSONTokener("").skipToEndOfLine();
+        assertDoesNotThrow(() -> new JSONTokener("").skipToEndOfLine());
     }
 
     @Test
     void testNextString() {
         JSONTokener jsonTokener = new JSONTokener("");
+        assertEquals('\0', jsonTokener.next());
     }
 
     @Test
@@ -363,7 +366,9 @@ class JSONTokenerTest {
     void testSkipPast() {
         JSONTokener jsonTokener = new JSONTokener("Hello");
         jsonTokener.skipPast("llo");
+        assertEquals('\0', jsonTokener.next());
         jsonTokener.skipPast("#");
+        assertEquals('\0', jsonTokener.next());
     }
 
     @Test

@@ -85,8 +85,7 @@ public class ServiceLoaderURLStreamHandlerFactory extends DelegatingURLStreamHan
     @Immutable
     static Map<String, ExtendableProtocolURLStreamHandler> loadHandlers() {
         List<ExtendableProtocolURLStreamHandler> handlers = loadServicesList(ExtendableProtocolURLStreamHandler.class);
-        Map<String, ExtendableProtocolURLStreamHandler> handlersMap = toFixedMap(
+        return toFixedMap(
                 handlers, handler -> immutableEntry(handler.getProtocol(), handler));
-        return handlersMap;
     }
 }

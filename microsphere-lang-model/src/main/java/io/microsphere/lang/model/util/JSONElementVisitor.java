@@ -58,7 +58,7 @@ import static java.lang.Boolean.FALSE;
  */
 public abstract class JSONElementVisitor extends ElementKindVisitor6<Boolean, StringBuilder> {
 
-    public JSONElementVisitor() {
+    protected JSONElementVisitor() {
         super(FALSE);
     }
 
@@ -118,7 +118,7 @@ public abstract class JSONElementVisitor extends ElementKindVisitor6<Boolean, St
     protected boolean visitMembers(@Nonnull List<? extends Element> members, @Nonnull StringBuilder jsonBuilder) {
         boolean appended = false;
         for (Element member : members) {
-            if (member.accept(this, jsonBuilder)) {
+            if (Boolean.TRUE.equals(member.accept(this, jsonBuilder))) {
                 appended = true;
             }
         }

@@ -57,9 +57,8 @@ class GenericEventTest {
     }
 
     @Test
-    void testTimestampOrdering() throws InterruptedException {
+    void testTimestampOrdering() {
         GenericEvent<String> event1 = new GenericEvent<>("First");
-        Thread.sleep(1);
         GenericEvent<String> event2 = new GenericEvent<>("Second");
         assertTrue(event2.getTimestamp() >= event1.getTimestamp());
     }

@@ -6,9 +6,7 @@ import org.junit.jupiter.api.Test;
 import static io.microsphere.reflect.MultipleType.of;
 import static java.util.Objects.hash;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * {@link MultipleType} Test
@@ -32,8 +30,8 @@ class MultipleTypeTest {
 
     @Test
     void testEquals() {
-        assertTrue(this.multipleType.equals(this.multipleType));
-        assertFalse(this.multipleType.equals(null));
+        assertEquals(this.multipleType, this.multipleType);
+        assertNotEquals(this.multipleType, null);
         assertEquals(of(String.class, Object.class), this.multipleType);
         assertEquals(of(String.class, Object.class, Integer.class), of(String.class, Object.class, Integer.class));
         assertNotEquals(of(String.class, Object.class, Integer.class), this.multipleType);

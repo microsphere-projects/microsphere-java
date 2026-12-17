@@ -32,6 +32,7 @@ import static java.lang.Double.NaN;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -432,9 +433,9 @@ class JSONArrayTest {
         jsonArray.put(1)
                 .put(2)
                 .put(3);
-        assertTrue(jsonArray.equals(jsonArray));
-        assertTrue(jsonArray.equals(new JSONArray().put(1).put(2).put(3)));
-        assertFalse(jsonArray.equals(new Object()));
+        assertEquals(jsonArray, jsonArray);
+        assertEquals(jsonArray, new JSONArray().put(1).put(2).put(3));
+        assertNotEquals(jsonArray, new Object());
     }
 
     @Test

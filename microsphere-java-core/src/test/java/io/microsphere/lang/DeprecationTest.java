@@ -25,11 +25,9 @@ import static io.microsphere.lang.Deprecation.Level.DEFAULT;
 import static io.microsphere.lang.Deprecation.Level.REMOVAL;
 import static io.microsphere.lang.Deprecation.of;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * {@link Deprecation} Test
@@ -53,11 +51,11 @@ public class DeprecationTest {
     public static Deprecation DEPRECATION = of(SINCE, REPLACEMENT, REASON, LINK, LEVEL);
 
     @Test
-    void test() {
+    void testWithAllArguments() {
         Deprecation deprecation = of(SINCE, REPLACEMENT, REASON, LINK, LEVEL);
 
-        assertTrue(deprecation.equals(deprecation));
-        assertFalse(deprecation.equals(LEVEL));
+        assertEquals(deprecation, deprecation);
+        assertNotEquals(deprecation, LEVEL);
 
         assertObjectMethods(deprecation);
         assertEquals(Version.of(SINCE), deprecation.getSince());
@@ -69,8 +67,11 @@ public class DeprecationTest {
         assertEquals(deprecation, new Deprecation(deprecation));
         assertEquals(deprecation.hashCode(), new Deprecation(deprecation).hashCode());
         assertNotEquals(of(SINCE, REPLACEMENT, REASON, LINK), deprecation);
+    }
 
-        deprecation = of(SINCE, REPLACEMENT, REASON, LINK);
+    @Test
+    void testWithoutLevel() {
+        Deprecation deprecation = of(SINCE, REPLACEMENT, REASON, LINK);
         assertObjectMethods(deprecation);
         assertEquals(Version.of(SINCE), deprecation.getSince());
         assertEquals(REPLACEMENT, deprecation.getReplacement());
@@ -82,8 +83,11 @@ public class DeprecationTest {
         assertEquals(deprecation, of(SINCE, REPLACEMENT, REASON, LINK, null));
         assertEquals(deprecation.hashCode(), new Deprecation(deprecation).hashCode());
         assertNotEquals(of(SINCE, REPLACEMENT, REASON, LINK + ".git"), deprecation);
+    }
 
-        deprecation = of(SINCE, REPLACEMENT, REASON);
+    @Test
+    void testWithoutLink() {
+        Deprecation deprecation = of(SINCE, REPLACEMENT, REASON);
         assertObjectMethods(deprecation);
         assertEquals(Version.of(SINCE), deprecation.getSince());
         assertEquals(REPLACEMENT, deprecation.getReplacement());
@@ -94,8 +98,11 @@ public class DeprecationTest {
         assertEquals(deprecation, new Deprecation(deprecation));
         assertEquals(deprecation.hashCode(), new Deprecation(deprecation).hashCode());
         assertNotEquals(of(SINCE, REPLACEMENT, "Reason"), deprecation);
+    }
 
-        deprecation = of(SINCE, REPLACEMENT);
+    @Test
+    void testWithSinceAndReplacement() {
+        Deprecation deprecation = of(SINCE, REPLACEMENT);
         assertObjectMethods(deprecation);
         assertEquals(Version.of(SINCE), deprecation.getSince());
         assertEquals(REPLACEMENT, deprecation.getReplacement());
@@ -106,8 +113,11 @@ public class DeprecationTest {
         assertEquals(deprecation, new Deprecation(deprecation));
         assertEquals(deprecation.hashCode(), new Deprecation(deprecation).hashCode());
         assertNotEquals(of(SINCE, "Replacement"), deprecation);
+    }
 
-        deprecation = of(SINCE);
+    @Test
+    void testWithSinceOnly() {
+        Deprecation deprecation = of(SINCE);
         assertObjectMethods(deprecation);
         assertEquals(Version.of(SINCE), deprecation.getSince());
         assertNull(deprecation.getReplacement());
@@ -118,7 +128,6 @@ public class DeprecationTest {
         assertEquals(deprecation, new Deprecation(deprecation));
         assertEquals(deprecation.hashCode(), new Deprecation(deprecation).hashCode());
         assertNotEquals(of("1.2.3"), deprecation);
-
     }
 
     @Test

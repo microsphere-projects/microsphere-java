@@ -26,7 +26,7 @@ import static io.microsphere.collection.CollectionUtils.toIterable;
 import static io.microsphere.collection.EmptyIterator.INSTANCE;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
-/*
+/**
  * {@link IterableAdapter} Test
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>

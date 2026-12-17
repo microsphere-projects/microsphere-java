@@ -526,7 +526,7 @@ public interface ElementUtils extends Utils {
      * @return {@code true} if the element is not null and its kind matches the specified kind; otherwise, {@code false}
      */
     static boolean matchesElementKind(@Nullable Element member, @Nullable ElementKind kind) {
-        return member == null || kind == null ? false : kind.equals(member.getKind());
+        return member != null && kind != null && kind.equals(member.getKind());
     }
 
     /**
@@ -656,7 +656,7 @@ public interface ElementUtils extends Utils {
      * @return {@code true} if the parameter types match; {@code false} otherwise
      */
     static boolean matchParameterTypes(@Nullable ExecutableElement executableElement, Type... parameterTypes) {
-        return executableElement == null || parameterTypes == null ? false :
+        return executableElement != null && parameterTypes != null &&
                 matchParameterTypeNames(executableElement.getParameters(), getTypeNames(parameterTypes));
     }
 
@@ -682,7 +682,7 @@ public interface ElementUtils extends Utils {
      * @return {@code true} if all parameter types match their corresponding expected types; otherwise, {@code false}
      */
     static boolean matchParameterTypes(@Nullable List<? extends VariableElement> parameters, Type... parameterTypes) {
-        return parameters == null || parameterTypes == null ? false : matchParameterTypeNames(parameters, getTypeNames(parameterTypes));
+        return parameters != null && parameterTypes != null && matchParameterTypeNames(parameters, getTypeNames(parameterTypes));
     }
 
     /**
