@@ -39,6 +39,7 @@ import java.util.concurrent.SynchronousQueue;
 import static io.microsphere.collection.ReversedDeque.of;
 import static io.microsphere.util.ArrayUtils.length;
 import static io.microsphere.util.ClassUtils.isAssignableFrom;
+import static java.util.Collections.addAll;
 
 /**
  * The utilities class for Java {@link Queue}
@@ -380,8 +381,8 @@ public abstract class QueueUtils implements Utils {
     public static <E> ArrayDeque<E> newArrayDeque(E... elements) {
         int length = length(elements);
         ArrayDeque<E> arrayDeque = newArrayDeque(length);
-        for (int i = 0; i < length; i++) {
-            arrayDeque.add(elements[i]);
+        if (length > 0) {
+            addAll(arrayDeque, elements);
         }
         return arrayDeque;
     }

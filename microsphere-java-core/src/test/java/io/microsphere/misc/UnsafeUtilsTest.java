@@ -198,7 +198,7 @@ class UnsafeUtilsTest {
 
         assertTrue(compareAndSwapLong(model, fieldName, value, Long.MIN_VALUE));
         returnValue = getLong(model, fieldName);
-        assertEquals(returnValue, Long.MIN_VALUE);
+        assertEquals(Long.MIN_VALUE, returnValue);
 
         assertFalse(compareAndSwapLong(model, fieldName, value, Long.MAX_VALUE));
 
@@ -209,7 +209,7 @@ class UnsafeUtilsTest {
 
         assertEquals(returnValue, getAndSetLong(model, fieldName, Long.MIN_VALUE));
         returnValue = getLong(model, fieldName);
-        assertEquals(returnValue, Long.MIN_VALUE);
+        assertEquals(Long.MIN_VALUE, returnValue);
     }
 
     @Test
@@ -235,7 +235,7 @@ class UnsafeUtilsTest {
 
         assertTrue(compareAndSwapInt(model, fieldName, value, Integer.MAX_VALUE));
         returnValue = getInt(model, fieldName);
-        assertEquals(returnValue, Integer.MAX_VALUE);
+        assertEquals(Integer.MAX_VALUE, returnValue);
 
         assertFalse(compareAndSwapInt(model, fieldName, value, Integer.MIN_VALUE));
 
@@ -246,7 +246,7 @@ class UnsafeUtilsTest {
 
         assertEquals(returnValue, getAndSetInt(model, fieldName, Integer.MIN_VALUE));
         returnValue = getInt(model, fieldName);
-        assertEquals(returnValue, Integer.MIN_VALUE);
+        assertEquals(Integer.MIN_VALUE, returnValue);
     }
 
     @Test

@@ -19,42 +19,42 @@ package io.microsphere.reflect;
 import io.microsphere.reflect.JavaType.Kind;
 import org.junit.jupiter.api.Test;
 
-import java.lang.reflect.GenericArrayType;
+import java.lang.reflect.TypeVariable;
 
-import static io.microsphere.reflect.JavaType.Kind.GENERIC_ARRAY_TYPE;
+import static io.microsphere.reflect.JavaType.Kind.TYPE_VARIABLE;
 import static io.microsphere.reflect.JavaType.from;
 import static io.microsphere.util.ArrayUtils.EMPTY_TYPE_ARRAY;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
 /**
- * {@link Kind} Test for {@link GenericArrayType}
+ * {@link Kind} Test for {@link TypeVariable}
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see JavaType
- * @see Kind#GENERIC_ARRAY_TYPE
- * @see GenericArrayType
+ * @see Kind#TYPE_VARIABLE
+ * @see TypeVariable
  * @since 1.0.0
  */
-class JavaTypeKindTestForGenericArrayType extends AbstractJavaTypeKindTest {
+class JavaTypeKindForTypeVariableTest extends AbstractJavaTypeKindTest {
 
     @Test
     void testGetSuperType() {
-        assertNull(GENERIC_ARRAY_TYPE.getSuperType(Object.class));
+        assertNull(TYPE_VARIABLE.getSuperType(Object.class));
     }
 
     @Test
     void testGetRawType() {
-        assertNull(GENERIC_ARRAY_TYPE.getRawType(Object.class));
+        assertNull(TYPE_VARIABLE.getRawType(Object.class));
     }
 
     @Test
     void testGetInterfaces() {
-        assertArrayEquals(EMPTY_TYPE_ARRAY, GENERIC_ARRAY_TYPE.getInterfaces(Object.class));
+        assertArrayEquals(EMPTY_TYPE_ARRAY, TYPE_VARIABLE.getInterfaces(Object.class));
     }
 
     @Test
     void testGetGenericTypes() {
-        assertArrayEquals(EMPTY_TYPE_ARRAY, GENERIC_ARRAY_TYPE.getGenericTypes(from(Object.class)));
+        assertArrayEquals(EMPTY_TYPE_ARRAY, TYPE_VARIABLE.getGenericTypes(from(Object.class)));
     }
 }

@@ -331,6 +331,9 @@ class JSONUtilsTest {
                 "strings", new String[]{"9", "10"}
         );
         append(this.jsonBuilder, "name", value);
+        String json = this.jsonBuilder.toString();
+        assertTrue(json.startsWith("\"name\":{"));
+        assertTrue(json.endsWith("}"));
     }
 
     @Test

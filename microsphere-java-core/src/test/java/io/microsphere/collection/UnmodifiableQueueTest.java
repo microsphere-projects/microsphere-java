@@ -20,6 +20,8 @@ package io.microsphere.collection;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.Iterator;
+
 import static io.microsphere.AbstractTestCase.TEST_ELEMENT;
 import static io.microsphere.collection.Lists.ofList;
 import static io.microsphere.collection.QueueUtils.singletonQueue;
@@ -65,6 +67,10 @@ class UnmodifiableQueueTest {
 
     @Test
     void testIterator() {
+        Iterator<String> iterator = queue.iterator();
+        assertTrue(iterator.hasNext());
+        assertEquals(TEST_ELEMENT, iterator.next());
+        assertFalse(iterator.hasNext());
     }
 
     @Test

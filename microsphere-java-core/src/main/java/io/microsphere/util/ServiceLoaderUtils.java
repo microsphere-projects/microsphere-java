@@ -895,8 +895,7 @@ public abstract class ServiceLoaderUtils implements Utils {
     static Set<String> doGetServiceClassNames(Class<?> serviceType, @Nullable ClassLoader classLoader) {
         LinkedHashSet<String> serviceClassNames = newLinkedHashSet();
         execute(() -> {
-            Set<URL> serviceResoources = getServiceResoources(serviceType, classLoader);
-            for (URL serviceResoource : serviceResoources) {
+            for (URL serviceResoource : getServiceResoources(serviceType, classLoader)) {
                 try (InputStream inputStream = serviceResoource.openStream()) {
                     String[] classNames = readLines(inputStream);
                     serviceClassNames.addAll(ofList(classNames));

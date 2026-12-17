@@ -257,11 +257,9 @@ public class Configurer<T> {
      */
     @Nonnull
     public Configurer<T> compare(@Nullable T comparedValue) {
-        if (value != null) {
-            if (Objects.equals(value, comparedValue)) {
-                logBuilder.append(format(", the config value is not changed[current：'{}'，compared：'{}']", value, comparedValue));
-                value = null;
-            }
+        if (value != null && Objects.equals(value, comparedValue)) {
+            logBuilder.append(format(", the config value is not changed[current：'{}'，compared：'{}']", value, comparedValue));
+            value = null;
         }
         return this;
     }
@@ -283,11 +281,9 @@ public class Configurer<T> {
      */
     @Nonnull
     public Configurer<T> on(@Nonnull Predicate<? super T> predicate) {
-        if (value != null) {
-            if (!predicate.test(value)) {
-                logBuilder.append(format(", the config value[current：'{}'] does not match", value));
-                value = null;
-            }
+        if (value != null && !predicate.test(value)) {
+            logBuilder.append(format(", the config value[current：'{}'] does not match", value));
+            value = null;
         }
         return this;
     }

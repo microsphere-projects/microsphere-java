@@ -94,11 +94,11 @@ import static io.microsphere.util.jar.JarUtils.filter;
  */
 public abstract class StreamArtifactResourceResolver extends AbstractArtifactResourceResolver {
 
-    public StreamArtifactResourceResolver(int priority) {
+    protected StreamArtifactResourceResolver(int priority) {
         super(priority);
     }
 
-    public StreamArtifactResourceResolver(@Nullable ClassLoader classLoader, int priority) {
+    protected StreamArtifactResourceResolver(@Nullable ClassLoader classLoader, int priority) {
         super(classLoader, priority);
     }
 

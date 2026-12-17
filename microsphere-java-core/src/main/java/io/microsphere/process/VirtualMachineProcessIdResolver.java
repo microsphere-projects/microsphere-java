@@ -74,12 +74,12 @@ public class VirtualMachineProcessIdResolver implements ProcessIdResolver {
      *
      * @see sun.management.VMManagementImpl#getProcessId()
      */
-    final static String GET_PROCESS_ID_METHOD_NAME = "getProcessId";
+    static final String GET_PROCESS_ID_METHOD_NAME = "getProcessId";
 
     /**
      * The {@link Field} of "jvm"
      */
-    final static Field JVM_FIELD = findField(getRuntimeMXBean(), JVM_FIELD_NAME);
+    static final Field JVM_FIELD = findField(getRuntimeMXBean(), JVM_FIELD_NAME);
 
     @Override
     public boolean supports() {

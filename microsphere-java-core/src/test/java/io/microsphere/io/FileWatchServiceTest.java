@@ -9,6 +9,7 @@ import java.io.File;
 import static io.microsphere.AbstractTestCase.newRandomTempFile;
 import static io.microsphere.collection.Lists.ofList;
 import static io.microsphere.io.event.FileChangedEvent.Kind.values;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 
 /**
  * {@link FileWatchService} Test
@@ -26,7 +27,9 @@ class FileWatchServiceTest implements Loggable {
     @Test
     void testWatch() {
         File file = newRandomTempFile();
-        service.watch(file, new LoggingFileChangedListener(), values());
-        service.watch(file, ofList(new LoggingFileChangedListener()), values());
+        assertDoesNotThrow(() -> {
+            service.watch(file, new LoggingFileChangedListener(), values());
+            service.watch(file, ofList(new LoggingFileChangedListener()), values());
+        });
     }
 }

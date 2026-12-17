@@ -105,7 +105,7 @@ import static java.util.Collections.unmodifiableSet;
  */
 public abstract class ClassUtils implements Utils {
 
-    private final static Logger logger = getLogger(ClassUtils.class);
+    private static final Logger logger = getLogger(ClassUtils.class);
 
     /**
      * Suffix for array class names: "[]"

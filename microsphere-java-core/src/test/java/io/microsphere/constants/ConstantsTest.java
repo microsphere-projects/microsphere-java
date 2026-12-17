@@ -124,7 +124,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 class ConstantsTest {
 
     @Test
-    void test() {
+    void testArchiveConstants() {
         assertEquals("zip", ZIP);
         assertEquals("jar", JAR);
         assertEquals("war", WAR);
@@ -137,7 +137,10 @@ class ConstantsTest {
         assertEquals(".ear", EAR_EXTENSION);
         assertEquals(".class", CLASS_EXTENSION);
         assertEquals(".java", JAVA_EXTENSION);
+    }
 
+    @Test
+    void testProtocolAndSeparatorConstants() {
         assertEquals('/', SLASH_CHAR);
         assertEquals('\\', BACK_SLASH_CHAR);
         assertEquals("/", SLASH);
@@ -161,8 +164,11 @@ class ConstantsTest {
         assertEquals("!/", ARCHIVE_ENTRY_SEPARATOR);
         assertEquals(separator, FILE_SEPARATOR);
         assertEquals(pathSeparator, PATH_SEPARATOR);
-        assertEquals(lineSeparator(), LINE_SEPARATOR);
+        assertEquals(LINE_SEPARATOR, lineSeparator());
+    }
 
+    @Test
+    void testSymbolCharConstants() {
         assertEquals(',', COMMA_CHAR);
         assertEquals(' ', SPACE_CHAR);
         assertEquals('!', EXCLAMATION_CHAR);
@@ -178,6 +184,10 @@ class ConstantsTest {
         assertEquals('>', GREATER_THAN_CHAR);
         assertEquals(':', COLON_CHAR);
         assertEquals(';', SEMICOLON_CHAR);
+    }
+
+    @Test
+    void testSymbolCharConstantsContinued() {
         assertEquals('#', SHARP_CHAR);
         assertEquals('?', QUESTION_MARK_CHAR);
         assertEquals('?', QUERY_STRING_CHAR);
@@ -192,7 +202,10 @@ class ConstantsTest {
         assertEquals(']', RIGHT_SQUARE_BRACKET_CHAR);
         assertEquals('{', LEFT_CURLY_BRACE_CHAR);
         assertEquals('}', RIGHT_CURLY_BRACE_CHAR);
+    }
 
+    @Test
+    void testSymbolStringConstants() {
         assertEquals(",", COMMA);
         assertEquals(" ", SPACE);
         assertEquals("!", EXCLAMATION);
@@ -208,6 +221,10 @@ class ConstantsTest {
         assertEquals("<=", LESS_THAN_OR_EQUAL_TO);
         assertEquals(">", GREATER_THAN);
         assertEquals(">=", GREATER_THAN_OR_EQUAL_TO);
+    }
+
+    @Test
+    void testSymbolStringConstantsContinued() {
         assertEquals(":", COLON);
         assertEquals(";", SEMICOLON);
         assertEquals("#", SHARP);

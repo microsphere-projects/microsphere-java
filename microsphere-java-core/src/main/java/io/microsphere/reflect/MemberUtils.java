@@ -38,27 +38,27 @@ public abstract class MemberUtils implements Utils {
     /**
      * The {@link Predicate} reference to {@link #isStatic(Member)}
      */
-    public final static Predicate<? super Member> STATIC_MEMBER_PREDICATE = MemberUtils::isStatic;
+    public static final Predicate<? super Member> STATIC_MEMBER_PREDICATE = MemberUtils::isStatic;
 
     /**
      * The {@link Predicate} reference to {@link #isNonStatic(Member)}
      */
-    public final static Predicate<? super Member> NON_STATIC_MEMBER_PREDICATE = MemberUtils::isNonStatic;
+    public static final Predicate<? super Member> NON_STATIC_MEMBER_PREDICATE = MemberUtils::isNonStatic;
 
     /**
      * The {@link Predicate} reference to {@link #isFinal(Member)}
      */
-    public final static Predicate<? super Member> FINAL_MEMBER_PREDICATE = MemberUtils::isFinal;
+    public static final Predicate<? super Member> FINAL_MEMBER_PREDICATE = MemberUtils::isFinal;
 
     /**
      * The {@link Predicate} reference to {@link #isPublic(Member)}
      */
-    public final static Predicate<? super Member> PUBLIC_MEMBER_PREDICATE = MemberUtils::isPublic;
+    public static final Predicate<? super Member> PUBLIC_MEMBER_PREDICATE = MemberUtils::isPublic;
 
     /**
      * The {@link Predicate} reference to {@link #isNonPrivate(Member)}
      */
-    public final static Predicate<? super Member> NON_PRIVATE_MEMBER_PREDICATE = MemberUtils::isNonPrivate;
+    public static final Predicate<? super Member> NON_PRIVATE_MEMBER_PREDICATE = MemberUtils::isNonPrivate;
 
     /**
      * Checks whether the specified {@link Member} is declared as {@code static}.

@@ -26,7 +26,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
  */
 class ParameterizedTypeImplTest {
 
-    private static Type[] actualTypeArguments = new Type[]{String.class, Integer.class};
+    private static Type[] actualTypeArguments = {String.class, Integer.class};
 
     /**
      * The top-level type : Map<String,Integer>

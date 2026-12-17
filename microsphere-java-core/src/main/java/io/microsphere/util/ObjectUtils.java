@@ -110,10 +110,9 @@ public abstract class ObjectUtils implements Utils {
      * @param args                   the arguments to format into the error message pattern
      * @param <T>                    the type of the object
      * @return the object if non-null
-     * @throws NullPointerException if the object is null
      */
     public static <T> T requireNonNull(@Nullable T object, @Nonnull Supplier<String> patternMessageSupplier, @Nonnull Object... args)
-            throws NullPointerException {
+ {
         return requireNonNull(object, () -> format(patternMessageSupplier.get(), args));
     }
 
@@ -131,9 +130,8 @@ public abstract class ObjectUtils implements Utils {
      * @param errorMessageSupplier the supplier of the error message for the exception if the object is null
      * @param <T>                  the type of the object
      * @return the object if non-null
-     * @throws NullPointerException if the object is null
      */
-    public static <T> T requireNonNull(@Nullable T object, @Nonnull Supplier<String> errorMessageSupplier) throws NullPointerException {
+    public static <T> T requireNonNull(@Nullable T object, @Nonnull Supplier<String> errorMessageSupplier) {
         if (object == null) {
             throw new NullPointerException(errorMessageSupplier.get());
         }

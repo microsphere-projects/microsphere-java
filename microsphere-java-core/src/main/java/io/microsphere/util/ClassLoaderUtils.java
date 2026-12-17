@@ -662,12 +662,11 @@ public abstract class ClassLoaderUtils implements Utils {
      * @param resourceType the type of resource to locate (e.g., CLASS, PACKAGE); see {@link ResourceType}
      * @param resourceName the name of the resource to locate
      * @return a set of URLs pointing to the resources found; returns an empty set if none are found
-     * @throws NullPointerException if the resourceName is null
      * @throws IOException          if I/O errors occur while searching for resources
      */
     @Nonnull
     @Immutable
-    public static Set<URL> getResources(@Nullable ClassLoader classLoader, @Nonnull ResourceType resourceType, @Nonnull String resourceName) throws NullPointerException, IOException {
+    public static Set<URL> getResources(@Nullable ClassLoader classLoader, @Nonnull ResourceType resourceType, @Nonnull String resourceName) throws IOException {
         ClassLoader actualClassLoader = nullSafeClassLoader(classLoader);
         String normalizedResourceName = resourceType.resolve(resourceName);
         Enumeration<URL> resources = actualClassLoader.getResources(normalizedResourceName);
@@ -700,12 +699,11 @@ public abstract class ClassLoaderUtils implements Utils {
      * @param classLoader  the ClassLoader to use for locating resources; may be null
      * @param resourceName the name of the resource to locate
      * @return a set of URLs pointing to the resources found; returns an empty set if none are found
-     * @throws NullPointerException if the resourceName is null
      * @throws IOException          if I/O errors occur while searching for resources
      */
     @Nonnull
     @Immutable
-    public static Set<URL> getResources(@Nullable ClassLoader classLoader, @Nonnull String resourceName) throws NullPointerException, IOException {
+    public static Set<URL> getResources(@Nullable ClassLoader classLoader, @Nonnull String resourceName) throws IOException {
         Set<URL> resourceURLs = emptySet();
         for (ResourceType resourceType : ResourceType.values()) {
             resourceURLs = getResources(classLoader, resourceType, resourceName);
@@ -737,10 +735,9 @@ public abstract class ClassLoaderUtils implements Utils {
      *
      * @param resourceName the name of the resource to locate
      * @return the resource URL under the specified resource name, or {@code null} if not found
-     * @throws NullPointerException if the resourceName is {@code null}
      */
     @Nullable
-    public static URL getResource(@Nonnull String resourceName) throws NullPointerException {
+    public static URL getResource(@Nonnull String resourceName) {
         return getResource(null, resourceName);
     }
 
@@ -778,10 +775,9 @@ public abstract class ClassLoaderUtils implements Utils {
      * @param classLoader  the ClassLoader to use for locating resources; may be null
      * @param resourceName the name of the resource to locate
      * @return the resource URL under the specified resource name, or {@code null} if not found
-     * @throws NullPointerException if the resourceName is {@code null}
      */
     @Nullable
-    public static URL getResource(@Nullable ClassLoader classLoader, @Nonnull String resourceName) throws NullPointerException {
+    public static URL getResource(@Nullable ClassLoader classLoader, @Nonnull String resourceName) {
         URL resourceURL = null;
         for (ResourceType resourceType : values()) {
             resourceURL = getResource(classLoader, resourceType, resourceName);
@@ -838,10 +834,9 @@ public abstract class ClassLoaderUtils implements Utils {
      * @param resourceType the type of resource to locate (e.g., CLASS, PACKAGE); see {@link ResourceType}
      * @param resourceName the name of the resource to locate
      * @return the resource URL under the specified resource name and type, or {@code null} if not found
-     * @throws NullPointerException if the resourceName is {@code null}
      */
     @Nullable
-    public static URL getResource(@Nullable ClassLoader classLoader, @Nonnull ResourceType resourceType, @Nonnull String resourceName) throws NullPointerException {
+    public static URL getResource(@Nullable ClassLoader classLoader, @Nonnull ResourceType resourceType, @Nonnull String resourceName) {
         String normalizedResourceName = resourceType.resolve(resourceName);
         URL resource = nullSafe(normalizedResourceName, name -> nullSafeClassLoader(classLoader).getResource(name));
         if (logger.isTraceEnabled()) {
@@ -870,11 +865,10 @@ public abstract class ClassLoaderUtils implements Utils {
      *
      * @param resourceName the name of the resource to load
      * @return the content of the resource as a String
-     * @throws NullPointerException if the resourceName is null
      * @throws IOException          if an I/O error occurs while reading the resource
      */
     @Nullable
-    public static String getResourceAsString(@Nonnull String resourceName) throws NullPointerException, IOException {
+    public static String getResourceAsString(@Nonnull String resourceName) throws IOException {
         return getResourceAsString(null, resourceName);
     }
 
@@ -909,11 +903,10 @@ public abstract class ClassLoaderUtils implements Utils {
      * @param classLoader  the ClassLoader to use for locating resources; may be null
      * @param resourceName the name of the resource to locate
      * @return the content of the resource as a String, or null if the resource could not be found
-     * @throws NullPointerException if the resourceName is null
      * @throws IOException          if an I/O error occurs while reading the resource
      */
     @Nullable
-    public static String getResourceAsString(@Nullable ClassLoader classLoader, @Nonnull String resourceName) throws NullPointerException, IOException {
+    public static String getResourceAsString(@Nullable ClassLoader classLoader, @Nonnull String resourceName) throws IOException {
         URL resource = getResource(classLoader, resourceName);
         if (resource == null) {
             return null;
@@ -960,7 +953,6 @@ public abstract class ClassLoaderUtils implements Utils {
      * @param classLoader the ClassLoader to use for locating the class resource; may be null
      * @param className   the fully qualified name of the class for which the resource URL is to be retrieved
      * @return the URL to the class file resource, or {@code null} if not found
-     * @throws NullPointerException if the className is null
      */
     @Nullable
     public static URL getClassResource(@Nullable ClassLoader classLoader, @Nonnull String className) {
@@ -989,7 +981,6 @@ public abstract class ClassLoaderUtils implements Utils {
      *
      * @param type the class for which the resource URL is to be retrieved
      * @return the URL to the class file resource, or {@code null} if not found
-     * @throws NullPointerException if the provided class is {@code null}
      */
     @Nullable
     public static URL getClassResource(@Nonnull Class<?> type) {
@@ -1031,7 +1022,6 @@ public abstract class ClassLoaderUtils implements Utils {
      * @param classLoader ClassLoader
      * @param type        {@link Class type}
      * @return the resource URL under specified resource name and type
-     * @throws NullPointerException If <code>type</code> argument is <code>null</code>
      */
     @Nullable
     public static URL getClassResource(@Nullable ClassLoader classLoader, @Nonnull Class<?> type) {
@@ -1064,11 +1054,10 @@ public abstract class ClassLoaderUtils implements Utils {
      *
      * @param classLoader the starting ClassLoader to retrieve inheritable ClassLoaders from; may be null
      * @return an unmodifiable set of ClassLoader instances representing the inheritance chain
-     * @throws NullPointerException if the resolved ClassLoader (from parameter or default) is null
      */
     @Nonnull
     @Immutable
-    public static Set<ClassLoader> getInheritableClassLoaders(@Nullable ClassLoader classLoader) throws NullPointerException {
+    public static Set<ClassLoader> getInheritableClassLoaders(@Nullable ClassLoader classLoader) {
         ClassLoader actualClassLoader = nullSafeClassLoader(classLoader);
         return unmodifiableSet(doGetInheritableClassLoaders(actualClassLoader));
     }
@@ -1088,10 +1077,9 @@ public abstract class ClassLoaderUtils implements Utils {
      *
      * @param classLoader the starting {@link ClassLoader}; must not be {@code null}
      * @return a non-null {@link Set} of ClassLoaders in the inheritance chain
-     * @throws NullPointerException if {@code classLoader} is {@code null}
      */
     @Nonnull
-    static Set<ClassLoader> doGetInheritableClassLoaders(ClassLoader classLoader) throws NullPointerException {
+    static Set<ClassLoader> doGetInheritableClassLoaders(ClassLoader classLoader) {
         LinkedHashSet<ClassLoader> classLoadersSet = newLinkedHashSet();
         classLoadersSet.add(classLoader);
         ClassLoader parentClassLoader = classLoader.getParent();
@@ -1133,7 +1121,6 @@ public abstract class ClassLoaderUtils implements Utils {
      * @param classLoader the starting ClassLoader to retrieve loaded classes from; may be null
      * @return an unmodifiable map where keys are ClassLoader instances and values are sets of loaded classes
      * @throws UnsupportedOperationException if the JVM does not support introspection of loaded classes
-     * @throws NullPointerException          if the resolved ClassLoader (from parameter or default) is null
      */
     @Nonnull
     @Immutable
@@ -1211,7 +1198,6 @@ public abstract class ClassLoaderUtils implements Utils {
      * @param classLoader the ClassLoader to retrieve loaded classes from; may be null
      * @return a read-only set containing the classes loaded by the specified ClassLoader
      * @throws UnsupportedOperationException if the JVM does not support introspection of loaded classes
-     * @throws NullPointerException          if the resolved ClassLoader (from parameter or default) is null
      */
     @Nonnull
     @Immutable

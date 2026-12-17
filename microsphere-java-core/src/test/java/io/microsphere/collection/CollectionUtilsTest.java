@@ -232,24 +232,24 @@ class CollectionUtilsTest implements Loggable {
     }
 
     @Test
-    public void testAddAllWithListAndIterable() {
+    void testAddAllWithListAndIterable() {
         LinkedList<String> values = newLinkedList();
         assertEquals(2, addAll(values, ofList("A", "B")));
     }
 
     @Test
-    public void testAddAllWithSetAndIterable() {
+    void testAddAllWithSetAndIterable() {
         HashSet<String> set = newHashSet(TEST_ELEMENT);
         assertEquals(0, addAll(set, set));
     }
 
     @Test
-    public void testAddAllWithNullList() {
+    void testAddAllWithNullList() {
         assertEquals(0, addAll(TEST_NULL_COLLECTION, ofList("A")));
     }
 
     @Test
-    public void testAddAllWithNullIterable() {
+    void testAddAllWithNullIterable() {
         assertEquals(0, addAll(newLinkedList(), (List) null));
     }
 

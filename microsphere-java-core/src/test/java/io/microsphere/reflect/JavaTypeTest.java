@@ -189,32 +189,32 @@ class JavaTypeTest {
 
     @Test
     void testKindForClass() throws Throwable {
-        testAbstractJavaTypeKindTest(JavaTypeKindTestForClass.class);
+        testAbstractJavaTypeKindTest(JavaTypeKindForClassTest.class);
     }
 
     @Test
     void testKindForGenericArrayType() throws Throwable {
-        testAbstractJavaTypeKindTest(JavaTypeKindTestForGenericArrayType.class);
+        testAbstractJavaTypeKindTest(JavaTypeKindForGenericArrayTypeTest.class);
     }
 
     @Test
     void testKindForParameterizedType() throws Throwable {
-        testAbstractJavaTypeKindTest(JavaTypeKindTestForParameterizedType.class);
+        testAbstractJavaTypeKindTest(JavaTypeKindForParameterizedTypeTest.class);
     }
 
     @Test
     void testKindForTypeVariable() throws Throwable {
-        testAbstractJavaTypeKindTest(JavaTypeKindTestForTypeVariable.class);
+        testAbstractJavaTypeKindTest(JavaTypeKindForTypeVariableTest.class);
     }
 
     @Test
     void testKindForUnknown() throws Throwable {
-        testAbstractJavaTypeKindTest(JavaTypeKindTestForUnknown.class);
+        testAbstractJavaTypeKindTest(JavaTypeKindForUnknownTest.class);
     }
 
     @Test
     void testKindForWildcardType() throws Throwable {
-        testAbstractJavaTypeKindTest(JavaTypeKindTestForWildcardType.class);
+        testAbstractJavaTypeKindTest(JavaTypeKindForWildcardTypeTest.class);
     }
 
     private void testAbstractJavaTypeKindTest(Class<? extends AbstractJavaTypeKindTest> testClass) throws Throwable {

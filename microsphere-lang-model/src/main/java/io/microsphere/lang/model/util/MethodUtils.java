@@ -1057,11 +1057,7 @@ public interface MethodUtils extends Utils {
         }
 
         // Check if the parameter types match
-        if (!matchParameterTypes(method, parameterTypes)) {
-            return false;
-        }
-
-        return true;
+        return matchParameterTypes(method, parameterTypes);
     }
 
     /**
@@ -1097,11 +1093,7 @@ public interface MethodUtils extends Utils {
             return false;
         }
 
-        if (!matchParameterTypeNames(method.getParameters(), parameterTypeNames)) {
-            return false;
-        }
-
-        return true;
+        return matchParameterTypeNames(method.getParameters(), parameterTypeNames);
     }
 
     /**

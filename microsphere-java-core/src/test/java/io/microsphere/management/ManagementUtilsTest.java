@@ -2,7 +2,7 @@ package io.microsphere.management;
 
 import org.junit.jupiter.api.Test;
 
-import static io.microsphere.management.ManagementUtils.currentProcessId;
+import static io.microsphere.management.ManagementUtils.CURRENT_PROCESS_ID;
 import static io.microsphere.management.ManagementUtils.getCurrentProcessId;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -20,6 +20,6 @@ class ManagementUtilsTest {
     void testGetCurrentProcessId() {
         long processId = getCurrentProcessId();
         assertTrue(processId > 0);
-        assertEquals(currentProcessId, getCurrentProcessId());
+        assertEquals(CURRENT_PROCESS_ID, getCurrentProcessId());
     }
 }

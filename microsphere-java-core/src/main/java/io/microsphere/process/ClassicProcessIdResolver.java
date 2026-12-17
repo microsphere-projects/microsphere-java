@@ -71,21 +71,21 @@ public class ClassicProcessIdResolver implements ProcessIdResolver {
 
     private static final Logger logger = getLogger(ClassicProcessIdResolver.class);
 
-    private static final String runtimeName = getRuntimeMXBean().getName();
+    private static final String RUNTIME_NAME = getRuntimeMXBean().getName();
 
-    private static final String processIdValue = substringBefore(runtimeName, AT);
+    private static final String PROCESS_ID_VALUE = substringBefore(RUNTIME_NAME, AT);
 
     @Override
     public boolean supports() {
-        return isNumeric(processIdValue);
+        return isNumeric(PROCESS_ID_VALUE);
     }
 
     @Override
     @Nonnull
     public Long current() {
-        Long processId = valueOf(processIdValue);
+        Long processId = valueOf(PROCESS_ID_VALUE);
         if (logger.isTraceEnabled()) {
-            logger.trace("The PID was resolved from the method 'java.lang.management.RuntimeMXBean#getName()' = {} : {}", runtimeName, processId);
+            logger.trace("The PID was resolved from the method 'java.lang.management.RuntimeMXBean#getName()' = {} : {}", RUNTIME_NAME, processId);
         }
         return processId;
     }

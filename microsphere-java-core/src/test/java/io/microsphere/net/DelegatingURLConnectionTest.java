@@ -75,7 +75,7 @@ class DelegatingURLConnectionTest {
     @Test
     void testConnect() throws IOException {
         this.urlConnection.connect();
-        assertTrue(copyToString(this.urlConnection.getInputStream()).length() > 0);
+        assertFalse(copyToString(this.urlConnection.getInputStream()).isEmpty());
     }
 
     @Test
@@ -189,12 +189,12 @@ class DelegatingURLConnectionTest {
 
     @Test
     void testGetContent() throws IOException {
-        this.urlConnection.getContent();
+        assertNotNull(this.urlConnection.getContent());
     }
 
     @Test
     void testGetContentWithClassArray() throws IOException {
-        this.urlConnection.getContent(new Class[0]);
+        assertDoesNotThrow(() -> this.urlConnection.getContent(new Class[0]));
     }
 
     @Test
@@ -294,8 +294,7 @@ class DelegatingURLConnectionTest {
 
     @Test
     void testGetDefaultUseCaches() {
-        this.urlConnection.setDefaultUseCaches(true);
-        assertTrue(this.urlConnection.getDefaultUseCaches());
+        testSetDefaultUseCaches();
     }
 
     @Test

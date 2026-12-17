@@ -171,9 +171,6 @@ class ModifierTest {
 
     @Test
     void testIsVarArgs() throws NoSuchMethodException {
-        // Method method = Objects.class.getMethod("hash", Object[].class);
-        // Parameter parameter = method.getParameters()[0];
-        // assertTrue(isVarArgs(parameter.getModifiers()));
         // TODO assertTrue case
         assertFalse(isVarArgs(Object.class.getModifiers()));
     }

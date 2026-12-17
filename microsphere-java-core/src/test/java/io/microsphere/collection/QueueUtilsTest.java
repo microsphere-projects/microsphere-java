@@ -163,7 +163,7 @@ class QueueUtilsTest {
     void testReversedQueue() {
         Deque<String> deque = ofLinkedList("A", "B", "C");
         Deque<String> reversedDeque = reversedDeque(deque);
-        assertTrue(reversedDeque.equals(ofList("C", "B", "A")));
+        assertEquals(reversedDeque, ofList("C", "B", "A"));
     }
 
     private static void assertSingletonIterator(Iterator<String> it) {
@@ -225,8 +225,8 @@ class QueueUtilsTest {
         assertThrows(UnsupportedOperationException.class, () -> queue.retainAll(emptyList()));
         assertThrows(UnsupportedOperationException.class, () -> queue.clear());
 
-        assertTrue(queue.equals(queue));
-        assertTrue(queue.equals(emptyQueue()));
+        assertEquals(queue, queue);
+        assertEquals(queue, emptyQueue());
         assertTrue(queue.hashCode() > 0);
 
         assertNotNull(queue.spliterator());
