@@ -364,7 +364,13 @@ public abstract class StringUtils implements Utils {
         int replLength = searchString.length();
         int increase = replacement.length() - replLength;
         increase = (increase < 0 ? 0 : increase);
-        increase *= (max < 0 ? 16 : (max > 64 ? 64 : max));
+        int replacementCount = max;
+        if (replacementCount < 0) {
+            replacementCount = 16;
+        } else if (replacementCount > 64) {
+            replacementCount = 64;
+        }
+        increase *= replacementCount;
         StringBuffer buf = new StringBuffer(text.length() + increase);
         while (end != INDEX_NOT_FOUND) {
             buf.append(text, start, end).append(replacement);
