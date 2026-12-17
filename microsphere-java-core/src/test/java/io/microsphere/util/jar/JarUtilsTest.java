@@ -90,7 +90,7 @@ class JarUtilsTest extends LoggingTest {
     }
 
     @Test
-    void testFilter() throws IOException {
+    void testFilter() {
         JarFile jarFile = toJarFile(this.resourceURL);
         List<JarEntry> jarEntries = filter(jarFile, null);
         assertFalse(jarEntries.isEmpty());
@@ -102,7 +102,7 @@ class JarUtilsTest extends LoggingTest {
     }
 
     @Test
-    void testToJarFile() throws IOException {
+    void testToJarFile() {
         JarFile jarFile = toJarFile(this.resourceURL);
         assertNotNull(jarFile);
     }

@@ -22,10 +22,10 @@ import static io.microsphere.io.serializer.ShortSerializer.SHORT_SERIALIZER;
 import static java.lang.Short.MAX_VALUE;
 
 /**
- * TODO
+ * {@link ShortSerializer} test cases.
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
- * @see TODO
+ * @see ShortSerializer
  * @since 1.0.0
  */
 class ShortSerializerTest extends AbstractSerializerTest<Short> {

@@ -88,7 +88,7 @@ class StringToBlockingDequeConverterTest {
     }
 
     @Test
-    void testConvert() throws NoSuchFieldException {
+    void testConvert() {
 
         BlockingQueue<Integer> values = new LinkedBlockingDeque(ofList(1, 2, 3));
 

@@ -234,7 +234,7 @@ class JSONArrayTest {
     }
 
     @Test
-    void testGetDoubleOnNotFound() throws JSONException {
+    void testGetDoubleOnNotFound() {
         jsonArray.put("false");
         // NumberFormatException
         assertThrows(JSONException.class, () -> jsonArray.getDouble(0));
@@ -243,7 +243,7 @@ class JSONArrayTest {
     }
 
     @Test
-    void testOptDouble() throws JSONException {
+    void testOptDouble() {
         jsonArray.put("false");
         jsonArray.put("true");
         jsonArray.put(3);
@@ -263,7 +263,7 @@ class JSONArrayTest {
     }
 
     @Test
-    void testGetIntOnNotFound() throws JSONException {
+    void testGetIntOnNotFound() {
         jsonArray.put("false");
         assertThrows(JSONException.class, () -> jsonArray.getInt(0));
         assertThrows(JSONException.class, () -> jsonArray.getInt(1));
@@ -320,7 +320,7 @@ class JSONArrayTest {
     }
 
     @Test
-    void testGetStringOnNotFound() throws JSONException {
+    void testGetStringOnNotFound() {
         assertThrows(JSONException.class, () -> jsonArray.getString(0));
         assertThrows(JSONException.class, () -> jsonArray.getString(1));
         assertThrows(JSONException.class, () -> jsonArray.getString(-1));
@@ -408,7 +408,7 @@ class JSONArrayTest {
     }
 
     @Test
-    void testToString() throws JSONException {
+    void testToString() {
         jsonArray.put(1)
                 .put(2)
                 .put(3);
@@ -482,7 +482,7 @@ class JSONArrayTest {
     }
 
     @Test
-    void testOptIntWithFallback() throws JSONException {
+    void testOptIntWithFallback() {
         jsonArray.put(42);
         jsonArray.put("not-a-number");
         assertEquals(42, jsonArray.optInt(0, 99));
@@ -492,7 +492,7 @@ class JSONArrayTest {
     }
 
     @Test
-    void testOptLongWithFallback() throws JSONException {
+    void testOptLongWithFallback() {
         jsonArray.put(42L);
         jsonArray.put("not-a-number");
         assertEquals(42L, jsonArray.optLong(0, 99L));

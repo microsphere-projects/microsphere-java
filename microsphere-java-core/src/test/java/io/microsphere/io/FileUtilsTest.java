@@ -327,7 +327,7 @@ class FileUtilsTest implements Loggable {
         executor.awaitTermination(1, SECONDS);
     }
 
-    File handleDirectoryOnIOException0(ThrowableConsumer<File> directoryHandler) throws Exception {
+    File handleDirectoryOnIOException0(ThrowableConsumer<File> directoryHandler) {
         File testDir = createRandomTempDirectory();
 
         ExecutorService fileCreationExecutor = newSingleThreadExecutor();

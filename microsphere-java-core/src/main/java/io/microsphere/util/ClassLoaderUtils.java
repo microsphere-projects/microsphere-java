@@ -2023,7 +2023,7 @@ public abstract class ClassLoaderUtils implements Utils {
                 if (name == null) {
                     return false;
                 }
-                //TODO: use regexp to match more precise patterns
+                // A package resource is a dot-separated name without path separators and not a class file.
                 return !CLASS.supports(name) && !contains(name, SLASH) && !contains(name, BACK_SLASH);
             }
 

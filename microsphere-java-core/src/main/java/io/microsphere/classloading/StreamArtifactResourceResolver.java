@@ -177,13 +177,13 @@ public abstract class StreamArtifactResourceResolver extends AbstractArtifactRes
     }
 
     @Nullable
-    protected JarEntry findArtifactMetadataEntry(@Nullable JarFile jarFile) throws IOException {
+    protected JarEntry findArtifactMetadataEntry(@Nullable JarFile jarFile) {
         List<JarEntry> entries = filter(jarFile, this::isArtifactMetadataEntry);
         return first(entries);
     }
 
     @Nullable
-    protected File findArtifactMetadata(@Nonnull File directory) throws IOException {
+    protected File findArtifactMetadata(@Nonnull File directory) {
         Set<File> files = INSTANCE.scan(directory, true, file -> isArtifactMetadataFile(directory, file));
         return first(files);
     }
