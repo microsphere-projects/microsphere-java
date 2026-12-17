@@ -118,7 +118,7 @@ class ShutdownHookUtilsTest implements Loggable {
     }
 
     @Test
-    void testShutdownHookCallback() throws InterruptedException {
+    void testShutdownHookCallback() {
 
         final Runnable callback = new Runnable() {
             @Override

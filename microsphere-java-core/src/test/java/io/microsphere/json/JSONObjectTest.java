@@ -264,7 +264,7 @@ class JSONObjectTest {
     }
 
     @Test
-    void testGetStringOnNotFound() throws JSONException {
+    void testGetStringOnNotFound() {
         assertThrows(JSONException.class, () -> jsonObject.getString("value"));
     }
 
@@ -404,7 +404,7 @@ class JSONObjectTest {
     }
 
     @Test
-    void testNamesOnEmpty() throws JSONException {
+    void testNamesOnEmpty() {
         assertNull(jsonObject.names());
     }
 
@@ -485,7 +485,7 @@ class JSONObjectTest {
     }
 
     @Test
-    void testWrapPrimitives() throws JSONException {
+    void testWrapPrimitives() {
         // Wrapper
         assertWrap(TRUE);
         assertWrap(FALSE);
@@ -505,7 +505,7 @@ class JSONObjectTest {
     }
 
     @Test
-    void testWrapOtherTypes() throws JSONException {
+    void testWrapOtherTypes() {
         // CharSequence(String)
         assertWrap("Hello");
         // CharSequence

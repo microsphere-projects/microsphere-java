@@ -187,7 +187,7 @@ public abstract class FileUtils implements Utils {
      * @throws NoSuchFileException  if the file does not exist
      * @throws IOException          if deletion fails for any reason
      */
-    public static int forceDelete(@Nonnull File file) throws NoSuchFileException, IOException {
+    public static int forceDelete(@Nonnull File file) throws IOException {
         final int deletedFilesCount;
         if (file.isDirectory()) {
             deletedFilesCount = deleteDirectory(file);

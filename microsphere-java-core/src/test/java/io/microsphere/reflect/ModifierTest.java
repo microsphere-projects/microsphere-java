@@ -165,19 +165,19 @@ class ModifierTest {
 
     @Test
     void testIsBridge() {
-        // TODO assertTrue case
+        assertTrue(isBridge(findModifierValue("BRIDGE")));
         assertFalse(isBridge(Object.class.getModifiers()));
     }
 
     @Test
-    void testIsVarArgs() throws NoSuchMethodException {
-        // TODO assertTrue case
+    void testIsVarArgs() {
+        assertTrue(isVarArgs(findModifierValue("VARARGS")));
         assertFalse(isVarArgs(Object.class.getModifiers()));
     }
 
     @Test
     void testIsSynthetic() {
-        // TODO assertTrue case
+        assertTrue(isSynthetic(findModifierValue("SYNTHETIC")));
         assertFalse(isSynthetic(Object.class.getModifiers()));
     }
 

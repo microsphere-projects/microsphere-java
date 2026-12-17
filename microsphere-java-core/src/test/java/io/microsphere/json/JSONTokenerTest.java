@@ -224,7 +224,7 @@ class JSONTokenerTest {
     }
 
     @Test
-    void testReadEscapeCharacterOnSyntaxError() throws JSONException {
+    void testReadEscapeCharacterOnSyntaxError() {
         JSONTokener t = new JSONTokener("u123");
         assertThrows(JSONException.class, () -> t.readEscapeCharacter());
     }

@@ -106,7 +106,7 @@ class ProcessExecutorTest extends LoggingTest implements Loggable {
      * {@link Process#exitValue()}.
      */
     @Test
-    void testExecuteOnInnerTimeoutDestroysProcess() throws Exception {
+    void testExecuteOnInnerTimeoutDestroysProcess() {
         TrackingProcess process = new TrackingProcess(false, false);
         ProcessExecutor processExecutor = new ProcessExecutor("any-command") {
             @Override

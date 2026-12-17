@@ -34,7 +34,7 @@ import static java.util.Objects.nonNull;
  */
 public class ServiceLoadingURLClassPathHandle implements URLClassPathHandle {
 
-    private URLClassPathHandle delegate;
+    private final URLClassPathHandle delegate;
 
     public ServiceLoadingURLClassPathHandle() {
         List<URLClassPathHandle> urlClassPathHandles = loadServicesList(URLClassPathHandle.class);
