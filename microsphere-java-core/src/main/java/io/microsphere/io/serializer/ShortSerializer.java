@@ -23,10 +23,9 @@ public class ShortSerializer extends AbstractSerializer<Short> {
     @Nonnull
     protected byte[] doSerialize(@Nonnull Short aShort) {
         short shortValue = aShort.shortValue();
-        byte[] bytes = new byte[]{
+        return new byte[]{
                 (byte) (shortValue >>> 8),
                 (byte) (shortValue & 0xFF)};
-        return bytes;
     }
 
     @Override

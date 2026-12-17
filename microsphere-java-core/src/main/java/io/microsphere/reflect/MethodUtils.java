@@ -129,46 +129,46 @@ public abstract class MethodUtils implements Utils {
      */
     @Nonnull
     @Immutable
-    public final static List<Method> OBJECT_PUBLIC_METHODS = of(Object.class.getMethods());
+    public static final List<Method> OBJECT_PUBLIC_METHODS = of(Object.class.getMethods());
 
     /**
      * The declared methods of {@link Object}
      */
     @Nonnull
     @Immutable
-    public final static List<Method> OBJECT_DECLARED_METHODS = of(Object.class.getDeclaredMethods());
+    public static final List<Method> OBJECT_DECLARED_METHODS = of(Object.class.getDeclaredMethods());
 
     /**
      * The {@link Predicate} reference to {@link MethodUtils#isObjectMethod(Method)}
      */
-    public final static Predicate<? super Method> OBJECT_METHOD_PREDICATE = MethodUtils::isObjectMethod;
+    public static final Predicate<? super Method> OBJECT_METHOD_PREDICATE = MethodUtils::isObjectMethod;
 
     /**
      * The {@link Predicate} reference to {@link MemberUtils#isPublic(Member)}
      */
-    public final static Predicate<? super Method> PUBLIC_METHOD_PREDICATE = MemberUtils::isPublic;
+    public static final Predicate<? super Method> PUBLIC_METHOD_PREDICATE = MemberUtils::isPublic;
 
     /**
      * The {@link Predicate} reference to {@link MemberUtils#isStatic(Member)}
      */
-    public final static Predicate<? super Method> STATIC_METHOD_PREDICATE = MemberUtils::isStatic;
+    public static final Predicate<? super Method> STATIC_METHOD_PREDICATE = MemberUtils::isStatic;
 
     /**
      * The {@link Predicate} reference to {@link MemberUtils#isNonStatic(Member)}
      */
-    public final static Predicate<? super Method> NON_STATIC_METHOD_PREDICATE = MemberUtils::isNonStatic;
+    public static final Predicate<? super Method> NON_STATIC_METHOD_PREDICATE = MemberUtils::isNonStatic;
 
     /**
      * The {@link Predicate} reference to {@link MemberUtils#isFinal(Member)}
      */
-    public final static Predicate<? super Method> FINAL_METHOD_PREDICATE = MemberUtils::isFinal;
+    public static final Predicate<? super Method> FINAL_METHOD_PREDICATE = MemberUtils::isFinal;
 
     /**
      * The {@link Predicate} reference to {@link MemberUtils#isNonPrivate(Member)}
      */
-    public final static Predicate<? super Method> NON_PRIVATE_METHOD_PREDICATE = MemberUtils::isNonPrivate;
+    public static final Predicate<? super Method> NON_PRIVATE_METHOD_PREDICATE = MemberUtils::isNonPrivate;
 
-    private final static ConcurrentMap<MethodKey, Method> methodsCache = newConcurrentHashMap(256);
+    private static final ConcurrentMap<MethodKey, Method> methodsCache = newConcurrentHashMap(256);
 
     /**
      * The cache to store the methods to be banned by the {@link #buildSignature(Class, String, Class[]) signatures}.
@@ -181,7 +181,7 @@ public abstract class MethodUtils implements Utils {
      * method = MethodUtils.findMethod(String.class, "substring", int.class); // returns non-null
      * }</pre>
      */
-    private final static ConcurrentMap<MethodKey, Method> bannedMethodsCache = newConcurrentHashMap(16);
+    private static final ConcurrentMap<MethodKey, Method> bannedMethodsCache = newConcurrentHashMap(16);
 
     private static final ConcurrentMap<Class<?>, Method[]> declaredMethodsCache = newConcurrentHashMap(256);
 
@@ -676,11 +676,9 @@ public abstract class MethodUtils implements Utils {
             }
         }
         // Finally, log if the method was not found
-        if (method == null) {
-            if (logger.isTraceEnabled()) {
-                logger.trace("The declared method was not found in the target class[name : '{}'] by name['{}'] and parameter types['{}']",
-                        targetClass, methodName, arrayToString(parameterTypes));
-            }
+        if (method == null && logger.isTraceEnabled()) {
+            logger.trace("The declared method was not found in the target class[name : '{}'] by name['{}'] and parameter types['{}']",
+                    targetClass, methodName, arrayToString(parameterTypes));
         }
         return method;
     }
@@ -827,12 +825,8 @@ public abstract class MethodUtils implements Utils {
      */
     @Nullable
     public static <R> R invokeMethod(boolean forceAccess, @Nullable Object object, @Nonnull Class<?> type, @Nonnull String methodName, @Nonnull Object... arguments) {
-        List<Method> allDeclaredMethods = findAllDeclaredMethods(type, method -> {
-            if (Objects.equals(methodName, method.getName()) && matchParameterTypes(method, arguments)) {
-                return true;
-            }
-            return false;
-        });
+        List<Method> allDeclaredMethods = findAllDeclaredMethods(type,
+                method -> Objects.equals(methodName, method.getName()) && matchParameterTypes(method, arguments));
         if (allDeclaredMethods.isEmpty()) {
             String message = format("No method was not matched by the declared type : {} , name : '{}' , arguments : {}",
                     type, methodName, arrayToString(arguments));
@@ -1369,10 +1363,7 @@ public abstract class MethodUtils implements Utils {
 
     static boolean isFunctionalInterfaceMethod(Method method) {
         int modifiers = method.getModifiers();
-        if (matchesAny(modifiers, STATIC, BRIDGE, SYNTHETIC) || method.isDefault() || isOverridenObjectMethod(method)) {
-            return false;
-        }
-        return true;
+        return !matchesAny(modifiers, STATIC, BRIDGE, SYNTHETIC) && !method.isDefault() && !isOverridenObjectMethod(method);
     }
 
     /**
@@ -1555,10 +1546,8 @@ public abstract class MethodUtils implements Utils {
      * @return true if the method is an "is" getter; false otherwise or if the method is null
      */
     public static boolean isIsMethod(@Nullable Method method) {
-        if (startsWith(getMethodName(method), IS_METHOD_NAME_PREFIX)) {
-            if (isNoArgMethod(method)) {
-                return matchesReturnType(method, boolean.class);
-            }
+        if (startsWith(getMethodName(method), IS_METHOD_NAME_PREFIX) && isNoArgMethod(method)) {
+            return matchesReturnType(method, boolean.class);
         }
         return false;
     }
@@ -1587,10 +1576,8 @@ public abstract class MethodUtils implements Utils {
      * @return true if the method is a getter; false otherwise or if the method is null
      */
     public static boolean isGetterMethod(@Nullable Method method) {
-        if (startsWith(getMethodName(method), GET_METHOD_NAME_PREFIX)) {
-            if (isNoArgMethod(method)) {
-                return !matchesReturnType(method, void.class);
-            }
+        if (startsWith(getMethodName(method), GET_METHOD_NAME_PREFIX) && isNoArgMethod(method)) {
+            return !matchesReturnType(method, void.class);
         }
         return false;
     }
@@ -1619,10 +1606,8 @@ public abstract class MethodUtils implements Utils {
      * @return true if the method is a setter; false otherwise or if the method is null
      */
     public static boolean isSetterMethod(@Nullable Method method) {
-        if (startsWith(getMethodName(method), SET_METHOD_NAME_PREFIX)) {
-            if (matchesParameterCount(method, 1)) {
-                return matchesReturnType(method, void.class);
-            }
+        if (startsWith(getMethodName(method), SET_METHOD_NAME_PREFIX) && matchesParameterCount(method, 1)) {
+            return matchesReturnType(method, void.class);
         }
         return false;
     }
@@ -1678,7 +1663,7 @@ public abstract class MethodUtils implements Utils {
      * @return true if the method has the specified number of parameters; false if the method is null or does not match
      */
     public static boolean matchesParameterCount(@Nullable Method method, int parameterCount) {
-        return method == null ? false : method.getParameterCount() == parameterCount;
+        return method != null && method.getParameterCount() == parameterCount;
     }
 
     /**
@@ -1707,7 +1692,7 @@ public abstract class MethodUtils implements Utils {
      * @return true if the method has the specified return type; false if the method is null or does not match
      */
     public static boolean matchesReturnType(@Nullable Method method, @Nullable Class<?> returnType) {
-        return method == null ? false : Objects.equals(returnType, method.getReturnType());
+        return method != null && Objects.equals(returnType, method.getReturnType());
     }
 
     /**
@@ -1791,7 +1776,7 @@ public abstract class MethodUtils implements Utils {
             return false;
         }
         int parameterCount = length(parameterTypes);
-        if (!(method.getParameterCount() == parameterCount)) {
+        if (method.getParameterCount() != parameterCount) {
             return false;
         }
         return matchesParameterTypes(method.getParameterTypes(), parameterTypes, parameterCount);

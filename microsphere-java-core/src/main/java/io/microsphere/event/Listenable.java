@@ -79,14 +79,6 @@ public interface Listenable<E extends EventListener<?>> {
      */
     static void assertListener(@Nonnull EventListener<?> listener) throws IllegalArgumentException {
         assertNotNull(listener, () -> "The 'listener' must not be null.");
-
-//        Class<?> listenerClass = listener.getClass();
-//
-//        int modifiers = listenerClass.getModifiers();
-//
-//        if (isFinal(modifiers)) {
-//            throw new IllegalArgumentException(format("The listener[class : '{}'] must be non-final class", getTypeName(listenerClass)));
-//        }
     }
 
     /**
@@ -94,21 +86,18 @@ public interface Listenable<E extends EventListener<?>> {
      *
      * @param listener a {@link EventListener event listener}
      *                 If current {@link EventListener} is existed, return <code>false</code>
-     * @throws NullPointerException     if <code>listener</code> argument is <code>null</code>
      * @throws IllegalArgumentException if <code>listener</code> argument is not concrete instance
      */
-    void addEventListener(@Nonnull E listener) throws NullPointerException, IllegalArgumentException;
+    void addEventListener(@Nonnull E listener) throws IllegalArgumentException;
 
     /**
      * Add one or more {@link EventListener event listeners}
      *
      * @param listener a {@link EventListener event listener}
      * @param others   an optional {@link EventListener event listeners}
-     * @throws NullPointerException     if one of arguments is <code>null</code>
      * @throws IllegalArgumentException if one of arguments argument is not concrete instance
      */
-    default void addEventListeners(@Nonnull E listener, E... others) throws NullPointerException,
-            IllegalArgumentException {
+    default void addEventListeners(@Nonnull E listener, E... others) throws IllegalArgumentException {
         ArrayList<E> listeners = newArrayList(1 + others.length);
         listeners.add(listener);
         addAll(listeners, others);
@@ -119,10 +108,9 @@ public interface Listenable<E extends EventListener<?>> {
      * Add multiple {@link EventListener event listeners}
      *
      * @param listeners the {@link EventListener event listeners}
-     * @throws NullPointerException     if <code>listeners</code> argument is <code>null</code>
      * @throws IllegalArgumentException if any element of <code>listeners</code> is not concrete instance
      */
-    default void addEventListeners(@Nonnull Iterable<E> listeners) throws NullPointerException, IllegalArgumentException {
+    default void addEventListeners(@Nonnull Iterable<E> listeners) throws IllegalArgumentException {
         stream(listeners.spliterator(), false).forEach(this::addEventListener);
     }
 
@@ -132,9 +120,8 @@ public interface Listenable<E extends EventListener<?>> {
      * @param listener a {@link EventListener event listener}
      * @return If remove successfully, return <code>true</code>.
      * If current {@link EventListener} is existed, return <code>false</code>
-     * @throws NullPointerException if <code>listener</code> argument is <code>null</code>
      */
-    void removeEventListener(@Nonnull E listener) throws NullPointerException, IllegalArgumentException;
+    void removeEventListener(@Nonnull E listener) throws IllegalArgumentException;
 
     /**
      * Remove a {@link EventListener event listener}
@@ -142,10 +129,9 @@ public interface Listenable<E extends EventListener<?>> {
      * @param listeners the {@link EventListener event listeners}
      * @return If remove successfully, return <code>true</code>.
      * If current {@link EventListener} is existed, return <code>false</code>
-     * @throws NullPointerException     if <code>listener</code> argument is <code>null</code>
      * @throws IllegalArgumentException if any element of <code>listeners</code> is not concrete instance
      */
-    default void removeEventListeners(@Nonnull Iterable<E> listeners) throws NullPointerException, IllegalArgumentException {
+    default void removeEventListeners(@Nonnull Iterable<E> listeners) throws IllegalArgumentException {
         stream(listeners.spliterator(), false).forEach(this::removeEventListener);
     }
 

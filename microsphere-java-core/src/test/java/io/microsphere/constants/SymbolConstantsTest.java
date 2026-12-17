@@ -91,7 +91,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 class SymbolConstantsTest {
 
     @Test
-    void test() {
+    void testSymbolCharConstants() {
         assertEquals(',', COMMA_CHAR);
         assertEquals(' ', SPACE_CHAR);
         assertEquals('@', AT_CHAR);
@@ -107,6 +107,10 @@ class SymbolConstantsTest {
         assertEquals('<', LESS_THAN_CHAR);
         assertEquals('>', GREATER_THAN_CHAR);
         assertEquals(':', COLON_CHAR);
+    }
+
+    @Test
+    void testSymbolCharConstantsContinued() {
         assertEquals(';', SEMICOLON_CHAR);
         assertEquals('#', SHARP_CHAR);
         assertEquals('?', QUESTION_MARK_CHAR);
@@ -122,7 +126,10 @@ class SymbolConstantsTest {
         assertEquals(']', RIGHT_SQUARE_BRACKET_CHAR);
         assertEquals('{', LEFT_CURLY_BRACE_CHAR);
         assertEquals('}', RIGHT_CURLY_BRACE_CHAR);
+    }
 
+    @Test
+    void testSymbolStringConstants() {
         assertEquals(",", COMMA);
         assertEquals(" ", SPACE);
         assertEquals("@", AT);
@@ -138,6 +145,10 @@ class SymbolConstantsTest {
         assertEquals("<", LESS_THAN);
         assertEquals("<=", LESS_THAN_OR_EQUAL_TO);
         assertEquals(">", GREATER_THAN);
+    }
+
+    @Test
+    void testSymbolStringConstantsContinued() {
         assertEquals(">=", GREATER_THAN_OR_EQUAL_TO);
         assertEquals(":", COLON);
         assertEquals(";", SEMICOLON);

@@ -452,8 +452,8 @@ public abstract class MapUtils implements Utils {
         }
         int size = length / 2;
         Map map = newFixedLinkedHashMap(size);
-        for (int i = 0; i < length; ) {
-            map.put(keyValuePairs[i++], keyValuePairs[i++]);
+        for (int i = 0; i < length; i += 2) {
+            map.put(keyValuePairs[i], keyValuePairs[i + 1]);
         }
         return unmodifiableMap(map);
     }

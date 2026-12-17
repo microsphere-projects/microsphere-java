@@ -20,7 +20,7 @@ package io.microsphere.annotation.processor;
 import io.microsphere.annotation.ConfigurationProperty;
 import io.microsphere.annotation.Nonnull;
 import io.microsphere.beans.ConfigurationProperty.Metadata;
-import io.microsphere.lang.model.util.AnnotatedElementJSONElementVisitor;
+import io.microsphere.lang.model.util.JSONElementVisitor;
 import io.microsphere.metadata.ConfigurationPropertyGenerator;
 
 import javax.annotation.processing.ProcessingEnvironment;
@@ -31,44 +31,58 @@ import javax.lang.model.element.ExecutableElement;
 import javax.lang.model.element.TypeElement;
 import javax.lang.model.element.VariableElement;
 import javax.lang.model.type.TypeMirror;
+import javax.lang.model.util.Elements;
+import java.lang.annotation.ElementType;
 import java.util.List;
 import java.util.Map;
 
 import static io.microsphere.constants.SymbolConstants.COMMA_CHAR;
 import static io.microsphere.lang.model.util.AnnotationUtils.getAnnotation;
 import static io.microsphere.lang.model.util.AnnotationUtils.getAttributeName;
+import static io.microsphere.lang.model.util.AnnotationUtils.getElementTypes;
 import static io.microsphere.lang.model.util.AnnotationUtils.getElementValues;
 import static io.microsphere.lang.model.util.AnnotationUtils.matchesDefaultAttributeValue;
 import static io.microsphere.lang.model.util.ClassUtils.getClassName;
+import static io.microsphere.lang.model.util.ElementUtils.matchesElementType;
+import static io.microsphere.lang.model.util.TypeUtils.getDeclaredType;
 import static io.microsphere.lang.model.util.TypeUtils.getTypeName;
+import static io.microsphere.util.Assert.assertNotNull;
 import static io.microsphere.util.ServiceLoaderUtils.loadFirstService;
 import static io.microsphere.util.StringUtils.isBlank;
 
 /**
- * {@link ConfigurationProperty @ConfigurationProperty}'s {@link AnnotatedElementJSONElementVisitor} based on
+ * {@link ConfigurationProperty @ConfigurationProperty}'s {@link JSONElementVisitor} based on
  * {@link ConfigurationPropertyGenerator} generating the JSON representation of the configuration property metadata.
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
- * @see AnnotatedElementJSONElementVisitor
+ * @see JSONElementVisitor
  * @see ConfigurationProperty
  * @see io.microsphere.beans.ConfigurationProperty
  * @since 1.0.0
  */
-class ConfigurationPropertyJSONElementVisitor extends AnnotatedElementJSONElementVisitor {
+class ConfigurationPropertyJSONElementVisitor extends JSONElementVisitor {
 
     static final String CONFIGURATION_PROPERTY_ANNOTATION_CLASS_NAME = "io.microsphere.annotation.ConfigurationProperty";
+
+    private final Elements elements;
+
+    private final ElementType[] elementTypes;
 
     private final ConfigurationPropertyGenerator generator;
 
     ConfigurationPropertyJSONElementVisitor(ProcessingEnvironment processingEnv) {
-        super(processingEnv, CONFIGURATION_PROPERTY_ANNOTATION_CLASS_NAME);
+        assertNotNull(processingEnv, () -> "The 'processingEnv' argument must not be null");
+        this.elements = processingEnv.getElementUtils();
+        this.elementTypes = getElementTypes(getDeclaredType(processingEnv, CONFIGURATION_PROPERTY_ANNOTATION_CLASS_NAME));
+        assertNotNull(this.elements.getTypeElement(CONFIGURATION_PROPERTY_ANNOTATION_CLASS_NAME),
+                () -> "The annotation can't be found by name : " + CONFIGURATION_PROPERTY_ANNOTATION_CLASS_NAME);
         this.generator = loadFirstService(ConfigurationPropertyGenerator.class);
     }
 
     @Override
     @Nonnull
     public Boolean visitVariableAsField(@Nonnull VariableElement field, @Nonnull StringBuilder jsonBuilder) {
-        AnnotationMirror annotation = getAnnotation(field, getAnnotationClassName());
+        AnnotationMirror annotation = getAnnotation(field, CONFIGURATION_PROPERTY_ANNOTATION_CLASS_NAME);
         if (annotation != null) {
             io.microsphere.beans.ConfigurationProperty configurationProperty = null;
             Map<ExecutableElement, AnnotationValue> elementValues = getElementValues(annotation);
@@ -104,6 +118,11 @@ class ConfigurationPropertyJSONElementVisitor extends AnnotatedElementJSONElemen
             return true;
         }
         return false;
+    }
+
+    @Override
+    protected boolean supports(@Nonnull Element e) {
+        return matchesElementType(e, this.elementTypes);
     }
 
     @Override

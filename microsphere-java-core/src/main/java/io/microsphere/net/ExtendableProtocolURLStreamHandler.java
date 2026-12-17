@@ -145,14 +145,14 @@ public abstract class ExtendableProtocolURLStreamHandler extends URLStreamHandle
      *     <li>The class must not be present in the "default" or builtin package({@link URLUtils#DEFAULT_HANDLER_PACKAGE_PREFIX "sun.net.www.protocol"})</li>
      * </ul>
      */
-    public ExtendableProtocolURLStreamHandler() {
+    protected ExtendableProtocolURLStreamHandler() {
         Class<?> currentClass = getClass();
         assertConventions(currentClass);
         String packageName = appendHandlerPackage(currentClass);
         this.protocol = resolveConventionProtocol(packageName);
     }
 
-    public ExtendableProtocolURLStreamHandler(@Nonnull String protocol) {
+    protected ExtendableProtocolURLStreamHandler(@Nonnull String protocol) {
         this.protocol = protocol;
     }
 

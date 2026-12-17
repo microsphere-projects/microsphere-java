@@ -44,7 +44,7 @@ class SizeUtilsTest {
 
     @Test
     void testConstants() {
-        assertEquals(-1, UNBOUND_BYTES_SIZE);
+        assertEquals(UNBOUND_BYTES_SIZE, -1);
         assertEquals(1, BOOLEAN_BYTES_SIZE);
         assertEquals(1, BYTE_BYTES_SIZE);
         assertEquals(2, SHORT_BYTES_SIZE);

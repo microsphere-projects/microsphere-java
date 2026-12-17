@@ -21,6 +21,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 /**
  * {@link GenericEventListener} Test
@@ -68,6 +69,7 @@ class GenericEventListenerTest {
 
         public void event(EchoEvent echoEvent, Object arg) {
             this.echoEvent = echoEvent;
+            assertNotNull(arg);
         }
 
         protected void notEvent(EchoEvent echoEvent) {

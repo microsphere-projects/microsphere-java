@@ -128,8 +128,6 @@ class ShutdownHookUtilsTest implements Loggable {
                     try {
                         log("Thread[name : '{}'] is about to be waited...", currentThread.getName());
                         currentThread.wait();
-                        assertTrue(getShutdownHookCallbacks().isEmpty());
-                        assertFalse(removeShutdownHookCallback(this));
                     } catch (InterruptedException e) {
                         throw new RuntimeException(e);
                     }

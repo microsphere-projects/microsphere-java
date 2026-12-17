@@ -132,8 +132,8 @@ class MethodUtilsTest extends LoggingTest {
         assertEquals("is", IS_METHOD_NAME_PREFIX);
         assertEquals("microsphere.reflect.banned-methods", BANNED_METHODS_PROPERTY_NAME);
 
-        assertEquals(ofList(Object.class.getMethods()), OBJECT_PUBLIC_METHODS);
-        assertEquals(ofList(Object.class.getDeclaredMethods()), OBJECT_DECLARED_METHODS);
+        assertEquals(OBJECT_PUBLIC_METHODS, ofList(Object.class.getMethods()));
+        assertEquals(OBJECT_DECLARED_METHODS, ofList(Object.class.getDeclaredMethods()));
 
         assertNotNull(OBJECT_METHOD_PREDICATE);
         assertNotNull(PUBLIC_METHOD_PREDICATE);
@@ -145,29 +145,29 @@ class MethodUtilsTest extends LoggingTest {
 
     @Test
     void testSTATIC_METHOD_PREDICATE() {
-        assertTrue(STATIC_METHOD_PREDICATE.test(findMethod(ReflectionTest.class, "staticMethod")));
+        assertTrue(STATIC_METHOD_PREDICATE.test(findMethod(ReflectionTestFixture.class, "staticMethod")));
     }
 
     @Test
     void testNON_STATIC_METHOD_PREDICATE() {
-        assertTrue(NON_STATIC_METHOD_PREDICATE.test(findMethod(ReflectionTest.class, "privateMethod")));
+        assertTrue(NON_STATIC_METHOD_PREDICATE.test(findMethod(ReflectionTestFixture.class, "privateMethod")));
     }
 
     @Test
     void testFINAL_METHOD_PREDICATE() {
-        assertTrue(FINAL_METHOD_PREDICATE.test(findMethod(ReflectionTest.class, "errorMethod")));
+        assertTrue(FINAL_METHOD_PREDICATE.test(findMethod(ReflectionTestFixture.class, "errorMethod")));
     }
 
     @Test
     void testPUBLIC_METHOD_PREDICATE() {
-        assertTrue(PUBLIC_MEMBER_PREDICATE.test(findMethod(ReflectionTest.class, "publicMethod", int.class)));
+        assertTrue(PUBLIC_MEMBER_PREDICATE.test(findMethod(ReflectionTestFixture.class, "publicMethod", int.class)));
     }
 
     @Test
     void testNON_PRIVATE_METHOD_PREDICATE() {
-        assertTrue(NON_PRIVATE_METHOD_PREDICATE.test(findMethod(ReflectionTest.class, "publicMethod", int.class)));
-        assertTrue(NON_PRIVATE_METHOD_PREDICATE.test(findMethod(ReflectionTest.class, "protectedMethod", Object[].class)));
-        assertTrue(NON_PRIVATE_METHOD_PREDICATE.test(findMethod(ReflectionTest.class, "packagePrivateMethod", String.class)));
+        assertTrue(NON_PRIVATE_METHOD_PREDICATE.test(findMethod(ReflectionTestFixture.class, "publicMethod", int.class)));
+        assertTrue(NON_PRIVATE_METHOD_PREDICATE.test(findMethod(ReflectionTestFixture.class, "protectedMethod", Object[].class)));
+        assertTrue(NON_PRIVATE_METHOD_PREDICATE.test(findMethod(ReflectionTestFixture.class, "packagePrivateMethod", String.class)));
     }
 
     @Test
@@ -201,7 +201,7 @@ class MethodUtilsTest extends LoggingTest {
     @Test
     void testExcludedDeclaredClass() {
         Predicate<? super Method> predicate = excludedDeclaredClass(Object.class);
-        for (Method method : ReflectionTest.class.getDeclaredMethods()) {
+        for (Method method : ReflectionTestFixture.class.getDeclaredMethods()) {
             assertTrue(predicate.test(method));
         }
         for (Method method : Object.class.getDeclaredMethods()) {
@@ -508,7 +508,7 @@ class MethodUtilsTest extends LoggingTest {
 
     @Test
     void testInvokeMethodOnInvocationTargetException() {
-        assertThrows(RuntimeException.class, () -> invokeMethod(new ReflectionTest(), "errorMethod"));
+        assertThrows(RuntimeException.class, () -> invokeMethod(new ReflectionTestFixture(), "errorMethod"));
     }
 
     @Test
@@ -556,8 +556,8 @@ class MethodUtilsTest extends LoggingTest {
 
     @Test
     void testOverridesOnPrivate() {
-        Method privateMethod = findMethod(ReflectionTest.class, "method", int.class);
-        Method publicMethod = findMethod(ReflectionTest.class, "method", String.class);
+        Method privateMethod = findMethod(ReflectionTestFixture.class, "method", int.class);
+        Method publicMethod = findMethod(ReflectionTestFixture.class, "method", String.class);
         assertFalse(overrides(privateMethod, publicMethod));
         assertFalse(overrides(publicMethod, privateMethod));
     }
@@ -774,7 +774,7 @@ class MethodUtilsTest extends LoggingTest {
     @Test
     void testBuildKey() {
         assertMethodKey(String.class, "toString");
-        assertMethodKey(ReflectionTest.class, "publicMethod", int.class);
+        assertMethodKey(ReflectionTestFixture.class, "publicMethod", int.class);
         assertMethodKey(Appendable.class, "append", CharSequence.class, int.class, int.class);
 
         MethodKey key = new MethodKey(String.class, "valueOf", boolean.class);
@@ -785,7 +785,7 @@ class MethodUtilsTest extends LoggingTest {
         assertNotEquals(key, key1);
         assertNotEquals(key1, key2);
         assertNotEquals(key1, key3);
-        assertFalse(key1.equals(this));
+        assertNotEquals(key1, this);
     }
 
     @Test
@@ -846,7 +846,7 @@ class MethodUtilsTest extends LoggingTest {
         MethodKey methodKey1 = buildKey(declaredClass, methodName, parameterTypes);
         MethodKey methodKey2 = buildKey(declaredClass, methodName, parameterTypes.length == 0 ? null : parameterTypes);
 
-        assertTrue(methodKey1.equals(methodKey1));
+        assertEquals(methodKey1, methodKey1);
         assertEquals(methodKey1, methodKey2);
         assertEquals(methodKey1.hashCode(), methodKey2.hashCode());
         assertEquals(methodKey1.toString(), methodKey2.toString());

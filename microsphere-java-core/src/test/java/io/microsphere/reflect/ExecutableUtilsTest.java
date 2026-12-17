@@ -35,18 +35,18 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
  * @see ExecutableUtils
- * @see ReflectionTest
+ * @see ReflectionTestFixture
  * @since 1.0.0
  */
 class ExecutableUtilsTest {
 
-    private static final Class<ReflectionTest> testClass = ReflectionTest.class;
+    private static final Class<ReflectionTestFixture> testClass = ReflectionTestFixture.class;
 
-    private static final ReflectionTest test = new ReflectionTest();
+    private static final ReflectionTestFixture test = new ReflectionTestFixture();
 
     @Test
     void testExecuteWithThrowableConsumerOnPublicMethod() {
-        Method method = findMethod(ReflectionTest.class, "publicMethod", int.class);
+        Method method = findMethod(ReflectionTestFixture.class, "publicMethod", int.class);
         execute(method, m -> {
             assertEquals("1", method.invoke(test, 1));
         });
@@ -54,9 +54,9 @@ class ExecutableUtilsTest {
 
     @Test
     void testExecuteWithThrowableConsumerOnProtectedMethod() {
-        Method method = findMethod(ReflectionTest.class, "protectedMethod", Object[].class);
+        Method method = findMethod(ReflectionTestFixture.class, "protectedMethod", Object[].class);
         execute(method, m -> {
-            Object[] args = new Object[]{1};
+            Object[] args = {1};
             Object arg = args;
             assertArrayEquals(args, (Object[]) method.invoke(test, arg));
         });
@@ -64,7 +64,7 @@ class ExecutableUtilsTest {
 
     @Test
     void testExecuteWithThrowableConsumerOnPackagePrivateMethod() {
-        Method method = findMethod(ReflectionTest.class, "packagePrivateMethod", String.class);
+        Method method = findMethod(ReflectionTestFixture.class, "packagePrivateMethod", String.class);
         execute(method, m -> {
             assertEquals("1", method.invoke(test, "1"));
         });
@@ -72,7 +72,7 @@ class ExecutableUtilsTest {
 
     @Test
     void testExecuteWithThrowableConsumerOnIllegalAccessException() {
-        Method method = findMethod(ReflectionTest.class, "privateMethod");
+        Method method = findMethod(ReflectionTestFixture.class, "privateMethod");
         assertThrows(IllegalStateException.class, () -> execute(method, m -> {
             assertEquals("test", method.invoke(test));
         }));
@@ -80,7 +80,7 @@ class ExecutableUtilsTest {
 
     @Test
     void testExecuteWithThrowableConsumerOnInvocationTargetException() {
-        Method method = findMethod(ReflectionTest.class, "errorMethod");
+        Method method = findMethod(ReflectionTestFixture.class, "errorMethod");
         assertThrows(RuntimeException.class, () -> execute(method, m -> {
             method.invoke(test);
         }));
@@ -88,7 +88,7 @@ class ExecutableUtilsTest {
 
     @Test
     void testExecuteWithThrowableConsumerOnIllegalArgumentException() {
-        Method method = findMethod(ReflectionTest.class, "protectedMethod", Object[].class);
+        Method method = findMethod(ReflectionTestFixture.class, "protectedMethod", Object[].class);
         assertThrows(IllegalArgumentException.class, () -> execute(method, m -> {
             method.invoke(test);
         }));
@@ -96,7 +96,7 @@ class ExecutableUtilsTest {
 
     @Test
     void testExecuteWithThrowableConsumerOnClassCastException() {
-        Method method = findMethod(ReflectionTest.class, "publicMethod", int.class);
+        Method method = findMethod(ReflectionTestFixture.class, "publicMethod", int.class);
         assertThrows(RuntimeException.class, () -> execute(method, m -> {
             assertEquals(1, (int) method.invoke(test, 1));
         }));
@@ -104,13 +104,13 @@ class ExecutableUtilsTest {
 
     @Test
     void testExecuteWithThrowableSupplier() {
-        Method method = findMethod(ReflectionTest.class, "publicMethod", int.class);
+        Method method = findMethod(ReflectionTestFixture.class, "publicMethod", int.class);
         assertNull(execute(method, () -> null));
     }
 
     @Test
     void testMatchParameterTypes() {
-        Method method = findMethod(ReflectionTest.class, "publicMethod", int.class);
+        Method method = findMethod(ReflectionTestFixture.class, "publicMethod", int.class);
         assertTrue(matchParameterTypes(method, 1));
         assertFalse(matchParameterTypes(method, 1L));
         assertFalse(matchParameterTypes(method));

@@ -114,7 +114,7 @@ public abstract class AbstractEventDispatcher implements EventDispatcher {
     }
 
     @Override
-    public void addEventListener(@Nonnull EventListener<?> listener) throws NullPointerException, IllegalArgumentException {
+    public void addEventListener(@Nonnull EventListener<?> listener) throws IllegalArgumentException {
         assertListener(listener);
         doInListener(listener, listeners -> {
             addIfAbsent(listeners, listener);
@@ -122,7 +122,7 @@ public abstract class AbstractEventDispatcher implements EventDispatcher {
     }
 
     @Override
-    public void removeEventListener(@Nonnull EventListener<?> listener) throws NullPointerException, IllegalArgumentException {
+    public void removeEventListener(@Nonnull EventListener<?> listener) throws IllegalArgumentException {
         assertListener(listener);
         doInListener(listener, listeners -> listeners.remove(listener));
     }

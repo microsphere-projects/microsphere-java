@@ -48,10 +48,8 @@ public class UtilsTestBeforeAllExtension implements BeforeAllCallback {
             ClassLoader classLoader = testClass.getClassLoader();
             String utilsClassName = substringBefore(testClassName, "Test");
             Class<?> utilsClass = resolveClass(utilsClassName, classLoader);
-            if (utilsClass != null) { // the utilities class exists
-                if (isAssignableFrom(Utils.class, utilsClass)) {
-                    assertUtilitiesClass(utilsClass);
-                }
+            if (utilsClass != null && isAssignableFrom(Utils.class, utilsClass)) { // the utilities class exists
+                assertUtilitiesClass(utilsClass);
             }
         }
     }

@@ -553,11 +553,10 @@ public abstract class FieldUtils implements Utils {
      *                                  field is inaccessible
      * @throws IllegalArgumentException if the specified object is not an instance of the class or interface declaring
      *                                  the underlying field (or a subclass or implementor thereof)
-     * @throws NullPointerException     if the specified object is null and the field is an instance field.
      */
     @Nullable
     public static <V> V getFieldValue(boolean forceAccess, @Nonnull Object instance, @Nonnull String fieldName) throws
-            IllegalStateException, IllegalArgumentException, NullPointerException {
+            IllegalStateException, IllegalArgumentException {
         return getFieldValue(forceAccess, instance, findField(instance, fieldName));
     }
 
@@ -599,11 +598,10 @@ public abstract class FieldUtils implements Utils {
      *                                  underlying field is inaccessible
      * @throws IllegalArgumentException if the specified object is not an instance of the class or interface declaring
      *                                  the underlying field (or a subclass or implementor thereof)
-     * @throws NullPointerException     if the specified object is null and the field is an instance field.
      */
     @Nullable
     public static <V> V getFieldValue(@Nonnull Object instance, @Nonnull String fieldName, @Nullable V defaultValue)
-            throws IllegalStateException, IllegalArgumentException, NullPointerException {
+            throws IllegalStateException, IllegalArgumentException {
         return getFieldValue(false, instance, fieldName, defaultValue);
     }
 
@@ -647,11 +645,10 @@ public abstract class FieldUtils implements Utils {
      *                                  underlying field is inaccessible
      * @throws IllegalArgumentException if the specified object is not an instance of the class or interface declaring
      *                                  the underlying field (or a subclass or implementor thereof)
-     * @throws NullPointerException     if the specified object is null and the field is an instance field.
      */
     @Nullable
     public static <V> V getFieldValue(boolean forceAccess, @Nonnull Object instance, @Nonnull String fieldName, @Nullable V defaultValue)
-            throws IllegalStateException, IllegalArgumentException, NullPointerException {
+            throws IllegalStateException, IllegalArgumentException {
         V value = getFieldValue(forceAccess, instance, fieldName);
         return defaultIfNull(value, defaultValue);
     }
@@ -695,11 +692,10 @@ public abstract class FieldUtils implements Utils {
      *                                  underlying field is inaccessible
      * @throws IllegalArgumentException if the specified object is not an instance of the class or interface declaring
      *                                  the underlying field (or a subclass or implementor thereof)
-     * @throws NullPointerException     if the specified object is null and the field is an instance field.
      */
     @Nullable
     public static <V> V getFieldValue(@Nonnull Object instance, @Nonnull String fieldName, @Nonnull Class<V> fieldType)
-            throws IllegalStateException, IllegalArgumentException, NullPointerException {
+            throws IllegalStateException, IllegalArgumentException {
         return getFieldValue(false, instance, fieldName, fieldType);
     }
 
@@ -731,11 +727,10 @@ public abstract class FieldUtils implements Utils {
      *                                  underlying field is inaccessible
      * @throws IllegalArgumentException if the specified object is not an instance of the class or interface declaring
      *                                  the underlying field (or a subclass or implementor thereof)
-     * @throws NullPointerException     if the specified object is null and the field is an instance field.
      */
     @Nullable
     public static <V> V getFieldValue(boolean forceAccess, @Nonnull Object instance, @Nonnull String fieldName, @Nonnull Class<V> fieldType)
-            throws IllegalStateException, IllegalArgumentException, NullPointerException {
+            throws IllegalStateException, IllegalArgumentException {
         Field field = findField(instance.getClass(), fieldName, fieldType);
         return getFieldValue(forceAccess, instance, field);
     }
@@ -775,11 +770,10 @@ public abstract class FieldUtils implements Utils {
      *                                  underlying field is inaccessible
      * @throws IllegalArgumentException if the specified object is not an instance of the class or interface declaring
      *                                  the underlying field (or a subclass or implementor thereof)
-     * @throws NullPointerException     if the specified object is null and the field is an instance field.
      */
     @Nullable
     public static <V> V getFieldValue(@Nullable Object instance, @Nullable Field field) throws IllegalStateException,
-            IllegalArgumentException, NullPointerException {
+            IllegalArgumentException {
         return getFieldValue(false, instance, field);
     }
 
@@ -812,11 +806,10 @@ public abstract class FieldUtils implements Utils {
      * @throws IllegalArgumentException if the specified object is not an
      *                                  instance of the class or interface declaring the underlying field (or a subclass
      *                                  or implementor thereof).
-     * @throws NullPointerException     if the specified object is null and the field is an instance field.
      */
     @Nullable
     public static <V> V getFieldValue(boolean forceAccess, @Nullable Object instance, @Nullable Field field) throws
-            IllegalStateException, IllegalArgumentException, NullPointerException {
+            IllegalStateException, IllegalArgumentException {
         if (field == null) {
             return null;
         }
@@ -881,11 +874,10 @@ public abstract class FieldUtils implements Utils {
      * @throws IllegalArgumentException if the specified object is not an instance of the class or interface declaring
      *                                  the underlying field (or a subclass or implementor thereof), or if an unwrapping
      *                                  conversion fails.
-     * @throws NullPointerException     if the specified object is null and the field is an instance field.
      */
     @Nullable
     public static <V> V setFieldValue(@Nonnull Object instance, @Nonnull String fieldName, @Nullable V value) throws
-            IllegalStateException, IllegalArgumentException, NullPointerException {
+            IllegalStateException, IllegalArgumentException {
         return setFieldValue(false, instance, fieldName, value);
     }
 
@@ -919,11 +911,10 @@ public abstract class FieldUtils implements Utils {
      * @throws IllegalArgumentException if the specified object is not an instance of the class or interface declaring
      *                                  the underlying field (or a subclass or implementor thereof), or if an unwrapping
      *                                  conversion fails.
-     * @throws NullPointerException     if the specified object is null and the field is an instance field.
      */
     @Nullable
     public static <V> V setFieldValue(boolean forceAccess, @Nonnull Object instance, @Nonnull String fieldName, @Nullable V value)
-            throws IllegalStateException, IllegalArgumentException, NullPointerException {
+            throws IllegalStateException, IllegalArgumentException {
         return setFieldValue(forceAccess, instance, findField(instance, fieldName), value);
     }
 
@@ -971,7 +962,6 @@ public abstract class FieldUtils implements Utils {
      * @throws IllegalArgumentException if the specified object is not an instance of the class or interface declaring
      *                                  the underlying field (or a subclass or implementor thereof), or if an unwrapping
      *                                  conversion fails.
-     * @throws NullPointerException     if the specified object is null and the field is an instance field.
      */
     @Nullable
     public static <V> V setFieldValue(@Nullable Object instance, @Nullable Field field, @Nullable V value) throws IllegalStateException, IllegalArgumentException {
@@ -1009,11 +999,10 @@ public abstract class FieldUtils implements Utils {
      * @throws IllegalArgumentException if the specified object is not an instance of the class or interface declaring
      *                                  the underlying field (or a subclass or implementor thereof), or if an unwrapping
      *                                  conversion fails
-     * @throws NullPointerException     if the specified object is null and the field is an instance field
      */
     @Nullable
     public static <V> V setFieldValue(boolean forceAccess, @Nullable Object instance, @Nullable Field field, @Nullable V value)
-            throws IllegalStateException, IllegalArgumentException, NullPointerException {
+            throws IllegalStateException, IllegalArgumentException {
         if (field == null) {
             return null;
         }

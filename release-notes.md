@@ -782,4 +782,44 @@ d16c2e73 Bump io.github.microsphere-projects:microsphere-all-bom
 - Cleaned up unused imports.
 - Polished documentation spec formatting and added documentation generation prompts (including bilingual).
 
-**Full Changelog**: https://github.com/microsphere-projects/microsphere-java/compare/0.3.20...0.3.21
+**Full Changelog**: https://github.com/microsphere-projects/microsphere-java/compare/0.3.20...0.3.21## v0.3.22
+
+## Bug Fixes
+
+- Fixed multi-round JSON corruption in `ConfigurationPropertyAnnotationProcessor`
+- Fixed private lookup handling and improved lookup mode selection (prefer `privateLookupIn` for privileged lookup)
+- Fixed duplicate log handling with `Throwable` (#309)
+- Fixed `StopWatch` total time unit conversion (#308)
+- Hardened enum deserialization validation
+- Handled process timeouts without leaving orphaned processes
+- Ensured `ProcessExecutor` rejects null inputs and preserves process arguments
+- Drained shutdown callbacks queue safely (#310)
+
+## Test Improvements
+
+- Added tests for process cleanup and timeout handling in `ProcessExecutor`
+- Added tests for final-round metadata output across rounds
+- Refactored assertion for command argument null check
+- Cleaned up imports and updated lookup call sites in tests
+
+## Dependency Updates
+
+- Bumped `spring-framework-bom` from 7.0.10 to 7.1.0
+- Bumped `microsphere-build` to 1.0.2 and updated parent version to 1.0.3
+- Bumped `microsphere` BOM to 0.3.18
+- Bumped `actions/setup-java` from 6.1.0 → 6.2.0 → 6.3.0
+
+## Build and Workflow Enhancements
+
+- Removed qoder-code-review workflow
+- Updated `.gitignore`
+- Simplified process tracking and command validation
+- Used lazy message in `ThrowableSupplier` check
+
+## Other Changes
+
+- Refactored constructor lookup to use local execute helper
+- Used `Lookup` import in `MethodHandleUtilsTest`
+- Version bump to 0.3.22
+
+**Full Changelog**: https://github.com/microsphere-projects/microsphere-java/compare/0.3.21...0.3.22

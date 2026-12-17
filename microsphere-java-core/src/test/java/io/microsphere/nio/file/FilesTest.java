@@ -43,7 +43,7 @@ class FilesTest {
 
     private static final String TEST_FILE_PATH = "test.txt";
 
-    private final URL TEST_FILE_RESOURCE = getResource(TEST_FILE_PATH);
+    private final URL testFileResource = getResource(TEST_FILE_PATH);
 
     private Path testFilePath;
 
@@ -51,7 +51,7 @@ class FilesTest {
 
     @BeforeEach
     void setUp() throws Throwable {
-        this.testFilePath = Paths.get(TEST_FILE_RESOURCE.toURI());
+        this.testFilePath = Paths.get(testFileResource.toURI());
         this.testFile = this.testFilePath.toFile();
     }
 

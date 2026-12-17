@@ -45,7 +45,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
  * @see ParameterizedType
  * @since 1.0.0
  */
-class JavaTypeKindTestForParameterizedType extends AbstractJavaTypeKindTest {
+class JavaTypeKindForParameterizedTypeTest extends AbstractJavaTypeKindTest {
 
     @Test
     void testGetSuperType() {

@@ -108,11 +108,10 @@ public class MavenArtifact extends Artifact {
     @Nonnull
     @Override
     public String toString() {
-        String sb = "MavenArtifact{" + "groupId='" + groupId + QUOTE_CHAR +
+        return "MavenArtifact{" + "groupId='" + groupId + QUOTE_CHAR +
                 ", artifactId='" + getArtifactId() + QUOTE_CHAR +
                 ", version='" + getVersion() + QUOTE_CHAR +
                 ", location='" + getLocation() + QUOTE_CHAR +
                 '}';
-        return sb;
     }
 }

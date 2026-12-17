@@ -47,7 +47,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 class SetUtilsTest {
 
-    private static final String[] ELEMENTS = new String[]{"a", "b", "c"};
+    private static final String[] ELEMENTS = {"a", "b", "c"};
 
     @Test
     void testIsSetWithInstance() {

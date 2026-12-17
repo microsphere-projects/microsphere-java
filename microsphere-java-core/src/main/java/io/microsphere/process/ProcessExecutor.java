@@ -98,7 +98,7 @@ public class ProcessExecutor {
      */
     public static final long DEFAULT_TIMEOUT = getLong(PROCESS_EXECUTION_TIMEOUT_PROPERTY_NAME, DEFAULT_PROCESS_EXECUTION_TIMEOUT);
 
-    private final ProcessManager processManager = INSTANCE;
+    private static final ProcessManager PROCESS_MANAGER = INSTANCE;
 
     /**
      * The command and its arguments, preserved as-is. Arguments are never joined
@@ -179,7 +179,7 @@ public class ProcessExecutor {
             FastByteArrayOutputStream targetOutputStream = new FastByteArrayOutputStream();
             int exitValue = -1;
             try {
-                processManager.addUnfinishedProcess(process);
+                PROCESS_MANAGER.addUnfinishedProcess(process);
                 // Copy the merged standard + error output stream
                 copy(processInputStream, targetOutputStream);
 
@@ -200,7 +200,7 @@ public class ProcessExecutor {
                     throw new IOException(message);
                 }
             } finally {
-                processManager.removeUnfinishedProcess(process);
+                PROCESS_MANAGER.removeUnfinishedProcess(process);
                 // Release the file descriptor of the process input stream
                 close(processInputStream);
                 if (logger.isTraceEnabled()) {

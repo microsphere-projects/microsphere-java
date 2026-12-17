@@ -128,7 +128,6 @@ class JSONObjectTest {
                 .put("salary", 1000.0)
                 .put("salary", null)
                 .put("salary", Double.valueOf(1000.0));
-        ;
         assertEquals("Mercy", jsonObject.get("name"));
         assertEquals(18, jsonObject.getInt("age"));
         assertEquals(time, jsonObject.getLong("workingTime"));
@@ -422,7 +421,7 @@ class JSONObjectTest {
 
     @Test
     void testEquals() {
-        assertNotEquals(jsonObject, null);
+        assertFalse(jsonObject.equals(null));
         assertNotEquals(jsonObject, new Object());
         assertEquals(jsonObject, jsonObject);
         assertEquals(jsonObject, new JSONObject());
@@ -464,7 +463,7 @@ class JSONObjectTest {
     }
 
     @Test
-    void testWrap() throws JSONException {
+    void testWrapNullAndCollections() throws JSONException {
         // null
         assertEquals(NULL, wrap(null));
         // NULL
@@ -483,6 +482,10 @@ class JSONObjectTest {
         assertEquals(new JSONArray(ofEnumeration(values)), wrap(ofEnumeration((values))));
         // Map
         assertEquals(new JSONObject(ofMap("name", "Mercy")), wrap(ofMap("name", "Mercy")));
+    }
+
+    @Test
+    void testWrapPrimitives() throws JSONException {
         // Wrapper
         assertWrap(TRUE);
         assertWrap(FALSE);
@@ -499,6 +502,10 @@ class JSONObjectTest {
         assertWrap(Float.MIN_VALUE);
         assertWrap(Double.MAX_VALUE);
         assertWrap(Double.MIN_VALUE);
+    }
+
+    @Test
+    void testWrapOtherTypes() throws JSONException {
         // CharSequence(String)
         assertWrap("Hello");
         // CharSequence
@@ -524,8 +531,8 @@ class JSONObjectTest {
     @Test
     void testNULLEquals() {
         assertEquals(NULL, NULL);
-        assertEquals(NULL, null);
-        assertNotEquals(NULL, "null");
+        assertTrue(NULL.equals(null));
+        assertFalse(NULL.equals("null"));
     }
 
     @Test

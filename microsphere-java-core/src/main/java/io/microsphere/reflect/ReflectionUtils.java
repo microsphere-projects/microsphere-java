@@ -81,13 +81,13 @@ public abstract class ReflectionUtils implements Utils {
     /**
      * sun.reflect.Reflection method name
      */
-    private static final String getCallerClassMethodName = "getCallerClass";
+    private static final String GET_CALLER_CLASS_METHOD_NAME = "getCallerClass";
 
     /**
      * The {@link MethodHandle} of Reflection#getCallerClass(int)
      */
     @Nullable
-    private static final MethodHandle getCallerClassMethodHandle = findPublicStatic(SUN_REFLECT_REFLECTION_CLASS, getCallerClassMethodName, int.class);
+    private static final MethodHandle getCallerClassMethodHandle = findPublicStatic(SUN_REFLECT_REFLECTION_CLASS, GET_CALLER_CLASS_METHOD_NAME, int.class);
 
     /**
      * sun.reflect.Reflection invocation frame offset
@@ -330,6 +330,7 @@ public abstract class ReflectionUtils implements Utils {
         try {
             return (Class<?>) getCallerClassMethodHandle.invokeExact(realFramesToSkip);
         } catch (Throwable ignored) {
+            // The reflective caller-class lookup is unavailable; fall through to null
         }
         return null;
     }
@@ -463,10 +464,8 @@ public abstract class ReflectionUtils implements Utils {
             String fieldName = field.getName();
             Class<?> fieldValueType = field.getType();
             Object fieldValue = getFieldValue(true, object, field);
-            if (fieldValue != null) {
-                if (!visitedInstances.add(fieldValue)) {
-                    continue;
-                }
+            if (fieldValue != null && !visitedInstances.add(fieldValue)) {
+                continue;
             }
 
             if (!isPrimitive(fieldValueType) && !isSimpleType(fieldValueType)) {

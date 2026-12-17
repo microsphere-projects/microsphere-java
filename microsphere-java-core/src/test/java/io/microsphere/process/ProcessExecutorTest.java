@@ -11,6 +11,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
@@ -234,7 +235,7 @@ class ProcessExecutorTest extends LoggingTest implements Loggable {
         public int read() throws IOException {
             if (this.blocking) {
                 try {
-                    Thread.sleep(60_000L); // simulate a hung process output
+                    new CountDownLatch(1).await(); // simulate a hung process output
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt(); // restore the interrupt status
                 }

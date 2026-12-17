@@ -24,6 +24,7 @@ import java.io.ByteArrayInputStream;
 import static io.microsphere.util.ArrayUtils.arrayEquals;
 import static java.lang.System.arraycopy;
 import static java.util.Objects.hash;
+import static java.util.Objects.requireNonNull;
 
 /**
  * A fast, non-thread-safe implementation of {@link ByteArrayInputStream}.
@@ -107,9 +108,8 @@ public class FastByteArrayInputStream extends ByteArrayInputStream {
 
     @Override
     public int read(@Nonnull byte[] b, int off, int len) {
-        if (b == null) {
-            throw new NullPointerException();
-        } else if (off < 0 || len < 0 || len > b.length - off) {
+        requireNonNull(b);
+        if (off < 0 || len < 0 || len > b.length - off) {
             throw new IndexOutOfBoundsException();
         }
 
