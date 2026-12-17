@@ -574,7 +574,7 @@ class JSONUtilsTest {
     }
 
     @Test
-    void testReadValueAsBeanOnMissingKey() throws JSONException {
+    void testReadValueAsBeanOnMissingKey() {
         HashMap<String, Object> map = newHashMap();
         map.put("name", null);
         map.put("test-name", "test-value");

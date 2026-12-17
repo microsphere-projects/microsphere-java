@@ -126,7 +126,7 @@ public class SimpleJarEntryScanner {
 
     @Nonnull
     @Immutable
-    protected Set<JarEntry> scan(@Nullable JarFile jarFile, @Nonnull String relativePath, final boolean recursive, @Nullable JarEntryFilter jarEntryFilter) throws IllegalArgumentException, IOException {
+    protected Set<JarEntry> scan(@Nullable JarFile jarFile, @Nonnull String relativePath, final boolean recursive, @Nullable JarEntryFilter jarEntryFilter) throws IllegalArgumentException {
         LinkedHashSet<JarEntry> jarEntriesSet = newLinkedHashSet();
         List<JarEntry> jarEntriesList = filter(jarFile, jarEntryFilter);
 

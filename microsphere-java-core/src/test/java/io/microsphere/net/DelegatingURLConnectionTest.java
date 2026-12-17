@@ -193,7 +193,7 @@ class DelegatingURLConnectionTest {
     }
 
     @Test
-    void testGetContentWithClassArray() throws IOException {
+    void testGetContentWithClassArray() {
         assertDoesNotThrow(() -> this.urlConnection.getContent(new Class[0]));
     }
 
