@@ -90,7 +90,7 @@ public class TypeFinder<T> {
     /**
      * The enumeration for the type finder includes
      */
-    public static enum Include {
+    public enum Include {
 
         SELF,
 
