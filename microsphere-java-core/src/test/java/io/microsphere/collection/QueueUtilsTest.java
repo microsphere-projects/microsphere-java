@@ -225,7 +225,7 @@ class QueueUtilsTest {
         assertThrows(UnsupportedOperationException.class, () -> queue.retainAll(emptyList()));
         assertThrows(UnsupportedOperationException.class, () -> queue.clear());
 
-        assertEquals(queue, queue);
+        assertTrue(queue.equals(queue));
         assertEquals(queue, emptyQueue());
         assertTrue(queue.hashCode() > 0);
 
