@@ -822,4 +822,37 @@ d16c2e73 Bump io.github.microsphere-projects:microsphere-all-bom
 - Used `Lookup` import in `MethodHandleUtilsTest`
 - Version bump to 0.3.22
 
-**Full Changelog**: https://github.com/microsphere-projects/microsphere-java/compare/0.3.21...0.3.22
+**Full Changelog**: https://github.com/microsphere-projects/microsphere-java/compare/0.3.21...0.3.22## v0.3.33
+
+## Bug Fixes
+- Handle null types during argument resolution
+- Handle null results when visiting JSON members
+- Mark `JSON.toBoolean` return value as nullable
+- Remove redundant `NullPointerException` declarations from listener API signatures
+
+## Documentation
+- Clarify JSON optional getter documentation
+- Correct utility method Javadocs
+- Clarify queue and deque serialization docs
+- Clarify key-value iteration in `MapUtils`
+- Clarify missing classpath parent errors
+- Remove `NullPointerException` Javadoc tags
+- Document intentional empty blocks
+
+## Test Improvements
+- Strengthen test assertions across modules
+- Fix null comparison and assertion argument order across tests (`VersionTest`, `JSONObjectTest`, `SingletonDequeTest`, `MutableIntegerTest`, `StopWatchTest`, `MapUtils`, etc.)
+- Split large tests into focused cases
+- Reduce timing sleeps in core tests
+- Simplify array initialization and nested conditionals in tests
+- Rename `JavaTypeKind` tests to end with `Test`
+
+## Other Changes
+- Simplify JSON parsing and type traversal
+- Refactor event handling and parsing helpers
+- Use specialized functional interfaces and simplify method matching predicates
+- Mark collection and type fields transient; normalize constant and modifier naming
+- Protect abstract class constructors; remove redundant `NullPointerException` throws
+- Clean up obsolete code, comments, and test fixtures
+
+**Full Changelog**: https://github.com/microsphere-projects/microsphere-java/compare/0.3.22...0.3.33
