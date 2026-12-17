@@ -435,7 +435,6 @@ public abstract class JarUtils implements Utils {
      *
      * @param url the URL to check; must not be {@code null}
      * @return {@code true} if the URL points to a directory entry in a JAR file, {@code false} otherwise
-     * @throws IOException if an I/O error occurs while resolving the JAR file or entry
      */
     public static boolean isDirectoryEntry(@Nonnull URL url) {
         String protocol = url.getProtocol();

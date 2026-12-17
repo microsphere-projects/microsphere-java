@@ -1270,8 +1270,8 @@ public abstract class ClassUtils implements Utils {
      * Resolve the package name from the given class name.
      * <p>
      * This method extracts the package name from a fully qualified class name.
-     * If the class name does not contain a package (i.e., it's a default package),
-     * this method returns an empty string. If the input is {@code null}, this method
+     * If the class name does not contain a package separator (i.e., it's in the default package),
+     * the class name is returned as-is. If the input is {@code null}, this method
      * returns {@code null}.
      * </p>
      *
@@ -1281,14 +1281,14 @@ public abstract class ClassUtils implements Utils {
      * // returns "java.lang"
      *
      * String packageName2 = ClassUtils.resolvePackageName("String");
-     * // returns "" (empty string for default package)
+     * // returns "String" (no package separator, the class name is returned as-is)
      *
      * String packageName3 = ClassUtils.resolvePackageName(null);
      * // returns null
      * }</pre>
      *
      * @param className the fully qualified class name, may be {@code null}
-     * @return the package name, or an empty string if the class is in the default package,
+     * @return the package name, or the class name itself if it is in the default package,
      * or {@code null} if the input is {@code null}
      * @see StringUtils#substringBeforeLast(String, String)
      */

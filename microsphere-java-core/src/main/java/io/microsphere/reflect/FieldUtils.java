@@ -868,7 +868,7 @@ public abstract class FieldUtils implements Utils {
      * @param value     The new value to assign to the field
      * @return The previous value of the field before it was updated, or {@code null} if the field could not be accessed
      * or was not found
-     * @throws IllegalAccessException   if this {@code Field} object is enforcing Java language access control and the
+     * @throws IllegalStateException    if this {@code Field} object is enforcing Java language access control and the
      *                                  underlying field is inaccessible or final; or if this {@code Field} object has
      *                                  no write access.
      * @throws IllegalArgumentException if the specified object is not an instance of the class or interface declaring
