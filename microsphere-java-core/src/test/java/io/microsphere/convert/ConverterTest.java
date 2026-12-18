@@ -49,4 +49,17 @@ class ConverterTest {
         assertEquals(Double.valueOf(1), convertIfPossible("1", Double.class));
         assertNull(convertIfPossible("1", Date.class));
     }
+
+    @Test
+    void testConvertIfPossibleWithUnsupportedSource() {
+        Object source = new Object();
+        assertNull(convertIfPossible(source, Integer.class));
+        assertNull(convertIfPossible(source, Long.class));
+        assertNull(convertIfPossible(source, Double.class));
+        assertNull(convertIfPossible(source, Short.class));
+        assertNull(convertIfPossible(source, Byte.class));
+        assertNull(convertIfPossible(source, Float.class));
+        assertNull(convertIfPossible(source, Boolean.class));
+        assertNull(convertIfPossible(source, Character.class));
+    }
 }

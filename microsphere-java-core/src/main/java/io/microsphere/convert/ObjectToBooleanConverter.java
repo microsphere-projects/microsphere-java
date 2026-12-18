@@ -20,8 +20,6 @@ package io.microsphere.convert;
 import io.microsphere.annotation.Nonnull;
 import io.microsphere.annotation.Nullable;
 
-import static io.microsphere.convert.Converter.convertIfPossible;
-
 /**
  * The {@link Converter} for {@link Object} to {@link Boolean}
  *
@@ -42,7 +40,10 @@ public class ObjectToBooleanConverter extends AbstractConverter<Object, Boolean>
         if (source instanceof Boolean) {
             return (Boolean) source;
         }
-        // try to other converters if possible
-        return convertIfPossible(source, Boolean.class);
+        if (source instanceof CharSequence) {
+            String value = source.toString().trim();
+            return value.isEmpty() ? null : Boolean.valueOf(value);
+        }
+        return null;
     }
 }
