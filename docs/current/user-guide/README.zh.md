@@ -116,6 +116,8 @@ graph TD
 | [microsphere-jdk-tools](./module-microsphere-jdk-tools.zh.md) | `microsphere-jdk-tools` | 单一类封装 `javax.tools.ToolProvider.getSystemJavaCompiler()`——在 JVM 内调用 `javac`（JDK 8 → 25） |
 | [microsphere-lang-model](./module-microsphere-lang-model.zh.md) | `microsphere-lang-model` | 面向处理器作者的 `javax.lang.model` 包装层 |
 | [microsphere-annotation-processor](./module-microsphere-annotation-processor.zh.md) | `microsphere-annotation-processor` | 编译期生成配置属性元数据 |
+| [microsphere-java-parent](./module-microsphere-java-parent.zh.md) | `microsphere-java-parent` | 构建约定父 POM：导入的 BOM、按 JDK 区分的 Spring 版本；无运行时代码 |
+| [microsphere-java-dependencies](./module-microsphere-java-dependencies.zh.md) | `microsphere-java-dependencies` | 仓库内 BOM，统一管理全部七个代码模块的版本 |
 
 ---
 

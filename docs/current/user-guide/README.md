@@ -118,6 +118,8 @@ Chinese mirrors: [./microsphere-java-core/README.zh.md](./microsphere-java-core/
 | [microsphere-jdk-tools](./module-microsphere-jdk-tools.md) | `microsphere-jdk-tools` | One-class wrapper over `javax.tools.ToolProvider.getSystemJavaCompiler()` — in-JVM `javac` on JDK 8 → 25 |
 | [microsphere-lang-model](./module-microsphere-lang-model.md) | `microsphere-lang-model` | Wrapper layer over `javax.lang.model` for processor authors |
 | [microsphere-annotation-processor](./module-microsphere-annotation-processor.md) | `microsphere-annotation-processor` | Compile-time generation of configuration-property metadata |
+| [microsphere-java-parent](./module-microsphere-java-parent.md) | `microsphere-java-parent` | Build-convention parent POM: imported BOMs, JDK-conditional Spring version; no runtime code |
+| [microsphere-java-dependencies](./module-microsphere-java-dependencies.md) | `microsphere-java-dependencies` | The in-repo BOM that version-manages all seven code modules |
 
 ---
 
