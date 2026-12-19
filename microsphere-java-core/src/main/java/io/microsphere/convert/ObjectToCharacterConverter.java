@@ -21,8 +21,6 @@ package io.microsphere.convert;
 import io.microsphere.annotation.Nonnull;
 import io.microsphere.annotation.Nullable;
 
-import static io.microsphere.convert.Converter.convertIfPossible;
-
 /**
  * The {@link Converter} for {@link Object} to {@link Character}
  *
@@ -43,7 +41,20 @@ public class ObjectToCharacterConverter extends AbstractConverter<Object, Charac
         if (source instanceof Character) {
             return (Character) source;
         }
-        // try to other converters if possible
-        return convertIfPossible(source, Character.class);
+        if (source instanceof Number) {
+            return Character.valueOf((char) ((Number) source).intValue());
+        }
+        if (source instanceof CharSequence) {
+            String value = source.toString();
+            int length = value.length();
+            if (length == 0) {
+                return null;
+            }
+            if (length > 1) {
+                throw new IllegalArgumentException("The source String is more than one character!");
+            }
+            return value.charAt(0);
+        }
+        return null;
     }
 }

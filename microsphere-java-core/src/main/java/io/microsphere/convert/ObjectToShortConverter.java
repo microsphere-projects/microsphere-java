@@ -21,8 +21,6 @@ package io.microsphere.convert;
 import io.microsphere.annotation.Nonnull;
 import io.microsphere.annotation.Nullable;
 
-import static io.microsphere.convert.Converter.convertIfPossible;
-
 /**
  * The {@link Converter} for {@link Object} to {@link Short}
  *
@@ -40,10 +38,12 @@ public class ObjectToShortConverter extends AbstractConverter<Object, Short> {
     @Override
     @Nullable
     protected Short doConvert(@Nonnull Object source) {
-        if (source instanceof Short) {
-            return (Short) source;
+        if (source instanceof Number) {
+            return ((Number) source).shortValue();
         }
-        // try to other converters if possible
-        return convertIfPossible(source, Short.class);
+        if (source instanceof CharSequence) {
+            return Short.valueOf(source.toString().trim());
+        }
+        return null;
     }
 }

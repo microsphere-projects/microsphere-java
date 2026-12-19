@@ -21,8 +21,6 @@ package io.microsphere.convert;
 import io.microsphere.annotation.Nonnull;
 import io.microsphere.annotation.Nullable;
 
-import static io.microsphere.convert.Converter.convertIfPossible;
-
 /**
  * The {@link Converter} for {@link Object} to {@link Byte}
  *
@@ -40,10 +38,12 @@ public class ObjectToByteConverter extends AbstractConverter<Object, Byte> {
     @Override
     @Nullable
     protected Byte doConvert(@Nonnull Object source) {
-        if (source instanceof Byte) {
-            return (Byte) source;
+        if (source instanceof Number) {
+            return ((Number) source).byteValue();
         }
-        // try to other converters if possible
-        return convertIfPossible(source, Byte.class);
+        if (source instanceof CharSequence) {
+            return Byte.valueOf(source.toString().trim());
+        }
+        return null;
     }
 }
