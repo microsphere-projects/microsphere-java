@@ -31,8 +31,9 @@
 
 ## 3. 覆盖的模块
 
-每个 Maven 模块一个页面；`microsphere-java-core` 因体量过大（34 个包 / 309 个主源码类型；含测试共 686 个 Java
-文件）按顶层包组拆成 14 个页面。
+每个 Maven 模块一个页面（reactor 的全部九个模块均已覆盖）；`microsphere-java-core` 因体量过大（34 个包 / 309 个主源码类型；含测试共 686 个 Java
+文件）按顶层包组拆成 14 个页面。两个 `pom` 打包模块（`microsphere-java-parent`、`microsphere-java-dependencies`）
+也有专门页面，记录其构建期"API"——父 POM 继承、导入的 BOM 与依赖管理。
 
 | Maven 模块 | 类型 | 依赖 | 使用者指南 | 开发者指南 |
 |--------------|------|------------|------------|-----------------|
@@ -43,8 +44,8 @@
 | `microsphere-annotation-processor` | jar（shade） | core、lang-model | [页面](./current/user-guide/module-microsphere-annotation-processor.zh.md) | [页面](./current/developer-guide/module-microsphere-annotation-processor.zh.md) |
 | `microsphere-java-test` | jar（测试夹具） | annotations（依赖全部 optional） | [页面](./current/user-guide/module-microsphere-java-test.zh.md) | [页面](./current/developer-guide/module-microsphere-java-test.zh.md) |
 | `microsphere-annotation-test` | jar（测试框架） | java-test、jdk-tools | [页面](./current/user-guide/module-microsphere-annotation-test.zh.md) | [页面](./current/developer-guide/module-microsphere-annotation-test.zh.md) |
-| `microsphere-java-parent` | pom | 外部 `microsphere-build` | 无页面——构建约定收录在各页面的 *版本信息* 小节 |
-| `microsphere-java-dependencies` | pom（BOM） | — | 无页面——其 `dependencyManagement` 条目引述于[快速开始](./current/user-guide/README.zh.md) |
+| `microsphere-java-parent` | pom | 外部 `microsphere-build` | [页面](./current/user-guide/module-microsphere-java-parent.zh.md) | [页面](./current/developer-guide/module-microsphere-java-parent.zh.md) |
+| `microsphere-java-dependencies` | pom（BOM） | — | [页面](./current/user-guide/module-microsphere-java-dependencies.zh.md) | [页面](./current/developer-guide/module-microsphere-java-dependencies.zh.md) |
 
 ---
 
