@@ -194,6 +194,8 @@ Chinese index: [./microsphere-java-core/README.zh.md](./microsphere-java-core/RE
 | [microsphere-annotation-processor](./module-microsphere-annotation-processor.md) | annotation-processor | Processor lifecycle, rounds, `Filer`/`Messager` usage, option handling |
 | [microsphere-java-test](./module-microsphere-java-test.md) | java-test | Fixture lifecycle, JUnit 5 extension wiring, optional-dependency design |
 | [microsphere-annotation-test](./module-microsphere-annotation-test.md) | annotation-test | In-process `javac` harness, in-memory file manager, diagnostics capture |
+| [microsphere-java-parent](./module-microsphere-java-parent.md) | java-parent | POM-only: parent inheritance chain, imported BOMs, JDK-conditional profile, build-time diagrams |
+| [microsphere-java-dependencies](./module-microsphere-java-dependencies.md) | java-dependencies | POM-only BOM: `${revision}` version pinning for all seven modules, import-resolution flow |
 
 ---
 

@@ -33,8 +33,10 @@ registrations, JDK compatibility statements — is read from that branch, not fr
 
 ## 3. Modules covered
 
-One page per Maven module; `microsphere-java-core` is split into one page per top-level package group because of
-its size (309 main-source files in 34 packages; 686 Java files including tests).
+One page per Maven module (all nine modules of the reactor are covered); `microsphere-java-core` is split into one page per top-level package group because of
+its size (309 main-source files in 34 packages; 686 Java files including tests). The two `pom`-packaged modules
+(`microsphere-java-parent`, `microsphere-java-dependencies`) have dedicated pages that document their build-time
+"API" — parent inheritance, imported BOMs, and dependency management.
 
 | Maven module | Type | Depends on | User Guide | Developer Guide |
 |--------------|------|------------|------------|-----------------|
@@ -45,8 +47,8 @@ its size (309 main-source files in 34 packages; 686 Java files including tests).
 | `microsphere-annotation-processor` | jar (shaded) | core, lang-model | [page](./current/user-guide/module-microsphere-annotation-processor.md) | [page](./current/developer-guide/module-microsphere-annotation-processor.md) |
 | `microsphere-java-test` | jar (test fixtures) | annotations (all deps optional) | [page](./current/user-guide/module-microsphere-java-test.md) | [page](./current/developer-guide/module-microsphere-java-test.md) |
 | `microsphere-annotation-test` | jar (test harness) | java-test, jdk-tools | [page](./current/user-guide/module-microsphere-annotation-test.md) | [page](./current/developer-guide/module-microsphere-annotation-test.md) |
-| `microsphere-java-parent` | pom | external `microsphere-build` | No page — build conventions are covered in the *Version information* section of each page |
-| `microsphere-java-dependencies` | pom (BOM) | — | No page — its `dependencyManagement` entries are quoted in [Getting started](./current/user-guide/README.md) |
+| `microsphere-java-parent` | pom | external `microsphere-build` | [page](./current/user-guide/module-microsphere-java-parent.md) | [page](./current/developer-guide/module-microsphere-java-parent.md) |
+| `microsphere-java-dependencies` | pom (BOM) | — | [page](./current/user-guide/module-microsphere-java-dependencies.md) | [page](./current/developer-guide/module-microsphere-java-dependencies.md) |
 
 ---
 

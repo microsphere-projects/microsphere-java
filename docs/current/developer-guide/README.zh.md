@@ -189,6 +189,8 @@ flowchart TD
 | [microsphere-annotation-processor](./module-microsphere-annotation-processor.zh.md) | annotation-processor | 处理器生命周期、处理轮次、`Filer`/`Messager` 用法、选项处理 |
 | [microsphere-java-test](./module-microsphere-java-test.zh.md) | java-test | 夹具生命周期、JUnit 5 扩展装配、optional 依赖设计 |
 | [microsphere-annotation-test](./module-microsphere-annotation-test.zh.md) | annotation-test | 进程内 `javac` 框架、内存文件管理器、诊断信息收集 |
+| [microsphere-java-parent](./module-microsphere-java-parent.zh.md) | java-parent | 纯 POM：父 POM 继承链、导入的 BOM、按 JDK 区分的 profile、构建期图 |
+| [microsphere-java-dependencies](./module-microsphere-java-dependencies.zh.md) | java-dependencies | 纯 POM BOM：全部七个模块的 `${revision}` 版本锁定、import 解析流程 |
 
 ---
 
