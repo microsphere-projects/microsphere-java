@@ -20,8 +20,6 @@ package io.microsphere.convert;
 import io.microsphere.annotation.Nonnull;
 import io.microsphere.annotation.Nullable;
 
-import static io.microsphere.convert.Converter.convertIfPossible;
-
 /**
  * The {@link Converter} for {@link Object} to {@link Long}
  *
@@ -39,10 +37,12 @@ public class ObjectToLongConverter extends AbstractConverter<Object, Long> {
     @Override
     @Nullable
     protected Long doConvert(@Nonnull Object source) {
-        if (source instanceof Long) {
-            return (Long) source;
+        if (source instanceof Number) {
+            return ((Number) source).longValue();
         }
-        // try to other converters if possible
-        return convertIfPossible(source, Long.class);
+        if (source instanceof CharSequence) {
+            return Long.valueOf(source.toString().trim());
+        }
+        return null;
     }
 }

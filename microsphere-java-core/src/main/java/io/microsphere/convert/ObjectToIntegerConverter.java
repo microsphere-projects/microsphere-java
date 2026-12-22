@@ -20,8 +20,6 @@ package io.microsphere.convert;
 import io.microsphere.annotation.Nonnull;
 import io.microsphere.annotation.Nullable;
 
-import static io.microsphere.convert.Converter.convertIfPossible;
-
 /**
  * The {@link Converter} for {@link Object} to {@link Integer}
  *
@@ -39,10 +37,12 @@ public class ObjectToIntegerConverter extends AbstractConverter<Object, Integer>
     @Override
     @Nullable
     protected Integer doConvert(@Nonnull Object source) {
-        if (source instanceof Integer) {
-            return (Integer) source;
+        if (source instanceof Number) {
+            return ((Number) source).intValue();
         }
-        // try to other converters if possible
-        return convertIfPossible(source, Integer.class);
+        if (source instanceof CharSequence) {
+            return Integer.valueOf(source.toString().trim());
+        }
+        return null;
     }
 }
