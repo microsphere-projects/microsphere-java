@@ -20,8 +20,6 @@ package io.microsphere.convert;
 import io.microsphere.annotation.Nonnull;
 import io.microsphere.annotation.Nullable;
 
-import static io.microsphere.convert.Converter.convertIfPossible;
-
 /**
  * The {@link Converter} for {@link Object} to {@link Float}
  *
@@ -39,10 +37,12 @@ public class ObjectToFloatConverter extends AbstractConverter<Object, Float> {
     @Override
     @Nullable
     protected Float doConvert(@Nonnull Object source) {
-        if (source instanceof Float) {
-            return (Float) source;
+        if (source instanceof Number) {
+            return ((Number) source).floatValue();
         }
-        // try to other converters if possible
-        return convertIfPossible(source, Float.class);
+        if (source instanceof CharSequence) {
+            return Float.valueOf(source.toString().trim());
+        }
+        return null;
     }
 }

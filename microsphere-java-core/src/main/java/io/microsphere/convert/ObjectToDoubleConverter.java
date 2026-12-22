@@ -20,8 +20,6 @@ package io.microsphere.convert;
 import io.microsphere.annotation.Nonnull;
 import io.microsphere.annotation.Nullable;
 
-import static io.microsphere.convert.Converter.convertIfPossible;
-
 /**
  * The {@link Converter} for {@link Object} to {@link Double}
  *
@@ -39,10 +37,12 @@ public class ObjectToDoubleConverter extends AbstractConverter<Object, Double> {
     @Override
     @Nullable
     protected Double doConvert(@Nonnull Object source) {
-        if (source instanceof Double) {
-            return (Double) source;
+        if (source instanceof Number) {
+            return ((Number) source).doubleValue();
         }
-        // try to other converters if possible
-        return convertIfPossible(source, Double.class);
+        if (source instanceof CharSequence) {
+            return Double.valueOf(source.toString().trim());
+        }
+        return null;
     }
 }
