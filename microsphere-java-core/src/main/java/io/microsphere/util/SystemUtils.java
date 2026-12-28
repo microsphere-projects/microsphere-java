@@ -525,6 +525,27 @@ public abstract class SystemUtils implements Utils {
     /**
      * The copy of {@link System#getProperties() JDK System Properties, reduces
      * the performance cost of {@link System#getProperty(String)}.
+     * <p>
+     * <strong>Snapshot semantics:</strong> once populated by {@link #copySystemProperties()}, this copy is
+     * a point-in-time snapshot. Subsequent invocations of {@link System#setProperty(String, String)} or
+     * {@link System#clearProperty(String)} are <em>not</em> reflected in {@link #getSystemProperty(String)}
+     * until {@link #resetSystemPropertiesCopy()} is called or the copy is rebuilt by another
+     * {@link #copySystemProperties()} invocation.
+     * </p>
+     * <p>
+     * <strong>Thread-safety contract:</strong> this field is written under the {@link SystemUtils} class
+     * monitor (see {@link #copySystemProperties()}) but read without synchronization
+     * (see {@link #getSystemPropertyFromCopy(String)}) for performance reasons. There is therefore no
+     * happens-before guarantee between a writer thread that populates the copy and a concurrent reader
+     * thread: a reader may observe a stale (or {@code null}) copy. Callers that rely on cross-thread
+     * visibility of the copy should establish their own synchronization, or call
+     * {@link #getSystemProperty(String)} only after {@link #copySystemProperties()} has completed in the
+     * initiating thread.
+     * </p>
+     *
+     * @see #copySystemProperties()
+     * @see #resetSystemPropertiesCopy()
+     * @see #getSystemPropertyFromCopy(String)
      */
     private static Map<String, String> systemPropertiesCopy;
 
@@ -536,6 +557,20 @@ public abstract class SystemUtils implements Utils {
      * This method is useful when you want to capture the system properties at a certain point in time
      * and access them later without querying the system again. It ensures that the properties are copied
      * in a thread-safe manner.
+     * </p>
+     * <p>
+     * <strong>Snapshot semantics:</strong> after this method returns, {@link #getSystemProperty(String)}
+     * serves values from the snapshot and no longer observes later mutations made through
+     * {@link System#setProperty(String, String)} or {@link System#clearProperty(String)}. Invoke this
+     * method again to refresh the snapshot, or {@link #resetSystemPropertiesCopy()} to discard it and
+     * resume live reads from the JDK system properties.
+     * </p>
+     * <p>
+     * <strong>Thread-safety contract:</strong> the copy itself is built under the {@link SystemUtils}
+     * class monitor, so concurrent invocations of this method are mutually exclusive and leave a complete
+     * snapshot. However, concurrent readers in {@link #getSystemPropertyFromCopy(String)} access the copy
+     * without synchronization; they may observe the previous snapshot (or {@code null}) while the new one
+     * is being populated. See the documentation of {@link #systemPropertiesCopy} for details.
      * </p>
      *
      * <h3>Example Usage</h3>
@@ -569,6 +604,11 @@ public abstract class SystemUtils implements Utils {
      * </p>
      * If a {@code SecurityException} is caught, the return value is {@code null} and a message is written to
      * {@code System.err}.
+     * <p>
+     * <strong>Note:</strong> if a snapshot has been created via {@link #copySystemProperties()}, the value is
+     * served from that snapshot; property changes made after the snapshot was taken are not visible here
+     * until {@link #resetSystemPropertiesCopy()} is called or the snapshot is refreshed.
+     * </p>
      *
      * <h3>Example Usage</h3>
      * <pre>{@code
@@ -592,6 +632,11 @@ public abstract class SystemUtils implements Utils {
      * If a {@link SecurityException} is caught while trying to access the system property, the method returns the specified
      * default value and logs a warning message using the logger associated with this class.
      * </p>
+     * <p>
+     * <strong>Note:</strong> if a snapshot has been created via {@link #copySystemProperties()}, the value is
+     * served from that snapshot; property changes made after the snapshot was taken are not visible here
+     * until {@link #resetSystemPropertiesCopy()} is called or the snapshot is refreshed.
+     * </p>
      *
      * <h3>Example Usage</h3>
      * <pre>{@code
@@ -610,7 +655,17 @@ public abstract class SystemUtils implements Utils {
 
     /**
      * Reset the {@link #systemPropertiesCopy} to be <code>null</code>,
-     * mainly used for testing
+     * mainly used for testing.
+     * <p>
+     * After this method returns, {@link #getSystemProperty(String)} resumes reading the live JDK system
+     * properties via {@link System#getProperty(String)}, so subsequent property mutations become visible
+     * again.
+     * </p>
+     * <p>
+     * <strong>Thread-safety contract:</strong> like {@link #getSystemPropertyFromCopy(String)}, this method
+     * is intentionally not synchronized; a concurrent reader may still observe the previous snapshot.
+     * See the documentation of {@link #systemPropertiesCopy} for details.
+     * </p>
      */
     protected static void resetSystemPropertiesCopy() {
         if (logger.isTraceEnabled()) {
@@ -621,6 +676,12 @@ public abstract class SystemUtils implements Utils {
 
     /**
      * Retrieves a system property value from the cached copy of system properties.
+     * <p>
+     * <strong>Thread-safety contract:</strong> the copy is read without synchronization for performance;
+     * a concurrent {@link #copySystemProperties()} or {@link #resetSystemPropertiesCopy()} invocation may
+     * not be visible to this method. This is a deliberate best-effort read, documented in
+     * {@link #systemPropertiesCopy}.
+     * </p>
      *
      * <h3>Example Usage</h3>
      * <pre>{@code
@@ -631,6 +692,8 @@ public abstract class SystemUtils implements Utils {
      * @param key the name of the system property
      * @return the string value of the system property from the cached copy,
      * or {@code null} if the copy is not available or the property is not found
+     * @see #copySystemProperties()
+     * @see #resetSystemPropertiesCopy()
      */
     @Nullable
     protected static String getSystemPropertyFromCopy(@Nullable String key) {
