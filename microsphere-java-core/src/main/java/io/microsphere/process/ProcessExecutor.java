@@ -71,24 +71,33 @@ public class ProcessExecutor {
     private static final Logger logger = getLogger(ProcessExecutor.class);
 
     /**
-     * The default proeprty value for the timeout of process execution : 30 seconds
+     * The default property value for the timeout of process execution : 30 seconds
      */
-    public static final String DEFAULT_PROCESS_EXECUTION_TIMEOUT_PROPERTY_VAUE = "30000";
+    public static final String DEFAULT_PROCESS_EXECUTION_TIMEOUT_PROPERTY_VALUE = "30000";
+
+    /**
+     * The default property value for the timeout of process execution : 30 seconds
+     *
+     * @deprecated Use {@link #DEFAULT_PROCESS_EXECUTION_TIMEOUT_PROPERTY_VALUE} instead. This constant
+     * misspells "VALUE" as "VAUE" and is retained only for backward compatibility.
+     */
+    @Deprecated
+    public static final String DEFAULT_PROCESS_EXECUTION_TIMEOUT_PROPERTY_VAUE = DEFAULT_PROCESS_EXECUTION_TIMEOUT_PROPERTY_VALUE;
 
     /**
      * The default value for the timeout of process execution : 30 seconds
      */
-    public static final long DEFAULT_PROCESS_EXECUTION_TIMEOUT = parseLong(DEFAULT_PROCESS_EXECUTION_TIMEOUT_PROPERTY_VAUE);
+    public static final long DEFAULT_PROCESS_EXECUTION_TIMEOUT = parseLong(DEFAULT_PROCESS_EXECUTION_TIMEOUT_PROPERTY_VALUE);
 
     /**
      * The property name for the timeout of process execution : "process.execution.timeout"
      *
-     * @see #DEFAULT_PROCESS_EXECUTION_TIMEOUT_PROPERTY_VAUE
+     * @see #DEFAULT_PROCESS_EXECUTION_TIMEOUT_PROPERTY_VALUE
      * @see #DEFAULT_PROCESS_EXECUTION_TIMEOUT
      */
     @ConfigurationProperty(
             type = long.class,
-            defaultValue = DEFAULT_PROCESS_EXECUTION_TIMEOUT_PROPERTY_VAUE,
+            defaultValue = DEFAULT_PROCESS_EXECUTION_TIMEOUT_PROPERTY_VALUE,
             source = SYSTEM_PROPERTIES_SOURCE
     )
     public static final String PROCESS_EXECUTION_TIMEOUT_PROPERTY_NAME = "process.execution.timeout";
