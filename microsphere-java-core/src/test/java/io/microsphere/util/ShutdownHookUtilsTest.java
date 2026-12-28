@@ -33,6 +33,7 @@ import static io.microsphere.util.ShutdownHookUtils.registerShutdownHook;
 import static io.microsphere.util.ShutdownHookUtils.removeShutdownHookCallback;
 import static io.microsphere.util.ShutdownHookUtils.shutdownHookCallbacks;
 import static io.microsphere.util.ShutdownHookUtils.shutdownHookThreadsMap;
+import static java.lang.Thread.currentThread;
 import static java.util.Collections.emptyMap;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -123,7 +124,7 @@ class ShutdownHookUtilsTest implements Loggable {
         final Runnable callback = new Runnable() {
             @Override
             public void run() {
-                Thread currentThread = Thread.currentThread();
+                Thread currentThread = currentThread();
                 synchronized (currentThread) {
                     try {
                         log("Thread[name : '{}'] is about to be waited...", currentThread.getName());
@@ -139,7 +140,7 @@ class ShutdownHookUtilsTest implements Loggable {
 
         addShutdownHookCallback(() -> {
             synchronized (thread) {
-                log("Thread[name : '{}'] is about to notify a waited Thread[name: '{}']...", Thread.currentThread().getName(), thread.getName());
+                log("Thread[name : '{}'] is about to notify a waited Thread[name: '{}']...", currentThread().getName(), thread.getName());
                 thread.notify();
             }
         });

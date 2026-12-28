@@ -20,6 +20,8 @@ package io.microsphere.convert;
 import io.microsphere.annotation.Nonnull;
 import io.microsphere.annotation.Nullable;
 
+import static java.lang.Float.valueOf;
+
 /**
  * The {@link Converter} for {@link Object} to {@link Float}
  *
@@ -41,7 +43,7 @@ public class ObjectToFloatConverter extends AbstractConverter<Object, Float> {
             return ((Number) source).floatValue();
         }
         if (source instanceof CharSequence) {
-            return Float.valueOf(source.toString().trim());
+            return valueOf(source.toString().trim());
         }
         return null;
     }

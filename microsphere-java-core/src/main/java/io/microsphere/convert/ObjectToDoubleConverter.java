@@ -20,6 +20,8 @@ package io.microsphere.convert;
 import io.microsphere.annotation.Nonnull;
 import io.microsphere.annotation.Nullable;
 
+import static java.lang.Double.valueOf;
+
 /**
  * The {@link Converter} for {@link Object} to {@link Double}
  *
@@ -41,7 +43,7 @@ public class ObjectToDoubleConverter extends AbstractConverter<Object, Double> {
             return ((Number) source).doubleValue();
         }
         if (source instanceof CharSequence) {
-            return Double.valueOf(source.toString().trim());
+            return valueOf(source.toString().trim());
         }
         return null;
     }

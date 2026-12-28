@@ -22,6 +22,7 @@ import io.microsphere.annotation.Nonnull;
 import static io.microsphere.io.serializer.IntegerSerializer.INTEGER_SERIALIZER;
 import static io.microsphere.util.SizeUtils.FLOAT_BYTES_SIZE;
 import static java.lang.Float.floatToIntBits;
+import static java.lang.Float.intBitsToFloat;
 
 /**
  * Java {@code char} or {@link Character} type {@link Serializer} and {@link Deserializer} Class
@@ -50,6 +51,6 @@ public class FloatSerializer extends AbstractSerializer<Float> {
     @Nonnull
     protected Float doDeserialize(@Nonnull byte[] bytes) {
         int intBits = INTEGER_SERIALIZER.doDeserialize(bytes);
-        return Float.intBitsToFloat(intBits);
+        return intBitsToFloat(intBits);
     }
 }

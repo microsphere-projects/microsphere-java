@@ -18,9 +18,10 @@ package io.microsphere.event;
 
 import org.junit.jupiter.api.Test;
 
-import java.util.Arrays;
 import java.util.List;
 
+import static java.lang.System.currentTimeMillis;
+import static java.util.Arrays.asList;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -35,7 +36,7 @@ class GenericEventTest {
     @Test
     void test() {
 
-        long timestamp = System.currentTimeMillis();
+        long timestamp = currentTimeMillis();
         GenericEvent<String> event = new GenericEvent("Hello,World");
 
         assertEquals("Hello,World", event.getSource());
@@ -49,9 +50,9 @@ class GenericEventTest {
 
     @Test
     void testTimestampBounds() {
-        long before = System.currentTimeMillis();
+        long before = currentTimeMillis();
         GenericEvent<String> event = new GenericEvent<>("Test");
-        long after = System.currentTimeMillis();
+        long after = currentTimeMillis();
         assertTrue(event.getTimestamp() >= before);
         assertTrue(event.getTimestamp() <= after);
     }
@@ -71,7 +72,7 @@ class GenericEventTest {
 
     @Test
     void testWithListSource() {
-        List<String> source = Arrays.asList("a", "b", "c");
+        List<String> source = asList("a", "b", "c");
         GenericEvent<List<String>> event = new GenericEvent<>(source);
         assertEquals(source, event.getSource());
     }

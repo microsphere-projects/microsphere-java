@@ -19,6 +19,8 @@ package io.microsphere.logging;
 import io.microsphere.annotation.Nonnull;
 import io.microsphere.annotation.Nullable;
 
+import static org.apache.commons.logging.LogFactory.getLog;
+
 /**
  * {@link LoggerFactory} implementation for Apache Commons Logging (ACL).
  *
@@ -75,7 +77,7 @@ public class ACLLoggerFactory extends LoggerFactory {
 
         ACLLogger(String name) {
             super(name);
-            this.logger = org.apache.commons.logging.LogFactory.getLog(name);
+            this.logger = getLog(name);
         }
 
         @Override

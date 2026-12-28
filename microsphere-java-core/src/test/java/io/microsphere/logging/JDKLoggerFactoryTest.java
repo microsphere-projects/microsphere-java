@@ -5,7 +5,8 @@ import org.junit.jupiter.api.BeforeAll;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
-import java.util.logging.LogManager;
+
+import static java.util.logging.LogManager.getLogManager;
 
 /**
  * {@link JDKLoggerFactory}
@@ -20,7 +21,7 @@ class JDKLoggerFactoryTest extends AbstractLoggerTest {
     static void beforeAll() throws IOException {
         URL resource = LoggerFactoryTest.class.getResource("/META-INF/logging.properties");
         try (InputStream inputStream = resource.openStream()) {
-            LogManager.getLogManager().readConfiguration(inputStream);
+            getLogManager().readConfiguration(inputStream);
         }
     }
 

@@ -37,6 +37,7 @@ import static io.microsphere.net.ExtendableProtocolURLStreamHandler.getHandlePac
 import static io.microsphere.net.URLUtils.HANDLER_PACKAGES_PROPERTY_NAME;
 import static io.microsphere.text.FormatUtils.format;
 import static io.microsphere.util.StringUtils.split;
+import static java.lang.System.getProperties;
 import static java.net.Proxy.NO_PROXY;
 import static java.util.Collections.emptyList;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
@@ -68,7 +69,7 @@ public abstract class AbstractExtendableProtocolURLStreamHandlerTest {
 
     @AfterEach
     void tearDown() {
-        System.getProperties().remove(HANDLER_PACKAGES_PROPERTY_NAME);
+        getProperties().remove(HANDLER_PACKAGES_PROPERTY_NAME);
     }
 
     @Test

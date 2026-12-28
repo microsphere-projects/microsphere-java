@@ -9,6 +9,7 @@ import java.util.Date;
 
 import static java.lang.Boolean.FALSE;
 import static java.lang.Boolean.TRUE;
+import static java.lang.Integer.valueOf;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
@@ -170,10 +171,10 @@ class SimpleTypeModelTest {
     void testMultipleValueChanges() {
         // Test changing values multiple times
         model.setI(100);
-        assertEquals(Integer.valueOf(100), model.getI(), "i should be 100");
+        assertEquals(valueOf(100), model.getI(), "i should be 100");
 
         model.setI(200);
-        assertEquals(Integer.valueOf(200), model.getI(), "i should be 200 after second assignment");
+        assertEquals(valueOf(200), model.getI(), "i should be 200 after second assignment");
 
         model.setStr("first");
         assertEquals("first", model.getStr(), "str should be 'first'");

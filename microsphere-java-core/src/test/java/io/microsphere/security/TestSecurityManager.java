@@ -18,6 +18,8 @@ package io.microsphere.security;
 
 import java.security.Permission;
 
+import static java.lang.System.setSecurityManager;
+
 /**
  * {@link SecurityManager} for Testing
  *
@@ -35,7 +37,7 @@ public class TestSecurityManager extends SecurityManager {
     public static void deny(Permission permission, Runnable action) {
         try {
             TestSecurityManager securityManager = new TestSecurityManager();
-            System.setSecurityManager(securityManager);
+            setSecurityManager(securityManager);
             denyPermissionHolder.set(permission);
             action.run();
         } finally {
@@ -49,7 +51,7 @@ public class TestSecurityManager extends SecurityManager {
 
     public static void clear() {
         denyPermissionHolder.remove();
-        System.setSecurityManager(null);
+        setSecurityManager(null);
     }
 
     @Override

@@ -12,7 +12,6 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
-import java.util.concurrent.locks.LockSupport;
 
 import static io.microsphere.AbstractTestCase.TEST_CLASS_LOADER;
 import static io.microsphere.AbstractTestCase.createRandomDirectory;
@@ -46,6 +45,7 @@ import static java.util.concurrent.Executors.newFixedThreadPool;
 import static java.util.concurrent.Executors.newSingleThreadExecutor;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 import static java.util.concurrent.TimeUnit.SECONDS;
+import static java.util.concurrent.locks.LockSupport.parkNanos;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -353,7 +353,7 @@ class FileUtilsTest implements Loggable {
             while (deletingDirectory.get()) {
                 try {
                     directoryHandler.accept(testDir);
-                    LockSupport.parkNanos(MILLISECONDS.toNanos(waitTime / 10));
+                    parkNanos(MILLISECONDS.toNanos(waitTime / 10));
                 } catch (IOException e) {
                     ioExceptionReference.set(e);
                     creatingFile.set(false);
@@ -369,7 +369,7 @@ class FileUtilsTest implements Loggable {
 
         for (int i = 0; i < 100; i++) {
             if (creatingFile.get()) {
-                LockSupport.parkNanos(MILLISECONDS.toNanos(waitTime));
+                parkNanos(MILLISECONDS.toNanos(waitTime));
             }
         }
 

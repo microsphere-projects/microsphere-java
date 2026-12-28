@@ -23,6 +23,7 @@ import java.util.concurrent.ThreadFactory;
 import static io.microsphere.concurrent.CustomizedThreadFactory.DEFAULT_DAEMON;
 import static io.microsphere.concurrent.CustomizedThreadFactory.DEFAULT_PRIORITY;
 import static io.microsphere.concurrent.CustomizedThreadFactory.newThreadFactory;
+import static java.lang.Thread.currentThread;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -51,7 +52,7 @@ class CustomizedThreadFactoryTest {
 
     private void assertThreadFactory(ThreadFactory threadFactory, boolean daemon, int priority) throws InterruptedException {
         Thread thread = threadFactory.newThread(() -> {
-            Thread t = Thread.currentThread();
+            Thread t = currentThread();
             assertTrue(t.getName().startsWith(namePrefix));
             assertEquals(daemon, t.isDaemon());
             assertEquals(priority, t.getPriority());

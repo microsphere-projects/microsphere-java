@@ -69,6 +69,7 @@ import static io.microsphere.lang.model.util.AnnotationUtils.getElementValue;
 import static io.microsphere.lang.model.util.AnnotationUtils.getElementValues;
 import static io.microsphere.lang.model.util.AnnotationUtils.getValue;
 import static io.microsphere.lang.model.util.AnnotationUtils.isAnnotationPresent;
+import static io.microsphere.lang.model.util.AnnotationUtils.matchesAnnotationType;
 import static io.microsphere.lang.model.util.AnnotationUtils.matchesAnnotationTypeName;
 import static io.microsphere.lang.model.util.AnnotationUtils.matchesAttributeMethod;
 import static io.microsphere.lang.model.util.AnnotationUtils.matchesAttributeValue;
@@ -404,13 +405,13 @@ class AnnotationUtilsTest extends UtilTest {
     @Test
     void testMatchesAnnotationClass() {
         AnnotationMirror annotation = findAnnotation(super.testTypeElement, Service.class);
-        assertTrue(AnnotationUtils.matchesAnnotationType(annotation, Service.class));
+        assertTrue(matchesAnnotationType(annotation, Service.class));
     }
 
     @Test
     void testMatchesAnnotationClassOnNull() {
-        assertFalse(AnnotationUtils.matchesAnnotationType(NULL_ANNOTATION_MIRROR, Service.class));
-        assertFalse(AnnotationUtils.matchesAnnotationType(findAnnotation(super.testTypeElement, Service.class), NULL_CLASS));
+        assertFalse(matchesAnnotationType(NULL_ANNOTATION_MIRROR, Service.class));
+        assertFalse(matchesAnnotationType(findAnnotation(super.testTypeElement, Service.class), NULL_CLASS));
     }
 
     @Test
@@ -801,7 +802,7 @@ class AnnotationUtilsTest extends UtilTest {
     }
 
     private void assertAnnotation(AnnotationMirror annotation, Class<? extends Annotation> annotationClass) {
-        assertTrue(AnnotationUtils.matchesAnnotationType(annotation, annotationClass));
+        assertTrue(matchesAnnotationType(annotation, annotationClass));
         assertAnnotation(annotation, annotationClass.getName());
     }
 

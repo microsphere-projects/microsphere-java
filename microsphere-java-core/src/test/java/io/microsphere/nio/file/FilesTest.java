@@ -25,10 +25,10 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 
 import static io.microsphere.nio.file.Files.readLines;
 import static io.microsphere.util.ClassLoaderUtils.getResource;
+import static java.nio.file.Paths.get;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -51,7 +51,7 @@ class FilesTest {
 
     @BeforeEach
     void setUp() throws Throwable {
-        this.testFilePath = Paths.get(testFileResource.toURI());
+        this.testFilePath = get(testFileResource.toURI());
         this.testFile = this.testFilePath.toFile();
     }
 

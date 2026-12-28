@@ -20,8 +20,8 @@ import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.util.concurrent.ForkJoinPool;
 
+import static java.util.concurrent.ForkJoinPool.commonPool;
 import static java.util.concurrent.TimeUnit.SECONDS;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -46,14 +46,14 @@ class ParallelEventDispatcherTest {
     @Test
     void testDispatchEvent() throws InterruptedException {
         eventDispatcher.dispatch(new EchoEvent("Hello,World"));
-        ForkJoinPool.commonPool().awaitTermination(1, SECONDS);
+        commonPool().awaitTermination(1, SECONDS);
         // event has been handled
         assertEquals(1, listener.getEventOccurs());
     }
 
     @AfterAll
     static void afterAll() {
-        ForkJoinPool.commonPool().shutdown();
+        commonPool().shutdown();
     }
 
 }

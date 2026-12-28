@@ -59,6 +59,7 @@ import static java.util.Collections.emptySet;
 import static java.util.Collections.singleton;
 import static java.util.Collections.unmodifiableList;
 import static java.util.Collections.unmodifiableSet;
+import static java.util.Objects.requireNonNull;
 import static java.util.stream.Stream.of;
 import static javax.tools.StandardLocation.CLASS_OUTPUT;
 import static javax.tools.StandardLocation.SOURCE_OUTPUT;
@@ -283,9 +284,9 @@ public class Compiler {
     public static File detectRootDirectory(@Nonnull Class<?> sourceClass) {
         File classPath = detectClassPath(sourceClass);
         // classPath : "${rootDirectory}/target/classes"
-        File classesDirectory = Objects.requireNonNull(classPath.getParentFile(),
+        File classesDirectory = requireNonNull(classPath.getParentFile(),
                 "The parent directory of the class path can't be detected.");
-        File rootDirectory = Objects.requireNonNull(classesDirectory.getParentFile(),
+        File rootDirectory = requireNonNull(classesDirectory.getParentFile(),
                 "The root directory of the class path can't be detected.");
         logger.trace("The root directory[path : '{}'] was found by the source class[name : '{}']",
                 rootDirectory.getAbsolutePath(), getTypeName(sourceClass));
