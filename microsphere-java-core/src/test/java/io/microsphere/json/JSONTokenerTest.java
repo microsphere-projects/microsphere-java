@@ -181,6 +181,29 @@ class JSONTokenerTest {
         assertEquals('/', jsonTokener.nextCleanInternal());
     }
 
+    @Test
+    void testCharAtOnOutOfBounds() {
+        // Regression test: charAt() must not throw StringIndexOutOfBoundsException
+        // when the position reaches or exceeds the input length (e.g. a dangling '/'
+        // at the very end of the input, or the back()/next() exhaustion paths).
+        JSONTokener jsonTokener = new JSONTokener("/");
+        assertDoesNotThrow(() -> jsonTokener.charAt(0));
+        assertDoesNotThrow(() -> jsonTokener.charAt(1)); // pos == in.length()
+        assertDoesNotThrow(() -> jsonTokener.charAt(2)); // pos > in.length()
+        assertEquals('/', jsonTokener.charAt(0));
+        assertEquals('\0', jsonTokener.charAt(1));
+        assertEquals('\0', jsonTokener.charAt(2));
+        assertEquals('\0', jsonTokener.charAt(-1));
+    }
+
+    @Test
+    void testNextValueOnDanglingSlash() {
+        // A '/' as the final character must not trigger an out-of-bounds read in
+        // skipIgnoredCharacter(). readLiteral() stops at '/', so the value is "a".
+        JSONTokener jsonTokener = new JSONTokener("a/");
+        assertDoesNotThrow(() -> assertEquals("a", jsonTokener.nextValue()));
+    }
+
     JSONTokener getJSONTokener(String resourceName) throws Throwable {
         String json = getResourceAsString(resourceName);
         return new JSONTokener(json);
