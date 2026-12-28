@@ -20,6 +20,7 @@ import io.microsphere.annotation.Nonnull;
 import io.microsphere.annotation.Nullable;
 import io.microsphere.convert.Converter;
 
+import static io.microsphere.convert.Converter.getConverter;
 import static java.lang.reflect.Array.newInstance;
 import static java.lang.reflect.Array.set;
 
@@ -40,7 +41,7 @@ public class StringToArrayConverter implements StringToMultiValueConverter {
 
         Class<?> componentType = targetType.getComponentType();
 
-        Converter converter = Converter.getConverter(String.class, componentType);
+        Converter converter = getConverter(String.class, componentType);
 
         Object array = newInstance(componentType, size);
 

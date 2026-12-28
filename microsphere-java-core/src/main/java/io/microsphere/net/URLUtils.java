@@ -72,6 +72,7 @@ import static io.microsphere.util.SystemUtils.IS_OS_WINDOWS;
 import static io.microsphere.util.jar.JarUtils.isDirectoryEntry;
 import static io.microsphere.util.jar.JarUtils.toJarFile;
 import static java.lang.Character.isWhitespace;
+import static java.net.URL.setURLStreamHandlerFactory;
 import static java.util.Collections.emptyList;
 import static java.util.Collections.emptyMap;
 import static java.util.Collections.unmodifiableList;
@@ -1365,7 +1366,7 @@ public abstract class URLUtils implements Utils {
 
         CompositeURLStreamHandlerFactory compositeFactory;
         if (oldFactory == null) { // old factory is absent
-            URL.setURLStreamHandlerFactory(factory);
+            setURLStreamHandlerFactory(factory);
             return;
         } else if (oldFactory instanceof CompositeURLStreamHandlerFactory) {
             compositeFactory = (CompositeURLStreamHandlerFactory) oldFactory;
@@ -1375,7 +1376,7 @@ public abstract class URLUtils implements Utils {
             compositeFactory.addURLStreamHandlerFactory(oldFactory);
             // clear the compositeFactory to ensure the invocation of URL.setURLStreamHandlerFactory successfully
             clearURLStreamHandlerFactory();
-            URL.setURLStreamHandlerFactory(compositeFactory);
+            setURLStreamHandlerFactory(compositeFactory);
         }
 
         // Add the new one

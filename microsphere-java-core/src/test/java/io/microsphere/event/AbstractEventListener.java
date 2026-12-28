@@ -20,6 +20,8 @@ import io.microsphere.Loggable;
 
 import java.util.concurrent.atomic.AtomicInteger;
 
+import static java.lang.Thread.currentThread;
+
 public abstract class AbstractEventListener<E extends Event> implements Loggable, EventListener<E> {
 
     private final AtomicInteger eventOccurs = new AtomicInteger(0);
@@ -37,6 +39,6 @@ public abstract class AbstractEventListener<E extends Event> implements Loggable
     }
 
     protected void println(String message) {
-        log("[{}] {}", Thread.currentThread().getName(), message);
+        log("[{}] {}", currentThread().getName(), message);
     }
 }

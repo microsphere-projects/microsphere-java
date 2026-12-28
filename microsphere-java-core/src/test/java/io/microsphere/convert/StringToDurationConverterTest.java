@@ -3,6 +3,7 @@ package io.microsphere.convert;
 import java.time.Duration;
 
 import static io.microsphere.convert.StringToDurationConverter.INSTANCE;
+import static java.time.Duration.ofSeconds;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
 /**
@@ -26,6 +27,6 @@ class StringToDurationConverterTest extends BaseConverterTest<String, Duration> 
 
     @Override
     protected Duration getTarget() throws Throwable {
-        return Duration.ofSeconds(12, MILLISECONDS.toNanos(345));
+        return ofSeconds(12, MILLISECONDS.toNanos(345));
     }
 }

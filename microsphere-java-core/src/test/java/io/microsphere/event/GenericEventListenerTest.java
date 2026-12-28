@@ -20,6 +20,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import static io.microsphere.event.EventDispatcher.newDefault;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
@@ -37,7 +38,7 @@ class GenericEventListenerTest {
     @BeforeEach
     void setUp() {
         this.listener = new MyGenericEventListener();
-        this.eventDispatcher = EventDispatcher.newDefault();
+        this.eventDispatcher = newDefault();
         this.eventDispatcher.addEventListener(listener);
     }
 

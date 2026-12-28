@@ -36,7 +36,6 @@ import javax.tools.SimpleJavaFileObject;
 import javax.tools.StandardJavaFileManager;
 import java.io.IOException;
 import java.io.Writer;
-import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -46,8 +45,11 @@ import java.util.Set;
 
 import static io.microsphere.annotation.ConfigurationProperty.SYSTEM_PROPERTIES_SOURCE;
 import static io.microsphere.constants.ResourceConstants.CONFIGURATION_PROPERTY_METADATA_RESOURCE;
+import static java.net.URI.create;
+import static java.nio.file.Files.readAllBytes;
 import static java.util.Arrays.asList;
 import static java.util.Collections.emptySet;
+import static javax.lang.model.SourceVersion.latestSupported;
 import static javax.tools.StandardLocation.CLASS_OUTPUT;
 import static javax.tools.ToolProvider.getSystemJavaCompiler;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -89,7 +91,7 @@ class ConfigurationPropertyAnnotationProcessorTest extends AbstractAnnotationPro
     @Test
     void testResolveMetadataOnMultipleRounds(@TempDir Path outputDirectory) throws Throwable {
         JavaCompiler compiler = getSystemJavaCompiler();
-        JavaFileObject source = new SimpleJavaFileObject(URI.create("string:///generated/FirstRoundProperties.java"), JavaFileObject.Kind.SOURCE) {
+        JavaFileObject source = new SimpleJavaFileObject(create("string:///generated/FirstRoundProperties.java"), JavaFileObject.Kind.SOURCE) {
             @Override
             public CharSequence getCharContent(boolean ignoreEncodingErrors) {
                 return "package generated;\n" +
@@ -108,7 +110,7 @@ class ConfigurationPropertyAnnotationProcessorTest extends AbstractAnnotationPro
         }
 
         Path metadataResource = outputDirectory.resolve(CONFIGURATION_PROPERTY_METADATA_RESOURCE);
-        JSONArray jsonArray = new JSONArray(new String(Files.readAllBytes(metadataResource), StandardCharsets.UTF_8));
+        JSONArray jsonArray = new JSONArray(new String(readAllBytes(metadataResource), StandardCharsets.UTF_8));
         List<String> propertyNames = new ArrayList<>();
         List<String> spiPropertyNames = new ArrayList<>();
 
@@ -161,7 +163,7 @@ class ConfigurationPropertyAnnotationProcessorTest extends AbstractAnnotationPro
 
         @Override
         public SourceVersion getSupportedSourceVersion() {
-            return SourceVersion.latestSupported();
+            return latestSupported();
         }
     }
 }

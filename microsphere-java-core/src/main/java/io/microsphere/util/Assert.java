@@ -19,7 +19,6 @@ package io.microsphere.util;
 import io.microsphere.annotation.Nonnull;
 import io.microsphere.annotation.Nullable;
 
-import java.lang.reflect.Array;
 import java.lang.reflect.Field;
 import java.util.Collection;
 import java.util.Map;
@@ -37,6 +36,7 @@ import static io.microsphere.util.ClassUtils.isArray;
 import static io.microsphere.util.ClassUtils.isAssignableFrom;
 import static io.microsphere.util.ObjectUtils.nullSafe;
 import static io.microsphere.util.StringUtils.isBlank;
+import static java.lang.reflect.Array.getLength;
 
 /**
  * The utility class for Assertion
@@ -444,7 +444,7 @@ public abstract class Assert {
             throw new ArrayIndexOutOfBoundsException(message);
         }
         assertArrayType(array);
-        int length = Array.getLength(array);
+        int length = getLength(array);
         if (index > length - 1) {
             String message = format("The index must be less than {} , actual is {}", length, index);
             throw new ArrayIndexOutOfBoundsException(message);

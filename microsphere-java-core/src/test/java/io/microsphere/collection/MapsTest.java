@@ -19,6 +19,7 @@ import static io.microsphere.collection.Maps.ofMap6;
 import static io.microsphere.collection.Maps.ofMap7;
 import static io.microsphere.collection.Maps.ofMap8;
 import static io.microsphere.collection.Maps.ofMap9;
+import static io.microsphere.collection.Maps.ofMap;
 import static io.microsphere.collection.Maps.ofMapEntries;
 import static io.microsphere.invoke.MethodHandlesLookupUtils.findPublicStatic;
 import static java.util.Collections.emptyMap;
@@ -183,7 +184,7 @@ class MapsTest {
         Map.Entry<String, Integer> entryB = ofEntry("B", 2);
         Map.Entry<String, Integer> entryC = ofEntry("C", 3);
 
-        Map<String, Integer> map = Maps.ofMap(entryA, entryB, entryC);
+        Map<String, Integer> map = ofMap(entryA, entryB, entryC);
         assertEquals(3, map.size());
         assertEquals(1, map.get("A"));
         assertEquals(2, map.get("B"));
@@ -193,20 +194,20 @@ class MapsTest {
 
     @Test
     void testMapOfOnNullEntries() {
-        Map map = Maps.ofMap((Map.Entry[]) null);
+        Map map = ofMap((Map.Entry[]) null);
         assertSame(emptyMap(), map);
     }
 
     @Test
     void testMapOfOnEmptyEntries() {
-        Map map = Maps.ofMap(new Map.Entry[0]);
+        Map map = ofMap(new Map.Entry[0]);
         assertSame(emptyMap(), map);
     }
 
     @Test
     void testOfMapOnSingleEntry() {
         Map.Entry<String, Integer> entry = ofEntry("A", 1);
-        Map<String, Integer> map = Maps.ofMap(entry);
+        Map<String, Integer> map = ofMap(entry);
         assertEquals(1, map.size());
         assertEquals(1, map.get("A"));
         assertNull(map.get("B"));

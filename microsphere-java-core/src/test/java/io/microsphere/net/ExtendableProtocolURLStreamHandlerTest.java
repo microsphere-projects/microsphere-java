@@ -41,6 +41,7 @@ import static io.microsphere.net.URLUtils.HANDLER_PACKAGES_PROPERTY_NAME;
 import static io.microsphere.net.URLUtils.toExternalForm;
 import static io.microsphere.net.console.HandlerTest.TEST_CONSOLE_URL_WITH_SP;
 import static io.microsphere.util.ClassLoaderUtils.resolveClass;
+import static java.lang.System.getProperties;
 import static java.net.Proxy.NO_PROXY;
 import static java.util.Collections.emptyList;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -74,7 +75,7 @@ class ExtendableProtocolURLStreamHandlerTest {
 
     @AfterEach
     void tearDown() {
-        System.getProperties().remove(HANDLER_PACKAGES_PROPERTY_NAME);
+        getProperties().remove(HANDLER_PACKAGES_PROPERTY_NAME);
     }
 
     @Test

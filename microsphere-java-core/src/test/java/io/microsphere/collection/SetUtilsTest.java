@@ -29,6 +29,7 @@ import static io.microsphere.collection.SetUtils.newTreeSet;
 import static io.microsphere.collection.SetUtils.of;
 import static io.microsphere.collection.SetUtils.ofSet;
 import static java.util.Arrays.asList;
+import static java.util.Arrays.asList;
 import static java.util.Collections.emptyEnumeration;
 import static java.util.Collections.emptyList;
 import static java.util.Collections.emptySet;
@@ -208,7 +209,7 @@ class SetUtilsTest {
 
     @Test
     void testNewTreeSetWithSortedSet() {
-        TreeSet<String> sourceSortedSet = new TreeSet<>(java.util.Arrays.asList("z", "y", "x"));
+        TreeSet<String> sourceSortedSet = new TreeSet<>(asList("z", "y", "x"));
         TreeSet<String> set = newTreeSet(sourceSortedSet);
         assertEquals(3, set.size());
         assertTrue(set.contains("x"));

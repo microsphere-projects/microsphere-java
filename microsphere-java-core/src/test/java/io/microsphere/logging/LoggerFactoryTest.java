@@ -22,12 +22,12 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
-import java.util.logging.LogManager;
 
 import static io.microsphere.logging.LoggerFactory.getLogger;
 import static io.microsphere.logging.LoggerFactory.loadAvailableFactories;
 import static java.util.Calendar.YEAR;
 import static java.util.Calendar.getInstance;
+import static java.util.logging.LogManager.getLogManager;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -43,7 +43,7 @@ class LoggerFactoryTest {
     static void beforeAll() throws IOException {
         URL resource = LoggerFactoryTest.class.getResource("/META-INF/logging.properties");
         try (InputStream inputStream = resource.openStream()) {
-            LogManager.getLogManager().readConfiguration(inputStream);
+            getLogManager().readConfiguration(inputStream);
         }
     }
 

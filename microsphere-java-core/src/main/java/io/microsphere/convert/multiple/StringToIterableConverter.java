@@ -27,6 +27,7 @@ import static io.microsphere.convert.Converter.getConverter;
 import static io.microsphere.reflect.TypeUtils.resolveActualTypeArgumentClass;
 import static io.microsphere.util.ClassUtils.findAllInterfaces;
 import static io.microsphere.util.ClassUtils.isAssignableFrom;
+import static java.util.Optional.ofNullable;
 
 /**
  * The class to convert {@link String} to {@link Iterable}-based value
@@ -69,7 +70,7 @@ public abstract class StringToIterableConverter<T extends Iterable> implements S
     @Nonnull
     protected Optional<StringConverter> getStringConverter(@Nullable Class<?> elementType) {
         StringConverter converter = (StringConverter) getConverter(String.class, elementType);
-        return Optional.ofNullable(converter);
+        return ofNullable(converter);
     }
 
     @Nonnull

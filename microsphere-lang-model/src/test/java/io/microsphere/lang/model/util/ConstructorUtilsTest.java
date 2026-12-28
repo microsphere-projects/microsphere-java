@@ -27,6 +27,7 @@ import java.util.List;
 import static io.microsphere.lang.function.Predicates.alwaysFalse;
 import static io.microsphere.lang.function.Predicates.alwaysTrue;
 import static io.microsphere.lang.model.util.ConstructorUtils.findConstructor;
+import static io.microsphere.lang.model.util.ConstructorUtils.findConstructor;
 import static io.microsphere.lang.model.util.ConstructorUtils.findDeclaredConstructors;
 import static io.microsphere.lang.model.util.ConstructorUtils.getDeclaredConstructors;
 import static io.microsphere.lang.model.util.ElementUtils.matchParameterTypes;
@@ -62,31 +63,31 @@ class ConstructorUtilsTest extends UtilTest {
 
     @Test
     void testFindConstructor() {
-        assertTestServiceImpl1stConstructor(ConstructorUtils.findConstructor(this.testTypeElement));
+        assertTestServiceImpl1stConstructor(findConstructor(this.testTypeElement));
         assertTestServiceImpl1stConstructor(findConstructor(this.testDeclaredType));
 
-        assertTestServiceImpl2ndConstructor(ConstructorUtils.findConstructor(this.testTypeElement, Environment.class));
+        assertTestServiceImpl2ndConstructor(findConstructor(this.testTypeElement, Environment.class));
         assertTestServiceImpl2ndConstructor(findConstructor(this.testDeclaredType, Environment.class));
     }
 
     @Test
     void testFindConstructorOnNull() {
-        assertNull(ConstructorUtils.findConstructor(NULL_TYPE_ELEMENT));
+        assertNull(findConstructor(NULL_TYPE_ELEMENT));
         assertNull(findConstructor(NULL_TYPE_MIRROR));
 
-        assertNull(ConstructorUtils.findConstructor(this.testTypeElement, null));
+        assertNull(findConstructor(this.testTypeElement, null));
         assertNull(findConstructor(this.testDeclaredType, null));
     }
 
     @Test
     void testFindConstructorOnMismatch() {
-        assertNull(ConstructorUtils.findConstructor(NULL_TYPE_ELEMENT, Object.class));
+        assertNull(findConstructor(NULL_TYPE_ELEMENT, Object.class));
         assertNull(findConstructor(NULL_TYPE_MIRROR, Object.class));
 
-        assertNull(ConstructorUtils.findConstructor(NULL_TYPE_ELEMENT, Object.class, String.class));
+        assertNull(findConstructor(NULL_TYPE_ELEMENT, Object.class, String.class));
         assertNull(findConstructor(NULL_TYPE_MIRROR, Object.class, String.class));
 
-        assertNull(ConstructorUtils.findConstructor(NULL_TYPE_ELEMENT, Object.class, String.class, Integer.class));
+        assertNull(findConstructor(NULL_TYPE_ELEMENT, Object.class, String.class, Integer.class));
         assertNull(findConstructor(NULL_TYPE_MIRROR, Object.class, String.class, Integer.class));
     }
 

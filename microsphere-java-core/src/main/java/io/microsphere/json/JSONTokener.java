@@ -23,6 +23,7 @@ import static java.lang.Boolean.TRUE;
 import static java.lang.Double.valueOf;
 import static java.lang.Integer.MAX_VALUE;
 import static java.lang.Integer.MIN_VALUE;
+import static java.lang.Integer.parseInt;
 import static java.lang.Long.parseLong;
 
 /**
@@ -282,7 +283,7 @@ public class JSONTokener {
                 }
                 String hex = this.in.substring(this.pos, this.pos + 4);
                 this.pos += 4;
-                return (char) Integer.parseInt(hex, 16);
+                return (char) parseInt(hex, 16);
 
             case 't':
                 return '\t';

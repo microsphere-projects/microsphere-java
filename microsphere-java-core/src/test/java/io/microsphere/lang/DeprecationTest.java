@@ -23,6 +23,7 @@ import org.junit.jupiter.api.Test;
 
 import static io.microsphere.lang.Deprecation.Level.DEFAULT;
 import static io.microsphere.lang.Deprecation.Level.REMOVAL;
+import static io.microsphere.lang.Deprecation.builder;
 import static io.microsphere.lang.Deprecation.of;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -134,7 +135,7 @@ public class DeprecationTest {
 
     @Test
     void testBuilderDefaultLevel() {
-        Deprecation deprecation = Deprecation.builder()
+        Deprecation deprecation = builder()
                 .since(SINCE)
                 .build();
         assertEquals(DEFAULT, deprecation.getLevel());
@@ -142,7 +143,7 @@ public class DeprecationTest {
 
     @Test
     void testBuilderNullLevelDefaultsToDefault() {
-        Deprecation deprecation = Deprecation.builder()
+        Deprecation deprecation = builder()
                 .since(SINCE)
                 .level(null)
                 .build();
@@ -151,7 +152,7 @@ public class DeprecationTest {
 
     @Test
     void testBuilderAllFields() {
-        Deprecation deprecation = Deprecation.builder()
+        Deprecation deprecation = builder()
                 .since(SINCE)
                 .replacement(REPLACEMENT)
                 .reason(REASON)

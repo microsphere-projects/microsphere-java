@@ -18,6 +18,7 @@ import java.util.concurrent.TimeoutException;
 import static io.microsphere.process.ProcessExecutor.destroyProcess;
 import static io.microsphere.process.ProcessManager.INSTANCE;
 import static io.microsphere.util.ShutdownHookUtils.getShutdownHookCallbacks;
+import static java.lang.Thread.currentThread;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -272,7 +273,7 @@ class ProcessExecutorTest extends LoggingTest implements Loggable {
                 try {
                     new CountDownLatch(1).await(); // simulate a hung process output
                 } catch (InterruptedException e) {
-                    Thread.currentThread().interrupt(); // restore the interrupt status
+                    currentThread().interrupt(); // restore the interrupt status
                 }
             }
             return -1; // EOF

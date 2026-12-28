@@ -20,6 +20,8 @@ package io.microsphere.convert;
 import io.microsphere.annotation.Nonnull;
 import io.microsphere.annotation.Nullable;
 
+import static java.lang.Integer.valueOf;
+
 /**
  * The {@link Converter} for {@link Object} to {@link Integer}
  *
@@ -41,7 +43,7 @@ public class ObjectToIntegerConverter extends AbstractConverter<Object, Integer>
             return ((Number) source).intValue();
         }
         if (source instanceof CharSequence) {
-            return Integer.valueOf(source.toString().trim());
+            return valueOf(source.toString().trim());
         }
         return null;
     }

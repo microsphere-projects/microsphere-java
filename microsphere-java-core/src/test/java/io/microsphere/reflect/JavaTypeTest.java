@@ -30,6 +30,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import static io.microsphere.reflect.AbstractJavaTypeTest.beforeAll;
 import static io.microsphere.reflect.ConstructorUtils.newInstance;
 import static io.microsphere.reflect.JavaType.EMPTY_JAVA_TYPE_ARRAY;
 import static io.microsphere.reflect.JavaType.Kind.CLASS;
@@ -226,7 +227,7 @@ class JavaTypeTest {
     }
 
     private void testAbstractJavaTypeTest(Class<? extends AbstractJavaTypeTest> testClass) throws Throwable {
-        AbstractJavaTypeTest.beforeAll();
+        beforeAll();
         AbstractJavaTypeTest test = newInstance(testClass);
         test.setUp();
         test.test();

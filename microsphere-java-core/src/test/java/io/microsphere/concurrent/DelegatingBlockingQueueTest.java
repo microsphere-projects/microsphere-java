@@ -16,6 +16,7 @@ import static io.microsphere.collection.Lists.ofList;
 import static io.microsphere.collection.QueueUtils.emptyQueue;
 import static io.microsphere.util.ArrayUtils.ofArray;
 import static java.lang.Integer.MAX_VALUE;
+import static java.lang.System.identityHashCode;
 import static java.util.concurrent.TimeUnit.SECONDS;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -106,7 +107,7 @@ class DelegatingBlockingQueueTest extends MutableQueueTest<DelegatingBlockingQue
         assertNotEquals(queue, emptyQueue());
 
         // test hashCode
-        assertEquals(System.identityHashCode(delegate), queue.hashCode());
+        assertEquals(identityHashCode(delegate), queue.hashCode());
     }
 
     @Test

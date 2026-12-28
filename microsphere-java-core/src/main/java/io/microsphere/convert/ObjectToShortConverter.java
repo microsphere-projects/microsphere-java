@@ -21,6 +21,8 @@ package io.microsphere.convert;
 import io.microsphere.annotation.Nonnull;
 import io.microsphere.annotation.Nullable;
 
+import static java.lang.Short.valueOf;
+
 /**
  * The {@link Converter} for {@link Object} to {@link Short}
  *
@@ -42,7 +44,7 @@ public class ObjectToShortConverter extends AbstractConverter<Object, Short> {
             return ((Number) source).shortValue();
         }
         if (source instanceof CharSequence) {
-            return Short.valueOf(source.toString().trim());
+            return valueOf(source.toString().trim());
         }
         return null;
     }

@@ -20,13 +20,13 @@ package io.microsphere.collection;
 import java.util.Collection;
 import java.util.Deque;
 import java.util.Iterator;
-import java.util.Objects;
 import java.util.Spliterator;
 import java.util.Spliterators;
 import java.util.function.Consumer;
 
 import static io.microsphere.util.ArrayUtils.reverse;
 import static io.microsphere.util.ArrayUtils.toArrayReversed;
+import static java.util.Objects.requireNonNull;
 import static java.util.Spliterator.ORDERED;
 
 /**
@@ -111,7 +111,7 @@ public class ReversedDeque<E> extends DelegatingDeque<E> {
     // copied from AbstractCollection
     @Override
     public boolean removeAll(Collection<?> c) {
-        Objects.requireNonNull(c);
+        requireNonNull(c);
         boolean modified = false;
         Iterator<?> it = iterator();
         while (it.hasNext()) {
@@ -126,7 +126,7 @@ public class ReversedDeque<E> extends DelegatingDeque<E> {
     // copied from AbstractCollection
     @Override
     public boolean retainAll(Collection<?> c) {
-        Objects.requireNonNull(c);
+        requireNonNull(c);
         boolean modified = false;
         Iterator<E> it = iterator();
         while (it.hasNext()) {
