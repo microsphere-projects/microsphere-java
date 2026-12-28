@@ -482,21 +482,16 @@ public abstract class JarUtils implements Utils {
             if (jarEntry.isDirectory()) {
                 targetFile.mkdirs();
             } else {
-                InputStream inputStream = null;
-                OutputStream outputStream = null;
-                try {
-                    inputStream = jarFile.getInputStream(jarEntry);
+                File parentFile = targetFile.getParentFile();
+                if (parentFile != null && !parentFile.exists()) {
+                    parentFile.mkdirs();
+                }
+                try (InputStream inputStream = jarFile.getInputStream(jarEntry)) {
                     if (inputStream != null) {
-                        File parentFile = targetFile.getParentFile();
-                        if (!parentFile.exists()) {
-                            parentFile.mkdirs();
+                        try (OutputStream outputStream = new FileOutputStream(targetFile)) {
+                            copy(inputStream, outputStream);
                         }
-                        outputStream = new FileOutputStream(targetFile);
-                        copy(inputStream, outputStream);
                     }
-                } finally {
-                    close(outputStream);
-                    close(inputStream);
                 }
             }
         }
