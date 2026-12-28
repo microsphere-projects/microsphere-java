@@ -585,7 +585,23 @@ public class JSONTokener {
         return charAt(this.pos++);
     }
 
+    /**
+     * Returns the character at the given position, guarding against out-of-bounds access.
+     *
+     * <p>Most call sites are guarded by {@link #hasNext()}, but some legacy paths (e.g. the
+     * {@code '/'} branch in {@link #skipIgnoredCharacter(int)}) can advance {@link #pos} to
+     * exactly {@code in.length()}. Returning {@code '\0'} here — instead of letting
+     * {@link String#charAt(int)} throw {@code StringIndexOutOfBoundsException} — keeps the
+     * parser's contract consistent with {@link #next()}, which also returns {@code '\0'} on
+     * exhaustion.
+     *
+     * @param pos the index of the character to read
+     * @return the character at {@code pos}, or {@code '\0'} if {@code pos} is out of bounds
+     */
     char charAt(int pos) {
+        if (pos < 0 || pos >= this.in.length()) {
+            return '\0';
+        }
         return this.in.charAt(pos);
     }
 
