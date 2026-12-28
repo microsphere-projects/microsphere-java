@@ -103,7 +103,7 @@ public abstract class URLUtils implements Utils {
     public static final URL[] EMPTY_URL_ARRAY = ArrayUtils.EMPTY_URL_ARRAY;
 
     /**
-     * The length of {@link #ARCHIVE_ENTRY_SEPARATOR_LENGTH}
+     * The length of {@link io.microsphere.constants.SeparatorConstants#ARCHIVE_ENTRY_SEPARATOR}
      */
     private static final int ARCHIVE_ENTRY_SEPARATOR_LENGTH = ARCHIVE_ENTRY_SEPARATOR.length();
 
