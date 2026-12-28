@@ -76,4 +76,6 @@ __pycache__/
 
 # others
 build.txt
+
+# Workbuddy
 /.workbuddy
