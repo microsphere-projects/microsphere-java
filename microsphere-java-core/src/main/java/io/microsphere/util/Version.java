@@ -163,10 +163,10 @@ public class Version implements Comparable<Version>, Serializable {
      * @throws IllegalArgumentException if major, minor, or patch is negative, or all are zero
      */
     public Version(int major, int minor, int patch, @Nullable String preRelease) {
-        assertTrue(major >= 0, "The 'major' version must not be a non-negative integer!");
-        assertTrue(minor >= 0, "The 'minor' version must not be a non-negative integer!");
-        assertTrue(patch >= 0, "The 'patch' version must not be a non-negative integer!");
-        assertTrue(major + minor + patch > 0, "The 'major', 'minor' and 'patch' must not be null at the same time!");
+        assertTrue(major >= 0, "The 'major' version must be a non-negative integer!");
+        assertTrue(minor >= 0, "The 'minor' version must be a non-negative integer!");
+        assertTrue(patch >= 0, "The 'patch' version must be a non-negative integer!");
+        assertTrue(major + minor + patch > 0, "The 'major', 'minor' and 'patch' version numbers must not be zero at the same time!");
         this.major = major;
         this.minor = minor;
         this.patch = patch;
