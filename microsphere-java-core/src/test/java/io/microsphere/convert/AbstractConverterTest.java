@@ -21,6 +21,7 @@ import org.junit.jupiter.api.Test;
 
 import static io.microsphere.convert.Converter.getConverter;
 import static io.microsphere.lang.Prioritized.NORMAL_PRIORITY;
+import static java.lang.Integer.parseInt;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -118,7 +119,7 @@ class AbstractConverterTest extends BaseConverterTest<String, String> {
         AbstractConverter<String, Integer> converter = new AbstractConverter<String, Integer>() {
             @Override
             protected Integer doConvert(String source) {
-                return Integer.parseInt(source);
+                return parseInt(source);
             }
         };
         // The priority is derived from the type hierarchy and must be negative

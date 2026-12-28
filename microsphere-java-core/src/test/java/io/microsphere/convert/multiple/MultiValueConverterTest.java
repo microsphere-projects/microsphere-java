@@ -31,6 +31,7 @@ import java.util.concurrent.TransferQueue;
 
 import static io.microsphere.collection.SetUtils.ofSet;
 import static io.microsphere.convert.multiple.MultiValueConverter.convertIfPossible;
+import static io.microsphere.convert.multiple.MultiValueConverter.find;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
@@ -43,34 +44,34 @@ class MultiValueConverterTest {
 
     @Test
     void testFind() {
-        MultiValueConverter converter = MultiValueConverter.find(String.class, String[].class);
+        MultiValueConverter converter = find(String.class, String[].class);
         assertEquals(StringToArrayConverter.class, converter.getClass());
 
-        converter = MultiValueConverter.find(String.class, BlockingDeque.class);
+        converter = find(String.class, BlockingDeque.class);
         assertEquals(StringToBlockingDequeConverter.class, converter.getClass());
 
-        converter = MultiValueConverter.find(String.class, BlockingQueue.class);
+        converter = find(String.class, BlockingQueue.class);
         assertEquals(StringToBlockingQueueConverter.class, converter.getClass());
 
-        converter = MultiValueConverter.find(String.class, Collection.class);
+        converter = find(String.class, Collection.class);
         assertEquals(StringToCollectionConverter.class, converter.getClass());
 
-        converter = MultiValueConverter.find(String.class, Deque.class);
+        converter = find(String.class, Deque.class);
         assertEquals(StringToDequeConverter.class, converter.getClass());
 
-        converter = MultiValueConverter.find(String.class, List.class);
+        converter = find(String.class, List.class);
         assertEquals(StringToListConverter.class, converter.getClass());
 
-        converter = MultiValueConverter.find(String.class, NavigableSet.class);
+        converter = find(String.class, NavigableSet.class);
         assertEquals(StringToNavigableSetConverter.class, converter.getClass());
 
-        converter = MultiValueConverter.find(String.class, Queue.class);
+        converter = find(String.class, Queue.class);
         assertEquals(StringToQueueConverter.class, converter.getClass());
 
-        converter = MultiValueConverter.find(String.class, Set.class);
+        converter = find(String.class, Set.class);
         assertEquals(StringToSetConverter.class, converter.getClass());
 
-        converter = MultiValueConverter.find(String.class, TransferQueue.class);
+        converter = find(String.class, TransferQueue.class);
         assertEquals(StringToTransferQueueConverter.class, converter.getClass());
     }
 

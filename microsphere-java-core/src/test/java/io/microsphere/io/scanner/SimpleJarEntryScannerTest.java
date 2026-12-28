@@ -4,7 +4,6 @@
 package io.microsphere.io.scanner;
 
 import io.microsphere.AbstractTestCase;
-import io.microsphere.util.jar.JarUtils;
 import org.junit.jupiter.api.Test;
 
 import javax.annotation.Nonnull;
@@ -17,6 +16,7 @@ import java.util.jar.JarFile;
 import static io.microsphere.io.scanner.SimpleJarEntryScanner.INSTANCE;
 import static io.microsphere.util.ClassLoaderUtils.getClassResource;
 import static io.microsphere.util.ClassLoaderUtils.getResource;
+import static io.microsphere.util.jar.JarUtils.toJarFile;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -46,7 +46,7 @@ class SimpleJarEntryScannerTest extends AbstractTestCase {
     @Test
     void testScanInJarFile() throws IOException {
         URL resourceURL = getClassResource(classLoader, Nonnull.class);
-        JarFile jarFile = JarUtils.toJarFile(resourceURL);
+        JarFile jarFile = toJarFile(resourceURL);
         Set<JarEntry> jarEntrySet = simpleJarEntryScanner.scan(jarFile, true);
         assertTrue(jarEntrySet.size() > 1);
 

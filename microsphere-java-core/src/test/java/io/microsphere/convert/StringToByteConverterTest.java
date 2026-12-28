@@ -19,6 +19,7 @@ package io.microsphere.convert;
 import org.junit.jupiter.api.Test;
 
 import static io.microsphere.convert.StringToByteConverter.INSTANCE;
+import static java.lang.Byte.valueOf;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
@@ -40,7 +41,7 @@ class StringToByteConverterTest extends BaseConverterTest<String, Byte> {
 
     @Override
     protected Byte getTarget() throws Throwable {
-        return Byte.valueOf("1");
+        return valueOf("1");
     }
 
     @Test

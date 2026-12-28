@@ -16,6 +16,8 @@
  */
 package io.microsphere.reflect;
 
+import static java.lang.String.valueOf;
+
 /**
  * Reflection Test
  *
@@ -47,7 +49,7 @@ class ReflectionTestFixture {
     }
 
     public String publicMethod(int value) {
-        return String.valueOf(value);
+        return valueOf(value);
     }
 
     public final void errorMethod() {

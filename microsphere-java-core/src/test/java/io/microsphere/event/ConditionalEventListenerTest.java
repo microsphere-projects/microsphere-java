@@ -19,6 +19,7 @@ package io.microsphere.event;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import static io.microsphere.event.EventDispatcher.newDefault;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
@@ -29,7 +30,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
  */
 class ConditionalEventListenerTest {
 
-    private final EventDispatcher eventDispatcher = EventDispatcher.newDefault();
+    private final EventDispatcher eventDispatcher = newDefault();
 
     @BeforeEach
     void setUp() {

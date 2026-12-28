@@ -35,6 +35,7 @@ import static io.microsphere.util.ShutdownHookUtils.addShutdownHookCallback;
 import static io.microsphere.util.ShutdownHookUtils.removeShutdownHookCallback;
 import static java.lang.Long.getLong;
 import static java.lang.Long.parseLong;
+import static java.lang.Thread.currentThread;
 import static java.util.concurrent.Executors.newSingleThreadExecutor;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
@@ -220,7 +221,7 @@ public class ProcessExecutor implements AutoCloseable {
             // joined and re-split, so each element stays a single argument.
             Process process = startProcess();
             processReference.set(process);
-            if (Thread.currentThread().isInterrupted()) {
+            if (currentThread().isInterrupted()) {
                 // The caller has timed out before/while this process was started :
                 // destroy it immediately instead of leaving an orphan process behind
                 destroyProcess(process);

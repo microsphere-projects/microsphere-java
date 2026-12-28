@@ -18,6 +18,7 @@ package io.microsphere.lang.function;
 
 import org.junit.jupiter.api.Test;
 
+import static io.microsphere.lang.function.ThrowableSupplier.execute;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
@@ -29,7 +30,7 @@ class ThrowableSupplierTest {
 
     @Test
     void testExecute() {
-        assertThrows(RuntimeException.class, () -> ThrowableSupplier.execute(() -> {
+        assertThrows(RuntimeException.class, () -> execute(() -> {
             throw new Exception("Hello,World");
         }), "Hello,World");
     }

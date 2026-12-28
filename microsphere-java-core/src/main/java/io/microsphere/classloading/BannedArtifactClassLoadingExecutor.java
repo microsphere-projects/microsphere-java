@@ -12,6 +12,7 @@ import java.util.Enumeration;
 import java.util.LinkedList;
 import java.util.List;
 
+import static io.microsphere.classloading.MavenArtifact.create;
 import static io.microsphere.collection.ListUtils.newLinkedList;
 import static io.microsphere.constants.SymbolConstants.COLON;
 import static io.microsphere.logging.LoggerFactory.getLogger;
@@ -134,7 +135,7 @@ public class BannedArtifactClassLoadingExecutor {
         String groupId = gav[0];
         String artifactId = gav[1];
         String version = gav[2];
-        return MavenArtifact.create(groupId, artifactId, version);
+        return create(groupId, artifactId, version);
     }
 
 }

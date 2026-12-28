@@ -23,7 +23,6 @@ import java.util.List;
 import java.util.Map.Entry;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
-import java.util.stream.Collectors;
 
 import static io.microsphere.collection.ListUtils.first;
 import static io.microsphere.collection.ListUtils.newArrayList;
@@ -31,6 +30,7 @@ import static io.microsphere.collection.MapUtils.immutableEntry;
 import static io.microsphere.collection.MapUtils.newConcurrentHashMap;
 import static io.microsphere.util.ClassLoaderUtils.getClassLoader;
 import static io.microsphere.util.ServiceLoaderUtils.loadServicesList;
+import static java.util.stream.Collectors.toList;
 
 /**
  * The utility class of {@link Converter}
@@ -64,7 +64,7 @@ class Converters implements Utils {
         List<Converter> converters = convertersCache.computeIfAbsent(key, k -> loadConvertersList()
                 .stream()
                 .filter(c -> c.accept(sourceType, targetType))
-                .collect(Collectors.toList()));
+                .collect(toList()));
         return (Converter<S, T>) first(converters);
     }
 

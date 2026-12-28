@@ -46,6 +46,7 @@ import static io.microsphere.io.event.FileChangedEvent.Kind.MODIFIED;
 import static io.microsphere.lang.MutableInteger.of;
 import static java.lang.Boolean.FALSE;
 import static java.lang.Boolean.TRUE;
+import static java.lang.System.currentTimeMillis;
 import static java.util.Collections.emptyMap;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -146,7 +147,7 @@ class BeanUtilsTest extends LoggingTest {
         data.value = 1;
         data.list = ofList(1, 2, 3);
         data.set = ofSet(1, 2, 3);
-        long timestamp = System.currentTimeMillis();
+        long timestamp = currentTimeMillis();
         Date date = new Date(timestamp);
         data.map = ofMap("1", date, "2", date, "3", null);
 

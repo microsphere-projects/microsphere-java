@@ -86,6 +86,7 @@ import static io.microsphere.util.ArrayUtils.EMPTY_CLASS_ARRAY;
 import static io.microsphere.util.ArrayUtils.ofArray;
 import static io.microsphere.util.ClassUtils.PRIMITIVE_TYPES;
 import static java.lang.Integer.valueOf;
+import static java.lang.System.getProperties;
 import static java.lang.System.setProperty;
 import static java.util.Collections.emptyList;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
@@ -119,7 +120,7 @@ class MethodUtilsTest extends LoggingTest {
 
     @AfterAll
     static void afterAll() {
-        System.getProperties().remove(BANNED_METHODS_PROPERTY_NAME);
+        getProperties().remove(BANNED_METHODS_PROPERTY_NAME);
         clearMethodsCache();
         clearBannedMethodsCache();
         clearDeclaredMethodsCache();

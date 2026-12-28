@@ -4,6 +4,8 @@ import io.microsphere.Loggable;
 
 import org.junit.jupiter.api.Disabled;
 
+import static java.lang.System.nanoTime;
+
 /**
  * {@link AbstractPerformanceTest}
  *
@@ -15,9 +17,9 @@ import org.junit.jupiter.api.Disabled;
 public abstract class AbstractPerformanceTest implements Loggable {
 
     protected <T> void execute(PerformanceAction<T> action) {
-        long startTime = System.nanoTime();
+        long startTime = nanoTime();
         T returnValue = action.execute();
-        long costTime = System.nanoTime() - startTime;
+        long costTime = nanoTime() - startTime;
         log("action returns {}, it costs {} ns", action, returnValue, costTime);
     }
 }

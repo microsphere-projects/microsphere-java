@@ -30,6 +30,7 @@ import static io.microsphere.util.ClassLoaderUtils.ResourceType.CLASS;
 import static io.microsphere.util.ClassLoaderUtils.getResource;
 import static io.microsphere.util.StringUtils.substringBefore;
 import static java.lang.System.clearProperty;
+import static java.lang.System.setProperty;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
@@ -50,7 +51,7 @@ class SecurityUtilsTest {
     static {
         URL classResource = getResource(SecurityUtilsTest.class.getClassLoader(), CLASS, SecurityUtilsTest.class.getName() + ".class");
         String moduleBasePath = substringBefore(classResource.getFile(), "target/");
-        System.setProperty(MODULE_BASE_PROPERTY_NAME, moduleBasePath);
+        setProperty(MODULE_BASE_PROPERTY_NAME, moduleBasePath);
     }
 
     @AfterEach

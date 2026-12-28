@@ -4,9 +4,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Iterator;
 
+import static java.util.Arrays.asList;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -63,7 +63,7 @@ class StringArrayListTest {
         // Test adding multiple elements at once
         String[] elements = {"item1", "item2", "item3"};
 
-        boolean result = stringArrayList.addAll(Arrays.asList(elements));
+        boolean result = stringArrayList.addAll(asList(elements));
         assertTrue(result, "addAll should return true when elements are added");
 
         assertEquals(3, stringArrayList.size(), "Size should match number of added elements");
@@ -113,7 +113,7 @@ class StringArrayListTest {
     void testIterator() {
         // Test iterator functionality
         String[] elements = {"a", "b", "c"};
-        stringArrayList.addAll(Arrays.asList(elements));
+        stringArrayList.addAll(asList(elements));
 
         Iterator<String> iterator = stringArrayList.iterator();
         int index = 0;

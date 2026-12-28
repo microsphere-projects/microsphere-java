@@ -50,6 +50,7 @@ import static io.microsphere.json.JSONUtils.appendName;
 import static io.microsphere.json.JSONUtils.convertValue;
 import static io.microsphere.json.JSONUtils.determineElementClass;
 import static io.microsphere.json.JSONUtils.escape;
+import static io.microsphere.json.JSONUtils.escape;
 import static io.microsphere.json.JSONUtils.isEmpty;
 import static io.microsphere.json.JSONUtils.isNotEmpty;
 import static io.microsphere.json.JSONUtils.isNotNull;
@@ -70,6 +71,7 @@ import static java.lang.Boolean.FALSE;
 import static java.lang.Boolean.TRUE;
 import static java.lang.Byte.valueOf;
 import static java.lang.Character.valueOf;
+import static java.lang.System.currentTimeMillis;
 import static java.lang.Void.TYPE;
 import static java.util.concurrent.TimeUnit.DAYS;
 import static java.util.concurrent.TimeUnit.HOURS;
@@ -771,49 +773,49 @@ class JSONUtilsTest {
 
     @Test
     void testEscapeWithNormalString() {
-        String result = JSONUtils.escape("hello world");
+        String result = escape("hello world");
         assertEquals("hello world", result);
     }
 
     @Test
     void testEscapeWithNewline() {
-        String result = JSONUtils.escape("hello\nworld");
+        String result = escape("hello\nworld");
         assertEquals("hello\\nworld", result);
     }
 
     @Test
     void testEscapeWithCarriageReturn() {
-        String result = JSONUtils.escape("hello\rworld");
+        String result = escape("hello\rworld");
         assertEquals("hello\\rworld", result);
     }
 
     @Test
     void testEscapeWithTab() {
-        String result = JSONUtils.escape("hello\tworld");
+        String result = escape("hello\tworld");
         assertEquals("hello\\tworld", result);
     }
 
     @Test
     void testEscapeWithDoubleQuote() {
-        String result = JSONUtils.escape("say \"hello\"");
+        String result = escape("say \"hello\"");
         assertEquals("say \\\"hello\\\"", result);
     }
 
     @Test
     void testEscapeWithBackslash() {
-        String result = JSONUtils.escape("path\\to\\file");
+        String result = escape("path\\to\\file");
         assertEquals("path\\\\to\\\\file", result);
     }
 
     @Test
     void testEscapeWithU2028() {
-        String result = JSONUtils.escape("line\u2028break");
+        String result = escape("line\u2028break");
         assertEquals("line\\u2028break", result);
     }
 
     @Test
     void testEscapeWithU2029() {
-        String result = JSONUtils.escape("line\u2029break");
+        String result = escape("line\u2029break");
         assertEquals("line\\u2029break", result);
     }
 
@@ -821,7 +823,7 @@ class JSONUtilsTest {
     void testEscapeWithMultipleEscapes() {
         String input = "a\"b\\c\nd\te\u2028f\u2029g";
         String expected = "a\\\"b\\\\c\\nd\\te\\u2028f\\u2029g";
-        String result = JSONUtils.escape(input);
+        String result = escape(input);
         assertEquals(expected, result);
     }
 
@@ -832,7 +834,7 @@ class JSONUtilsTest {
         data.setMale(true);
         data.setHeight(1.78);
         data.setWeight(68.5f);
-        data.setBirth(System.currentTimeMillis());
+        data.setBirth(currentTimeMillis());
         data.setIndex((short) 1);
         data.setGrade((byte) 1);
         data.setSex('M');
