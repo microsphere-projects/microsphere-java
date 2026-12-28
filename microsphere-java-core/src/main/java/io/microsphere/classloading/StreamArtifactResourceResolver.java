@@ -133,11 +133,35 @@ public abstract class StreamArtifactResourceResolver extends AbstractArtifactRes
         return artifact;
     }
 
+    /**
+     * Reads the artifact metadata as a stream from the given resource URL.
+     *
+     * <p><b>Stream ownership:</b> the returned {@link InputStream} is owned by the caller, who is
+     * responsible for closing it. The default {@link #resolve(URL)} entry point always closes the
+     * returned stream in a {@code finally} block, so subclasses do not need to close it themselves
+     * when it is returned to that caller; however, any other caller of this method must close it.
+     *
+     * @param resourceURL the resource URL to read the metadata from
+     * @param classLoader the class loader associated with the resource
+     * @return the metadata stream, or {@code null} if no metadata is found
+     * @throws IOException if reading the metadata fails
+     */
     @Nullable
     protected InputStream readArtifactMetadataDataFromResource(@Nullable URL resourceURL, @Nullable ClassLoader classLoader) throws IOException {
         return null;
     }
 
+    /**
+     * Reads the artifact metadata as a stream from the given archive file (JAR or directory).
+     *
+     * <p><b>Stream ownership:</b> the returned {@link InputStream} is owned by the caller, who is
+     * responsible for closing it. The default {@link #resolve(URL)} entry point always closes the
+     * returned stream in a {@code finally} block.
+     *
+     * @param archiveFile the archive file or directory to read the metadata from
+     * @return the metadata stream, or {@code null} if no metadata is found
+     * @throws IOException if reading the metadata fails
+     */
     @Nullable
     protected InputStream readArtifactMetadataDataFromArchiveFile(@Nonnull File archiveFile) throws IOException {
         if (archiveFile.isDirectory()) {
@@ -147,6 +171,17 @@ public abstract class StreamArtifactResourceResolver extends AbstractArtifactRes
         }
     }
 
+    /**
+     * Reads the artifact metadata as a stream from a non-directory archive file (e.g. a JAR).
+     *
+     * <p><b>Stream ownership:</b> the returned {@link InputStream} is owned by the caller, who is
+     * responsible for closing it. Note that the content is fully buffered into memory before the
+     * {@link JarFile} is closed, so the returned stream is not backed by an open file descriptor.
+     *
+     * @param archiveFile the archive file (non-directory) to read the metadata from
+     * @return the metadata stream, or {@code null} if no metadata is found
+     * @throws IOException if reading the metadata fails
+     */
     @Nullable
     protected InputStream readArtifactMetadataDataFromFile(@Nonnull File archiveFile) throws IOException {
         try (JarFile jarFile = new JarFile(archiveFile)) {
@@ -164,6 +199,20 @@ public abstract class StreamArtifactResourceResolver extends AbstractArtifactRes
         }
     }
 
+    /**
+     * Reads the artifact metadata as a stream from a directory that contains the metadata file.
+     *
+     * <p><b>Stream ownership:</b> the returned {@link InputStream} is owned by the caller, who is
+     * responsible for closing it. The default {@link #resolve(URL)} entry point always closes the
+     * returned stream in a {@code finally} block. Unlike
+     * {@link #readArtifactMetadataDataFromFile(File)}, the returned stream is backed by a live
+     * {@link FileInputStream} holding an open file descriptor, so it must be closed promptly to
+     * avoid leaking that descriptor.
+     *
+     * @param directory the directory to scan for the metadata file
+     * @return the metadata stream, or {@code null} if no metadata file is found
+     * @throws IOException if reading the metadata fails
+     */
     @Nullable
     protected InputStream readArtifactMetadataDataFromDirectory(@Nonnull File directory) throws IOException {
         File artifactMetadataFile = findArtifactMetadata(directory);
