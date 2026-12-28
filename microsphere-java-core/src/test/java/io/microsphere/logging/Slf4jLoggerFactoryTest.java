@@ -20,6 +20,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
+import static io.microsphere.logging.LoggerFactory.loadFactories;
 import static io.microsphere.lang.Prioritized.NORMAL_PRIORITY;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
@@ -59,7 +60,7 @@ class Slf4jLoggerFactoryTest extends AbstractLoggerTest {
 
     @Test
     void testSpiRegistration() {
-        List<LoggerFactory> factories = LoggerFactory.loadFactories();
+        List<LoggerFactory> factories = loadFactories();
         assertTrue(factories.stream().anyMatch(f -> f.getClass() == Slf4jLoggerFactory.class),
                 "Slf4jLoggerFactory should be registered via SPI");
         assertTrue(factories.stream().noneMatch(f -> f.getClass() == Sfl4jLoggerFactory.class),
