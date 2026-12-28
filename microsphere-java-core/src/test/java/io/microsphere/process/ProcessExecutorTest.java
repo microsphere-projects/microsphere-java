@@ -3,7 +3,6 @@ package io.microsphere.process;
 import io.microsphere.Loggable;
 import io.microsphere.LoggingTest;
 import io.microsphere.io.FastByteArrayOutputStream;
-import io.microsphere.util.ShutdownHookUtils;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -18,6 +17,7 @@ import java.util.concurrent.TimeoutException;
 
 import static io.microsphere.process.ProcessExecutor.destroyProcess;
 import static io.microsphere.process.ProcessManager.INSTANCE;
+import static io.microsphere.util.ShutdownHookUtils.getShutdownHookCallbacks;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -157,21 +157,21 @@ class ProcessExecutorTest extends LoggingTest implements Loggable {
      */
     @Test
     void testCloseReleasesResources() throws Exception {
-        int callbacksBefore = ShutdownHookUtils.getShutdownHookCallbacks().size();
+        int callbacksBefore = getShutdownHookCallbacks().size();
 
         ProcessExecutor processExecutor = new ProcessExecutor("java", "-version");
-        assertEquals(callbacksBefore + 1, ShutdownHookUtils.getShutdownHookCallbacks().size(),
+        assertEquals(callbacksBefore + 1, getShutdownHookCallbacks().size(),
                 "The constructor must register one shutdown hook callback");
 
         processExecutor.execute(this.outputStream);
         assertTrue(this.outputStream.size() > 0);
 
         processExecutor.close();
-        assertEquals(callbacksBefore, ShutdownHookUtils.getShutdownHookCallbacks().size(),
+        assertEquals(callbacksBefore, getShutdownHookCallbacks().size(),
                 "close() must remove the shutdown hook callback");
 
         assertDoesNotThrow(processExecutor::close, "close() must be idempotent");
-        assertEquals(callbacksBefore, ShutdownHookUtils.getShutdownHookCallbacks().size());
+        assertEquals(callbacksBefore, getShutdownHookCallbacks().size());
     }
 
     @Test

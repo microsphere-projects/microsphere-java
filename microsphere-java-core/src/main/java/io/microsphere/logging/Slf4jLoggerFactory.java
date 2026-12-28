@@ -73,6 +73,8 @@ public class Slf4jLoggerFactory extends LoggerFactory {
 
         protected Slf4jLogger(@Nonnull String name) {
             super(name);
+            // Qualified on purpose : the nested class inherits LoggerFactory#getLogger(String) from
+            // its enclosing class, which would shadow a static import of the SLF4J method
             this.logger = org.slf4j.LoggerFactory.getLogger(name);
         }
 
