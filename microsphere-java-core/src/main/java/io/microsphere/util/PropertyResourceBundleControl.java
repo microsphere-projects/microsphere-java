@@ -21,7 +21,6 @@ import java.util.ResourceBundle;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 
-import static io.microsphere.io.IOUtils.close;
 import static io.microsphere.text.FormatUtils.format;
 import static io.microsphere.util.PropertyResourceBundleUtils.DEFAULT_ENCODING;
 import static java.nio.charset.Charset.forName;
@@ -148,9 +147,7 @@ public class PropertyResourceBundleControl extends ResourceBundle.Control {
     public ResourceBundle newBundle(@Nonnull String baseName, @Nonnull Locale locale, @Nonnull String format, @Nonnull final ClassLoader classLoader, final boolean reload) throws IOException {
         String bundleName = super.toBundleName(baseName, locale);
         final String resourceName = super.toResourceName(bundleName, SUFFIX);
-        InputStream stream = null;
-        Reader reader = null;
-        ResourceBundle bundle = null;
+        final InputStream stream;
         try {
             stream = doPrivileged((PrivilegedExceptionAction<InputStream>) () -> {
                 InputStream is = null;
@@ -175,19 +172,16 @@ public class PropertyResourceBundleControl extends ResourceBundle.Control {
             throw (IOException) e.getException();
         }
 
-        try {
-            reader = new InputStreamReader(stream, this.getEncoding());
-            bundle = new PropertyResourceBundle(reader);
-        } finally {
-            close(stream);
-            close(reader);
+        // try-with-resources closes the Reader before the underlying InputStream,
+        // and guarantees both are closed even if PropertyResourceBundle's constructor throws.
+        try (InputStream inputStream = stream;
+             Reader reader = new InputStreamReader(inputStream, this.getEncoding())) {
+            return new PropertyResourceBundle(reader);
         }
-
-        return bundle;
     }
 
     /**
-     * Sets the encoding of properties file.
+     * Gets the encoding of properties file.
      *
      * @return the encoding
      */
