@@ -3,6 +3,7 @@ package io.microsphere.process;
 import io.microsphere.Loggable;
 import io.microsphere.LoggingTest;
 import io.microsphere.io.FastByteArrayOutputStream;
+import io.microsphere.util.ShutdownHookUtils;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -18,6 +19,7 @@ import java.util.concurrent.TimeoutException;
 import static io.microsphere.process.ProcessExecutor.destroyProcess;
 import static io.microsphere.process.ProcessManager.INSTANCE;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -147,6 +149,39 @@ class ProcessExecutorTest extends LoggingTest implements Loggable {
         assertTrue(process.destroyedForcibly, "The process must be destroyed forcibly");
         destroyProcess(process);
         destroyProcess(null);
+    }
+
+    /**
+     * {@link ProcessExecutor#close()} must remove the JVM shutdown hook callback that the constructor
+     * registered, so that a discarded executor no longer retains its worker thread pool.
+     */
+    @Test
+    void testCloseReleasesResources() throws Exception {
+        int callbacksBefore = ShutdownHookUtils.getShutdownHookCallbacks().size();
+
+        ProcessExecutor processExecutor = new ProcessExecutor("java", "-version");
+        assertEquals(callbacksBefore + 1, ShutdownHookUtils.getShutdownHookCallbacks().size(),
+                "The constructor must register one shutdown hook callback");
+
+        processExecutor.execute(this.outputStream);
+        assertTrue(this.outputStream.size() > 0);
+
+        processExecutor.close();
+        assertEquals(callbacksBefore, ShutdownHookUtils.getShutdownHookCallbacks().size(),
+                "close() must remove the shutdown hook callback");
+
+        assertDoesNotThrow(processExecutor::close, "close() must be idempotent");
+        assertEquals(callbacksBefore, ShutdownHookUtils.getShutdownHookCallbacks().size());
+    }
+
+    @Test
+    void testExecuteAfterClose() {
+        ProcessExecutor processExecutor = new ProcessExecutor("java", "-version");
+        processExecutor.close();
+
+        IllegalStateException exception = assertThrows(IllegalStateException.class,
+                () -> processExecutor.execute(this.outputStream));
+        assertTrue(exception.getMessage().contains("closed"));
     }
 
     /**

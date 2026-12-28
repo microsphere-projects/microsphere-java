@@ -5,6 +5,7 @@ import io.microsphere.annotation.Nonnull;
 import io.microsphere.annotation.Nullable;
 import io.microsphere.io.FastByteArrayInputStream;
 import io.microsphere.io.FastByteArrayOutputStream;
+import io.microsphere.io.IOUtils;
 import io.microsphere.logging.Logger;
 
 import java.io.IOException;
@@ -15,12 +16,12 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 
 import static io.microsphere.annotation.ConfigurationProperty.SYSTEM_PROPERTIES_SOURCE;
 import static io.microsphere.concurrent.CustomizedThreadFactory.newThreadFactory;
-import static io.microsphere.concurrent.ExecutorUtils.shutdownOnExit;
-import static io.microsphere.io.IOUtils.close;
+import static io.microsphere.concurrent.ExecutorUtils.shutdown;
 import static io.microsphere.io.IOUtils.copy;
 import static io.microsphere.logging.LoggerFactory.getLogger;
 import static io.microsphere.process.ProcessManager.INSTANCE;
@@ -30,6 +31,8 @@ import static io.microsphere.util.ArrayUtils.combine;
 import static io.microsphere.util.Assert.assertNoNullElements;
 import static io.microsphere.util.Assert.assertNotBlank;
 import static io.microsphere.util.ExceptionUtils.wrap;
+import static io.microsphere.util.ShutdownHookUtils.addShutdownHookCallback;
+import static io.microsphere.util.ShutdownHookUtils.removeShutdownHookCallback;
 import static java.lang.Long.getLong;
 import static java.lang.Long.parseLong;
 import static java.util.concurrent.Executors.newSingleThreadExecutor;
@@ -46,16 +49,22 @@ import static java.util.concurrent.TimeUnit.MILLISECONDS;
  * whitespace inside an argument (e.g. {@code "-Dfoo=a b"}) is passed to the process as a single token, and no
  * shell is involved at all.
  *
+ * <p>Each instance owns a worker thread and a JVM shutdown hook callback, which are released by
+ * {@link #close()}. When the instance is no longer needed, close it (ideally with a try-with-resources block)
+ * so that both can be reclaimed in long-running applications. If it is never closed, the worker thread and
+ * the callback simply live until the JVM exits.
+ *
  * <h3>Example Usage</h3>
  * <pre>
  *     // Execute a simple command with options and capture output
- *     ProcessExecutor executor = new ProcessExecutor("ls", "-l", "/home");
  *     ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
- *     executor.execute(outputStream);
+ *     try (ProcessExecutor executor = new ProcessExecutor("ls", "-l", "/home")) {
+ *         executor.execute(outputStream);
+ *     }
  *     System.out.println("Command Output: " + outputStream.toString());
  *
  *     // Execute a command with timeout protection
- *     try {
+ *     try (ProcessExecutor executor = new ProcessExecutor("ls", "-l", "/home")) {
  *         executor.execute(outputStream, 5000); // 5 seconds timeout
  *     } catch (TimeoutException e) {
  *         System.err.println("Command timed out!");
@@ -66,7 +75,7 @@ import static java.util.concurrent.TimeUnit.MILLISECONDS;
  * @see ProcessManager
  * @since 1.0.0
  */
-public class ProcessExecutor {
+public class ProcessExecutor implements AutoCloseable {
 
     private static final Logger logger = getLogger(ProcessExecutor.class);
 
@@ -119,6 +128,17 @@ public class ProcessExecutor {
     private final ExecutorService executor;
 
     /**
+     * The JVM shutdown hook callback that shuts down {@link #executor}; kept as a field so that
+     * {@link #close()} can remove it from the shutdown hook registry.
+     */
+    private final Runnable shutdownHookCallback;
+
+    /**
+     * Whether this executor has been closed by {@link #close()}.
+     */
+    private final AtomicBoolean closed = new AtomicBoolean(false);
+
+    /**
      * Constructor
      *
      * @param command command, must not be {@code null}
@@ -131,7 +151,25 @@ public class ProcessExecutor {
         String[] commandArray = combine(command, options);
         this.command = commandArray;
         this.executor = newSingleThreadExecutor(newThreadFactory("process-exec", true));
-        shutdownOnExit(this.executor);
+        this.shutdownHookCallback = () -> shutdown(this.executor);
+        addShutdownHookCallback(this.shutdownHookCallback);
+    }
+
+    /**
+     * Releases the resources owned by this executor : the JVM shutdown hook callback is removed
+     * from the registry, and the worker {@link ExecutorService} is shut down.
+     *
+     * <p>An orderly shutdown is initiated, so a command that is still running is neither interrupted
+     * nor destroyed; it keeps its own timeout handling. Once this executor has been closed, any
+     * further call to {@link #execute(OutputStream, long, TimeUnit)} fails with an
+     * {@link IllegalStateException}. Calling this method more than once has no additional effect.
+     */
+    @Override
+    public void close() {
+        if (this.closed.compareAndSet(false, true)) {
+            removeShutdownHookCallback(this.shutdownHookCallback);
+            shutdown(this.executor);
+        }
     }
 
     /**
@@ -165,8 +203,12 @@ public class ProcessExecutor {
      * @param timeUnit     {@link TimeUnit}
      * @throws IOException      if process execution is failed.
      * @throws TimeoutException if the execution is timeout over specified <code>timeout</code> and <code>timeUnit</code>
+     * @throws IllegalStateException    if this executor has been {@link #close() closed}
      */
     public void execute(@Nonnull OutputStream outputStream, long timeout, @Nonnull TimeUnit timeUnit) throws IOException, TimeoutException {
+        if (this.closed.get()) {
+            throw new IllegalStateException("This ProcessExecutor has been closed");
+        }
 
         // The reference to the running process, so that it can be destroyed on the caller's timeout
         AtomicReference<Process> processReference = new AtomicReference<>();
@@ -210,8 +252,9 @@ public class ProcessExecutor {
                 }
             } finally {
                 PROCESS_MANAGER.removeUnfinishedProcess(process);
-                // Release the file descriptor of the process input stream
-                close(processInputStream);
+                // Release the file descriptor of the process input stream.
+                // IOUtils is qualified on purpose : the instance method close() would shadow a static import.
+                IOUtils.close(processInputStream);
                 if (logger.isTraceEnabled()) {
                     logger.trace("The command['{}'] is executed with exit value : {}", arrayToString(this.command), exitValue);
                 }
