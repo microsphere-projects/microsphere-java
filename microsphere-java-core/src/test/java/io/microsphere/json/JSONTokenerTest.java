@@ -445,4 +445,77 @@ class JSONTokenerTest {
         assertEquals(-1, dehexchar('#'));
     }
 
+    @Test
+    void testReadArrayWithinNestingLimit() {
+        String json = nestedArrays(JSONTokener.MAX_NESTING_DEPTH);
+        assertDoesNotThrow(() -> new JSONTokener(json).nextValue());
+    }
+
+    @Test
+    void testReadArrayExceedingNestingLimit() {
+        String json = nestedArrays(JSONTokener.MAX_NESTING_DEPTH + 1);
+        JSONTokener jsonTokener = new JSONTokener(json);
+        // Must be a catchable JSONException, NOT a StackOverflowError
+        JSONException exception = assertThrows(JSONException.class, jsonTokener::nextValue);
+        assertTrue(exception.getMessage().contains("nesting depth"));
+    }
+
+    @Test
+    void testReadObjectWithinNestingLimit() {
+        String json = nestedObjects(JSONTokener.MAX_NESTING_DEPTH);
+        assertDoesNotThrow(() -> new JSONTokener(json).nextValue());
+    }
+
+    @Test
+    void testReadObjectExceedingNestingLimit() {
+        String json = nestedObjects(JSONTokener.MAX_NESTING_DEPTH + 1);
+        JSONTokener jsonTokener = new JSONTokener(json);
+        assertThrows(JSONException.class, jsonTokener::nextValue);
+    }
+
+    @Test
+    void testStringConstructorsProtectedByNestingLimit() {
+        String deepArray = nestedArrays(JSONTokener.MAX_NESTING_DEPTH + 1);
+        assertThrows(JSONException.class, () -> new JSONArray(deepArray));
+
+        String deepObject = nestedObjects(JSONTokener.MAX_NESTING_DEPTH + 1);
+        assertThrows(JSONException.class, () -> new JSONObject(deepObject));
+    }
+
+    @Test
+    void testNestingDepthIsBalancedAcrossParses() {
+        // Two independent deep documents on the same tokener: the depth counter must return to
+        // zero after the first parse, otherwise the second would falsely exceed the limit.
+        String json = nestedArrays(JSONTokener.MAX_NESTING_DEPTH) + " " + nestedArrays(JSONTokener.MAX_NESTING_DEPTH);
+        JSONTokener jsonTokener = new JSONTokener(json);
+        assertDoesNotThrow(() -> {
+            jsonTokener.nextValue();
+            jsonTokener.nextValue();
+        });
+    }
+
+    private static String nestedArrays(int depth) {
+        StringBuilder builder = new StringBuilder(depth * 2 + 1);
+        for (int i = 0; i < depth; i++) {
+            builder.append('[');
+        }
+        builder.append('0');
+        for (int i = 0; i < depth; i++) {
+            builder.append(']');
+        }
+        return builder.toString();
+    }
+
+    private static String nestedObjects(int depth) {
+        StringBuilder builder = new StringBuilder(depth * 6 + 1);
+        for (int i = 0; i < depth; i++) {
+            builder.append("{\"a\":");
+        }
+        builder.append('0');
+        for (int i = 0; i < depth; i++) {
+            builder.append('}');
+        }
+        return builder.toString();
+    }
+
 }

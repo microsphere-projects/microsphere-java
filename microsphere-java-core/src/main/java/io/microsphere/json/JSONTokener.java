@@ -81,6 +81,25 @@ public class JSONTokener {
     private int pos;
 
     /**
+     * The maximum nesting depth of JSON objects/arrays this tokener will parse.
+     *
+     * <p>{@link #readObject()} and {@link #readArray()} recurse through {@link #nextValue()}
+     * for every nested container. Without a bound, a maliciously deep document (e.g. tens of
+     * thousands of {@code [} or {@code &#123;}) would exhaust the stack and crash the parsing
+     * thread with a {@link StackOverflowError}. This limit converts that into a catchable
+     * {@link JSONException}. The value is far beyond any legitimate document (most JSON nests
+     * fewer than 20 levels).
+     */
+    static final int MAX_NESTING_DEPTH = 512;
+
+    /**
+     * The current nesting depth of objects/arrays being parsed. Incremented on entering a
+     * container and decremented on leaving it (see {@link #enterNesting()}); balanced even when
+     * parsing fails, so a tokener instance can be reused after a caught {@link JSONException}.
+     */
+    private int nestingDepth;
+
+    /**
      * @param in JSON encoded string. Null is not permitted and will yield a tokener that
      *           throws {@code NullPointerExceptions} when methods are called.
      */
@@ -380,31 +399,53 @@ public class JSONTokener {
      * @throws JSONException if processing of json failed
      */
     public JSONObject readObject() throws JSONException {
-        JSONObject result = new JSONObject();
+        enterNesting();
+        try {
+            JSONObject result = new JSONObject();
 
-        /* Peek to see if this is the empty object. */
-        int first = nextCleanInternal();
-        if (first == '}') {
-            return result;
-        } else if (first != -1) {
-            this.pos--;
-        }
-
-        while (true) {
-            String name = readName();
-            readNameValueSeparator(name);
-            result.put(name, nextValue());
-
-            switch (nextCleanInternal()) {
-                case '}':
-                    return result;
-                case ';':
-                case ',':
-                    continue;
-                default:
-                    throw syntaxError("Unterminated object");
+            /* Peek to see if this is the empty object. */
+            int first = nextCleanInternal();
+            if (first == '}') {
+                return result;
+            } else if (first != -1) {
+                this.pos--;
             }
+
+            while (true) {
+                String name = readName();
+                readNameValueSeparator(name);
+                result.put(name, nextValue());
+
+                switch (nextCleanInternal()) {
+                    case '}':
+                        return result;
+                    case ';':
+                    case ',':
+                        continue;
+                    default:
+                        throw syntaxError("Unterminated object");
+                }
+            }
+        } finally {
+            nestingDepth--;
         }
+    }
+
+    /**
+     * Guards against unbounded recursion when descending into a nested object or array.
+     *
+     * <p>Called at the start of {@link #readObject()} and {@link #readArray()}; the matching
+     * decrement happens in their {@code finally} blocks. The message deliberately omits the
+     * input document (unlike {@link #syntaxError(String)}) so that a hostile, oversized payload
+     * is not copied into the exception message.
+     *
+     * @throws JSONException if the nesting depth would exceed {@link #MAX_NESTING_DEPTH}
+     */
+    private void enterNesting() throws JSONException {
+        if (nestingDepth >= MAX_NESTING_DEPTH) {
+            throw new JSONException("JSON nesting depth exceeds the maximum allowed (" + MAX_NESTING_DEPTH + ")");
+        }
+        nestingDepth++;
     }
 
     private String readName() throws JSONException {
@@ -442,42 +483,47 @@ public class JSONTokener {
      * @throws JSONException if processing of json failed
      */
     public JSONArray readArray() throws JSONException {
-        JSONArray result = new JSONArray();
+        enterNesting();
+        try {
+            JSONArray result = new JSONArray();
 
-        /* to cover input that ends with ",]". */
-        boolean hasTrailingSeparator = false;
+            /* to cover input that ends with ",]". */
+            boolean hasTrailingSeparator = false;
 
-        while (true) {
-            switch (nextCleanInternal()) {
-                case -1:
-                    throw syntaxError("Unterminated array");
-                case ']':
-                    if (hasTrailingSeparator) {
+            while (true) {
+                switch (nextCleanInternal()) {
+                    case -1:
+                        throw syntaxError("Unterminated array");
+                    case ']':
+                        if (hasTrailingSeparator) {
+                            result.put(null);
+                        }
+                        return result;
+                    case ',':
+                    case ';':
+                        /* A separator without a value first means "null". */
                         result.put(null);
-                    }
-                    return result;
-                case ',':
-                case ';':
-                    /* A separator without a value first means "null". */
-                    result.put(null);
-                    hasTrailingSeparator = true;
-                    continue;
-                default:
-                    this.pos--;
-            }
+                        hasTrailingSeparator = true;
+                        continue;
+                    default:
+                        this.pos--;
+                }
 
-            result.put(nextValue());
+                result.put(nextValue());
 
-            switch (nextCleanInternal()) {
-                case ']':
-                    return result;
-                case ',':
-                case ';':
-                    hasTrailingSeparator = true;
-                    break;
-                default:
-                    throw syntaxError("Unterminated array");
+                switch (nextCleanInternal()) {
+                    case ']':
+                        return result;
+                    case ',':
+                    case ';':
+                        hasTrailingSeparator = true;
+                        break;
+                    default:
+                        throw syntaxError("Unterminated array");
+                }
             }
+        } finally {
+            nestingDepth--;
         }
     }
 
