@@ -36,7 +36,7 @@ public abstract class IterableUtils implements Utils {
     /**
      * Checks if the given object is an instance of {@link Iterable}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * List<String> list = Arrays.asList("a", "b", "c");
      * boolean result1 = IterableUtils.isIterable(list);     // true
@@ -54,7 +54,7 @@ public abstract class IterableUtils implements Utils {
     /**
      * Checks if the given class is assignable from {@link Iterable}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * boolean result1 = IterableUtils.isIterable(List.class);  // true
      * boolean result2 = IterableUtils.isIterable(String.class); // false
@@ -72,7 +72,7 @@ public abstract class IterableUtils implements Utils {
     /**
      * Iterates over the given {@link Iterable} and applies the provided {@link Consumer} to each element.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * List<String> list = Arrays.asList("a", "b", "c");
      * IterableUtils.iterate(list, System.out::println);
@@ -100,7 +100,7 @@ public abstract class IterableUtils implements Utils {
      * This method is equivalent to {@link #iterate(Iterable, Consumer)}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * List<String> list = Arrays.asList("a", "b", "c");
      * IterableUtils.forEach(list, System.out::println);

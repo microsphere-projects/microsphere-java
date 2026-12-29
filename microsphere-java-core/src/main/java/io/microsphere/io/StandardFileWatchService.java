@@ -70,7 +70,7 @@ import static java.util.concurrent.TimeUnit.MILLISECONDS;
  * {@link WatchService} API. This class monitors files or directories for creation,
  * modification, and deletion events.
  *
- * <h3>Key Features</h3>
+ * <h2>Key Features</h2>
  * <ul>
  *     <li>Supports watching individual files or entire directories.</li>
  *     <li>Allows filtering based on event types: CREATED, MODIFIED, DELETED.</li>

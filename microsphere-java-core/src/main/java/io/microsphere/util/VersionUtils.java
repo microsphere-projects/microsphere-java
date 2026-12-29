@@ -30,7 +30,7 @@ import static javax.lang.model.SourceVersion.latest;
 /**
  * The utility class for version
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Version
  * @since 1.0.0
  */
@@ -134,7 +134,7 @@ public abstract class VersionUtils implements Utils {
     /**
      * Determines whether the current Java version matches the specified version based on the given operator symbol.
      *
-     * <h3>Supported Operators</h3>
+     * <h4>Supported Operators</h4>
      * <ul>
      *   <li>{@code =} - Equal to</li>
      *   <li>{@code >} - Greater than</li>
@@ -143,7 +143,7 @@ public abstract class VersionUtils implements Utils {
      *   <li>{@code <=} - Less than or equal to</li>
      * </ul>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * VersionUtils.testCurrentJavaVersion("=", VersionUtils.JAVA_VERSION_8);  // true if current Java version is 8
      * VersionUtils.testCurrentJavaVersion(">", VersionUtils.JAVA_VERSION_8);   // true if current Java version is higher than 8
@@ -175,7 +175,7 @@ public abstract class VersionUtils implements Utils {
     /**
      * Determines whether the specified base version matches the compared version based on the given operator symbol.
      *
-     * <h3>Supported Operators</h3>
+     * <h4>Supported Operators</h4>
      * <ul>
      *   <li>{@code =} - Equal to</li>
      *   <li>{@code >} - Greater than</li>
@@ -184,7 +184,7 @@ public abstract class VersionUtils implements Utils {
      *   <li>{@code <=} - Less than or equal to</li>
      * </ul>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * VersionUtils.testVersion("1.8", "=", "1.8.0") == true
      * VersionUtils.testVersion("1.8", ">=", "1.7") == true
@@ -218,7 +218,7 @@ public abstract class VersionUtils implements Utils {
     /**
      * Determines whether the specified base version matches the compared version based on the given operator.
      *
-     * <h3>Supported Operators</h3>
+     * <h4>Supported Operators</h4>
      * <ul>
      *   <li>{@code =} - Equal to</li>
      *   <li>{@code >} - Greater than</li>
@@ -227,7 +227,7 @@ public abstract class VersionUtils implements Utils {
      *   <li>{@code <=} - Less than or equal to</li>
      * </ul>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Version v1 = Version.of("1.8.0");
      * Version v2 = Version.of("1.7.0");

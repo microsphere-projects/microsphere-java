@@ -31,7 +31,7 @@ import static java.util.Collections.emptyIterator;
  * multi-threaded environments since it does not maintain any mutable state.
  * </p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * // Using the singleton instance
  * Iterator<String> iterator = EmptyIterator.INSTANCE;

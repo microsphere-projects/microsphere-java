@@ -40,7 +40,7 @@ import static java.util.concurrent.TimeUnit.NANOSECONDS;
  * throw an {@link IllegalStateException}. If reentrancy is enabled, subsequent calls to start the same task will
  * be ignored until it is stopped.</p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  *
  * <pre>{@code
  * // Basic usage
@@ -98,7 +98,7 @@ public class StopWatch {
     /**
      * Constructs a new {@code StopWatch} with the given identifier.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   StopWatch stopWatch = new StopWatch("serviceTimer");
      * }</pre>
@@ -112,7 +112,7 @@ public class StopWatch {
     /**
      * Starts a new non-reentrant task with the given name.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   StopWatch stopWatch = new StopWatch("myWatch");
      *   stopWatch.start("databaseQuery");
@@ -134,7 +134,7 @@ public class StopWatch {
      * the call is silently ignored. If {@code reentrant} is {@code false} and the task is already
      * running, an {@link IllegalStateException} is thrown.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   StopWatch stopWatch = new StopWatch("myWatch");
      *   stopWatch.start("cacheRefresh", true);
@@ -176,7 +176,7 @@ public class StopWatch {
      * Stops the most recently started (current) running task, records its elapsed time,
      * and moves it to the completed tasks list.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   StopWatch stopWatch = new StopWatch("myWatch");
      *   stopWatch.start("httpRequest");
@@ -200,7 +200,7 @@ public class StopWatch {
     /**
      * Returns the most recently started running task without removing it from the running list.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   StopWatch stopWatch = new StopWatch("myWatch");
      *   stopWatch.start("indexing");
@@ -218,7 +218,7 @@ public class StopWatch {
     /**
      * Returns the most recently started running task, optionally removing it from the running list.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   StopWatch stopWatch = new StopWatch("myWatch");
      *   stopWatch.start("processing");
@@ -244,7 +244,7 @@ public class StopWatch {
     /**
      * Returns the identifier of this stop watch.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   StopWatch stopWatch = new StopWatch("orderService");
      *   String id = stopWatch.getId(); // "orderService"
@@ -260,7 +260,7 @@ public class StopWatch {
     /**
      * Returns an unmodifiable list of tasks that are currently running.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   StopWatch stopWatch = new StopWatch("myWatch");
      *   stopWatch.start("taskA");
@@ -279,7 +279,7 @@ public class StopWatch {
     /**
      * Returns an unmodifiable list of tasks that have been completed.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   StopWatch stopWatch = new StopWatch("myWatch");
      *   stopWatch.start("init");
@@ -298,7 +298,7 @@ public class StopWatch {
     /**
      * Returns the total elapsed time of all completed tasks in nanoseconds.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   StopWatch stopWatch = new StopWatch("myWatch");
      *   stopWatch.start("compute");
@@ -316,7 +316,7 @@ public class StopWatch {
     /**
      * Returns the total elapsed time of all completed tasks, converted to the specified time unit.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   StopWatch stopWatch = new StopWatch("myWatch");
      *   stopWatch.start("fileIO");
@@ -336,7 +336,7 @@ public class StopWatch {
      * Returns a string representation of this stop watch, including its identifier,
      * running tasks, completed tasks, and total elapsed time in nanoseconds.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   StopWatch stopWatch = new StopWatch("myWatch");
      *   stopWatch.start("task1");
@@ -363,7 +363,7 @@ public class StopWatch {
      * <p>Tasks are compared by their {@code taskName} only, making task names unique within a
      * single stop watch's running task list.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h2>Example Usage</h2>
      * <pre>{@code
      *   StopWatch.Task task = StopWatch.Task.start("parsing");
      *   // perform parsing work
@@ -396,7 +396,7 @@ public class StopWatch {
         /**
          * Creates and starts a new non-reentrant task with the given name.
          *
-         * <h3>Example Usage</h3>
+         * <h4>Example Usage</h4>
          * <pre>{@code
          *   StopWatch.Task task = StopWatch.Task.start("validation");
          *   // perform validation
@@ -414,7 +414,7 @@ public class StopWatch {
         /**
          * Creates and starts a new task with the given name and reentrancy setting.
          *
-         * <h3>Example Usage</h3>
+         * <h4>Example Usage</h4>
          * <pre>{@code
          *   StopWatch.Task task = StopWatch.Task.start("retryableOp", true);
          *   // perform the operation
@@ -434,7 +434,7 @@ public class StopWatch {
         /**
          * Stops this task and records the elapsed time since it was started.
          *
-         * <h3>Example Usage</h3>
+         * <h4>Example Usage</h4>
          * <pre>{@code
          *   StopWatch.Task task = StopWatch.Task.start("encoding");
          *   // perform encoding
@@ -450,7 +450,7 @@ public class StopWatch {
         /**
          * Returns the name of this task.
          *
-         * <h3>Example Usage</h3>
+         * <h4>Example Usage</h4>
          * <pre>{@code
          *   StopWatch.Task task = StopWatch.Task.start("sorting");
          *   String name = task.getTaskName(); // "sorting"
@@ -466,7 +466,7 @@ public class StopWatch {
         /**
          * Returns whether this task allows reentrant starts.
          *
-         * <h3>Example Usage</h3>
+         * <h4>Example Usage</h4>
          * <pre>{@code
          *   StopWatch.Task task = StopWatch.Task.start("retry", true);
          *   boolean reentrant = task.isReentrant(); // true
@@ -481,7 +481,7 @@ public class StopWatch {
         /**
          * Returns the start time of this task in nanoseconds, as reported by {@link System#nanoTime()}.
          *
-         * <h3>Example Usage</h3>
+         * <h4>Example Usage</h4>
          * <pre>{@code
          *   StopWatch.Task task = StopWatch.Task.start("lookup");
          *   long startNanos = task.getStartTimeNanos();
@@ -497,7 +497,7 @@ public class StopWatch {
          * Returns the elapsed time of this task in nanoseconds.
          * This value is zero until {@link #stop()} has been called.
          *
-         * <h3>Example Usage</h3>
+         * <h4>Example Usage</h4>
          * <pre>{@code
          *   StopWatch.Task task = StopWatch.Task.start("render");
          *   // perform rendering
@@ -516,7 +516,7 @@ public class StopWatch {
          * Compares this task with the specified object for equality.
          * Two tasks are considered equal if they have the same {@code taskName}.
          *
-         * <h3>Example Usage</h3>
+         * <h4>Example Usage</h4>
          * <pre>{@code
          *   StopWatch.Task task1 = StopWatch.Task.start("compile");
          *   StopWatch.Task task2 = StopWatch.Task.start("compile");
@@ -541,7 +541,7 @@ public class StopWatch {
         /**
          * Returns a hash code for this task, based on the task name.
          *
-         * <h3>Example Usage</h3>
+         * <h4>Example Usage</h4>
          * <pre>{@code
          *   StopWatch.Task task = StopWatch.Task.start("hash-demo");
          *   int code = task.hashCode();
@@ -557,7 +557,7 @@ public class StopWatch {
         /**
          * Returns a string representation of this task, including the task name and elapsed time in nanoseconds.
          *
-         * <h3>Example Usage</h3>
+         * <h4>Example Usage</h4>
          * <pre>{@code
          *   StopWatch.Task task = StopWatch.Task.start("transform");
          *   task.stop();

@@ -36,7 +36,7 @@ import static io.microsphere.util.StringUtils.substringBeforeLast;
  * artifact metadata such as {@code artifactId} and {@code version}. The resolver expects file names to follow a
  * specific format: {@code [artifactId]-[version].[extension]}, where only the {@code artifactId} is mandatory.
  *
- * <h3>Resolution Logic</h3>
+ * <h2>Resolution Logic</h2>
  * <ul>
  *     <li>If the given URL points to a directory or cannot be resolved to a valid archive file, resolution fails.</li>
  *     <li>The filename is parsed using hyphen ({@code '-'}) as the delimiter between artifact ID and version.</li>

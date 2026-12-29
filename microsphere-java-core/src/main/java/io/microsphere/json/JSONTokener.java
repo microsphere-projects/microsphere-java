@@ -31,7 +31,7 @@ import static java.lang.Long.parseLong;
  * string into the corresponding object. Most clients of this class will only need the
  * {@link #JSONTokener(String) constructor} and {@link #nextValue} method.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * String json = "{"
  *         + "  \"query\": \"Pizza\", "

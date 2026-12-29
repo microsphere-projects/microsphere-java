@@ -41,9 +41,8 @@ import static java.util.Objects.hash;
  *     <li>A link to further documentation or migration guide</li>
  *     <li>The deprecation level, e.g., whether it's marked for removal</li>
  * </ul>
- * </p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * // Create a simple deprecation notice with the version string
  * Deprecation deprecation = Deprecation.of("1.2.0");

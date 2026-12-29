@@ -15,7 +15,7 @@ import static java.util.Objects.hash;
  * This class extends the basic {@link Artifact} by adding Maven-specific identification through group ID.
  * It supports matching artifacts based on group ID, in addition to the properties defined in the parent class.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * // Create a Maven artifact with group ID, artifact ID, and default version (UNKNOWN)
  * MavenArtifact mavenArtifact1 = MavenArtifact.create("com.example", "my-artifact");

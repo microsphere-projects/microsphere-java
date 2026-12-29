@@ -14,7 +14,7 @@ import java.util.function.Predicate;
  * This interface is typically used in scenarios where conditional processing or selection of objects is required.
  * </p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * public class EvenNumberFilter implements Filter<Integer> {
  *     public boolean accept(Integer number) {
@@ -29,7 +29,7 @@ import java.util.function.Predicate;
  * }</pre>
  *
  * @param <T> the type of object that this filter can evaluate
- * @author <a href="mercyblitz@gmail.com">Mercy</a>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 @FunctionalInterface

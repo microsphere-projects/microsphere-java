@@ -64,10 +64,9 @@ import static java.lang.Integer.parseInt;
  *     <li>major.minor.patch</li>
  *     <li>major.minor.patch-preRelease</li>
  * </ul>
- * </p>
  * See <a href="https://semver.org/">Semantic Versioning</a> for more details.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * Version v1 = new Version(1, 2, 3);
  * Version v2 = Version.of("1.2.3");
@@ -105,7 +104,7 @@ public class Version implements Comparable<Version>, Serializable {
      * Creates a new {@link Version} with the specified major version number.
      * Minor and patch are defaulted to 0.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Version v = new Version(1); // 1.0.0
      * }</pre>
@@ -120,7 +119,7 @@ public class Version implements Comparable<Version>, Serializable {
      * Creates a new {@link Version} with the specified major and minor version numbers.
      * Patch is defaulted to 0.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Version v = new Version(1, 2); // 1.2.0
      * }</pre>
@@ -135,7 +134,7 @@ public class Version implements Comparable<Version>, Serializable {
     /**
      * Creates a new {@link Version} with the specified major, minor, and patch version numbers.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Version v = new Version(1, 2, 3); // 1.2.3
      * }</pre>
@@ -151,7 +150,7 @@ public class Version implements Comparable<Version>, Serializable {
     /**
      * Creates a new {@link Version} with the specified major, minor, patch, and pre-release components.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Version v = new Version(1, 2, 3, "SNAPSHOT"); // 1.2.3-SNAPSHOT
      * }</pre>
@@ -334,7 +333,7 @@ public class Version implements Comparable<Version>, Serializable {
     /**
      * Returns a hash code value for this version.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Version v = Version.of("1.2.3");
      *   int hash = v.hashCode();
@@ -357,7 +356,7 @@ public class Version implements Comparable<Version>, Serializable {
      * Compares this version with another version for ordering.
      * Versions are compared by major, then minor, then patch, then pre-release.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Version v1 = Version.of("1.2.3");
      *   Version v2 = Version.of("1.3.0");
@@ -414,7 +413,7 @@ public class Version implements Comparable<Version>, Serializable {
      * Returns the string representation of this version in the format "major.minor.patch"
      * or "major.minor.patch-preRelease" if a pre-release identifier is present.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Version v = new Version(1, 2, 3, "SNAPSHOT");
      *   String s = v.toString(); // "1.2.3-SNAPSHOT"
@@ -430,7 +429,7 @@ public class Version implements Comparable<Version>, Serializable {
     /**
      * Creates a {@link Version} with only a major version number.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Version v = Version.of(2); // 2.0.0
      * }</pre>
@@ -446,7 +445,7 @@ public class Version implements Comparable<Version>, Serializable {
     /**
      * Creates a {@link Version} with major and minor version numbers.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Version v = Version.of(1, 2); // 1.2.0
      * }</pre>
@@ -463,7 +462,7 @@ public class Version implements Comparable<Version>, Serializable {
     /**
      * Creates a {@link Version} with major, minor, and patch version numbers.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Version v = Version.of(1, 2, 3); // 1.2.3
      * }</pre>
@@ -481,7 +480,7 @@ public class Version implements Comparable<Version>, Serializable {
     /**
      * Creates a {@link Version} with major, minor, patch, and pre-release components.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Version v = Version.of(1, 0, 0, "beta"); // 1.0.0-beta
      * }</pre>
@@ -501,7 +500,7 @@ public class Version implements Comparable<Version>, Serializable {
      * Parses a version string and creates a {@link Version} instance.
      * Supports formats: "major", "major.minor", "major.minor.patch", "major.minor.patch-preRelease".
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Version v1 = Version.of("1.2.3");          // 1.2.3
      *   Version v2 = Version.of("2.0.0-SNAPSHOT"); // 2.0.0-SNAPSHOT
@@ -519,7 +518,7 @@ public class Version implements Comparable<Version>, Serializable {
     /**
      * Creates a {@link Version} with only a major version number.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Version v = Version.ofVersion(2); // 2.0.0
      * }</pre>
@@ -535,7 +534,7 @@ public class Version implements Comparable<Version>, Serializable {
     /**
      * Creates a {@link Version} with major and minor version numbers.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Version v = Version.ofVersion(1, 2); // 1.2.0
      * }</pre>
@@ -552,7 +551,7 @@ public class Version implements Comparable<Version>, Serializable {
     /**
      * Creates a {@link Version} with major, minor, and patch version numbers.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Version v = Version.ofVersion(1, 2, 3); // 1.2.3
      * }</pre>
@@ -570,7 +569,7 @@ public class Version implements Comparable<Version>, Serializable {
     /**
      * Creates a {@link Version} with major, minor, patch, and pre-release components.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Version v = Version.ofVersion(1, 0, 0, "alpha"); // 1.0.0-alpha
      * }</pre>
@@ -590,7 +589,7 @@ public class Version implements Comparable<Version>, Serializable {
      * Parses a version string and creates a {@link Version} instance.
      * Supports formats: "major", "major.minor", "major.minor.patch", "major.minor.patch-preRelease".
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Version v1 = Version.ofVersion("1.2.3");          // 1.2.3
      *   Version v2 = Version.ofVersion("2.0.0-SNAPSHOT"); // 2.0.0-SNAPSHOT
@@ -624,7 +623,7 @@ public class Version implements Comparable<Version>, Serializable {
      * Creates a {@link Version} by detecting the version from the artifact containing the specified class.
      * This method uses {@link ArtifactDetector} to locate the artifact and retrieve its version.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Version version = Version.ofVersion(MyClass.class); // e.g., 1.0.0
      * }</pre>
@@ -698,7 +697,7 @@ public class Version implements Comparable<Version>, Serializable {
         },
 
         /**
-         * The Operator : "Less than" , whose symbol is : "<"
+         * The Operator : "Less than" , whose symbol is : "&lt;"
          */
         LT(LESS_THAN) {
             @Override
@@ -714,7 +713,7 @@ public class Version implements Comparable<Version>, Serializable {
         },
 
         /**
-         * The Operator : "Less than or equal to" , whose symbol is : "<="
+         * The Operator : "Less than or equal to" , whose symbol is : "&lt;="
          */
         LE(LESS_THAN_OR_EQUAL_TO) {
             @Override
@@ -772,7 +771,7 @@ public class Version implements Comparable<Version>, Serializable {
          *
          * @param symbol the operators' symbol
          * @return <code>null</code> if can't be found
-         * @throws IllegalArgumentException if the symbol is not supported, only supports "=", ">=", "<=", "<", ">"
+         * @throws IllegalArgumentException if the symbol is not supported, only supports "=", ">=", "&lt;=", "&lt;", ">"
          */
         @Nonnull
         public static Operator of(@Nonnull String symbol) {

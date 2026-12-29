@@ -27,7 +27,7 @@ import static javax.annotation.meta.When.MAYBE;
  * A common Microsphere annotation to declare that annotated elements can be {@code null} under
  * some circumstance.
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see javax.annotation.Nonnull
  * @since 1.0.0
  */

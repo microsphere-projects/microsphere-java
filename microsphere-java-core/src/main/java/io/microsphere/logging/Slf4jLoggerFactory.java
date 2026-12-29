@@ -29,7 +29,7 @@ import io.microsphere.lang.Prioritized;
  * <p>This class replaces the misspelled {@link Sfl4jLoggerFactory} ("Sfl4j" instead of "Slf4j"),
  * which is retained as a deprecated subclass for backward compatibility.
  *
- * <h3>Configuration</h3>
+ * <h2>Configuration</h2>
  * <p>This factory has a fixed priority level of {@link Prioritized#NORMAL_PRIORITY}, meaning it will be used if no higher-priority logger factory is available.
  *
  * <h3>Example Usage</h3>
@@ -41,7 +41,7 @@ import io.microsphere.lang.Prioritized;
  * logger.info("This is an info message");
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see LoggerFactory
  * @see org.slf4j.Logger
  * @since 1.0.0

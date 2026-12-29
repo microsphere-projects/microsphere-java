@@ -60,7 +60,7 @@ import static java.util.concurrent.TimeUnit.MILLISECONDS;
  * cannot exhaust the JVM heap. If the output exceeds the cap, the process is destroyed and an
  * {@link IOException} is thrown.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>
  *     // Execute a simple command with options and capture output
  *     ByteArrayOutputStream outputStream = new ByteArrayOutputStream();

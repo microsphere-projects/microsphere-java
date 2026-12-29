@@ -31,7 +31,7 @@ import static io.microsphere.util.Assert.assertNotNull;
  * instance, such as adding custom logic before or after delegation, without directly modifying its implementation.
  * </p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * // Create a custom URLStreamHandlerFactory
  * URLStreamHandlerFactory customFactory = protocol -> {

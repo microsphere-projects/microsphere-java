@@ -50,9 +50,9 @@ import static java.util.stream.Collectors.toSet;
  * <p>This class provides methods to register and manage shutdown hook callbacks, which are executed when the JVM begins its shutdown sequence.
  * These callbacks can be used to perform cleanup operations, such as closing resources or saving state before the application exits.</p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  *
- * <h4>Registering a Shutdown Hook</h4>
+ * <h3>Registering a Shutdown Hook</h3>
  * <pre>{@code
  * ShutdownHookUtils.addShutdownHookCallback(() -> {
  *     System.out.println("Performing cleanup before shutdown...");
@@ -128,7 +128,7 @@ public abstract class ShutdownHookUtils implements Utils {
      * <p>If no such hook has been previously registered, this method adds the hook using
      * {@link Runtime#addShutdownHook(Thread)}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Ensure the shutdown hook is registered
      * ShutdownHookUtils.registerShutdownHook();
@@ -150,7 +150,7 @@ public abstract class ShutdownHookUtils implements Utils {
      * as JVM shutdown hooks. These hooks are typically added using {@link Runtime#addShutdownHook(Thread)}.
      * The returned set reflects the current state and includes all known shutdown hook threads.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      *
      * <h4>Listing All Shutdown Hook Threads</h4>
      * <pre>{@code
@@ -183,7 +183,7 @@ public abstract class ShutdownHookUtils implements Utils {
      * The returned set contains only those threads that match the filter criteria. It provides a way to
      * selectively retrieve specific shutdown hooks, such as identifying custom shutdown hook threads.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      *
      * <h4>Filtering MicroSphere Shutdown Hook Threads</h4>
      * <pre>{@code
@@ -217,7 +217,7 @@ public abstract class ShutdownHookUtils implements Utils {
      * The returned set contains only those threads that match the filter criteria. If the {@code removed}
      * flag is set to {@code true}, matching threads will be removed from the internal registry after being collected.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      *
      * <h4>Filtering and Retaining MicroSphere Shutdown Hook Threads</h4>
      * <pre>{@code
@@ -263,7 +263,7 @@ public abstract class ShutdownHookUtils implements Utils {
      * The callback is added to an internal queue and will be executed in the order determined by its priority.
      * If the callback is already registered, it will not be added again.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      *
      * <h4>Registering a Simple Shutdown Hook</h4>
      * <pre>{@code
@@ -300,7 +300,7 @@ public abstract class ShutdownHookUtils implements Utils {
      * of shutdown hook callbacks. If the callback is not present in the queue, this method returns
      * {@code false} and no action is taken.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      *
      * <h4>Removing a Simple Shutdown Hook Callback</h4>
      * <pre>{@code
@@ -346,7 +346,7 @@ public abstract class ShutdownHookUtils implements Utils {
      * <p>These callbacks are executed in the order determined by their priority when the JVM begins its shutdown sequence.
      * The returned queue reflects the current state and includes all known shutdown hook callbacks.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      *
      * <h4>Accessing All Registered Shutdown Hook Callbacks</h4>
      * <pre>{@code

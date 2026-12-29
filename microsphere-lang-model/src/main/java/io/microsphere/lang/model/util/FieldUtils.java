@@ -58,7 +58,7 @@ import static javax.lang.model.util.ElementFilter.fieldsIn;
  *     <li>Getting all declared or non-static fields from a type or element</li>
  * </ul>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * // Get a specific field by name
  * VariableElement field = FieldUtils.getDeclaredField(element, "myField");
@@ -87,7 +87,7 @@ public interface FieldUtils extends Utils {
      * <p>If the provided {@link Element} is null, this method returns null. It's typically used
      * to retrieve a specific field from a class or interface element.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Element element = ...; // A class or interface element
      * String fieldName = "myField";
@@ -115,7 +115,7 @@ public interface FieldUtils extends Utils {
      * It searches for a field with the exact specified name in the given type,
      * and returns the first match found.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror type = element.asType(); // A valid type from an element
      * String fieldName = "myField";
@@ -143,7 +143,7 @@ public interface FieldUtils extends Utils {
      * It's typically used to get all fields declared in a class or interface,
      * excluding fields from superclasses or interfaces.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Element element = ...; // A class or interface element
      * List<VariableElement> fields = getDeclaredFields(element);
@@ -169,7 +169,7 @@ public interface FieldUtils extends Utils {
      * It's typically used to get all fields declared directly within a class or interface,
      * excluding fields from superclasses or interfaces.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror type = element.asType(); // A valid type from an element
      * List<VariableElement> fields = getDeclaredFields(type);
@@ -195,7 +195,7 @@ public interface FieldUtils extends Utils {
      * <p>If the provided {@link Element} is null, this method returns an empty list. It's typically used
      * to get all fields declared directly within a class or interface, as well as those inherited from superclasses.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Element element = ...; // A class or interface element
      * List<VariableElement> fields = getAllDeclaredFields(element);
@@ -221,7 +221,7 @@ public interface FieldUtils extends Utils {
      * <p>If the provided {@link TypeMirror} is null, this method returns an empty list. It's typically used
      * to get all fields declared directly within a class or interface, as well as those inherited from superclasses.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror type = element.asType(); // A valid type from an element
      * List<VariableElement> fields = getAllDeclaredFields(type);
@@ -247,7 +247,7 @@ public interface FieldUtils extends Utils {
      * It searches for a field with the exact specified name in the given element
      * and returns the first match found.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Element element = ...; // A valid class or interface element
      * String fieldName = "myField";
@@ -274,7 +274,7 @@ public interface FieldUtils extends Utils {
      * <p>This method searches for a field with the exact specified name in the given type,
      * including all hierarchical types (e.g., superclasses), and returns the first match found.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror type = element.asType(); // A valid type from an element
      * String fieldName = "myField";
@@ -302,7 +302,7 @@ public interface FieldUtils extends Utils {
      * for fields directly declared in the given element (excluding fields from superclasses or interfaces)
      * and applies the specified filters to narrow down the results.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Element element = ...; // A class or interface element
      * List<VariableElement> allFields = findDeclaredFields(element); // Get all declared fields
@@ -338,7 +338,7 @@ public interface FieldUtils extends Utils {
      * excluding fields from superclasses or interfaces. It allows filtering
      * the fields using the provided predicates to narrow down the results.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror type = element.asType(); // A valid type from an element
      *
@@ -377,7 +377,7 @@ public interface FieldUtils extends Utils {
      * as well as those inherited from superclasses. The fields can be filtered using one or more predicates
      * to narrow down the results.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Element element = ...; // A valid class or interface element
      *
@@ -415,7 +415,7 @@ public interface FieldUtils extends Utils {
      * <p>This method searches for fields directly declared in the given type as well as those inherited
      * from superclasses. It allows filtering the fields using the provided predicates to narrow down the results.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror type = element.asType(); // A valid type from an element
      *
@@ -453,7 +453,7 @@ public interface FieldUtils extends Utils {
      * from its superclasses or interfaces. The fields can be further filtered using one or more predicates
      * to narrow down the results.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror type = element.asType(); // A valid type from an element
      *
@@ -507,7 +507,7 @@ public interface FieldUtils extends Utils {
      * a constant within an enum declaration. This method checks if the field's enclosing
      * element is an enum and if the field's kind matches {@link ElementKind#ENUM_CONSTANT}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * VariableElement field = ...; // A valid field element
      * boolean isEnumMember = FieldUtils.isEnumMemberField(field);
@@ -536,7 +536,7 @@ public interface FieldUtils extends Utils {
      * a valid field (including enum constants) using the {@link #isField(VariableElement)} method,
      * and then ensures that the field does not have the static modifier.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * VariableElement field = ...; // A valid field element
      * boolean isNonStatic = FieldUtils.isNonStaticField(field);
@@ -562,7 +562,7 @@ public interface FieldUtils extends Utils {
      * or an enum constant. It returns {@code true} if the element's kind is either
      * {@link ElementKind#FIELD} or {@link ElementKind#ENUM_CONSTANT}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * VariableElement field = ...; // A valid field element
      * boolean isValidField = FieldUtils.isField(field);
@@ -588,7 +588,7 @@ public interface FieldUtils extends Utils {
      * the field has all of the specified modifiers. It returns {@code true} only if the element is a valid field
      * (including enum constants) and contains all the provided modifiers.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * VariableElement field = ...; // A valid field element
      *
@@ -626,7 +626,7 @@ public interface FieldUtils extends Utils {
      * and are not marked as static. It does not include fields from superclasses or interfaces.
      * If the provided {@link TypeMirror} is null, this method returns an empty list.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror type = element.asType(); // A valid type from an element
      * List<VariableElement> nonStaticFields = FieldUtils.getNonStaticFields(type);
@@ -652,7 +652,7 @@ public interface FieldUtils extends Utils {
      * within it that are not marked as static. It excludes fields from superclasses or interfaces.
      * If the provided element is null, this method returns an empty list.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Element element = ...; // A valid class or interface element
      * List<VariableElement> nonStaticFields = FieldUtils.getNonStaticFields(element);
@@ -682,7 +682,7 @@ public interface FieldUtils extends Utils {
      * from its superclasses or interfaces, and filters out only the non-static fields. If the provided {@link TypeMirror}
      * is null, this method returns an empty list.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror type = element.asType(); // A valid type from an element
      * List<VariableElement> nonStaticFields = FieldUtils.getAllNonStaticFields(type);
@@ -712,7 +712,7 @@ public interface FieldUtils extends Utils {
      * as well as those inherited from superclasses or interfaces. It filters out only the non-static fields.
      * If the provided element is null, this method returns an empty list.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Element element = ...; // A valid class or interface element
      * List<VariableElement> nonStaticFields = FieldUtils.getAllNonStaticFields(element);
@@ -741,7 +741,7 @@ public interface FieldUtils extends Utils {
      * <p>This method ensures both the {@link VariableElement} and the field name are non-null
      * before comparing their string representations for equality.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * VariableElement field = ...; // A valid field element
      * CharSequence fieldName = "myField";

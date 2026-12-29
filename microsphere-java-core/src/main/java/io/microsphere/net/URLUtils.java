@@ -82,7 +82,7 @@ import static java.util.Objects.nonNull;
 /**
  * {@link URL} Utility class
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see URL
  * @see URLEncoder
  * @see URLDecoder
@@ -123,14 +123,13 @@ public abstract class URLUtils implements Utils {
      * for protocol handlers.  The value of this property (if any) should
      * be a vertical bar delimited list of package names to search through
      * for a protocol handler to load.  The policy of this class is that
-     * all protocol handlers will be in a class called <protocolname>.Handler,
+     * all protocol handlers will be in a class called {@code <protocolname>.Handler},
      * and each package in the list is examined in turn for a matching
      * handler.  If none are found (or the property is not specified), the
      * default package prefix, sun.net.www.protocol, is used.  The search
      * proceeds from the first package in the list to the last and stops
      * when a match is found.
      *
-     * @see {@link URL#protocolPathProp}
      */
     public static final String HANDLER_PACKAGES_PROPERTY_NAME = "java.protocol.handler.pkgs";
 
@@ -160,7 +159,7 @@ public abstract class URLUtils implements Utils {
      * <p>This method attempts to create a valid {@link URL} from the given string. If the string does not represent a valid URL,
      * an {@link IllegalArgumentException} is thrown.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Valid URL
      * URL validUrl = URLUtils.ofURL("https://www.example.com");
@@ -192,7 +191,7 @@ public abstract class URLUtils implements Utils {
      * <p>This method extracts the part of the URL's path that comes after the archive entry separator.
      * If the URL does not contain an archive entry separator, this method returns {@code null}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: URL with archive entry path
      * URL jarURL = new URL("jar:file:/path/to/archive.jar!/entry/path");
@@ -225,7 +224,7 @@ public abstract class URLUtils implements Utils {
      *
      * <p>This method extracts the main path part of the URL, excluding any archive entry path if present.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: File URL without archive entry path
      * URL fileURL = new URL("file:/path/to/resource.txt");
@@ -254,7 +253,7 @@ public abstract class URLUtils implements Utils {
      * {@link #resolveArchiveDirectory(URL)} to resolve the archive directory. Otherwise,
      * it calls {@link #doResolveArchiveFile(URL)} to handle other protocols like "jar".</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: File URL pointing directly to a JAR file
      * URL fileURL = new URL("file:/path/to/archive.jar");
@@ -304,7 +303,7 @@ public abstract class URLUtils implements Utils {
     /**
      * Resolve the query parameters {@link Map} from specified URL. The parameter name is used as the key, and the list of parameter values is used as the value.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example URL with query parameters
      * String url = "https://www.example.com?param1=value1&param2=value2&param1=value3";
@@ -334,7 +333,7 @@ public abstract class URLUtils implements Utils {
      * This method identifies the segment containing these parameters, parses them, and returns a map where each key
      * is a unique parameter name and the corresponding value is a list of values associated with that key.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: URL with matrix parameters
      * String urlWithMatrix = "/path;key1=valueA;key2=valueB;key1=valueC";
@@ -387,7 +386,7 @@ public abstract class URLUtils implements Utils {
      * <p>This method ensures that the resulting path uses forward slashes ({@code /}) as separators,
      * regardless of the operating system, and removes any duplicate separator sequences.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * normalizePath("C:\\Windows\\\\temp")        // returns "C:/Windows/temp"
      * normalizePath("C:\\\\Windows\\/temp")      // returns "C:/Windows/temp"
@@ -426,7 +425,7 @@ public abstract class URLUtils implements Utils {
      * <p>This method delegates to {@link #encode(String, String)} using the default system encoding,
      * typically "UTF-8". It is suitable for scenarios where uniform encoding behavior is desired without explicitly specifying it.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Encoding a simple string
      * String input = "Hello World!";
@@ -465,7 +464,7 @@ public abstract class URLUtils implements Utils {
      *
      * <p>If the provided value is empty or blank, this method returns it unchanged.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Encoding with UTF-8
      * String input = "Hello World!";
@@ -512,7 +511,7 @@ public abstract class URLUtils implements Utils {
      * <p>This method delegates to {@link #decode(String, String)} with the default encoding set for the environment,
      * typically "UTF-8". It is useful for scenarios where uniform decoding behavior is desired without explicitly specifying it.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Decoding a simple URL-encoded string
      * String encoded = "Hello+World%21";
@@ -550,7 +549,7 @@ public abstract class URLUtils implements Utils {
      * encoding is used to determine what characters are represented by any consecutive sequences of the form
      * "<code>%<i>xy</i></code>".
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Decoding with UTF-8
      * String encoded = "Hello%20World%21";
@@ -598,7 +597,7 @@ public abstract class URLUtils implements Utils {
      * For "jar" protocol URLs, it checks if the referenced archive entry exists and is marked as a directory.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: File URL pointing to a directory
      * URL fileDirURL = new URL("file:/path/to/directory/");
@@ -642,7 +641,7 @@ public abstract class URLUtils implements Utils {
      * If the URL uses the "jar" protocol, it is inherently considered a valid JAR URL.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Valid JAR URL using "file" protocol
      * URL fileJarURL = new URL("file:/path/to/archive.jar");
@@ -688,7 +687,7 @@ public abstract class URLUtils implements Utils {
      * "war", or "ear". For URLs using the "file" protocol, it attempts to open the file as a JAR to verify its validity.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Valid JAR file URL
      * URL jarFileURL = new URL("file:/path/to/archive.jar");
@@ -728,7 +727,7 @@ public abstract class URLUtils implements Utils {
      * <p>This method checks if the given protocol matches known archive protocols such as "jar", "zip", "war", or "ear".
      * These protocols are commonly used to reference compressed or packaged resources.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Valid archive protocols
      * boolean result = URLUtils.isArchiveProtocol("jar");
@@ -761,7 +760,7 @@ public abstract class URLUtils implements Utils {
      * It ensures that the resulting path is normalized by removing any redundant slashes or backslashes,
      * and standardizing separators to forward slashes regardless of the operating system.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Basic usage with multiple path segments
      * String result = URLUtils.buildURI("users", "profile", "settings");
@@ -813,7 +812,7 @@ public abstract class URLUtils implements Utils {
      * The resulting string starts with a semicolon (;) followed by key-value pairs separated by semicolons.
      * The special parameter named {@link #SUB_PROTOCOL_MATRIX_NAME} is excluded from the output.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Basic usage with multiple parameters
      * Map<String, List<String>> matrixParams = new LinkedHashMap<>();
@@ -859,7 +858,7 @@ public abstract class URLUtils implements Utils {
      * <p>This method constructs a string representation of matrix parameters suitable for inclusion in a URL path.
      * Each value results in a separate key-value pair using the same parameter name.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Basic usage with multiple values
      * String result = URLUtils.buildMatrixString("key", "valueA", "valueB");
@@ -894,7 +893,7 @@ public abstract class URLUtils implements Utils {
      * matrix parameters and sub-protocols. It ensures that the resulting string representation is consistent with the
      * original URL structure.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Basic URL with no special components
      * URL url = new URL("http://example.com/path/to/resource");
@@ -1019,7 +1018,7 @@ public abstract class URLUtils implements Utils {
      * named {@link #SUB_PROTOCOL_MATRIX_NAME} and returns the first one if available. If no such
      * parameter exists, it returns null.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: URL with a single sub-protocol
      * String urlWithSingleSubProtocol = "/path;_sp=subproto1/resource";
@@ -1053,7 +1052,7 @@ public abstract class URLUtils implements Utils {
      * Sub-protocols are identified by the special matrix parameter name {@link #SUB_PROTOCOL_MATRIX_NAME} ("_sp").
      * If no such parameter is present, an empty list is returned.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: URL with multiple sub-protocols
      * URL urlWithMultipleSubProtocols = new URL("http://example.com/path;_sp=subproto1;_sp=subproto2/resource");
@@ -1091,7 +1090,7 @@ public abstract class URLUtils implements Utils {
      * {@link #SUB_PROTOCOL_MATRIX_NAME} ("_sp") or directly from the protocol segment if it contains
      * multiple protocols separated by colons. If no sub-protocols are found, an empty list is returned.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: URL with multiple sub-protocols via matrix parameters
      * String urlWithMatrixSubProtocols = "/path;_sp=subproto1;_sp=subproto2/resource";
@@ -1146,7 +1145,7 @@ public abstract class URLUtils implements Utils {
      * before the first colon (':') character. It ensures that the protocol does not contain any whitespace
      * characters, logging a trace message and returning {@code null} if such a condition is found.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Basic usage with a standard HTTP URL
      * String url = "http://example.com";
@@ -1214,7 +1213,7 @@ public abstract class URLUtils implements Utils {
      * and before the path, query, or fragment. It typically includes host and port information.
      * This method delegates to {@link #resolveAuthority(String)} for processing the actual authority string.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Basic usage with a simple URL
      * URL url = new URL("http://example.com/path/to/resource");
@@ -1252,7 +1251,7 @@ public abstract class URLUtils implements Utils {
      * It is commonly used to clean up URLs before further processing or comparison.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Authority with matrix parameters
      * String authorityWithMatrix = "example.com;param=value";
@@ -1286,7 +1285,7 @@ public abstract class URLUtils implements Utils {
      * <p>This method delegates to {@link #resolvePath(URL, boolean)} with the second argument set to true,
      * ensuring that the returned path includes the archive entry path if present.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: File URL without matrix parameters
      * URL fileURL = new URL("file:/path/to/resource.txt");
@@ -1320,7 +1319,7 @@ public abstract class URLUtils implements Utils {
      * If an existing factory is already present and it's not a {@link CompositeURLStreamHandlerFactory},
      * a new composite factory will be created to encapsulate both the existing and new factories.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Setting up a custom URLStreamHandlerFactory for "myproto" protocol
      * public class MyProtoURLStreamHandlerFactory implements URLStreamHandlerFactory {
@@ -1390,7 +1389,7 @@ public abstract class URLUtils implements Utils {
      * It is useful for inspecting or modifying the existing handler factory chain, especially when integrating
      * custom protocol handlers.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Get the current global URLStreamHandlerFactory
      * URLStreamHandlerFactory currentFactory = URLUtils.getURLStreamHandlerFactory();
@@ -1427,7 +1426,7 @@ public abstract class URLUtils implements Utils {
      * {@link #registerURLStreamHandler(String, URLStreamHandler)} using the protocol obtained from
      * the given handler via {@link ExtendableProtocolURLStreamHandler#getProtocol()}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example: Registering a custom URLStreamHandler for the "myproto" protocol
      * public class MyProtoURLStreamHandler extends ExtendableProtocolURLStreamHandler {
@@ -1464,7 +1463,7 @@ public abstract class URLUtils implements Utils {
      * and the handler will be registered with it. If there's an existing factory, this method attempts to locate or create a composite
      * structure to include the new handler while preserving existing ones.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Registering a custom URLStreamHandler for "myproto" protocol
      * public class MyProtoURLStreamHandler extends URLStreamHandler {
@@ -1506,7 +1505,7 @@ public abstract class URLUtils implements Utils {
      * it will be disconnected using its {@code disconnect()} method. This ensures
      * proper resource cleanup for HTTP connections.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * URL url = new URL("https://example.com");
      * URLConnection conn = url.openConnection();

@@ -33,11 +33,11 @@ import static io.microsphere.classloading.MavenArtifact.create;
  * metadata from streams (either from archives or directly from resources). This resolver specifically targets Maven-style
  * artifacts where metadata is stored in "pom.properties" files under the "META-INF/maven/" directory.</p>
  *
- * <h3>How It Works</h3>
+ * <h2>How It Works</h2>
  * <ul>
  *     <li>The resolver checks if a given resource path matches the pattern of a Maven POM properties file using the
  *     {@link #isArtifactMetadata(String)} method. The pattern is typically:
- *     <code>META-INF/maven/<groupId>/<artifactId>/pom.properties</code>.</li>
+ *     {@code META-INF/maven/<groupId>/<artifactId>/pom.properties}.</li>
  *     <li>If a match is found, it reads the properties file via the
  *     {@link #resolve(URL, InputStream, ClassLoader)} method and extracts key metadata: groupId, artifactId, and version.</li>
  *     <li>It then constructs an {@link Artifact} object using these properties and associates it with the original URL.</li>

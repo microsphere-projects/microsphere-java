@@ -74,7 +74,7 @@ import static java.util.stream.Collectors.toList;
  * in annotation processing.
  * </p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * // Retrieve a specific annotation from an element
  * AnnotationMirror annotation = AnnotationUtils.getAnnotation(element, MyAnnotation.class);
@@ -123,7 +123,7 @@ public interface AnnotationUtils extends Utils {
      * {@link AnnotatedConstruct}. If either the construct or the annotation class is {@code null},
      * this method returns {@code null}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Get an annotation directly present on a class
      * TypeElement typeElement = ...; // obtain a TypeElement
@@ -151,7 +151,7 @@ public interface AnnotationUtils extends Utils {
      * {@link AnnotatedConstruct}. If either the construct or the annotation class name is {@code null},
      * this method returns {@code null}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Get an annotation by its class name from an element
      * TypeElement typeElement = ...; // obtain a TypeElement
@@ -180,7 +180,7 @@ public interface AnnotationUtils extends Utils {
      * Retrieves all {@link AnnotationMirror} instances from the given {@link AnnotatedConstruct}.
      * If the annotated construct is {@code null}, this method returns an empty list.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Retrieve all annotations from a class element
      * TypeElement typeElement = ...; // obtain a TypeElement
@@ -208,7 +208,7 @@ public interface AnnotationUtils extends Utils {
      * {@link AnnotatedConstruct}. If either the construct or the annotation class is {@code null},
      * this method returns an empty list.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Retrieve all annotations of a specific type from a class element
      * TypeElement typeElement = ...; // obtain a TypeElement
@@ -237,7 +237,7 @@ public interface AnnotationUtils extends Utils {
      * {@link AnnotatedConstruct}. If either the construct or the annotation class name is {@code null},
      * this method returns an empty list.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Retrieve annotations by their class name from a class element
      * TypeElement typeElement = ...; // obtain a TypeElement
@@ -266,7 +266,7 @@ public interface AnnotationUtils extends Utils {
      * Retrieves all {@link AnnotationMirror} instances from the given {@link TypeMirror}.
      * If the type mirror is {@code null}, this method returns an empty list.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Retrieve all annotations from a type mirror
      * TypeMirror type = ...; // obtain a TypeMirror
@@ -295,7 +295,7 @@ public interface AnnotationUtils extends Utils {
      * <p>This method is designed to provide a consistent way of retrieving annotations
      * across different constructs in the annotation processing framework.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Retrieve all annotations from a class element
      * TypeElement typeElement = ...; // obtain a TypeElement
@@ -325,7 +325,7 @@ public interface AnnotationUtils extends Utils {
      * Retrieves all {@link AnnotationMirror} instances of the specified annotation class from the given
      * {@link TypeMirror}. If either the type or the annotation class is {@code null}, this method returns an empty list.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Retrieve annotations from a type mirror
      * TypeMirror type = ...; // obtain a TypeMirror
@@ -356,7 +356,7 @@ public interface AnnotationUtils extends Utils {
      * {@link Element}. If either the element or the annotation class is {@code null},
      * this method returns an empty list.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Retrieve annotations from a class element
      * TypeElement typeElement = ...; // obtain a TypeElement
@@ -391,7 +391,7 @@ public interface AnnotationUtils extends Utils {
      * {@link TypeMirror}. If either the type or the annotation class name is {@code null},
      * this method returns an empty list.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Retrieve annotations from a type mirror
      * TypeMirror type = ...; // obtain a TypeMirror
@@ -423,7 +423,7 @@ public interface AnnotationUtils extends Utils {
      * {@link Element}. If either the element or the annotation class name is {@code null},
      * this method returns an empty list.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Retrieve annotations by their class name from a class element
      * TypeElement typeElement = ...; // obtain a TypeElement
@@ -459,7 +459,7 @@ public interface AnnotationUtils extends Utils {
      * {@link ProcessingEnvironment}. If either the processing environment or the annotated type is {@code null},
      * this method returns an empty list.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Retrieve annotations for a specific type from the processing environment
      * ProcessingEnvironment processingEnv = ...; // obtain a ProcessingEnvironment instance
@@ -491,7 +491,7 @@ public interface AnnotationUtils extends Utils {
      * {@link TypeMirror}. If either the type or the annotation class is {@code null},
      * this method returns {@code null}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Retrieve an annotation from a type mirror
      * TypeMirror type = ...; // obtain a TypeMirror instance
@@ -521,7 +521,7 @@ public interface AnnotationUtils extends Utils {
      * {@link TypeMirror}. If either the type or the annotation class name is {@code null},
      * this method returns {@code null}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Retrieve an annotation by its class name from a type mirror
      * TypeMirror type = ...; // obtain a TypeMirror instance
@@ -552,7 +552,7 @@ public interface AnnotationUtils extends Utils {
      * {@link Element}. If either the element or the annotation class is {@code null},
      * this method returns {@code null}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Retrieve an annotation from a class element
      * TypeElement typeElement = ...; // obtain a TypeElement
@@ -586,7 +586,7 @@ public interface AnnotationUtils extends Utils {
      * {@link Element}. If either the element or the annotation class name is {@code null},
      * this method returns {@code null}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Retrieve an annotation by its class name from a class element
      * TypeElement typeElement = ...; // obtain a TypeElement
@@ -622,7 +622,7 @@ public interface AnnotationUtils extends Utils {
      * A meta-annotation is an annotation that is present on another annotation. If either the annotated element
      * or the meta-annotation class is {@code null}, this method returns {@code null}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Retrieve a meta-annotation from an annotation on a class element
      * TypeElement typeElement = ...; // obtain a TypeElement
@@ -656,7 +656,7 @@ public interface AnnotationUtils extends Utils {
      * A meta-annotation is an annotation that is present on another annotation. If either the annotated element
      * or the meta-annotation class name is {@code null}, this method returns {@code null}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Retrieve a meta-annotation by its class name from a class element
      * TypeElement typeElement = ...; // obtain a TypeElement
@@ -702,7 +702,7 @@ public interface AnnotationUtils extends Utils {
     /**
      * Checks if the specified annotation is present on the given element, either directly or as a meta-annotation.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Check if an annotation is present on a class element
      * TypeElement typeElement = ...; // obtain a TypeElement
@@ -734,7 +734,7 @@ public interface AnnotationUtils extends Utils {
     /**
      * Checks if the specified annotation (by class name) is present on the given element, either directly or as a meta-annotation.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Check if an annotation is present on a class element
      * TypeElement typeElement = ...; // obtain a TypeElement
@@ -772,7 +772,7 @@ public interface AnnotationUtils extends Utils {
      * If no annotation filters are provided, all annotations present on the construct are returned.
      * Otherwise, only annotations that satisfy all the provided predicates are included in the result.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Retrieve all annotations from a class element
      * TypeElement typeElement = ...; // obtain a TypeElement
@@ -932,7 +932,7 @@ public interface AnnotationUtils extends Utils {
      * <p>This method compares the fully qualified name of the annotation mirror's type with
      * the provided type's name. Returns {@code false} if either parameter is {@code null}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * AnnotationMirror annotationMirror = ...; // obtain an AnnotationMirror instance
      * Type annotationType = ...; // obtain a Type instance
@@ -965,7 +965,7 @@ public interface AnnotationUtils extends Utils {
      * <p>This method compares the fully qualified name of the annotation mirror's type with
      * the provided annotation class name. Returns {@code false} if either parameter is {@code null}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * AnnotationMirror annotationMirror = ...; // obtain an AnnotationMirror instance
      * String annotationClassName = "com.example.MyAnnotation";
@@ -998,7 +998,7 @@ public interface AnnotationUtils extends Utils {
      * <p>This method is typically used to extract the attribute name from an annotation method declaration.
      * The returned name corresponds to the method's simple name as defined in the annotation interface.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Given an annotation interface:
      * public @interface MyAnnotation {
@@ -1029,7 +1029,7 @@ public interface AnnotationUtils extends Utils {
      * Checks if the provided executable element represents an annotation attribute method
      * with the specified name.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Given an annotation interface:
      * public @interface MyAnnotation {
@@ -1069,7 +1069,7 @@ public interface AnnotationUtils extends Utils {
      * If both values are {@code null}, they are considered equal. If only one is {@code null}, they are not equal.
      * Otherwise, the method compares the actual values using {@link Objects#equals(Object, Object)}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * AnnotationValue value1 = ...; // obtain an AnnotationValue instance
      * AnnotationValue value2 = ...; // obtain another AnnotationValue instance
@@ -1105,7 +1105,7 @@ public interface AnnotationUtils extends Utils {
      * <p>This method compares the actual value extracted from the annotation value with the provided
      * attribute value. Returns {@code false} if either parameter is {@code null} or if the values do not match.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * AnnotationValue annotationValue = ...; // obtain an AnnotationValue instance
      * String expectedValue = "example";
@@ -1133,7 +1133,7 @@ public interface AnnotationUtils extends Utils {
      * <p>This method is useful when determining if an attribute value in an annotation is explicitly set or
      * if it falls back to the default value declared in the annotation interface.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public @interface MyAnnotation {
      *     String value() default "default";
@@ -1144,7 +1144,7 @@ public interface AnnotationUtils extends Utils {
      * AnnotationValue annotationValue = getAttributeValue(annotation, "value");
      *
      * boolean isDefaultValue = matchesDefaultAttributeValue(attributeMethod, annotationValue);
-     * }</pre></p>
+     * }</pre>
      *
      * @param attributeMethod the executable element representing the annotation attribute method, may be {@code null}
      * @param annotationValue the annotation value to compare against the default, may be {@code null}
@@ -1162,7 +1162,7 @@ public interface AnnotationUtils extends Utils {
      * Retrieves a map of attribute names to their corresponding values from the first matching annotation of the specified class
      * on the given annotated construct. This includes both explicitly set values and default values for attributes.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Given an annotation interface:
      * public @interface MyAnnotation {
@@ -1205,7 +1205,7 @@ public interface AnnotationUtils extends Utils {
      * on the given annotated construct. This includes both explicitly set values and default values for attributes if the
      * {@code withDefault} flag is set to {@code true}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Given an annotation interface:
      * public @interface MyAnnotation {
@@ -1249,7 +1249,7 @@ public interface AnnotationUtils extends Utils {
      * Retrieves a map of attribute names to their corresponding values from the specified annotation.
      * This includes both explicitly set values and default values for attributes.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Given an annotation interface:
      * public @interface MyAnnotation {
@@ -1287,7 +1287,7 @@ public interface AnnotationUtils extends Utils {
      * This includes both explicitly set values and default values for attributes if the
      * {@code withDefault} flag is set to {@code true}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Given an annotation interface:
      * public @interface MyAnnotation {
@@ -1345,7 +1345,7 @@ public interface AnnotationUtils extends Utils {
      * <p>This method is a convenience overload that defaults to including default values. If the annotated construct
      * is {@code null} or the annotation class is not present, an empty map is returned.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Given an annotation interface:
      * public @interface MyAnnotation {
@@ -1392,7 +1392,7 @@ public interface AnnotationUtils extends Utils {
      * If the {@code withDefault} flag is set to {@code true}, this method includes default values for attributes
      * that are not explicitly set.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Given an annotation interface:
      * public @interface MyAnnotation {
@@ -1441,7 +1441,7 @@ public interface AnnotationUtils extends Utils {
      *
      * <p>If the provided annotation is {@code null}, an empty map is returned.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Given an annotation interface:
      * public @interface MyAnnotation {
@@ -1481,7 +1481,7 @@ public interface AnnotationUtils extends Utils {
      *
      * <p>If the provided annotation is {@code null}, an empty map is returned.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Given an annotation interface:
      * public @interface MyAnnotation {
@@ -1544,7 +1544,7 @@ public interface AnnotationUtils extends Utils {
      *
      * <p>If the provided annotation is null or the attribute name is blank, this method returns null.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * AnnotationMirror annotation = ...; // obtain an AnnotationMirror instance
      * String attributeName = "value"; // the name of the attribute to retrieve
@@ -1617,7 +1617,7 @@ public interface AnnotationUtils extends Utils {
      * <p>This method searches through the provided map of executable elements (attribute methods) to their annotation
      * values to find a matching attribute by name. If no match is found, it returns {@code null}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Given an annotation interface:
      * public @interface MyAnnotation {
@@ -1671,7 +1671,7 @@ public interface AnnotationUtils extends Utils {
      * it will attempt to retrieve the default value associated with that attribute. If the attribute cannot be resolved or no value is found,
      * this method returns {@code null}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Given an annotation interface:
      * public @interface MyAnnotation {
@@ -1712,7 +1712,7 @@ public interface AnnotationUtils extends Utils {
      * and the {@code withDefault} flag is set to {@code true}, it will attempt to retrieve the default value associated
      * with that attribute. If the attribute cannot be resolved or no value is found, this method returns {@code null}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Given an annotation interface:
      * public @interface MyAnnotation {
@@ -1756,7 +1756,7 @@ public interface AnnotationUtils extends Utils {
      * <p>If the entry is null or either the attribute method or annotation value is unresolved, this method returns {@code null}.
      * Otherwise, it delegates to the default {@link AnnotationValueVisitor} to extract the attribute value.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Given an annotation interface:
      * public @interface MyAnnotation {
@@ -1796,7 +1796,7 @@ public interface AnnotationUtils extends Utils {
      * <p>This method delegates to {@link #getAttribute(AnnotationMirror, String)} to obtain the value of the annotation's
      * {@code value()} method. Returns {@code null} if the annotation is {@code null} or if the value cannot be resolved.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Given an annotation interface:
      * public @interface MyAnnotation {
@@ -1828,7 +1828,7 @@ public interface AnnotationUtils extends Utils {
      * which defines the element types the annotation can be applied to. If the provided annotation
      * is {@code null}, this method returns an empty array.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * AnnotationMirror annotation = ...; // obtain an AnnotationMirror instance
      * ElementType[] elementTypes = AnnotationUtils.getElementTypes(annotation);
@@ -1850,7 +1850,7 @@ public interface AnnotationUtils extends Utils {
      * the {@link Target} annotation associated with it. If the annotation type does not have a
      * {@link Target} annotation, an empty array is returned.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Given an annotation type:
      * public @interface MyAnnotation {

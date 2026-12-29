@@ -24,7 +24,7 @@ import io.microsphere.annotation.Nonnull;
  * and has the lowest possible priority to ensure it is used only when no other
  * logger implementations are available.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * // Get a NoOpLogger instance by class
  * Logger logger = NoOpLoggerFactory.getLogger(MyClass.class);
@@ -33,7 +33,7 @@ import io.microsphere.annotation.Nonnull;
  * Logger logger = NoOpLoggerFactory.getLogger("my.logger.name");
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see NoOpLogger
  * @see LoggerFactory
  * @since 1.0.0

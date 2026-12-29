@@ -12,7 +12,7 @@ import static java.lang.Double.longBitsToDouble;
 /**
  * Java {@code double} or {@link Double} type {@link Serializer} and {@link Deserializer} Class
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public final class DoubleSerializer extends AbstractSerializer<Double> {

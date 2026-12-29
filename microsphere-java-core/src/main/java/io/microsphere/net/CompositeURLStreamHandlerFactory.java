@@ -40,7 +40,7 @@ import static java.util.Collections.sort;
  * where each factory is given a chance to create a handler for a specific protocol. The delegation order can be
  * controlled by providing factories that implement the {@link Prioritized} interface.</p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * CompositeURLStreamHandlerFactory compositeFactory = new CompositeURLStreamHandlerFactory();
  *

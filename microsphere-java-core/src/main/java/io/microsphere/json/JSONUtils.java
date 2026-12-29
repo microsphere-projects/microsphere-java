@@ -85,7 +85,7 @@ import static java.lang.reflect.Array.set;
  * collections like {@link Map}, {@link Iterable}, and custom objects through recursive value appending.
  * </p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * StringBuilder builder = new StringBuilder();
  *
@@ -518,7 +518,7 @@ public abstract class JSONUtils implements Utils {
      * If the {@code JSONObject} is {@code null}, this method returns {@code 0}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * JSONObject obj = new JSONObject();
      * obj.put("name", "John");
@@ -544,7 +544,7 @@ public abstract class JSONUtils implements Utils {
      * If the {@code JSONArray} is {@code null}, this method returns {@code 0}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * JSONArray array = new JSONArray();
      * array.put("value1");
@@ -570,7 +570,7 @@ public abstract class JSONUtils implements Utils {
      * Otherwise, it returns {@code false}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * JSONObject obj = new JSONObject();
      * boolean empty = JSONUtils.isEmpty(obj); // returns true
@@ -598,7 +598,7 @@ public abstract class JSONUtils implements Utils {
      * Otherwise, it returns {@code false}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * JSONArray array = new JSONArray();
      * boolean empty = JSONUtils.isEmpty(array); // returns true
@@ -626,7 +626,7 @@ public abstract class JSONUtils implements Utils {
      * Otherwise, it returns {@code false}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * JSONObject obj = new JSONObject();
      * boolean empty = JSONUtils.isNotEmpty(obj); // returns false
@@ -654,7 +654,7 @@ public abstract class JSONUtils implements Utils {
      * Otherwise, it returns {@code false}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * JSONArray array = new JSONArray();
      * boolean empty = JSONUtils.isNotEmpty(array); // returns false
@@ -683,7 +683,7 @@ public abstract class JSONUtils implements Utils {
      * in JSON operations. Otherwise, it returns {@code false}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * boolean result1 = JSONUtils.isNull(null); // returns true
      * boolean result2 = JSONUtils.isNull(JSONObject.NULL); // returns true
@@ -706,7 +706,7 @@ public abstract class JSONUtils implements Utils {
      * Otherwise, it returns {@code false}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * boolean result1 = JSONUtils.isNotNull("some value"); // returns true
      * boolean result2 = JSONUtils.isNotNull(JSONObject.NULL); // returns false
@@ -730,7 +730,7 @@ public abstract class JSONUtils implements Utils {
      * specific to {@link JSONObject}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Object obj = new JSONObject();
      * boolean result = JSONUtils.isJSONObject(obj); // returns true
@@ -755,7 +755,7 @@ public abstract class JSONUtils implements Utils {
      * specific to {@link JSONArray}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Object obj = new JSONArray();
      * boolean result = JSONUtils.isJSONArray(obj); // returns true
@@ -781,7 +781,7 @@ public abstract class JSONUtils implements Utils {
      * as the cause.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String jsonString = "{\"name\":\"John\", \"age\":30}";
      * JSONObject jsonObject = JSONUtils.jsonObject(jsonString);
@@ -820,7 +820,7 @@ public abstract class JSONUtils implements Utils {
      * as the cause.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String jsonString = "[\"apple\", \"banana\", \"cherry\"]";
      * JSONArray jsonArray = JSONUtils.jsonArray(jsonString);
@@ -859,7 +859,7 @@ public abstract class JSONUtils implements Utils {
      * where necessary.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String json = "{\"name\":\"John Doe\",\"age\":30}";
      * Person person = JSONUtils.readValue(json, Person.class);
@@ -892,7 +892,7 @@ public abstract class JSONUtils implements Utils {
      * It supports nested objects, collections, and type conversion where necessary.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * JSONObject jsonObject = new JSONObject("{\"name\":\"John Doe\",\"age\":30}");
      * Map<String, Object> map = JSONUtils.readValueAsMap(jsonObject);
@@ -928,7 +928,7 @@ public abstract class JSONUtils implements Utils {
      * in the {@code JSONObject} is added to the map, with values being converted if necessary.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * JSONObject jsonObject = new JSONObject("{\"name\":\"John Doe\",\"age\":30}");
      * Map<String, Object> map = JSONUtils.readValueAsMap(jsonObject);
@@ -963,7 +963,7 @@ public abstract class JSONUtils implements Utils {
      * It supports nested objects, collections, and type conversion where necessary.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * JSONObject jsonObject = new JSONObject("{\"name\":\"John Doe\",\"age\":30}");
      * Person person = JSONUtils.readValue(jsonObject, Person.class);
@@ -1014,7 +1014,7 @@ public abstract class JSONUtils implements Utils {
      * {@link Queue}, and {@link java.util.Enumeration}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String json = "[\"apple\", \"banana\", \"cherry\"]";
      *
@@ -1049,7 +1049,7 @@ public abstract class JSONUtils implements Utils {
      * It supports arrays, {@link List}, {@link Set}, {@link Queue}, and {@link java.util.Enumeration}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * JSONArray jsonArray = new JSONArray("[\"apple\", \"banana\", \"cherry\"]");
      *
@@ -1100,7 +1100,7 @@ public abstract class JSONUtils implements Utils {
      * or array type. It supports arrays, {@link List}, {@link Set}, {@link Queue}, and {@link java.util.Enumeration}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * JSONArray jsonArray = new JSONArray("[\"apple\", \"banana\", \"cherry\"]");
      *
@@ -1148,7 +1148,7 @@ public abstract class JSONUtils implements Utils {
      * and their wrapper classes.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String json = "[\"apple\", \"banana\", \"cherry\"]";
      * String[] stringArray = JSONUtils.readArray(json, String.class);
@@ -1180,7 +1180,7 @@ public abstract class JSONUtils implements Utils {
      * It supports arrays of any type, including primitives and their wrapper classes.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * JSONArray jsonArray = new JSONArray("[\"apple\", \"banana\", \"cherry\"]");
      * String[] stringArray = JSONUtils.readArray(jsonArray, String.class);
@@ -1218,7 +1218,7 @@ public abstract class JSONUtils implements Utils {
      * and then converts it to a JSON string if it is a {@link JSONObject} or {@link JSONArray}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String jsonString = JSONUtils.writeValueAsString(Map.of("name", "John", "age", 30));
      * // Result: {"name":"John","age":30}
@@ -1248,7 +1248,7 @@ public abstract class JSONUtils implements Utils {
      * JSON object is then converted to a string.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class Person {
      *     private String name;
@@ -1284,7 +1284,7 @@ public abstract class JSONUtils implements Utils {
      * If no common class can be determined, {@code Object.class} is returned.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * JSONArray array1 = new JSONArray("[\"apple\", \"banana\", \"cherry\"]");
      * Class<?> commonClass1 = JSONUtils.determineElementClass(array1); // returns String.class
@@ -1330,7 +1330,7 @@ public abstract class JSONUtils implements Utils {
      * It also escapes '\u2028' and '\u2029', which JavaScript interprets as newline characters.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String escaped = JSONUtils.escape("Hello\nWorld");  // returns "Hello\\nWorld"
      * String escaped2 = JSONUtils.escape("Quote: \"Hello\"");  // returns "Quote: \\\"Hello\\\""

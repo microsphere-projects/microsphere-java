@@ -33,7 +33,7 @@ import static io.microsphere.util.Assert.assertNotNull;
  * throwable-aware functional interface whose functional method is
  * {@link #accept(Object)}.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  *
  * <pre>{@code
  * // Basic usage:
@@ -121,7 +121,7 @@ public interface ThrowableConsumer<T> {
      * <p>If an exception is thrown during execution, it will be handled by the
      * {@link #handleException(Object, Throwable)} method of the consumer.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Basic usage without any exception
      * ThrowableConsumer<String> printConsumer = System.out::println;
@@ -158,7 +158,7 @@ public interface ThrowableConsumer<T> {
      * <p>If an exception is thrown during execution, it will be passed to the provided
      * {@code exceptionHandler} along with the input value that caused the exception.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Basic usage without any exception
      * ThrowableConsumer<String> printConsumer = System.out::println;

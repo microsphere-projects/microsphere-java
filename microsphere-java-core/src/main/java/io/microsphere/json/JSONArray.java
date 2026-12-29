@@ -51,7 +51,7 @@ import static java.lang.reflect.Array.getLength;
  * In particular, {@code get} fails if the requested index holds the null reference, but
  * succeeds if it holds {@code JSONObject.NULL}.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * // Create an empty JSONArray
  * JSONArray array = new JSONArray();

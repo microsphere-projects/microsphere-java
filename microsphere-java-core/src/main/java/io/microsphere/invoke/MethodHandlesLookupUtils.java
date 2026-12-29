@@ -42,7 +42,7 @@ import static java.lang.invoke.MethodType.methodType;
  * method handles, particularly for public virtual and static methods. It serves as a central
  * utility to reduce boilerplate code when dealing with reflection and method handle lookup.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <ul>
  *     <li>Finding a public virtual method:
  *         <pre>{@code

@@ -52,7 +52,7 @@ import static io.microsphere.util.jar.JarUtils.filter;
  *         metadata locations and constructing artifact instances.</li>
  * </ul>
  *
- * <h3>Key Abstract Methods</h3>
+ * <h2>Key Abstract Methods</h2>
  * <ul>
  *     <li>{@link #isArtifactMetadata(String)}: Determines if the given relative path represents an artifact metadata file.</li>
  *     <li>{@link #resolve(URL, InputStream, ClassLoader)}: Constructs an artifact from the provided metadata stream.</li>

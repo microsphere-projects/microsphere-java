@@ -69,7 +69,7 @@ import static java.util.Objects.hash;
  * {@code --add-opens java.base/java.lang.invoke=ALL-UNNAMED}.
  * </p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * // Example 1: Find a virtual method handle
  * MethodHandle mh = MethodHandleUtils.findVirtual(String.class, "length", int.class);
@@ -109,7 +109,7 @@ public abstract class MethodHandleUtils implements Utils {
      * lookup class and public types in packages exported by other modules
      * to the module of the class to be looked up.
      * <p>
-     * If this lookup mode is set, the {@linkplain Lookup#previousrequestedClass()
+     * If this lookup mode is set, the {@linkplain Lookup#previousLookupClass()
      * previous lookup class} is always {@code null}.
      *
      * @see Lookup#MODULE
@@ -129,10 +129,10 @@ public abstract class MethodHandleUtils implements Utils {
      * java.lang.Module#isExported(String) exported unconditionally}.
      *
      * <p>
-     * If this lookup mode is set, the {@linkplain Lookup#previousrequestedClass()
+     * If this lookup mode is set, the {@linkplain Lookup#previousLookupClass()
      * previous lookup class} is always {@code null}.
      *
-     * @see Lookup#publicLookup()
+     * @see MethodHandles#publicLookup()
      * @see Lookup#UNCONDITIONAL
      * @since 9
      */
@@ -158,7 +158,7 @@ public abstract class MethodHandleUtils implements Utils {
 
     /**
      * A single-bit mask representing all accesses :
-     * {@link #PUBLIC}, {@link #PRIVATE}, {@link #PROTECTED}, {@link #PACKAGE},
+     * {@link Lookup#PUBLIC}, {@link Lookup#PRIVATE}, {@link Lookup#PROTECTED}, {@link Lookup#PACKAGE},
      * {@link #MODULE}, {@link #UNCONDITIONAL} and {@link #ORIGINAL}.
      * The value is {@code 0x7f}.
      */

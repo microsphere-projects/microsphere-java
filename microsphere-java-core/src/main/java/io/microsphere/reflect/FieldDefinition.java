@@ -31,7 +31,7 @@ import static io.microsphere.reflect.FieldUtils.setFieldValue;
 /**
  * The definition class of {@link Field}
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * // Create a FieldDefinition for the 'name' field of the User class, introduced in version 1.0.0.
  * FieldDefinition fieldDef = new FieldDefinition("1.0.0", "com.example.User", "name");
@@ -48,7 +48,7 @@ import static io.microsphere.reflect.FieldUtils.setFieldValue;
  * <p>This class provides utilities to define, resolve, and manipulate fields reflectively,
  * with support for versioning and deprecation information inherited from {@link MemberDefinition}.
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Field
  * @since 1.0.0
  */

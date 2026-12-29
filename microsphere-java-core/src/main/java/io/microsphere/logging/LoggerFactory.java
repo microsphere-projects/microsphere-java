@@ -38,7 +38,7 @@ import static java.util.ServiceLoader.load;
  * instance using the provided name. Subclasses can override the methods to customize the
  * behavior of logger creation and availability checks.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * public class MyLoggerFactory extends LoggerFactory {
  *     private final String delegateLoggerClassName = "com.example.Logger";
@@ -57,7 +57,7 @@ import static java.util.ServiceLoader.load;
  * }
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Logger
  * @see Prioritized
  * @since 1.0.0

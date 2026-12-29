@@ -24,7 +24,7 @@ import java.io.File;
 /**
  * {@link IOFileFilter} implementation always returns <code>true</code>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see IOFileFilter
  * @since 1.0.0
  */

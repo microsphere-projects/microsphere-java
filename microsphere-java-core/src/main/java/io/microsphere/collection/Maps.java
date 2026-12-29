@@ -32,7 +32,7 @@ import static java.util.Collections.singletonMap;
 /**
  * The utility class for {@link Map} for Modern JDK(9+), which supports the feedback if Java Runtime is below JDK 9.
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see MapUtils
  * @since 1.0.0
  */
@@ -101,15 +101,16 @@ public abstract class Maps implements Utils {
     /**
      * Returns an unmodifiable empty map.  See {@link Map#of()} for details.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Map<String, Integer> emptyMap = Maps.ofMap();
      * }</pre>
      *
      * @param <K> the key type of the empty map
      * @param <V> the value type of the empty map
+     * <p><b>API Note:</b> This method is designed as a convenient alternative to
+     * {@link java.util.Collections#emptyMap()} with support for JDK 9+ Map features.
      * @return an empty map that throws {@code UnsupportedOperationException} on attempts to modify it
-     * @apiNote This method is designed as a convenient alternative to {@link java.util.Collections#emptyMap()} with support for JDK 9+ Map features.
      */
     @Nonnull
     @Immutable
@@ -131,7 +132,7 @@ public abstract class Maps implements Utils {
     /**
      * Returns an unmodifiable map containing a single mapping.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Map<String, Integer> map = Maps.ofMap("one", 1);
      * }</pre>
@@ -141,9 +142,9 @@ public abstract class Maps implements Utils {
      * @param k1  the mapping's key
      * @param v1  the mapping's value
      * @return a {@code Map} containing the specified mapping
-     * @throws NullPointerException if the key or value is {@code null}
-     * @apiNote This method provides a convenient way to create a single-entry map,
+     * <p><b>API Note:</b> This method provides a convenient way to create a single-entry map,
      * especially useful for initializing maps in a concise manner.
+     * @throws NullPointerException if the key or value is {@code null}
      */
     @Nonnull
     @Immutable
@@ -165,7 +166,7 @@ public abstract class Maps implements Utils {
     /**
      * Returns an unmodifiable map containing two mappings.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Map<String, Integer> map = Maps.ofMap("one", 1, "two", 2);
      * }</pre>
@@ -200,7 +201,7 @@ public abstract class Maps implements Utils {
     /**
      * Returns an unmodifiable map containing three mappings.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Map<String, Integer> map = Maps.ofMap("one", 1, "two", 2, "three", 3);
      * }</pre>
@@ -237,7 +238,7 @@ public abstract class Maps implements Utils {
     /**
      * Returns an unmodifiable map containing four mappings.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Map<String, Integer> map = Maps.ofMap("one", 1, "two", 2, "three", 3, "four", 4);
      * }</pre>
@@ -276,7 +277,7 @@ public abstract class Maps implements Utils {
     /**
      * Returns an unmodifiable map containing five mappings.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Map<String, Integer> map = Maps.ofMap("one", 1, "two", 2, "three", 3, "four", 4, "five", 5);
      * }</pre>
@@ -317,7 +318,7 @@ public abstract class Maps implements Utils {
     /**
      * Returns an unmodifiable map containing six mappings.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Map<String, Integer> map = Maps.ofMap("one", 1, "two", 2, "three", 3, "four", 4, "five", 5, "six", 6);
      * }</pre>
@@ -360,7 +361,7 @@ public abstract class Maps implements Utils {
     /**
      * Returns an unmodifiable map containing seven mappings.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Map<String, Integer> map = Maps.ofMap("one", 1, "two", 2, "three", 3, "four", 4,
      *                                        "five", 5, "six", 6, "seven", 7);
@@ -406,7 +407,7 @@ public abstract class Maps implements Utils {
     /**
      * Returns an unmodifiable map containing eight mappings.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Map<String, Integer> map = Maps.ofMap("one", 1, "two", 2, "three", 3, "four", 4,
      *                                        "five", 5, "six", 6, "seven", 7, "eight", 8);
@@ -456,7 +457,7 @@ public abstract class Maps implements Utils {
     /**
      * Returns an unmodifiable map containing nine mappings.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Map<String, Integer> map = Maps.ofMap("one", 1, "two", 2, "three", 3, "four", 4,
      *                                        "five", 5, "six", 6, "seven", 7, "eight", 8, "nine", 9);
@@ -508,7 +509,7 @@ public abstract class Maps implements Utils {
     /**
      * Returns an unmodifiable map containing ten mappings.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Map<String, Integer> map = Maps.ofMap("one", 1, "two", 2, "three", 3, "four", 4,
      *                                        "five", 5, "six", 6, "seven", 7, "eight", 8,
@@ -563,7 +564,7 @@ public abstract class Maps implements Utils {
     /**
      * Returns an unmodifiable map containing the provided entries.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Map<String, Integer> map = Maps.ofMap(
      *         new AbstractMap.SimpleEntry<>("one", 1),
@@ -575,9 +576,9 @@ public abstract class Maps implements Utils {
      * @param <V>     the {@code Map}'s value type
      * @param entries the entries to be added to the map
      * @return a {@code Map} containing the specified entries
-     * @throws NullPointerException if any entry or its key/value is {@code null}
-     * @apiNote This method provides a convenient way to create maps with multiple entries,
+     * <p><b>API Note:</b> This method provides a convenient way to create maps with multiple entries,
      * especially useful for test data setup or static initialization.
+     * @throws NullPointerException if any entry or its key/value is {@code null}
      */
     @SuppressWarnings("varargs")
     @Nonnull

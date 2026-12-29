@@ -25,7 +25,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
 /**
  * A common Microsphere annotation to declare that annotated elements cannot be {@code null}.
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see javax.annotation.Nonnull
  * @since 1.0.0
  */

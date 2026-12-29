@@ -41,7 +41,7 @@ import static io.microsphere.util.ExceptionUtils.wrap;
 /**
  * The utility class for Java Reflection {@link Executable}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Executable
  * @since 1.0.0
  */
@@ -57,7 +57,7 @@ public abstract class ExecutableUtils implements Utils {
      * {@link RuntimeException}, {@link IllegalStateException}, or
      * {@link IllegalArgumentException} depending on the cause.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Method method = MyClass.class.getMethod("myMethod");
      * ExecutableUtils.execute(method, executable -> {
@@ -112,7 +112,7 @@ public abstract class ExecutableUtils implements Utils {
      * and you need to handle it in a clean and concise way. The supplier's execution result will be returned
      * if successful, or an appropriate runtime exception will be thrown if an error occurs.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Method method = MyClass.class.getMethod("myMethod");
      * String result = ExecutableUtils.execute(method, () -> {
@@ -165,7 +165,7 @@ public abstract class ExecutableUtils implements Utils {
      * <p>This method handles common reflection-related exceptions and wraps them into appropriate runtime exceptions.
      * It is suitable for executing operations that return a result, allowing custom handling of the executable member.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Method method = MyClass.class.getMethod("myMethod", String.class);
      * String result = ExecutableUtils.execute(method, m -> {

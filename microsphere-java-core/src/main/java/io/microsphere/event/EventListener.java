@@ -37,7 +37,7 @@ import static io.microsphere.reflect.TypeUtils.isAssignableFrom;
  * The {@link #onEvent(Event) handle method} will be notified when the matched-type {@link Event Event} is
  * published, whose priority could be changed by {@link #getPriority()} method.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * Here is a simple example of how to implement this interface:
  * <pre>{@code
  * public class MyEventListener implements EventListener<MyEvent> {
@@ -65,7 +65,7 @@ import static io.microsphere.reflect.TypeUtils.isAssignableFrom;
  * refer to the documentation or examples provided in the project.
  *
  * @param <E> the concrete class of {@link Event Event}
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Event
  * @see java.util.EventListener
  * @since 1.0.0
@@ -79,7 +79,7 @@ public interface EventListener<E extends Event> extends java.util.EventListener,
      * <p>This method is useful when you need to determine the specific event type that a listener is registered for.
      * It examines the generic type information of the listener to find the event type it listens to.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * Suppose there's a custom event listener defined like this:
      * <pre>{@code
      * public class MyEventListener implements EventListener<MyEvent> {
@@ -111,7 +111,7 @@ public interface EventListener<E extends Event> extends java.util.EventListener,
      * <p>This method is useful when you need to determine the specific event type that a listener is registered for.
      * It examines the generic type information of the listener to find the event type it listens to.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * Suppose there's a custom event listener defined like this:
      * <pre>{@code
      * public class MyEventListener implements EventListener<MyEvent> {
@@ -161,7 +161,7 @@ public interface EventListener<E extends Event> extends java.util.EventListener,
      * parameterized type represents an implementation of {@link EventListener}, and if so, finds
      * the event type from its generic parameters.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * Suppose you have a parameterized type representing a class like this:
      * <pre>{@code
      * public class MyEventListener implements EventListener<MyEvent> {

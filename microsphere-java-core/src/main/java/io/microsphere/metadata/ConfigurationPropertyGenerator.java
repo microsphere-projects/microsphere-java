@@ -29,7 +29,7 @@ import io.microsphere.lang.Prioritized;
  * to define their priority value. The priority is used to determine ordering via the
  * {@link Prioritized#compareTo(Prioritized)} method.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * public class JsonPropertyGenerator implements ConfigurationPropertyGenerator {
  *     public int getPriority() {

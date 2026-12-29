@@ -36,7 +36,7 @@ import static io.microsphere.util.SystemUtils.FILE_ENCODING;
  *     <li>version : Artifact Maven version</li>
  * </ul>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * // Create a default instance and execute to remove banned artifacts from classpath
  * BannedArtifactClassLoadingExecutor executor = new BannedArtifactClassLoadingExecutor();
@@ -55,7 +55,7 @@ import static io.microsphere.util.SystemUtils.FILE_ENCODING;
  * executor.execute();
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ArtifactDetector
  * @see MavenArtifact
  * @see Artifact

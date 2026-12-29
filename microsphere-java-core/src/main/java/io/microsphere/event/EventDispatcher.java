@@ -28,8 +28,8 @@ import java.util.concurrent.Executor;
  * It provides methods for adding/removing listeners and dispatching events in a specific execution context.
  * </p>
  *
- * <h3>Example Usage</h3>
- * <h4>Example 1: Using Default Dispatcher (Sequential Execution)</h4>
+ * <h2>Example Usage</h2>
+ * <h3>Example 1: Using Default Dispatcher (Sequential Execution)</h3>
  * <pre>{@code
  * EventDispatcher dispatcher = EventDispatcher.newDefault();
  * dispatcher.addEventListener(myListener);
@@ -49,7 +49,7 @@ import java.util.concurrent.Executor;
  * dispatcher.addEventListeners(listener1, listener2, listener3);
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Event
  * @see EventListener
  * @see DirectEventDispatcher

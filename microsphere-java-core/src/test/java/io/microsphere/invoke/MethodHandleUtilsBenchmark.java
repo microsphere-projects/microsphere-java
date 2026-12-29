@@ -37,7 +37,7 @@ import static org.openjdk.jmh.annotations.Mode.AverageTime;
 /**
  * The benchmark of {@link MethodHandleUtils}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see MethodHandleUtils
  * @since 1.0.0
  */

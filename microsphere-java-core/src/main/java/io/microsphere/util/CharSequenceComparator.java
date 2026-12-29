@@ -27,7 +27,7 @@ import java.util.Comparator;
  * primarily designed to be used in sorting and ordering operations.
  * </p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * List<CharSequence> sequences = Arrays.asList("apple", "banana", "apple", null);
  * Collections.sort(sequences, CharSequenceComparator.INSTANCE);
@@ -38,7 +38,7 @@ import java.util.Comparator;
  * Null values are considered smaller than non-null values. When both sequences are null, they are considered equal.
  * </p>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public class CharSequenceComparator implements Comparator<CharSequence> {
@@ -52,7 +52,7 @@ public class CharSequenceComparator implements Comparator<CharSequence> {
      * Compares two {@link CharSequence} instances lexicographically.
      * Null values are considered less than non-null values. Two null values are considered equal.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   int result = CharSequenceComparator.INSTANCE.compare("apple", "banana"); // negative
      *   int equal = CharSequenceComparator.INSTANCE.compare("same", "same");     // 0

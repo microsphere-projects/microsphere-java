@@ -32,7 +32,7 @@ import static io.microsphere.util.ClassLoaderUtils.nullSafeClassLoader;
  * and classloader usage, allowing subclasses to focus on the specific logic for resolving
  * artifact resources.</p>
  *
- * <h3>Key Features</h3>
+ * <h2>Key Features</h2>
  * <ul>
  *     <li><b>Priority Management:</b> Implements the {@link Prioritized} interface to allow sorting
  *         of resolvers based on their priorities.</li>

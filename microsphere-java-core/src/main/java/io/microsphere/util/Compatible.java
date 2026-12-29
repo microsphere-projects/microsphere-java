@@ -36,9 +36,9 @@ import static java.util.Optional.ofNullable;
  * condition relative to another version. It supports common version comparison operations such as equal to, greater than,
  * less than, and their inclusive counterparts.</p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  *
- * <h4>Example 1: Basic Usage</h4>
+ * <h3>Example 1: Basic Usage</h3>
  * <pre>{@code
  * Version currentVersion = Version.of("1.2.3");
  * Compatible<Void, String> compatible = new Compatible<>(currentVersion, v -> "Matched Condition");
@@ -95,7 +95,7 @@ public class Compatible<T, R> {
      * is applied only if the version meets the criteria defined in subsequent {@link #on(String, String, Function)}
      * or {@link #on(Operator, Version, Function)} calls.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Version currentVersion = Version.of("1.2.3");
      * Compatible<Void, String> compatible = new Compatible<>(currentVersion, v -> "Default Result");
@@ -120,7 +120,7 @@ public class Compatible<T, R> {
      * and initializes a {@link Compatible} instance with no initial conditional function. This is useful for
      * performing version-based compatibility checks on classes without manually specifying their versions.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Automatically fetches version from the manifest of the JAR containing MyComponent.class
      * Compatible<MyComponent, Boolean> compatibilityCheck = Compatible.of(MyComponent.class);
@@ -149,7 +149,7 @@ public class Compatible<T, R> {
      * <p>This method allows chaining multiple conditions. If the current version meets the condition defined by the
      * operator and compared version, the provided function will be executed. Otherwise, the chain continues to the next condition.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Version currentVersion = Version.of("1.2.3");
      * Compatible<Void, String> compatible = new Compatible<>(currentVersion, v -> "Default Result");
@@ -159,7 +159,7 @@ public class Compatible<T, R> {
      * System.out.println(result.orElse("No Match")); // Output: Condition Matched
      * }</pre>
      *
-     * @param operator            the operator to compare versions (e.g., ">", "<", "==", ">=", "<=")
+     * @param operator            the operator to compare versions (e.g., ">", "&lt;", "==", ">=", "&lt;=")
      * @param comparedVersion     the version to compare against, as a string
      * @param conditionalFunction the function to execute if the condition is met
      * @param <R>                 the return type of the conditional function
@@ -177,7 +177,7 @@ public class Compatible<T, R> {
      * <p>This method allows chaining multiple conditions. If the current version meets the condition defined by the
      * operator and compared version, the provided function will be executed. Otherwise, the chain continues to the next condition.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Version currentVersion = Version.of("1.2.3");
      * Compatible<Void, String> compatible = new Compatible<>(currentVersion, v -> "Default Result");
@@ -209,7 +209,7 @@ public class Compatible<T, R> {
      * <p>This method is typically called after chaining one or more {@link #on(String, String, Function)} conditions.
      * It evaluates the provided function (if any) against the current version and returns the computed result.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Version currentVersion = Version.of("1.2.3");
      * Compatible<Void, String> compatible = new Compatible<>(currentVersion, v -> "Default Result");
@@ -237,7 +237,7 @@ public class Compatible<T, R> {
      * <p>If a condition matches and the conditional function produces a result, the provided {@link Consumer}
      * will be invoked with that result. If no condition matches or no function is defined, the consumer is not called.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Version currentVersion = Version.of("1.2.3");
      * Compatible<Void, String> compatible = new Compatible<>(currentVersion, v -> "Default Result");
@@ -261,7 +261,7 @@ public class Compatible<T, R> {
      * the result instead of wrapping it in an {@link Optional}. It is useful when you are
      * certain that a condition will match and want to avoid handling {@link Optional}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Version currentVersion = Version.of("1.2.3");
      * Compatible<Void, String> compatible = new Compatible<>(currentVersion, v -> "Default Result");

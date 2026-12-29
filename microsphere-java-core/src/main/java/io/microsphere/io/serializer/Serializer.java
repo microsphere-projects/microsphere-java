@@ -26,7 +26,7 @@ import java.io.IOException;
  * Implementations of this interface must be thread-safe and should also ensure that the serialization process is consistent
  * and efficient.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * public class StringSerializer implements Serializer<String> {
  *     public byte[] serialize(String source) throws IOException {

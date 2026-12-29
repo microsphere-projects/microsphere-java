@@ -54,7 +54,7 @@ import static io.microsphere.util.ClassUtils.isWrapperType;
  * for converting the object to and from JSON formatted strings.
  * </p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * // Creating a new JSONObject and adding key-value pairs
  * JSONObject obj = new JSONObject();

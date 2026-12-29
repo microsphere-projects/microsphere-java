@@ -35,7 +35,7 @@ import static io.microsphere.util.Version.of;
  * by their name, parameter types, and declaring class. This class serves as a convenient wrapper for
  * method metadata and resolution logic.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * // Define a method without deprecation information
  * MethodDefinition methodDef = new MethodDefinition("1.0.0", "com.example.MyClass", "myMethod", "java.lang.String", "int");

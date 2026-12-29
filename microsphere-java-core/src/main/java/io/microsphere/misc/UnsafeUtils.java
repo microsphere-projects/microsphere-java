@@ -24,10 +24,10 @@ import static java.lang.ClassLoader.getSystemClassLoader;
 import static java.security.AccessController.doPrivileged;
 
 /**
- * {@link sun.misc.Unsafe} Utility class <p/> <b> Take case to use those utility methods in order to the stability fo
+ * {@link sun.misc.Unsafe} Utility class <p> <b> Take case to use those utility methods in order to the stability fo
  * JVM </b>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see sun.misc.Unsafe
  * @since 1.0.0
  */
@@ -44,429 +44,429 @@ public abstract class UnsafeUtils implements Utils {
     // They will not work on elements of packed arrays.
 
     /**
-     * @see {@link sun.misc.Unsafe#getInt(Object, long)}
+     * @see sun.misc.Unsafe#getInt(Object, long)
      */
     static final Method getIntMethod = findMethod(UNSAFE_CLASS, "getInt", Object.class, long.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#putInt(Object, long, int)}
+     * @see sun.misc.Unsafe#putInt(Object, long, int)
      */
     static final Method putIntMethod = findMethod(UNSAFE_CLASS, "putInt", Object.class, long.class, int.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#getObject(Object, long)}
+     * @see sun.misc.Unsafe#getObject(Object, long)
      */
     static final Method getObjectMethod = findMethod(UNSAFE_CLASS, "getObject", Object.class, long.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#putObject(Object, long, Object)}
+     * @see sun.misc.Unsafe#putObject(Object, long, Object)
      */
     static final Method putObjectMethod = findMethod(UNSAFE_CLASS, "putObject", Object.class, long.class, Object.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#getBoolean(Object, long)}
+     * @see sun.misc.Unsafe#getBoolean(Object, long)
      */
     static final Method getBooleanMethod = findMethod(UNSAFE_CLASS, "getBoolean", Object.class, long.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#putBoolean(Object, long, boolean)}
+     * @see sun.misc.Unsafe#putBoolean(Object, long, boolean)
      */
     static final Method putBooleanMethod = findMethod(UNSAFE_CLASS, "putBoolean", Object.class, long.class, boolean.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#getByte(Object, long)}
+     * @see sun.misc.Unsafe#getByte(Object, long)
      */
     static final Method getByteMethod = findMethod(UNSAFE_CLASS, "getByte", Object.class, long.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#putByte(Object, long, byte)}
+     * @see sun.misc.Unsafe#putByte(Object, long, byte)
      */
     static final Method putByteMethod = findMethod(UNSAFE_CLASS, "putByte", Object.class, long.class, byte.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#getShort(Object, long)}
+     * @see sun.misc.Unsafe#getShort(Object, long)
      */
     static final Method getShortMethod = findMethod(UNSAFE_CLASS, "getShort", Object.class, long.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#putShort(Object, long, short)}
+     * @see sun.misc.Unsafe#putShort(Object, long, short)
      */
     static final Method putShortMethod = findMethod(UNSAFE_CLASS, "putShort", Object.class, long.class, short.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#getChar(Object, long)}
+     * @see sun.misc.Unsafe#getChar(Object, long)
      */
     static final Method getCharMethod = findMethod(UNSAFE_CLASS, "getChar", Object.class, long.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#putChar(Object, long, char)}
+     * @see sun.misc.Unsafe#putChar(Object, long, char)
      */
     static final Method putCharMethod = findMethod(UNSAFE_CLASS, "putChar", Object.class, long.class, char.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#getLong(Object, long)}
+     * @see sun.misc.Unsafe#getLong(Object, long)
      */
     static final Method getLongMethod = findMethod(UNSAFE_CLASS, "getLong", Object.class, long.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#putLong(Object, long, long)}
+     * @see sun.misc.Unsafe#putLong(Object, long, long)
      */
     static final Method putLongMethod = findMethod(UNSAFE_CLASS, "putLong", Object.class, long.class, long.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#getFloat(Object, long)}
+     * @see sun.misc.Unsafe#getFloat(Object, long)
      */
     static final Method getFloatMethod = findMethod(UNSAFE_CLASS, "getFloat", Object.class, long.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#putFloat(Object, long, float)}
+     * @see sun.misc.Unsafe#putFloat(Object, long, float)
      */
     static final Method putFloatMethod = findMethod(UNSAFE_CLASS, "putFloat", Object.class, long.class, float.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#getDouble(Object, long)}
+     * @see sun.misc.Unsafe#getDouble(Object, long)
      */
     static final Method getDoubleMethod = findMethod(UNSAFE_CLASS, "getDouble", Object.class, long.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#putDouble(Object, long, double)}
+     * @see sun.misc.Unsafe#putDouble(Object, long, double)
      */
     static final Method putDoubleMethod = findMethod(UNSAFE_CLASS, "putDouble", Object.class, long.class, double.class);
 
     // These work on values in the C heap.
 
     /**
-     * @see {@link sun.misc.Unsafe#getByte(long)}
+     * @see sun.misc.Unsafe#getByte(long)
      */
     static final Method getByteFromAddressMethod = findMethod(UNSAFE_CLASS, "getByte", long.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#putByte(long, byte)}
+     * @see sun.misc.Unsafe#putByte(long, byte)
      */
     static final Method putByteToAddressMethod = findMethod(UNSAFE_CLASS, "putByte", long.class, byte.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#getShort(long)}
+     * @see sun.misc.Unsafe#getShort(long)
      */
     static final Method getShortFromAddressMethod = findMethod(UNSAFE_CLASS, "getShort", long.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#putShort(long, short)}
+     * @see sun.misc.Unsafe#putShort(long, short)
      */
     static final Method putShortToAddressMethod = findMethod(UNSAFE_CLASS, "putShort", long.class, short.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#getChar(long)}
+     * @see sun.misc.Unsafe#getChar(long)
      */
     static final Method getCharFromAddressMethod = findMethod(UNSAFE_CLASS, "getChar", long.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#putChar(long, char)}
+     * @see sun.misc.Unsafe#putChar(long, char)
      */
     static final Method putCharToAddressMethod = findMethod(UNSAFE_CLASS, "putChar", long.class, char.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#getInt(long)}
+     * @see sun.misc.Unsafe#getInt(long)
      */
     static final Method getIntFromAddressMethod = findMethod(UNSAFE_CLASS, "getInt", long.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#putInt(long, int)}
+     * @see sun.misc.Unsafe#putInt(long, int)
      */
     static final Method putIntToAddressMethod = findMethod(UNSAFE_CLASS, "putInt", long.class, int.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#getLong(long)}
+     * @see sun.misc.Unsafe#getLong(long)
      */
     static final Method getLongFromAddressMethod = findMethod(UNSAFE_CLASS, "getLong", long.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#putLong(long, long)}
+     * @see sun.misc.Unsafe#putLong(long, long)
      */
     static final Method putLongToAddressMethod = findMethod(UNSAFE_CLASS, "putLong", long.class, long.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#getFloat(long)}
+     * @see sun.misc.Unsafe#getFloat(long)
      */
     static final Method getFloatFromAddressMethod = findMethod(UNSAFE_CLASS, "getFloat", long.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#putFloat(long, float)}
+     * @see sun.misc.Unsafe#putFloat(long, float)
      */
     static final Method putFloatToAddressMethod = findMethod(UNSAFE_CLASS, "putFloat", long.class, float.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#getDouble(long)}
+     * @see sun.misc.Unsafe#getDouble(long)
      */
     static final Method getDoubleFromAddressMethod = findMethod(UNSAFE_CLASS, "getDouble", long.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#putDouble(long, double)}
+     * @see sun.misc.Unsafe#putDouble(long, double)
      */
     static final Method putDoubleToAddressMethod = findMethod(UNSAFE_CLASS, "putDouble", long.class, double.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#getAddress(long)}
+     * @see sun.misc.Unsafe#getAddress(long)
      */
     static final Method getAddressMethod = findMethod(UNSAFE_CLASS, "getAddress", long.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#putAddress(long, long)}
+     * @see sun.misc.Unsafe#putAddress(long, long)
      */
     static final Method putAddressMethod = findMethod(UNSAFE_CLASS, "putAddress", long.class, long.class);
 
     // Wrappers for malloc, realloc, free:
 
     /**
-     * @see {@link sun.misc.Unsafe#allocateMemory(long)}
+     * @see sun.misc.Unsafe#allocateMemory(long)
      */
     static final Method allocateMemoryMethod = findMethod(UNSAFE_CLASS, "allocateMemory", long.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#reallocateMemory(long, long)}
+     * @see sun.misc.Unsafe#reallocateMemory(long, long)
      */
     static final Method reallocateMemoryMethod = findMethod(UNSAFE_CLASS, "reallocateMemory", long.class, long.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#setMemory(Object, long, long, byte)}
+     * @see sun.misc.Unsafe#setMemory(Object, long, long, byte)
      */
     static final Method setMemoryMethod = findMethod(UNSAFE_CLASS, "setMemory", Object.class, long.class, long.class, byte.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#setMemory(long, long, byte)}
+     * @see sun.misc.Unsafe#setMemory(long, long, byte)
      */
     static final Method setMemoryToAddressMethod = findMethod(UNSAFE_CLASS, "setMemory", long.class, long.class, byte.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#copyMemory(Object, long, Object, long, long)}
+     * @see sun.misc.Unsafe#copyMemory(Object, long, Object, long, long)
      */
     static final Method copyMemoryMethod = findMethod(UNSAFE_CLASS, "copyMemory", Object.class, long.class, Object.class, long.class, long.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#copyMemory(long, long, long)}
+     * @see sun.misc.Unsafe#copyMemory(long, long, long)
      */
     static final Method copyMemoryFromAddressMethod = findMethod(UNSAFE_CLASS, "copyMemory", long.class, long.class, long.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#freeMemory(long)}
+     * @see sun.misc.Unsafe#freeMemory(long)
      */
     static final Method freeMemoryMethod = findMethod(UNSAFE_CLASS, "freeMemory", long.class);
 
     // Random queries
 
     /**
-     * @see {@link sun.misc.Unsafe#objectFieldOffset(Field)}
+     * @see sun.misc.Unsafe#objectFieldOffset(Field)
      */
     static final Method objectFieldOffsetMethod = findMethod(UNSAFE_CLASS, "objectFieldOffset", Field.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#staticFieldOffset(Field)}
+     * @see sun.misc.Unsafe#staticFieldOffset(Field)
      */
     static final Method staticFieldOffsetMethod = findMethod(UNSAFE_CLASS, "staticFieldOffset", Field.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#staticFieldBase(Field)}
+     * @see sun.misc.Unsafe#staticFieldBase(Field)
      */
     static final Method staticFieldBaseMethod = findMethod(UNSAFE_CLASS, "staticFieldBase", Field.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#arrayBaseOffset(Class)}
+     * @see sun.misc.Unsafe#arrayBaseOffset(Class)
      */
     static final Method arrayBaseOffsetMethod = findMethod(UNSAFE_CLASS, "arrayBaseOffset", Class.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#arrayIndexScale(Class)}
+     * @see sun.misc.Unsafe#arrayIndexScale(Class)
      */
     static final Method arrayIndexScaleMethod = findMethod(UNSAFE_CLASS, "arrayIndexScale", Class.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#addressSize()}
+     * @see sun.misc.Unsafe#addressSize()
      */
     static final Method addressSizeMethod = findMethod(UNSAFE_CLASS, "addressSize");
 
     /**
-     * @see {@link sun.misc.Unsafe#pageSize()}
+     * @see sun.misc.Unsafe#pageSize()
      */
     static final Method pageSizeMethod = findMethod(UNSAFE_CLASS, "pageSize");
 
     // Random trusted operations from JNI:
 
     /**
-     * @see {@link sun.misc.Unsafe#allocateInstance(Class)}
+     * @see sun.misc.Unsafe#allocateInstance(Class)
      */
     static final Method allocateInstanceMethod = findMethod(UNSAFE_CLASS, "allocateInstance", Class.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#throwException(Throwable)}
+     * @see sun.misc.Unsafe#throwException(Throwable)
      */
     static final Method throwExceptionMethod = findMethod(UNSAFE_CLASS, "throwException", Throwable.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#compareAndSwapObject(Object, long, Object, Object)}
+     * @see sun.misc.Unsafe#compareAndSwapObject(Object, long, Object, Object)
      */
     static final Method compareAndSwapObjectMethod = findMethod(UNSAFE_CLASS, "compareAndSwapObject", Object.class, long.class, Object.class, Object.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#compareAndSwapInt(Object, long, int, int)}
+     * @see sun.misc.Unsafe#compareAndSwapInt(Object, long, int, int)
      */
     static final Method compareAndSwapIntMethod = findMethod(UNSAFE_CLASS, "compareAndSwapInt", Object.class, long.class, int.class, int.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#compareAndSwapLong(Object, long, long, long)}
+     * @see sun.misc.Unsafe#compareAndSwapLong(Object, long, long, long)
      */
     static final Method compareAndSwapLongMethod = findMethod(UNSAFE_CLASS, "compareAndSwapLong", Object.class, long.class, long.class, long.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#getObjectVolatile(Object, long)}
+     * @see sun.misc.Unsafe#getObjectVolatile(Object, long)
      */
     static final Method getObjectVolatileMethod = findMethod(UNSAFE_CLASS, "getObjectVolatile", Object.class, long.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#putObjectVolatile(Object, long, Object)}
+     * @see sun.misc.Unsafe#putObjectVolatile(Object, long, Object)
      */
     static final Method putObjectVolatileMethod = findMethod(UNSAFE_CLASS, "putObjectVolatile", Object.class, long.class, Object.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#getIntVolatile(Object, long)}
+     * @see sun.misc.Unsafe#getIntVolatile(Object, long)
      */
     static final Method getIntVolatileMethod = findMethod(UNSAFE_CLASS, "getIntVolatile", Object.class, long.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#putIntVolatile(Object, long, int)}
+     * @see sun.misc.Unsafe#putIntVolatile(Object, long, int)
      */
     static final Method putIntVolatileMethod = findMethod(UNSAFE_CLASS, "putIntVolatile", Object.class, long.class, int.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#getBooleanVolatile(Object, long)}
+     * @see sun.misc.Unsafe#getBooleanVolatile(Object, long)
      */
     static final Method getBooleanVolatileMethod = findMethod(UNSAFE_CLASS, "getBooleanVolatile", Object.class, long.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#putBooleanVolatile(Object, long, boolean)}
+     * @see sun.misc.Unsafe#putBooleanVolatile(Object, long, boolean)
      */
     static final Method putBooleanVolatileMethod = findMethod(UNSAFE_CLASS, "putBooleanVolatile", Object.class, long.class, boolean.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#getByteVolatile(Object, long)}
+     * @see sun.misc.Unsafe#getByteVolatile(Object, long)
      */
     static final Method getByteVolatileMethod = findMethod(UNSAFE_CLASS, "getByteVolatile", Object.class, long.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#putByteVolatile(Object, long, byte)}
+     * @see sun.misc.Unsafe#putByteVolatile(Object, long, byte)
      */
     static final Method putByteVolatileMethod = findMethod(UNSAFE_CLASS, "putByteVolatile", Object.class, long.class, byte.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#getShortVolatile(Object, long)}
+     * @see sun.misc.Unsafe#getShortVolatile(Object, long)
      */
     static final Method getShortVolatileMethod = findMethod(UNSAFE_CLASS, "getShortVolatile", Object.class, long.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#putShortVolatile(Object, long, short)}
+     * @see sun.misc.Unsafe#putShortVolatile(Object, long, short)
      */
     static final Method putShortVolatileMethod = findMethod(UNSAFE_CLASS, "putShortVolatile", Object.class, long.class, short.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#getCharVolatile(Object, long)}
+     * @see sun.misc.Unsafe#getCharVolatile(Object, long)
      */
     static final Method getCharVolatileMethod = findMethod(UNSAFE_CLASS, "getCharVolatile", Object.class, long.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#putCharVolatile(Object, long, char)}
+     * @see sun.misc.Unsafe#putCharVolatile(Object, long, char)
      */
     static final Method putCharVolatileMethod = findMethod(UNSAFE_CLASS, "putCharVolatile", Object.class, long.class, char.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#getLongVolatile(Object, long)}
+     * @see sun.misc.Unsafe#getLongVolatile(Object, long)
      */
     static final Method getLongVolatileMethod = findMethod(UNSAFE_CLASS, "getLongVolatile", Object.class, long.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#putLongVolatile(Object, long, long)}
+     * @see sun.misc.Unsafe#putLongVolatile(Object, long, long)
      */
     static final Method putLongVolatileMethod = findMethod(UNSAFE_CLASS, "putLongVolatile", Object.class, long.class, long.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#getFloatVolatile(Object, long)}
+     * @see sun.misc.Unsafe#getFloatVolatile(Object, long)
      */
     static final Method getFloatVolatileMethod = findMethod(UNSAFE_CLASS, "getFloatVolatile", Object.class, long.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#putFloatVolatile(Object, long, float)}
+     * @see sun.misc.Unsafe#putFloatVolatile(Object, long, float)
      */
     static final Method putFloatVolatileMethod = findMethod(UNSAFE_CLASS, "putFloatVolatile", Object.class, long.class, float.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#getDoubleVolatile(Object, long)}
+     * @see sun.misc.Unsafe#getDoubleVolatile(Object, long)
      */
     static final Method getDoubleVolatileMethod = findMethod(UNSAFE_CLASS, "getDoubleVolatile", Object.class, long.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#putDoubleVolatile(Object, long, double)}
+     * @see sun.misc.Unsafe#putDoubleVolatile(Object, long, double)
      */
     static final Method putDoubleVolatileMethod = findMethod(UNSAFE_CLASS, "putDoubleVolatile", Object.class, long.class, double.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#putOrderedObject(Object, long, Object)}
+     * @see sun.misc.Unsafe#putOrderedObject(Object, long, Object)
      */
     static final Method putOrderedObjectMethod = findMethod(UNSAFE_CLASS, "putOrderedObject", Object.class, long.class, Object.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#putOrderedInt(Object, long, int)}
+     * @see sun.misc.Unsafe#putOrderedInt(Object, long, int)
      */
     static final Method putOrderedIntMethod = findMethod(UNSAFE_CLASS, "putOrderedInt", Object.class, long.class, int.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#putOrderedLong(Object, long, long)}
+     * @see sun.misc.Unsafe#putOrderedLong(Object, long, long)
      */
     static final Method putOrderedLongMethod = findMethod(UNSAFE_CLASS, "putOrderedLong", Object.class, long.class, long.class);
 
     // The following contain CAS-based Java implementations used on platforms not supporting native instructions
 
     /**
-     * @see {@link sun.misc.Unsafe#getAndAddInt(Object, long, int)}
+     * @see sun.misc.Unsafe#getAndAddInt(Object, long, int)
      */
     static final Method getAndAddIntMethod = findMethod(UNSAFE_CLASS, "getAndAddInt", Object.class, long.class, int.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#getAndAddLong(Object, long, long)}
+     * @see sun.misc.Unsafe#getAndAddLong(Object, long, long)
      */
     static final Method getAndAddLongMethod = findMethod(UNSAFE_CLASS, "getAndAddLong", Object.class, long.class, long.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#getAndSetInt(Object, long, int)}
+     * @see sun.misc.Unsafe#getAndSetInt(Object, long, int)
      */
     static final Method getAndSetIntMethod = findMethod(UNSAFE_CLASS, "getAndSetInt", Object.class, long.class, int.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#getAndSetLong(Object, long, long)}
+     * @see sun.misc.Unsafe#getAndSetLong(Object, long, long)
      */
     static final Method getAndSetLongMethod = findMethod(UNSAFE_CLASS, "getAndSetLong", Object.class, long.class, long.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#getAndSetObject(Object, long, Object)}
+     * @see sun.misc.Unsafe#getAndSetObject(Object, long, Object)
      */
     static final Method getAndSetObjectMethod = findMethod(UNSAFE_CLASS, "getAndSetObject", Object.class, long.class, Object.class);
 
     /**
-     * @see {@link sun.misc.Unsafe#loadFence()}
+     * @see sun.misc.Unsafe#loadFence()
      */
     static final Method loadFenceMethod = findMethod(UNSAFE_CLASS, "loadFence");
 
     /**
-     * @see {@link sun.misc.Unsafe#storeFence()}
+     * @see sun.misc.Unsafe#storeFence()
      */
     static final Method storeFenceMethod = findMethod(UNSAFE_CLASS, "storeFence");
 
     /**
-     * @see {@link sun.misc.Unsafe#fullFence()}
+     * @see sun.misc.Unsafe#fullFence()
      */
     static final Method fullFenceMethod = findMethod(UNSAFE_CLASS, "fullFence");
 
     /**
      * <code>long</code> Array base index
      *
-     * @see {@link sun.misc.Unsafe#ARRAY_LONG_BASE_OFFSET}
+     * @see sun.misc.Unsafe#ARRAY_LONG_BASE_OFFSET
      */
     public static final int LONG_ARRAY_BASE_OFFSET = getStaticFieldValue(UNSAFE_CLASS, "ARRAY_LONG_BASE_OFFSET");
 
@@ -590,7 +590,7 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Calculate the <code>long<code> type Array Index the relative offset
+     * Calculate the <code>long</code> type Array Index the relative offset
      *
      * @param index Array Index
      * @return the relative offset
@@ -600,7 +600,7 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Calculate <code>int<code> type Array Index the relative offset
+     * Calculate <code>int</code> type Array Index the relative offset
      *
      * @param index Array Index
      * @return the relative offset
@@ -610,7 +610,7 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Calculate the <code>short<code> type Array Index the relative offset
+     * Calculate the <code>short</code> type Array Index the relative offset
      *
      * @param index Array Index
      * @return the relative offset
@@ -620,7 +620,7 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Calculate the relative offset of Array Index of type <code>byte<code>
+     * Calculate the relative offset of Array Index of type <code>byte</code>
      *
      * @param index Array Index
      * @return the relative offset
@@ -630,7 +630,7 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Calculate <code>boolean<code> type Array Index the relative offset
+     * Calculate <code>boolean</code> type Array Index the relative offset
      *
      * @param index Array Index
      * @return the relative offset
@@ -640,7 +640,7 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Calculate the relative offset of Array Index of type <code>double<code>
+     * Calculate the relative offset of Array Index of type <code>double</code>
      *
      * @param index Array Index
      * @return the relative offset
@@ -650,7 +650,7 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Calculate <code>float<code> type Array Index the relative offset
+     * Calculate <code>float</code> type Array Index the relative offset
      *
      * @param index Array Index
      * @return the relative offset
@@ -660,7 +660,7 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Calculate <code>char<code> type Array Index the relative offset
+     * Calculate <code>char</code> type Array Index the relative offset
      *
      * @param index Array Index
      * @return the relative offset
@@ -670,7 +670,7 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Calculate <code>java.lang.Object<code> type Array Index the relative offset
+     * Calculate <code>java.lang.Object</code> type Array Index the relative offset
      *
      * @param index Array Index
      * @return the relative offset
@@ -717,12 +717,12 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Get the <code>long<code> value of the target Index in the Array field of the object
+     * Get the <code>long</code> value of the target Index in the Array field of the object
      *
      * @param object    Object
      * @param fieldName the name of {@link Field}
      * @param index     the index
-     * @return the <code>long<code> value
+     * @return the <code>long</code> value
      */
     public static long getLongVolatileFromArray(@Nonnull Object object, @Nonnull String fieldName, int index) throws IllegalArgumentException, ArrayIndexOutOfBoundsException {
         Object array = getFieldValue(true, object, fieldName);
@@ -737,7 +737,7 @@ public abstract class UnsafeUtils implements Utils {
      * @param object    Object
      * @param fieldName the name of {@link Field}
      * @param index     the index
-     * @return the <code>int<code> value
+     * @return the <code>int</code> value
      */
     public static int getIntVolatileFromArray(@Nonnull Object object, @Nonnull String fieldName, int index) throws IllegalArgumentException, ArrayIndexOutOfBoundsException {
         Object array = getFieldValue(true, object, fieldName);
@@ -747,12 +747,12 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Get the <code>short<code> value of the target Index in the Array field of the object
+     * Get the <code>short</code> value of the target Index in the Array field of the object
      *
      * @param object    Object
      * @param fieldName the name of {@link Field}
      * @param index     the index
-     * @return the <code>short<code> value
+     * @return the <code>short</code> value
      */
     public static short getShortVolatileFromArray(@Nonnull Object object, @Nonnull String fieldName, int index) throws IllegalArgumentException, ArrayIndexOutOfBoundsException {
         Object array = getFieldValue(true, object, fieldName);
@@ -762,12 +762,12 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Get the <code>byte<code> value of the target Index in the object Array field
+     * Get the <code>byte</code> value of the target Index in the object Array field
      *
      * @param object    Object
      * @param fieldName the name of {@link Field}
      * @param index     the index
-     * @return the <code>byte<code> value
+     * @return the <code>byte</code> value
      */
     public static byte getByteVolatileFromArray(@Nonnull Object object, @Nonnull String fieldName, int index) throws IllegalArgumentException, ArrayIndexOutOfBoundsException {
         Object array = getFieldValue(true, object, fieldName);
@@ -777,12 +777,12 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Get the <code>boolean<code> value of the target Index in the Array field of the object
+     * Get the <code>boolean</code> value of the target Index in the Array field of the object
      *
      * @param object    Object
      * @param fieldName the name of {@link Field}
      * @param index     the index
-     * @return the <code>boolean<code> value
+     * @return the <code>boolean</code> value
      */
     public static boolean getBooleanVolatileFromArray(@Nonnull Object object, @Nonnull String fieldName, int index) throws IllegalArgumentException, ArrayIndexOutOfBoundsException {
         Object array = getFieldValue(true, object, fieldName);
@@ -792,12 +792,12 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Get the <code>double<code> value of the target Index in the Array field of the object
+     * Get the <code>double</code> value of the target Index in the Array field of the object
      *
      * @param object    Object
      * @param fieldName the name of {@link Field}
      * @param index     the index
-     * @return the <code>double<code> value
+     * @return the <code>double</code> value
      */
     public static double getDoubleVolatileFromArray(@Nonnull Object object, @Nonnull String fieldName, int index) throws IllegalArgumentException, ArrayIndexOutOfBoundsException {
         Object array = getFieldValue(true, object, fieldName);
@@ -807,7 +807,7 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Get the <code>float<code> value of the target Index in the object Array field
+     * Get the <code>float</code> value of the target Index in the object Array field
      *
      * @param object    Object
      * @param fieldName the name of {@link Field}
@@ -822,14 +822,14 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Get the <code>char<code> value of the target Index in the object Array field
+     * Get the <code>char</code> value of the target Index in the object Array field
      *
      * @param object    Object
      * @param fieldName the name of {@link Field}
      * @param index     the index
-     * @return the <code>char<code> value
+     * @return the <code>char</code> value
      * @throws IllegalArgumentException       See {@link Assert#assertArrayType(Object)}
-     * @throws ArrayIndexOutOfBoundsException If <code>index<code> is less than 0, or greater than or equal to the Array length
+     * @throws ArrayIndexOutOfBoundsException If <code>index</code> is less than 0, or greater than or equal to the Array length
      */
     public static char getCharVolatileFromArray(@Nonnull Object object, @Nonnull String fieldName, int index) throws IllegalArgumentException, ArrayIndexOutOfBoundsException {
         Object array = getFieldValue(true, object, fieldName);
@@ -839,14 +839,14 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Get the <code>java.lang.Object<code> value of the target Index in the object Array field
+     * Get the <code>java.lang.Object</code> value of the target Index in the object Array field
      *
      * @param object    the target object
      * @param fieldName the name of {@link Field}
      * @param index     the index
-     * @return the <code>java.lang.Object<code> value
+     * @return the <code>java.lang.Object</code> value
      * @throws IllegalArgumentException       see {@link Assert#assertArrayType(Object)}
-     * @throws ArrayIndexOutOfBoundsException If <code>index<code> is less than 0, or greater than or equal to the Array length
+     * @throws ArrayIndexOutOfBoundsException If <code>index</code> is less than 0, or greater than or equal to the Array length
      */
     @Nullable
     public static Object getObjectVolatileFromArray(@Nonnull Object object, @Nonnull String fieldName, int index) throws IllegalArgumentException, ArrayIndexOutOfBoundsException {
@@ -1013,7 +1013,7 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Sets the given double value to the <code>volatile<code> field of the specified object
+     * Sets the given double value to the <code>volatile</code> field of the specified object
      *
      * @param object    the target object
      * @param fieldName the name of {@link Field}
@@ -1026,7 +1026,7 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Sets the given float value to the <code>volatile<code> field of the specified object
+     * Sets the given float value to the <code>volatile</code> field of the specified object
      *
      * @param object    the target object
      * @param fieldName the name of {@link Field}
@@ -1039,7 +1039,7 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Sets the given short value to the <code>volatile<code> field of the specified object
+     * Sets the given short value to the <code>volatile</code> field of the specified object
      *
      * @param object    the target object
      * @param fieldName the name of {@link Field}
@@ -1052,7 +1052,7 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Sets the given byte value to the <code>volatile<code> field of the specified object
+     * Sets the given byte value to the <code>volatile</code> field of the specified object
      *
      * @param object    the target object
      * @param fieldName the name of {@link Field}
@@ -1065,7 +1065,7 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Sets the given boolean value to the <code>volatile<code> field of the specified object
+     * Sets the given boolean value to the <code>volatile</code> field of the specified object
      *
      * @param object    the target object
      * @param fieldName the name of {@link Field}
@@ -1078,7 +1078,7 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Sets the given char value to the <code>volatile<code> field of the specified object
+     * Sets the given char value to the <code>volatile</code> field of the specified object
      *
      * @param object    the target object
      * @param fieldName the name of {@link Field}
@@ -1091,7 +1091,7 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Sets the given Object value to the <code>volatile<code> field of the specified object
+     * Sets the given Object value to the <code>volatile</code> field of the specified object
      *
      * @param object    the target object
      * @param fieldName the name of {@link Field}
@@ -1104,7 +1104,7 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Sets the given long value to the <code>volatile<code> field of the specified object
+     * Sets the given long value to the <code>volatile</code> field of the specified object
      *
      * @param object    the target object
      * @param fieldName the name of {@link Field}
@@ -1117,7 +1117,7 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Sets the given int value to the <code>volatile<code> field of the specified object
+     * Sets the given int value to the <code>volatile</code> field of the specified object
      *
      * @param object    the target object
      * @param fieldName the name of {@link Field}
@@ -1130,14 +1130,14 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Sets the given <code>long<code> value to a field of the specified object
+     * Sets the given <code>long</code> value to a field of the specified object
      *
      * @param object    the target object
      * @param fieldName the name of {@link Field}
      * @param index     the index
      * @param value     <code>long</code> value
      * @throws IllegalArgumentException       see {@link Assert#assertArrayType(Object)}
-     * @throws ArrayIndexOutOfBoundsException If <code>index<code> is less than 0, or greater than or equal to the Array length
+     * @throws ArrayIndexOutOfBoundsException If <code>index</code> is less than 0, or greater than or equal to the Array length
      */
     public static void putLongVolatileIntoArray(@Nonnull Object object, @Nonnull String fieldName, int index, long value) throws IllegalArgumentException, ArrayIndexOutOfBoundsException {
         Object array = getFieldValue(true, object, fieldName);
@@ -1147,14 +1147,14 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Sets the given <code>long<code> value to the fields of the specified object (sequential writing)
+     * Sets the given <code>long</code> value to the fields of the specified object (sequential writing)
      *
      * @param object    the target object
      * @param fieldName the name of {@link Field}
      * @param index     the index
      * @param value     <code>long</code> value
      * @throws IllegalArgumentException       see {@link Assert#assertArrayType(Object)}
-     * @throws ArrayIndexOutOfBoundsException If <code>index<code> is less than 0, or greater than or equal to the Array length
+     * @throws ArrayIndexOutOfBoundsException If <code>index</code> is less than 0, or greater than or equal to the Array length
      */
     public static void putOrderedLongIntoArray(@Nonnull Object object, @Nonnull String fieldName, int index, long value) throws IllegalArgumentException, ArrayIndexOutOfBoundsException {
         Object array = getFieldValue(true, object, fieldName);
@@ -1164,14 +1164,14 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Sets the given <code>int<code> value to a field of the specified object
+     * Sets the given <code>int</code> value to a field of the specified object
      *
      * @param object    the target object
      * @param fieldName the name of {@link Field}
      * @param index     the index
      * @param value     <code>int</code> value
      * @throws IllegalArgumentException       see {@link Assert#assertArrayType(Object)}
-     * @throws ArrayIndexOutOfBoundsException If <code>index<code> is less than 0, or greater than or equal to the Array length
+     * @throws ArrayIndexOutOfBoundsException If <code>index</code> is less than 0, or greater than or equal to the Array length
      */
     public static void putIntVolatileIntoArray(@Nonnull Object object, @Nonnull String fieldName, int index, int value) throws IllegalArgumentException, ArrayIndexOutOfBoundsException {
         Object array = getFieldValue(true, object, fieldName);
@@ -1181,14 +1181,14 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Sets the given <code>int<code> value to a field of the specified object (sequential writing)
+     * Sets the given <code>int</code> value to a field of the specified object (sequential writing)
      *
      * @param object    the target object
      * @param fieldName the name of {@link Field}
      * @param index     the index
      * @param value     <code>int</code> value
      * @throws IllegalArgumentException       see {@link Assert#assertArrayType(Object)}
-     * @throws ArrayIndexOutOfBoundsException If <code>index<code> is less than 0, or greater than or equal to the Array length
+     * @throws ArrayIndexOutOfBoundsException If <code>index</code> is less than 0, or greater than or equal to the Array length
      */
     public static void putOrderedIntIntoArray(@Nonnull Object object, @Nonnull String fieldName, int index, int value) throws IllegalArgumentException, ArrayIndexOutOfBoundsException {
         Object array = getFieldValue(true, object, fieldName);
@@ -1198,14 +1198,14 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Sets the given <code>short<code> value to a field of the specified object
+     * Sets the given <code>short</code> value to a field of the specified object
      *
      * @param object    the target object
      * @param fieldName the name of {@link Field}
      * @param index     the index
      * @param value     <code>short</code> value
      * @throws IllegalArgumentException       see {@link Assert#assertArrayType(Object)}
-     * @throws ArrayIndexOutOfBoundsException If <code>index<code> is less than 0, or greater than or equal to the Array length
+     * @throws ArrayIndexOutOfBoundsException If <code>index</code> is less than 0, or greater than or equal to the Array length
      */
     public static void putShortVolatileIntoArray(@Nonnull Object object, @Nonnull String fieldName, int index, short value) throws IllegalArgumentException, ArrayIndexOutOfBoundsException {
         Object array = getFieldValue(true, object, fieldName);
@@ -1215,14 +1215,14 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Sets the given <code>byte<code> value to a field of the specified object
+     * Sets the given <code>byte</code> value to a field of the specified object
      *
      * @param object    the target object
      * @param fieldName the name of {@link Field}
      * @param index     the index
      * @param value     <code>byte</code> value
      * @throws IllegalArgumentException       see {@link Assert#assertArrayType(Object)}
-     * @throws ArrayIndexOutOfBoundsException If <code>index<code> is less than 0, or greater than or equal to the Array length
+     * @throws ArrayIndexOutOfBoundsException If <code>index</code> is less than 0, or greater than or equal to the Array length
      */
     public static void putByteVolatileIntoArray(@Nonnull Object object, @Nonnull String fieldName, int index, byte value) throws IllegalArgumentException, ArrayIndexOutOfBoundsException {
         Object array = getFieldValue(true, object, fieldName);
@@ -1232,14 +1232,14 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Sets the given <code>boolean<code> value to a field of the specified object
+     * Sets the given <code>boolean</code> value to a field of the specified object
      *
      * @param object    the target object
      * @param fieldName the name of {@link Field}
      * @param index     the index
      * @param value     <code>boolean</code> value
      * @throws IllegalArgumentException       see {@link Assert#assertArrayType(Object)}
-     * @throws ArrayIndexOutOfBoundsException If <code>index<code> is less than 0, or greater than or equal to the Array length
+     * @throws ArrayIndexOutOfBoundsException If <code>index</code> is less than 0, or greater than or equal to the Array length
      */
     public static void putBooleanVolatileIntoArray(@Nonnull Object object, @Nonnull String fieldName, int index, boolean value) throws IllegalArgumentException, ArrayIndexOutOfBoundsException {
         Object array = getFieldValue(true, object, fieldName);
@@ -1249,14 +1249,14 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Sets the given <code>double<code> value to a field of the specified object
+     * Sets the given <code>double</code> value to a field of the specified object
      *
      * @param object    the target object
      * @param fieldName the name of {@link Field}
      * @param index     the index
      * @param value     <code>double</code> value
      * @throws IllegalArgumentException       see {@link Assert#assertArrayType(Object)}
-     * @throws ArrayIndexOutOfBoundsException If <code>index<code> is less than 0, or greater than or equal to the Array length
+     * @throws ArrayIndexOutOfBoundsException If <code>index</code> is less than 0, or greater than or equal to the Array length
      */
     public static void putDoubleVolatileIntoArray(@Nonnull Object object, @Nonnull String fieldName, int index, double value) throws IllegalArgumentException, ArrayIndexOutOfBoundsException {
         Object array = getFieldValue(true, object, fieldName);
@@ -1266,14 +1266,14 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Sets the given <code>float<code> value to the field of the specified object
+     * Sets the given <code>float</code> value to the field of the specified object
      *
      * @param object    the target object
      * @param fieldName the name of {@link Field}
      * @param index     the index
      * @param value     <code>float</code> value
      * @throws IllegalArgumentException       see {@link Assert#assertArrayType(Object)}
-     * @throws ArrayIndexOutOfBoundsException If <code>index<code> is less than 0, or greater than or equal to the Array length
+     * @throws ArrayIndexOutOfBoundsException If <code>index</code> is less than 0, or greater than or equal to the Array length
      */
     public static void putFloatVolatileIntoArray(@Nonnull Object object, @Nonnull String fieldName, int index, float value) throws IllegalArgumentException, ArrayIndexOutOfBoundsException {
         Object array = getFieldValue(true, object, fieldName);
@@ -1283,14 +1283,14 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Sets the given <code>char<code> value to a field of the specified object
+     * Sets the given <code>char</code> value to a field of the specified object
      *
      * @param object    the target object
      * @param fieldName the name of {@link Field}
      * @param index     the index
      * @param value     <code>char</code> value
      * @throws IllegalArgumentException       see {@link Assert#assertArrayType(Object)}
-     * @throws ArrayIndexOutOfBoundsException If <code>index<code> is less than 0, or greater than or equal to the Array length
+     * @throws ArrayIndexOutOfBoundsException If <code>index</code> is less than 0, or greater than or equal to the Array length
      */
     public static void putCharVolatileIntoArray(@Nonnull Object object, @Nonnull String fieldName, int index, char value) throws IllegalArgumentException, ArrayIndexOutOfBoundsException {
         Object array = getFieldValue(true, object, fieldName);
@@ -1300,14 +1300,14 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Sets the given <code>java.lang.Object<code> value to a field of the specified object
+     * Sets the given <code>java.lang.Object</code> value to a field of the specified object
      *
      * @param object    the target object
      * @param fieldName the name of {@link Field}
      * @param index     the index
      * @param value     <code>java.lang.Object</code> value
      * @throws IllegalArgumentException       see {@link Assert#assertArrayType(Object)}
-     * @throws ArrayIndexOutOfBoundsException If <code>index<code> is less than 0, or greater than or equal to the Array length
+     * @throws ArrayIndexOutOfBoundsException If <code>index</code> is less than 0, or greater than or equal to the Array length
      */
     public static void putObjectVolatileIntoArray(@Nonnull Object object, @Nonnull String fieldName, int index, @Nullable Object value) throws IllegalArgumentException, ArrayIndexOutOfBoundsException {
         Object array = getFieldValue(true, object, fieldName);
@@ -1317,14 +1317,14 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Sets the given <code>java.lang.Object<code> value to the fields of the specified object (sequential writing)
+     * Sets the given <code>java.lang.Object</code> value to the fields of the specified object (sequential writing)
      *
      * @param object    the target object
      * @param fieldName the name of {@link Field}
      * @param index     the index
      * @param value     <code>java.lang.Object</code> value
      * @throws IllegalArgumentException       see {@link Assert#assertArrayType(Object)}
-     * @throws ArrayIndexOutOfBoundsException If <code>index<code> is less than 0, or greater than or equal to the Array length
+     * @throws ArrayIndexOutOfBoundsException If <code>index</code> is less than 0, or greater than or equal to the Array length
      */
     public static void putOrderedObjectIntoArray(@Nonnull Object object, @Nonnull String fieldName, int index, @Nullable Object value) throws IllegalArgumentException, ArrayIndexOutOfBoundsException {
         Object array = getFieldValue(true, object, fieldName);
@@ -1443,7 +1443,7 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Get the Object value of the specified object <code>volatile<code> field
+     * Get the Object value of the specified object <code>volatile</code> field
      *
      * @param object    the target object
      * @param fieldName the name of {@link Field}
@@ -1456,7 +1456,7 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Get the long value of the <code>volatile<code> field of the specified object
+     * Get the long value of the <code>volatile</code> field of the specified object
      *
      * @param object    the target object
      * @param fieldName the name of {@link Field}
@@ -1468,7 +1468,7 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Get the double value of the <code>volatile<code> field of the specified object
+     * Get the double value of the <code>volatile</code> field of the specified object
      *
      * @param object    the target object
      * @param fieldName the name of {@link Field}
@@ -1480,7 +1480,7 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Get the float value of the <code>volatile<code> field of the specified object
+     * Get the float value of the <code>volatile</code> field of the specified object
      *
      * @param object    the target object
      * @param fieldName the name of {@link Field}
@@ -1492,7 +1492,7 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Get the short value of the <code>volatile<code> field of the specified object
+     * Get the short value of the <code>volatile</code> field of the specified object
      *
      * @param object    the target object
      * @param fieldName the name of {@link Field}
@@ -1504,7 +1504,7 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Get the byte value of the <code>volatile<code> field of the specified object
+     * Get the byte value of the <code>volatile</code> field of the specified object
      *
      * @param object    the target object
      * @param fieldName the name of {@link Field}
@@ -1528,7 +1528,7 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Get the char value of the <code>volatile<code> field of the specified object
+     * Get the char value of the <code>volatile</code> field of the specified object
      *
      * @param object    the target object
      * @param fieldName the name of {@link Field}
@@ -1540,7 +1540,7 @@ public abstract class UnsafeUtils implements Utils {
     }
 
     /**
-     * Get the int value of the <code>volatile<code> field of the specified object
+     * Get the int value of the <code>volatile</code> field of the specified object
      *
      * @param object    the target object
      * @param fieldName the name of {@link Field}
@@ -1678,7 +1678,7 @@ public abstract class UnsafeUtils implements Utils {
      * @throws RuntimeException No defined exceptions are thrown, not even
      *                          {@link NullPointerException}
      * @deprecated Use {@link java.lang.invoke.VarHandle#get(Object...)} or
-     * {@link java.lang.foreign.java.lang.foreign.MemorySegment#get(java.lang.foreign.java.lang.foreign.ValueLayout.OfInt, long)} instead.
+     * {@link java.lang.foreign.MemorySegment#get(java.lang.foreign.ValueLayout.OfInt, long)} instead.
      */
     public static int getInt(@Nullable Object o, long offset) {
         return invokeMethod(unsafe, getIntMethod, o, offset);
@@ -1704,7 +1704,7 @@ public abstract class UnsafeUtils implements Utils {
      * @throws RuntimeException No defined exceptions are thrown, not even
      *                          {@link NullPointerException}
      * @deprecated Use {@link java.lang.invoke.VarHandle#set(Object...)} or
-     * {@link java.lang.foreign.java.lang.foreign.MemorySegment#set(java.lang.foreign.java.lang.foreign.ValueLayout.OfInt, long, int)} instead.
+     * {@link java.lang.foreign.MemorySegment#set(java.lang.foreign.ValueLayout.OfInt, long, int)} instead.
      */
     public static void putInt(@Nullable Object o, long offset, int x) {
         invokeMethod(unsafe, putIntMethod, o, offset, x);
@@ -1738,7 +1738,7 @@ public abstract class UnsafeUtils implements Utils {
     /**
      * @see #getInt(Object, long)
      * @deprecated Use {@link java.lang.invoke.VarHandle#get(Object...)} or
-     * {@link java.lang.foreign.java.lang.foreign.MemorySegment#get(java.lang.foreign.java.lang.foreign.ValueLayout.OfBoolean, long)} instead.
+     * {@link java.lang.foreign.MemorySegment#get(java.lang.foreign.ValueLayout.OfBoolean, long)} instead.
      */
     public static boolean getBoolean(@Nullable Object o, long offset) {
         return invokeMethod(unsafe, getBooleanMethod, o, offset);
@@ -1747,7 +1747,7 @@ public abstract class UnsafeUtils implements Utils {
     /**
      * @see #putInt(Object, long, int)
      * @deprecated Use {@link java.lang.invoke.VarHandle#set(Object...)} or
-     * {@link java.lang.foreign.java.lang.foreign.MemorySegment#set(java.lang.foreign.java.lang.foreign.ValueLayout.OfBoolean, long, boolean)} instead.
+     * {@link java.lang.foreign.MemorySegment#set(java.lang.foreign.ValueLayout.OfBoolean, long, boolean)} instead.
      */
     public static void putBoolean(@Nullable Object o, long offset, boolean x) {
         invokeMethod(unsafe, putBooleanMethod, o, offset, x);
@@ -1869,7 +1869,7 @@ public abstract class UnsafeUtils implements Utils {
      * results are undefined.
      *
      * @see #allocateMemory
-     * @see {@link sun.misc.Unsafe#getByte(Object, long)}
+     * @see sun.misc.Unsafe#getByte(Object, long)
      * @deprecated Use {@link java.lang.foreign} to access off-heap memory.
      */
     public static byte getByte(long address) {
@@ -2103,7 +2103,7 @@ public abstract class UnsafeUtils implements Utils {
      *
      * @throws RuntimeException if any of the arguments is invalid
      * @since JDK 1.7
-     * @deprecated {@link java.lang.foreign.java.lang.foreign.MemorySegment#fill(byte)} fills the contents of a memory
+     * @deprecated {@link java.lang.foreign.MemorySegment#fill(byte)} fills the contents of a memory
      * segment with a given value.
      */
     public static void setMemory(@Nullable Object o, long offset, long bytes, byte value) {
@@ -2117,10 +2117,10 @@ public abstract class UnsafeUtils implements Utils {
      *
      * <p>Equivalent to {@code setMemory(null, address, bytes, value)}.
      *
-     * @deprecated {@link java.lang.foreign.java.lang.foreign.MemorySegment#fill(byte)} fills the contents of a memory
+     * @deprecated {@link java.lang.foreign.MemorySegment#fill(byte)} fills the contents of a memory
      * segment with a given value.
      * <p>
-     * Use {@link java.lang.foreign.java.lang.foreign.MemorySegment} and its bulk copy methods instead.
+     * Use {@link java.lang.foreign.MemorySegment} and its bulk copy methods instead.
      */
     public static void setMemory(long address, long bytes, byte value) {
         invokeMethod(unsafe, setMemoryToAddressMethod, address, bytes, value);
@@ -2152,7 +2152,7 @@ public abstract class UnsafeUtils implements Utils {
      *
      * @throws RuntimeException if any of the arguments is invalid
      * @since JDK 1.7
-     * @deprecated Use {@link java.lang.foreign.java.lang.foreign.MemorySegment} and its bulk copy methods instead.
+     * @deprecated Use {@link java.lang.foreign.MemorySegment} and its bulk copy methods instead.
      */
     public static void copyMemory(@Nullable Object srcBase, long srcOffset, @Nullable Object destBase, long destOffset, long bytes) {
         invokeMethod(unsafe, copyMemoryMethod, srcBase, srcOffset, destBase, destOffset, bytes);
@@ -2165,7 +2165,7 @@ public abstract class UnsafeUtils implements Utils {
      * <p>
      * Equivalent to {@code copyMemory(null, srcAddress, null, destAddress, bytes)}.
      *
-     * @deprecated Use {@link java.lang.foreign.java.lang.foreign.MemorySegment} and its bulk copy methods instead.
+     * @deprecated Use {@link java.lang.foreign.MemorySegment} and its bulk copy methods instead.
      */
     public static void copyMemory(long srcAddress, long destAddress, long bytes) {
         invokeMethod(unsafe, copyMemoryFromAddressMethod, srcAddress, destAddress, bytes);
@@ -2297,7 +2297,7 @@ public abstract class UnsafeUtils implements Utils {
      * other primitive types (as stored in native memory blocks) is determined
      * fully by their information content.
      *
-     * @deprecated Use {@link java.lang.foreign.java.lang.foreign.ValueLayout#ADDRESS}.{@link java.lang.foreign.MemoryLayout#byteSize()} instead.
+     * @deprecated Use {@link java.lang.foreign.ValueLayout#ADDRESS}.{@link java.lang.foreign.MemoryLayout#byteSize()} instead.
      */
     public static int addressSize() {
         return invokeMethod(unsafe, addressSizeMethod);

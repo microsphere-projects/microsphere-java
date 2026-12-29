@@ -37,7 +37,7 @@ import static java.util.Objects.nonNull;
  * targeting the {@code sun.management.VMManagementImpl} class which provides a method to retrieve the native
  * process ID.</p>
  *
- * <h3>How It Works</h3>
+ * <h2>How It Works</h2>
  * <p>The process ID is obtained via reflection by accessing the hidden "jvm" field in the {@link RuntimeMXBean}
  * instance, and then invoking the {@code getProcessId()} method on that internal object. This approach is
  * specific to the HotSpot JVM and may not be available on all JVM implementations.</p>
@@ -56,7 +56,7 @@ import static java.util.Objects.nonNull;
  * but not the highest priority. The priority helps determine which resolver should be used when multiple
  * resolvers are available.</p>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ProcessIdResolver
  * @since 1.0.0
  */

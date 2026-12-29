@@ -34,7 +34,7 @@ import static io.microsphere.util.ArrayUtils.length;
  * {@link #trace(String)}, {@link #debug(String)}, etc.) according to their specific logging backend.
  * </p>
  *
- * <h3>Message Formatting</h3>
+ * <h2>Message Formatting</h2>
  * <p>
  * The class supports formatted logging using a syntax similar to SLF4J or Java's {@link String#format(String, Object...)}. For example:
  * </p>

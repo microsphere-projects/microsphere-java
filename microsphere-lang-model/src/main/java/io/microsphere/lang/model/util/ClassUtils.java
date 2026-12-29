@@ -47,7 +47,7 @@ public interface ClassUtils extends Utils {
      * as a {@link TypeMirror}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>
      * TypeMirror type = processingEnv.getElementUtils().getTypeElement("com.example.MyClass").asType();
      * String className = getClassName(type); // returns "com.example.MyClass"
@@ -69,11 +69,11 @@ public interface ClassUtils extends Utils {
      * It is particularly useful in annotation processors or compile-time tools where
      * types are primarily accessed via their mirror representations.
      *
-     * <h3>Example Usage</h3>
-     * <pre>
+     * <h4>Example Usage</h4>
+     * <pre>{@code
      * TypeMirror type = processingEnv.getElementUtils().getTypeElement("com.example.MyClass").asType();
      * Class<?> clazz = ClassUtils.loadClass(type); // loads com.example.MyClass
-     * </pre>
+     * }</pre>
      *
      * @param type the type mirror representing the class to load
      * @return the resolved {@link Class}, or {@code null} if the class cannot be found
@@ -90,11 +90,11 @@ public interface ClassUtils extends Utils {
      * obtained from {@link ClassUtils}. If the class is not found, an attempt is made to resolve it
      * as a nested or inner class by replacing the last dot ({@code .}) with a dollar sign ({@code $}).
      *
-     * <h3>Example Usage</h3>
-     * <pre>
+     * <h4>Example Usage</h4>
+     * <pre>{@code
      * Class<?> clazz = ClassUtils.loadClass("com.example.MyClass");
      * // If MyClass is an inner class, this may also attempt to load "com.example.My$Class"
-     * </pre>
+     * }</pre>
      *
      * @param className the fully qualified name of the class to load
      * @return the resolved {@link Class}, or {@code null} if the class cannot be found

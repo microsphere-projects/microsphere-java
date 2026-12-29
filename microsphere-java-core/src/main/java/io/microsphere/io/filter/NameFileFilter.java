@@ -26,7 +26,7 @@ import static io.microsphere.util.Assert.assertNotEmpty;
 /**
  * Filters filenames for a certain name.
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see IOFileFilter
  * @since 1.0.0
  */

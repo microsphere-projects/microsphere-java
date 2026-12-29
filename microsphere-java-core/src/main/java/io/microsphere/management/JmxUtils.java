@@ -119,7 +119,7 @@ public abstract class JmxUtils implements Utils {
     /**
      * Returns the managed bean for the class loading system of the Java virtual machine.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ClassLoadingMXBean classLoadingMXBean = JmxUtils.getClassLoadingMXBean();
      * long loadedClassCount = classLoadingMXBean.getLoadedClassCount();
@@ -140,7 +140,7 @@ public abstract class JmxUtils implements Utils {
     /**
      * Returns the managed bean for the memory system of the Java virtual machine.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * MemoryMXBean memoryMXBean = JmxUtils.getMemoryMXBean();
      * MemoryUsage heapMemoryUsage = memoryMXBean.getHeapMemoryUsage();
@@ -161,7 +161,7 @@ public abstract class JmxUtils implements Utils {
     /**
      * Returns the managed bean for the thread system of the Java virtual machine.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ThreadMXBean threadMXBean = JmxUtils.getThreadMXBean();
      * long threadCount = threadMXBean.getThreadCount();
@@ -182,7 +182,7 @@ public abstract class JmxUtils implements Utils {
     /**
      * Returns the managed bean for the runtime system of the Java virtual machine.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * RuntimeMXBean runtimeMXBean = JmxUtils.getRuntimeMXBean();
      * String jvmName = runtimeMXBean.getName();
@@ -204,7 +204,7 @@ public abstract class JmxUtils implements Utils {
      * Returns the managed bean for the compilation system of the Java virtual machine.
      * This method returns an empty {@link Optional} if the Java virtual machine has no compilation system.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Optional<CompilationMXBean> compilationMXBean = JmxUtils.getCompilationMXBean();
      * if (compilationMXBean.isPresent()) {
@@ -231,7 +231,7 @@ public abstract class JmxUtils implements Utils {
     /**
      * Returns the managed bean for the operating system on which the Java virtual machine is running.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * OperatingSystemMXBean osMXBean = JmxUtils.getOperatingSystemMXBean();
      * String osName = osMXBean.getName();
@@ -260,7 +260,7 @@ public abstract class JmxUtils implements Utils {
      * The returned list is unmodifiable and reflects the current state of the JVM's memory pools.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * List<MemoryPoolMXBean> memoryPools = JmxUtils.getMemoryPoolMXBeans();
      * for (MemoryPoolMXBean pool : memoryPools) {
@@ -289,7 +289,7 @@ public abstract class JmxUtils implements Utils {
      * memory managers are added or removed during execution.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * List<MemoryManagerMXBean> memoryManagers = JmxUtils.getMemoryManagerMXBeans();
      * for (MemoryManagerMXBean manager : memoryManagers) {
@@ -320,7 +320,7 @@ public abstract class JmxUtils implements Utils {
      * garbage collectors are added or removed during execution.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * List<GarbageCollectorMXBean> garbageCollectors = JmxUtils.getGarbageCollectorMXBeans();
      * for (GarbageCollectorMXBean gc : garbageCollectors) {
@@ -347,7 +347,7 @@ public abstract class JmxUtils implements Utils {
      * Retrieves a read-only map of MBean attributes for the specified MBean registered in the given MBeanServer.
      * The keys are attribute names, and the values are corresponding {@link MBeanAttribute} instances.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * MBeanServer mBeanServer = ManagementFactory.getPlatformMBeanServer();
      * ObjectName objectName = new ObjectName("java.lang", "type", "Memory");
@@ -392,7 +392,7 @@ public abstract class JmxUtils implements Utils {
      * metadata ({@link MBeanAttributeInfo}) and the current value of the attribute.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * MBeanServer mBeanServer = ManagementFactory.getPlatformMBeanServer();
      * ObjectName objectName = new ObjectName("java.lang", "type", "Memory");
@@ -435,7 +435,7 @@ public abstract class JmxUtils implements Utils {
      * then fetches its current value from the MBean.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * MBeanServer mBeanServer = ManagementFactory.getPlatformMBeanServer();
      * ObjectName objectName = new ObjectName("java.lang", "type", "Memory");
@@ -465,7 +465,7 @@ public abstract class JmxUtils implements Utils {
      * {@code null} is returned.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * MBeanServer mBeanServer = ManagementFactory.getPlatformMBeanServer();
      * ObjectName objectName = new ObjectName("java.lang", "type", "Memory");
@@ -493,7 +493,7 @@ public abstract class JmxUtils implements Utils {
      * otherwise, it returns {@code null} and logs a warning if the attribute is not found.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * MBeanServer mBeanServer = ManagementFactory.getPlatformMBeanServer();
      * ObjectName objectName = new ObjectName("java.lang", "type", "Memory");
@@ -541,7 +541,7 @@ public abstract class JmxUtils implements Utils {
      * constructors, and notifications.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * MBeanServer mBeanServer = ManagementFactory.getPlatformMBeanServer();
      * ObjectName objectName = new ObjectName("java.lang", "type", "Memory");
@@ -585,7 +585,6 @@ public abstract class JmxUtils implements Utils {
     }
 
     /**
-     * @see com.sun.jmx.mbeanserver.Introspector#descriptorForElement(AnnotatedElement)
      */
     @Nonnull
     public static Descriptor descriptorForElement(@Nonnull AnnotatedElement annotatedElement) {
@@ -594,7 +593,6 @@ public abstract class JmxUtils implements Utils {
     }
 
     /**
-     * @see com.sun.jmx.mbeanserver.Introspector#descriptorForAnnotations(Annotation[])
      */
     @Nonnull
     public static Descriptor descriptorForAnnotations(@Nullable Annotation[] annotations) {

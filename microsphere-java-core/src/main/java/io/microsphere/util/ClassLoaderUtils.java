@@ -70,7 +70,7 @@ import static java.util.Objects.nonNull;
 /**
  * {@link ClassLoader} Utility
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ClassLoader
  * @since 1.0.0
  */
@@ -96,7 +96,7 @@ public abstract class ClassLoaderUtils implements Utils {
     /**
      * Returns the number of classes that are currently loaded in the Java virtual machine.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * int loadedClassCount = ClassLoaderUtils.getLoadedClassCount();
      * System.out.println("Currently loaded classes: " + loadedClassCount);
@@ -111,7 +111,7 @@ public abstract class ClassLoaderUtils implements Utils {
     /**
      * Returns the total number of classes that have been unloaded since the Java virtual machine has started execution.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * long unloadedClassCount = ClassLoaderUtils.getUnloadedClassCount();
      * System.out.println("Total unloaded classes: " + unloadedClassCount);
@@ -126,7 +126,7 @@ public abstract class ClassLoaderUtils implements Utils {
     /**
      * Returns the total number of classes that have been loaded since the Java virtual machine has started execution.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * long totalLoadedClassCount = ClassLoaderUtils.getTotalLoadedClassCount();
      * System.out.println("Total loaded classes: " + totalLoadedClassCount);
@@ -146,7 +146,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * When verbose mode is enabled, the JVM typically prints a message each time a class file is loaded.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * boolean isVerbose = ClassLoaderUtils.isVerbose();
      * if (isVerbose) {
@@ -156,7 +156,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * }
      * }</pre>
      *
-     * @return <tt>true</tt> if the JVM is running with verbose class loading output enabled; <tt>false</tt> otherwise.
+     * @return <code>true</code> if the JVM is running with verbose class loading output enabled; <code>false</code> otherwise.
      */
     public static boolean isVerbose() {
         return classLoadingMXBean.isVerbose();
@@ -171,7 +171,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * This method can be called by multiple threads concurrently. Each invocation enables or disables the verbose output globally.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Enable verbose class loading output
      * ClassLoaderUtils.setVerbose(true);
@@ -180,7 +180,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * ClassLoaderUtils.setVerbose(false);
      * }</pre>
      *
-     * @param value <tt>true</tt> to enable verbose output; <tt>false</tt> to disable it.
+     * @param value <code>true</code> to enable verbose output; <code>false</code> to disable it.
      * @throws SecurityException if a security manager exists and the caller does not have the required {@link java.lang.management.ManagementPermission} with "control" action.
      */
     public static void setVerbose(boolean value) {
@@ -196,7 +196,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * preventing {@link NullPointerException} in scenarios where a null ClassLoader might
      * represent the bootstrap ClassLoader or an uninitialized state.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Handle a potentially null ClassLoader
      * ClassLoader contextLoader = Thread.currentThread().getContextClassLoader(); // Might be null
@@ -228,7 +228,7 @@ public abstract class ClassLoaderUtils implements Utils {
      *   <li>Finally, if neither is available, it falls back to the system ClassLoader</li>
      * </ol>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ClassLoader classLoader = ClassLoaderUtils.getDefaultClassLoader();
      * if (classLoader != null) {
@@ -276,7 +276,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * <p>If the provided {@code loadedClass} is null, this method attempts to find the ClassLoader of the caller class using
      * the specified stack frame depth. If that fails, it falls back to the system ClassLoader.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Case 1: Get ClassLoader from a known class
      * ClassLoader classLoader = ClassLoaderUtils.getClassLoader(MyClass.class);
@@ -310,7 +310,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * and then returns the associated ClassLoader for that class. It uses a fixed stack frame depth of 4
      * to identify the caller, which is suitable for most direct usage scenarios.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ClassLoader callerClassLoader = ClassLoaderUtils.getCallerClassLoader();
      * if (callerClassLoader != null) {
@@ -334,7 +334,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * <p>If the provided ClassLoader is null, it will use the default ClassLoader determined by
      * {@link #getDefaultClassLoader()}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Find loaded classes with a specific ClassLoader
      * ClassLoader classLoader = MyClass.class.getClassLoader();
@@ -364,7 +364,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * <p>If the provided ClassLoader is null, it will use the default ClassLoader determined by
      * {@link #getDefaultClassLoader()}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Find loaded classes with a specific ClassLoader
      * ClassLoader classLoader = MyClass.class.getClassLoader();
@@ -407,7 +407,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * <p>If the provided {@link ClassLoader} is null, it will use the default ClassLoader determined by
      * {@link #getDefaultClassLoader()}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Check if a class is loaded using a specific ClassLoader
      * ClassLoader classLoader = MyClass.class.getClassLoader();
@@ -437,7 +437,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * {@link #getDefaultClassLoader()}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Check if a class is loaded using a specific ClassLoader
      * ClassLoader classLoader = MyClass.class.getClassLoader();
@@ -465,7 +465,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * <p>If the provided {@link ClassLoader} is null, it will use the default ClassLoader determined by
      * {@link #getDefaultClassLoader()}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Find a loaded class using a specific ClassLoader
      * ClassLoader classLoader = MyClass.class.getClassLoader();
@@ -517,7 +517,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * {@link #getDefaultClassLoader()}. The actual loading is delegated to the {@link ClassLoader#loadClass(String)} method.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Load a class using a specific ClassLoader
      * ClassLoader customClassLoader = MyCustomClassLoader.getInstance();
@@ -558,7 +558,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * {@link #getDefaultClassLoader()}. The actual loading is delegated to the {@link ClassLoader#loadClass(String)} method.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Load a class using a specific ClassLoader without caching
      * ClassLoader customClassLoader = MyCustomClassLoader.getInstance();
@@ -600,7 +600,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * Returns {@code null} for blank class names. If the class cannot be loaded, this method
      * attempts to resolve it as a primitive type before returning {@code null}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ClassLoader cl = Thread.currentThread().getContextClassLoader();
      *   Class<?> klass = ClassLoaderUtils.doLoadClass(cl, "java.lang.String");
@@ -640,7 +640,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * <p>If the given ClassLoader is null, this method uses the default ClassLoader determined by
      * {@link #getDefaultClassLoader()}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Get all URLs for a specific resource using a custom ClassLoader
      * ClassLoader customClassLoader = MyCustomClassLoader.getInstance();
@@ -680,7 +680,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * It iterates through each resource type and returns the first non-empty set of URLs it finds. If no matching resources
      * are found for any type, an empty set is returned.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Get all URLs for a specific resource using a custom ClassLoader
      * ClassLoader customClassLoader = MyCustomClassLoader.getInstance();
@@ -722,7 +722,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * and returns the first matching URL it finds. If no matching resource is found, it returns {@code null}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Retrieve a resource URL using the default ClassLoader
      * URL resourceUrl = ClassLoaderUtils.getResource("com.example.MyClass.class");
@@ -748,7 +748,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * and returns the first matching URL it finds. If no matching resource is found, it returns {@code null}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Retrieve a resource URL using a specific ClassLoader
      * ClassLoader customClassLoader = MyCustomClassLoader.getInstance();
@@ -795,7 +795,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * If the ClassLoader is null, it uses the default ClassLoader determined by {@link #getDefaultClassLoader()}.
      * The resolved resource name is normalized and searched through the provided ClassLoader's {@link ClassLoader#getResource(String)} method.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Retrieve a class resource using a specific ClassLoader
      * ClassLoader customClassLoader = MyCustomClassLoader.getInstance();
@@ -853,7 +853,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * {@link #getDefaultClassLoader()} and reads its content into a String. If the resource cannot be found or read,
      * an exception is thrown.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * try {
      *     String content = ClassLoaderUtils.getResourceAsString("example.txt");
@@ -879,7 +879,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * If the resource cannot be found or read, an exception is thrown. If the provided ClassLoader is null, it uses the
      * default ClassLoader determined by {@link #getDefaultClassLoader()}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * try {
      *     ClassLoader customClassLoader = MyCustomClassLoader.getInstance();
@@ -926,7 +926,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * ClassLoader is null, the default ClassLoader determined by
      * {@link #getDefaultClassLoader()} will be used.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Get the resource URL using a specific ClassLoader
      * ClassLoader customClassLoader = MyCustomClassLoader.getInstance();
@@ -967,7 +967,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * It constructs the resource path based on the fully qualified name of the class, appending the ".class" extension,
      * and resolving it according to the rules defined by the underlying class loader.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example: Get the resource URL for a specific class
      * Class<?> myClass = MyClass.class;
@@ -995,7 +995,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * underlying class loader. If the provided ClassLoader is null, it uses the default ClassLoader
      * determined by {@link #getDefaultClassLoader()}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Get the resource URL using a specific ClassLoader
      * ClassLoader customClassLoader = MyCustomClassLoader.getInstance();
@@ -1038,7 +1038,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * {@link #getDefaultClassLoader()} will be used as the starting point.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Get inheritable ClassLoaders from a specific ClassLoader
      * ClassLoader customClassLoader = MyCustomClassLoader.getInstance();
@@ -1098,7 +1098,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * <p>If the provided ClassLoader is null, this method uses the default ClassLoader determined by
      * {@link #getDefaultClassLoader()}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Get loaded classes map using a specific ClassLoader
      * ClassLoader customClassLoader = MyCustomClassLoader.getInstance();
@@ -1143,7 +1143,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * {@link #getDefaultClassLoader()}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Get all loaded classes using a specific ClassLoader
      * ClassLoader customClassLoader = MyCustomClassLoader.getInstance();
@@ -1181,7 +1181,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * expose this list, and in such cases, an {@link UnsupportedOperationException} may be thrown.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Get loaded classes from a specific ClassLoader
      * ClassLoader customClassLoader = MyCustomClassLoader.getInstance();
@@ -1215,7 +1215,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * loaded classes. If no ClassLoader is provided, it uses the default ClassLoader determined by
      * {@link #getDefaultClassLoader()}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Find loaded classes using the default ClassLoader
      * try {
@@ -1254,7 +1254,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * <p>This method iterates through each class path in the given set and attempts to locate and load the corresponding
      * classes using the specified ClassLoader. If a class is found, it is added to the resulting set of loaded classes.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Find loaded classes from specific class paths using a custom ClassLoader
      * Set<String> classPaths = new HashSet<>(Arrays.asList("path/to/classes", "lib/dependency.jar"));
@@ -1300,7 +1300,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * loaded classes using the specified ClassLoader. If no ClassLoader is provided, it uses the default ClassLoader determined by
      * {@link #getDefaultClassLoader()}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Find loaded classes from a specific class path using a custom ClassLoader
      * ClassLoader customClassLoader = MyCustomClassLoader.getInstance();
@@ -1345,7 +1345,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * resolution fails, it returns {@code false}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * boolean present = ClassLoaderUtils.isPresent("java.lang.String");
      * System.out.println("Is java.lang.String present? " + present);
@@ -1366,7 +1366,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * it uses the default ClassLoader determined by {@link #getDefaultClassLoader()}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Check if a class is present using a specific ClassLoader
      * ClassLoader customClassLoader = MyCustomClassLoader.getInstance();
@@ -1395,7 +1395,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * If the class cannot be found or loaded, it returns {@code null}.
      * The default ClassLoader is determined by {@link #getDefaultClassLoader()}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example: Resolve a class using the default ClassLoader
      * String className = "java.lang.String";
@@ -1422,7 +1422,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * If the class cannot be found or loaded, it returns {@code null}. The actual loading is delegated to
      * the {@link #loadClass(ClassLoader, String, boolean)} method with caching disabled by default.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Resolve a class using a specific ClassLoader
      * ClassLoader customClassLoader = MyCustomClassLoader.getInstance();
@@ -1466,7 +1466,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * <code>cached</code> parameter.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Resolve a class using a specific ClassLoader without caching
      * ClassLoader customClassLoader = MyCustomClassLoader.getInstance();
@@ -1516,7 +1516,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * ClassLoader. If the provided ClassLoader is null, it uses the default ClassLoader determined by
      * {@link #getDefaultClassLoader()}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Get all class path URLs using a specific ClassLoader
      * ClassLoader customClassLoader = MyCustomClassLoader.getInstance();
@@ -1560,7 +1560,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * operation to the configured {@link URLClassPathHandle} instance ({@link #urlClassPathHandle}).
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Remove a URL from a URLClassLoader
      * URL urlToRemove = new URL("file:/path/to/removed.jar");
@@ -1597,7 +1597,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * this method traverses up the parent hierarchy to locate a URLClassLoader. If none is found,
      * it returns null.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Find URLClassLoader from a known URLClassLoader instance
      * URLClassLoader urlClassLoader = (URLClassLoader) MyClass.class.getClassLoader();
@@ -1639,7 +1639,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * <p>This method ensures that the resulting class loader has access to all the URLs specified.
      * If the iterable is empty or contains null elements, an exception will be thrown.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Create a URLClassLoader from a list of URLs
      * List<URL> urls = Arrays.asList(new URL("file:/path/to/jar1.jar"), new URL("file:/path/to/jar2.jar"));
@@ -1662,7 +1662,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * <p>This method ensures that the resulting class loader has access to all the URLs specified.
      * If the iterable is empty or contains null elements, an exception will be thrown.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Create a URLClassLoader from a list of URLs
      * List<URL> urls = Arrays.asList(new URL("file:/path/to/jar1.jar"), new URL("file:/path/to/jar2.jar"));
@@ -1722,7 +1722,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * <p>This method ensures that the resulting class loader has access to all the URLs specified.
      * If the 'urls' array is null or contains null elements, an {@link IllegalArgumentException} will be thrown.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Create a URLClassLoader with a custom parent ClassLoader
      * URL[] urls = { new URL("file:/path/to/library.jar") };
@@ -1784,7 +1784,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * If not, this method attempts to find a URLClassLoader in the parent hierarchy. If none is found,
      * a new URLClassLoader is created using all URLs from the class path associated with the given ClassLoader.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Resolve an existing URLClassLoader
      * ClassLoader classLoader = MyClass.class.getClassLoader();
@@ -1897,7 +1897,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * Each resource type provides its own logic for determining if it supports a given resource name,
      * and for normalizing the name to match the format expected by the underlying system.
      *
-     * <h3>Example Usage</h3>
+     * <h2>Example Usage</h2>
      * <pre>{@code
      * String className = "com.example.MyClass.class";
      * String normalizedClassName = ResourceType.CLASS.normalize(className);
@@ -2063,7 +2063,7 @@ public abstract class ClassLoaderUtils implements Utils {
          * <p>This method ensures that only supported resource names are processed and that they are normalized according to the type's rules.
          * It also applies generic path normalization and removes leading slashes from the final result.</p>
          *
-         * <h3>Example Usage</h3>
+         * <h4>Example Usage</h4>
          * <pre>{@code
          * String rawName = "  com/example/MyClass.class  ";
          * String resolved = ResourceType.CLASS.resolve(rawName);

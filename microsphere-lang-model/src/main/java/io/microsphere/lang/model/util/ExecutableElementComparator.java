@@ -33,7 +33,7 @@ import java.util.List;
  *     <li>Comparing to the type names of parameters {@link String#compareTo(String) lexicographically}</li>
  * </ol>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>
  * class Example {
  *     void methodA() {}
@@ -50,7 +50,7 @@ import java.util.List;
  *     <li>{@code methodB(String)} vs {@code methodB(String, int)}: the parameter type names are compared lexicographically.</li>
  * </ul>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public class ExecutableElementComparator implements Comparator<ExecutableElement> {

@@ -48,7 +48,7 @@ import static io.microsphere.util.CharSequenceUtils.isNotEmpty;
  * </ul>
  * <p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  *     StringBuilderWriter writer = new StringBuilderWriter();
  *     writer.write("Hello, World!");

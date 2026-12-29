@@ -31,8 +31,8 @@ import static io.microsphere.util.ArrayUtils.arrayToString;
 /**
  * The definition class for {@link Constructor}
  *
- * <h3>Example Usage</h3>
- * <pre>
+ * <h2>Example Usage</h2>
+ * <pre>{@code
  * // Create a ConstructorDefinition for String(int) constructor
  * ConstructorDefinition def = new ConstructorDefinition("1.0.0", "java.lang.String", "java.lang.Integer");
  *
@@ -41,9 +41,9 @@ import static io.microsphere.util.ArrayUtils.arrayToString;
  *
  * // Create a new instance using the constructor
  * String instance = def.newInstance(123);
- * </pre>
+ * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Constructor
  * @see ExecutableDefinition
  * @since 1.0.0

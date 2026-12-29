@@ -40,7 +40,7 @@ import static java.util.Collections.sort;
  * selecting the appropriate one based on support for the given URL and sub-protocols.
  * </p>
  *
- * <h3>Key Features</h3>
+ * <h2>Key Features</h2>
  * <ul>
  *     <li><strong>Dynamic Composition:</strong> Add or remove factories at runtime.</li>
  *     <li><strong>Prioritized Ordering:</strong> Factories are sorted based on their priority using the

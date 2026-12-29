@@ -36,9 +36,9 @@ import static java.lang.Long.valueOf;
  * <ul>
  *     <li>{@code pid@hostname}</li>
  * </ul>
- * where {@code pid} represents the process ID. This resolver extracts and returns the numeric part before the '{@code @}' symbol.</p>
+ * where {@code pid} represents the process ID. This resolver extracts and returns the numeric part before the '{@code @}' symbol.
  *
- * <h3>Supported Environments</h3>
+ * <h2>Supported Environments</h2>
  * <p>This resolver is designed to work on Java 5 through Java 8, where newer APIs like
  * {@link java.lang.ProcessHandle#current()} are not available.</p>
  *
@@ -63,7 +63,7 @@ import static java.lang.Long.valueOf;
  * <p>This resolver has a priority level set to {@link Prioritized#NORMAL_PRIORITY} plus 9,
  * which means it will be considered after resolvers with higher priority but before those with lower.</p>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ProcessIdResolver
  * @since 1.0.0
  */

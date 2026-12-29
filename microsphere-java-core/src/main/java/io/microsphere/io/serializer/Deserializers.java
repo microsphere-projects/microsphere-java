@@ -38,7 +38,7 @@ import static java.util.Collections.emptyList;
  * supporting priority-based resolution to determine the most or least specific deserializer available.
  * </p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * // Create an instance with the default class loader
  * Deserializers deserializers = new Deserializers();

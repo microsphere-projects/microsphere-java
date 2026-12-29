@@ -32,7 +32,7 @@ import static java.nio.charset.StandardCharsets.UTF_8;
  * it defaults to using UTF-8.
  * </p>
  *
- * <h3>Thread Safety</h3>
+ * <h2>Thread Safety</h2>
  * <p>
  * This implementation is thread-safe as it does not maintain any internal state that may be modified after construction.
  * </p>
