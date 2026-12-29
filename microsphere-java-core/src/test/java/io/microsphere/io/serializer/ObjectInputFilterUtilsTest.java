@@ -1,0 +1,178 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package io.microsphere.io.serializer;
+
+import org.junit.jupiter.api.Test;
+
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Objects;
+
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
+
+/**
+ * {@link ObjectInputFilterUtils} Test
+ *
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
+ * @see ObjectInputFilterUtils
+ * @since 1.0.0
+ */
+class ObjectInputFilterUtilsTest {
+
+    private static byte[] serialize(Object value) throws IOException {
+        try (ByteArrayOutputStream bos = new ByteArrayOutputStream();
+             ObjectOutputStream oos = new ObjectOutputStream(bos)) {
+            oos.writeObject(value);
+            oos.flush();
+            return bos.toByteArray();
+        }
+    }
+
+    private static Object deserialize(byte[] bytes, java.util.function.Predicate<Class<?>> classFilter) throws IOException {
+        try (ByteArrayInputStream bis = new ByteArrayInputStream(bytes);
+             ObjectInputStream ois = new ObjectInputStream(bis)) {
+            ObjectInputFilterUtils.setFilter(ois, classFilter);
+            return ois.readObject();
+        } catch (ClassNotFoundException e) {
+            throw new IOException(e);
+        }
+    }
+
+    @Test
+    void testSupportDetectionIsConsistent() {
+        assertEquals(ObjectInputFilterUtils.isSupported(), ObjectInputFilterUtils.getFilterClassName() != null);
+        if (ObjectInputFilterUtils.isSupported()) {
+            String name = ObjectInputFilterUtils.getFilterClassName();
+            assertTrue(ObjectInputFilterUtils.JAVA_IO_OBJECT_INPUT_FILTER_CLASS_NAME.equals(name)
+                    || ObjectInputFilterUtils.SUN_MISC_OBJECT_INPUT_FILTER_CLASS_NAME.equals(name));
+        }
+    }
+
+    @Test
+    void testSetFilterOnNullStreamIsNoOp() {
+        assertDoesNotThrow(() -> ObjectInputFilterUtils.setFilter(null));
+        assertDoesNotThrow(() -> ObjectInputFilterUtils.setFilter(null, c -> true));
+    }
+
+    @Test
+    void testLegitimatePayloadsRoundTripWithDefaultFilter() throws Exception {
+        DefaultDeserializer deserializer = new DefaultDeserializer();
+
+        assertEquals("Test", deserializer.deserialize(serialize("Test")));
+        assertEquals(Integer.valueOf(1), deserializer.deserialize(serialize(1)));
+        assertArrayEquals(new int[]{1, 2, 3}, (int[]) deserializer.deserialize(serialize(new int[]{1, 2, 3})));
+
+        List<String> list = new ArrayList<>(Arrays.asList("a", "b"));
+        assertEquals(list, deserializer.deserialize(serialize(list)));
+
+        Payload payload = new Payload("name", 42);
+        assertEquals(payload, deserializer.deserialize(serialize(payload)));
+    }
+
+    @Test
+    void testCustomAllowListPermitsListedAndRejectsUnlisted() throws Exception {
+        assumeTrue(ObjectInputFilterUtils.isSupported(), "ObjectInputFilter not supported on this runtime");
+
+        byte[] stringBytes = serialize("allowed");
+        byte[] integerBytes = serialize(123);
+
+        // Allow only String
+        assertEquals("allowed", deserialize(stringBytes, c -> c == String.class));
+        assertThrows(IOException.class, () -> deserialize(integerBytes, c -> c == String.class));
+    }
+
+    @Test
+    void testDefaultDenyListRejectsGadgetPackage() throws Exception {
+        assumeTrue(ObjectInputFilterUtils.isSupported(), "ObjectInputFilter not supported on this runtime");
+
+        assertTrue(ObjectInputFilterUtils.isDenied(bsh.SerializableGadgetStub.class));
+        byte[] bytes = serialize(new bsh.SerializableGadgetStub());
+        assertThrows(IOException.class, () -> deserialize(bytes, null));
+    }
+
+    @Test
+    void testIsDeniedForBenignTypes() {
+        assertFalse(ObjectInputFilterUtils.isDenied(null));
+        assertFalse(ObjectInputFilterUtils.isDenied(String.class));
+        assertFalse(ObjectInputFilterUtils.isDenied(Integer.class));
+        assertFalse(ObjectInputFilterUtils.isDenied(ArrayList.class));
+        assertFalse(ObjectInputFilterUtils.isDenied(Payload.class));
+    }
+
+    @Test
+    void testDepthLimitRejectsDeepNesting() throws Exception {
+        assumeTrue(ObjectInputFilterUtils.isSupported(), "ObjectInputFilter not supported on this runtime");
+
+        Object nested = new int[0];
+        for (int i = 0; i <= ObjectInputFilterUtils.MAX_DEPTH + 1; i++) {
+            nested = new Object[]{nested};
+        }
+        byte[] bytes = serialize(nested);
+        assertThrows(IOException.class, () -> deserialize(bytes, null));
+    }
+
+    @Test
+    void testArrayLimitRejectsOversizedArray() throws Exception {
+        assumeTrue(ObjectInputFilterUtils.isSupported(), "ObjectInputFilter not supported on this runtime");
+
+        int[] oversized = new int[(int) ObjectInputFilterUtils.MAX_ARRAY + 1];
+        byte[] bytes = serialize(oversized);
+        assertThrows(IOException.class, () -> deserialize(bytes, null));
+    }
+
+    /**
+     * A benign serializable payload used to verify legitimate round-trips are unaffected.
+     */
+    static class Payload implements Serializable {
+
+        private static final long serialVersionUID = 1L;
+
+        private final String name;
+        private final int value;
+
+        Payload(String name, int value) {
+            this.name = name;
+            this.value = value;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) return true;
+            if (!(o instanceof Payload)) return false;
+            Payload payload = (Payload) o;
+            return value == payload.value && Objects.equals(name, payload.name);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(name, value);
+        }
+    }
+}
