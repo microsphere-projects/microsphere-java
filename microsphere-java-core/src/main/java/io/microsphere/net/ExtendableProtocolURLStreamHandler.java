@@ -76,12 +76,12 @@ import static java.util.Collections.sort;
  * <ul>
  *     <li>The class must be the top level</li>
  *     <li>The simple class name must be "Handler"</li>
- *     <li>The class must not be present in the "default" or builtin package({@linkURLUtils #DEFAULT_HANDLER_PACKAGE_PREFIX "sun.net.www.protocol"})</li>
+ *     <li>The class must not be present in the "default" or builtin package({@link URLUtils#DEFAULT_HANDLER_PACKAGE_PREFIX "sun.net.www.protocol"})</li>
  * </ul>
  * <p>
  * A new instance also can specify some protocol via {@link #ExtendableProtocolURLStreamHandler(String) the constructor with the protocol argument}.
  * <p>
- * Node: these methods are overridden making final:
+ * Note: these methods are overridden making final:
  * <ul>
  *     <li>{@link #openConnection(URL)}</li>
  *     <li>{@link #parseURL(URL, String, int, int)}</li>

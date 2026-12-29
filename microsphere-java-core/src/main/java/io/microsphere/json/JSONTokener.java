@@ -28,7 +28,7 @@ import static java.lang.Long.parseLong;
 
 /**
  * Parses a JSON (<a href="https://www.ietf.org/rfc/rfc4627.txt">RFC 4627</a>) encoded
- * string into the corresponding object. Most clients of this class will use only need the
+ * string into the corresponding object. Most clients of this class will only need the
  * {@link #JSONTokener(String) constructor} and {@link #nextValue} method.
  *
  * <h3>Example Usage</h3>

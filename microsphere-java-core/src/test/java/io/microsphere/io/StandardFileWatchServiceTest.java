@@ -65,6 +65,7 @@ import static java.util.concurrent.Executors.newSingleThreadExecutor;
 import static java.util.concurrent.ForkJoinPool.commonPool;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -278,6 +279,33 @@ class StandardFileWatchServiceTest extends LoggingTest implements Loggable {
         assertFalse(fileWatchService.isStarted());
         fileWatchService.close();
         assertFalse(fileWatchService.isStarted());
+    }
+
+    @Test
+    void testStopWithoutStart() throws Exception {
+        StandardFileWatchService fileWatchService = new StandardFileWatchService();
+        assertDoesNotThrow(fileWatchService::stop, "stop() before start() must be a no-op");
+        assertFalse(fileWatchService.isStarted());
+        fileWatchService.close();
+    }
+
+    /**
+     * When {@code start()} fails during directory registration, the "started" flag has already
+     * been set but {@code eventLoopFuture} is still {@code null}. {@code stop()} must not throw
+     * a {@link NullPointerException} in this state.
+     */
+    @Test
+    void testStopAfterFailedStart() throws Exception {
+        StandardFileWatchService fileWatchService = new StandardFileWatchService();
+        // The parent directory does not exist, so WatchService registration fails after
+        // the "started" flag has already been set, leaving eventLoopFuture null
+        File missingFile = new File(this.testDir, "missing-subdir/missing.txt");
+        fileWatchService.watch(missingFile, new LoggingFileChangedListener());
+        assertThrows(Exception.class, fileWatchService::start);
+        assertDoesNotThrow(fileWatchService::stop,
+                "stop() must tolerate a null eventLoopFuture after a failed start()");
+        assertFalse(fileWatchService.isStarted());
+        fileWatchService.close();
     }
 
     @Test

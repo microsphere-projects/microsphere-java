@@ -39,8 +39,8 @@ import java.util.concurrent.Future;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 import static io.microsphere.annotation.ConfigurationProperty.SYSTEM_PROPERTIES_SOURCE;
-import static io.microsphere.collection.MapUtils.newTreeMap;
-import static io.microsphere.collection.SetUtils.newTreeSet;
+import static io.microsphere.collection.MapUtils.newConcurrentSkipListMap;
+import static io.microsphere.collection.SetUtils.newConcurrentSkipListSet;
 import static io.microsphere.concurrent.CustomizedThreadFactory.newThreadFactory;
 import static io.microsphere.concurrent.ExecutorUtils.shutdown;
 import static io.microsphere.concurrent.ExecutorUtils.shutdownOnExit;
@@ -142,7 +142,7 @@ public class StandardFileWatchService implements FileWatchService, AutoCloseable
 
     private final ExecutorService eventLoopExecutor;
 
-    private final Map<Path, FileChangedMetadata> fileChangedMetadataCache = newTreeMap();
+    private final Map<Path, FileChangedMetadata> fileChangedMetadataCache = newConcurrentSkipListMap();
 
     private final AtomicBoolean started;
 
@@ -184,12 +184,19 @@ public class StandardFileWatchService implements FileWatchService, AutoCloseable
     }
 
     public void stop() throws Exception {
-        // set the flag "started" to false
-        while (this.started.compareAndSet(true, false)) {
-            // wait for the event loop to complete
+        // Stop the event loop only if the service was actually started. The previous
+        // "while (compareAndSet(true, false))" idiom executed its body exactly once,
+        // which was misleading; an "if" expresses the real intent.
+        if (this.started.compareAndSet(true, false)) {
+            // wait briefly for the event loop to complete
             this.eventLoopExecutor.awaitTermination(100, MILLISECONDS);
-            // if the event loop is not done, try to cancel the task
-            this.eventLoopFuture.cancel(true);
+            // if the event loop is not done, try to cancel the task. The future may be
+            // null when start() was never called or failed before submitting the event
+            // loop, so it must be null-checked to avoid a NullPointerException.
+            Future eventLoopFuture = this.eventLoopFuture;
+            if (eventLoopFuture != null) {
+                eventLoopFuture.cancel(true);
+            }
         }
     }
 
@@ -344,7 +351,7 @@ public class StandardFileWatchService implements FileWatchService, AutoCloseable
 
     private static class FileChangedMetadata {
 
-        private final Set<Path> filePaths = newTreeSet();
+        private final Set<Path> filePaths = newConcurrentSkipListSet();
 
         private EventDispatcher eventDispatcher;
 

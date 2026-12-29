@@ -62,7 +62,7 @@ public @interface ConfigurationProperty {
     /**
      * The type of the configuration property.
      *
-     * @reurn the default value is {@link String}
+     * @return the default value is {@link String}
      */
     Class<?> type() default String.class;
 

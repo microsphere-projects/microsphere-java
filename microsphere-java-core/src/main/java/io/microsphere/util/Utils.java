@@ -35,7 +35,6 @@ package io.microsphere.util;
  * </pre>
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
- * @see BaseUtils
  * @since 1.0.0
  */
 public interface Utils {

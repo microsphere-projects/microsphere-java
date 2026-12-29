@@ -27,7 +27,7 @@ import java.util.function.Consumer;
  * remove operation is attempted.
  *
  * <h3>Example Usage</h3>
- * <pre>
+ * <pre>{@code
  *   List<String> list = Arrays.asList("one", "two", "three");
  *   Iterator<String> unmodifiableIterator = new UnmodifiableIterator<>(list.iterator());
  *
@@ -41,7 +41,7 @@ import java.util.function.Consumer;
  *   } catch (IllegalStateException e) {
  *       System.out.println("Cannot remove elements from an unmodifiable iterator.");
  *   }
- * </pre>
+ * }</pre>
  *
  * @param <E> the type of elements returned by this iterator
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>

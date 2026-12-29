@@ -7,6 +7,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -19,6 +20,7 @@ import static io.microsphere.process.ProcessExecutor.destroyProcess;
 import static io.microsphere.process.ProcessManager.INSTANCE;
 import static io.microsphere.util.ShutdownHookUtils.getShutdownHookCallbacks;
 import static java.lang.Thread.currentThread;
+import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -214,6 +216,83 @@ class ProcessExecutorTest extends LoggingTest implements Loggable {
         IllegalStateException exception = assertThrows(IllegalStateException.class,
                 () -> processExecutor.execute(this.outputStream));
         assertTrue(exception.getMessage().contains("closed"));
+    }
+
+    /**
+     * When the process output fits within the configured cap, the execution succeeds and the
+     * buffered content is written to the caller's stream exactly once.
+     */
+    @Test
+    void testExecuteWithMaxOutputSize() throws Exception {
+        byte[] content = "Hello, World!".getBytes(UTF_8);
+        TrackingProcess process = new TrackingProcess(true, false) {
+            @Override
+            public InputStream getInputStream() {
+                return new ByteArrayInputStream(content);
+            }
+        };
+        ProcessExecutor processExecutor = new ProcessExecutor("any-command") {
+            @Override
+            Process startProcess() {
+                return process;
+            }
+        };
+        try {
+            processExecutor.execute(this.outputStream, 10, TimeUnit.SECONDS, 1024);
+            assertEquals("Hello, World!", new String(this.outputStream.toByteArray(), UTF_8));
+        } finally {
+            processExecutor.close();
+        }
+    }
+
+    /**
+     * When the process output exceeds the configured cap, the execution must fail with an
+     * {@link IOException}, the process must be destroyed (no orphan, no further flooding), and
+     * nothing must be written to the caller's stream.
+     */
+    @Test
+    void testExecuteOnOutputExceedingLimit() throws Exception {
+        byte[] content = new byte[1024];
+        TrackingProcess process = new TrackingProcess(true, false) {
+            @Override
+            public InputStream getInputStream() {
+                return new ByteArrayInputStream(content);
+            }
+        };
+        ProcessExecutor processExecutor = new ProcessExecutor("any-command") {
+            @Override
+            Process startProcess() {
+                return process;
+            }
+        };
+        try {
+            IOException exception = assertThrows(IOException.class,
+                    () -> processExecutor.execute(this.outputStream, 10, TimeUnit.SECONDS, 512));
+            // Unwrap to the root cause thrown by the bounded copy
+            Throwable rootCause = exception;
+            while (rootCause.getCause() != null) {
+                rootCause = rootCause.getCause();
+            }
+            assertTrue(rootCause.getMessage().contains("exceeds"),
+                    "The root cause must report the output overflow");
+            assertTrue(process.destroyedForcibly, "The process must be destroyed on output overflow");
+            assertEquals(0, this.outputStream.size(), "Nothing must be written on output overflow");
+        } finally {
+            processExecutor.close();
+        }
+    }
+
+    @Test
+    void testExecuteOnInvalidMaxOutputSize() throws Exception {
+        ProcessExecutor processExecutor = new ProcessExecutor("java", "-version");
+        try {
+            assertThrows(IllegalArgumentException.class,
+                    () -> processExecutor.execute(this.outputStream, 10, TimeUnit.SECONDS, 0));
+            assertThrows(IllegalArgumentException.class,
+                    () -> processExecutor.execute(this.outputStream, 10, TimeUnit.SECONDS, -1));
+        } finally {
+            processExecutor.close();
+        }
     }
 
     /**
