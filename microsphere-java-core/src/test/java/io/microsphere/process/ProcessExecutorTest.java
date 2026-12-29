@@ -153,6 +153,37 @@ class ProcessExecutorTest extends LoggingTest implements Loggable {
     }
 
     /**
+     * When the calling thread is interrupted while waiting in {@code Future.get()}, the execution
+     * must fail with an {@link IOException} caused by the {@link InterruptedException}, and the
+     * interrupt flag must be restored so that upper-layer cancellation semantics keep working.
+     * The interrupt flag is set before the call, so {@code Future.get()} responds deterministically
+     * without any timing dependency.
+     */
+    @Test
+    void testExecuteOnInterruptRestoresInterruptFlag() throws Exception {
+        TrackingProcess process = new TrackingProcess(true, true); // blocking output : the worker hangs
+        ProcessExecutor processExecutor = new ProcessExecutor("any-command") {
+            @Override
+            Process startProcess() {
+                return process;
+            }
+        };
+        try {
+            currentThread().interrupt();
+            IOException exception = assertThrows(IOException.class,
+                    () -> processExecutor.execute(this.outputStream, 10, TimeUnit.SECONDS));
+            assertTrue(exception.getCause() instanceof InterruptedException,
+                    "The InterruptedException must be preserved as the cause");
+            assertTrue(exception.getMessage().contains("interrupted"));
+            assertTrue(currentThread().isInterrupted(), "The interrupt flag must be restored");
+        } finally {
+            // Clear the interrupt flag so that it does not leak into subsequent tests
+            Thread.interrupted();
+            processExecutor.close();
+        }
+    }
+
+    /**
      * {@link ProcessExecutor#close()} must remove the JVM shutdown hook callback that the constructor
      * registered, so that a discarded executor no longer retains its worker thread pool.
      */
