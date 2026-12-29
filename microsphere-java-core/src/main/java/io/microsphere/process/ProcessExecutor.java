@@ -279,6 +279,14 @@ public class ProcessExecutor implements AutoCloseable {
                 throw (TimeoutException) cause;
             }
             throw wrap(e, IOException.class);
+        } catch (InterruptedException e) {
+            // The calling thread was interrupted while waiting : cancel the worker and destroy the
+            // (otherwise orphaned) process, then restore the interrupt flag so that upper-layer
+            // cancellation semantics keep working, and surface the failure as an IOException
+            future.cancel(true);
+            destroyProcess(processReference.get());
+            currentThread().interrupt();
+            throw new IOException(format("The command['{}'] execution was interrupted", arrayToString(this.command)), e);
         } catch (Exception e) {
             throw wrap(e, IOException.class);
         }
