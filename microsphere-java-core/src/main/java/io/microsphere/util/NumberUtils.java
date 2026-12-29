@@ -18,7 +18,7 @@
 package io.microsphere.util;
 
 /**
- * The utilities class for {@link Number nummber}
+ * The utilities class for {@link Number}
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Number
