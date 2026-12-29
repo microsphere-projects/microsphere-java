@@ -3,7 +3,6 @@ package io.microsphere.process;
 import io.microsphere.annotation.ConfigurationProperty;
 import io.microsphere.annotation.Nonnull;
 import io.microsphere.annotation.Nullable;
-import io.microsphere.io.FastByteArrayInputStream;
 import io.microsphere.io.FastByteArrayOutputStream;
 import io.microsphere.io.IOUtils;
 import io.microsphere.logging.Logger;
@@ -22,7 +21,6 @@ import java.util.concurrent.atomic.AtomicReference;
 import static io.microsphere.annotation.ConfigurationProperty.SYSTEM_PROPERTIES_SOURCE;
 import static io.microsphere.concurrent.CustomizedThreadFactory.newThreadFactory;
 import static io.microsphere.concurrent.ExecutorUtils.shutdown;
-import static io.microsphere.io.IOUtils.copy;
 import static io.microsphere.logging.LoggerFactory.getLogger;
 import static io.microsphere.process.ProcessManager.INSTANCE;
 import static io.microsphere.text.FormatUtils.format;
@@ -30,6 +28,7 @@ import static io.microsphere.util.ArrayUtils.arrayToString;
 import static io.microsphere.util.ArrayUtils.combine;
 import static io.microsphere.util.Assert.assertNoNullElements;
 import static io.microsphere.util.Assert.assertNotBlank;
+import static io.microsphere.util.Assert.assertTrue;
 import static io.microsphere.util.ExceptionUtils.wrap;
 import static io.microsphere.util.ShutdownHookUtils.addShutdownHookCallback;
 import static io.microsphere.util.ShutdownHookUtils.removeShutdownHookCallback;
@@ -54,6 +53,12 @@ import static java.util.concurrent.TimeUnit.MILLISECONDS;
  * {@link #close()}. When the instance is no longer needed, close it (ideally with a try-with-resources block)
  * so that both can be reclaimed in long-running applications. If it is never closed, the worker thread and
  * the callback simply live until the JVM exits.
+ *
+ * <p>The process output is buffered in memory up to {@link #MAX_OUTPUT_SIZE} bytes (8 MB by default,
+ * configurable via the {@code process.execution.max-output-size} system property or the
+ * {@link #execute(OutputStream, long, TimeUnit, long)} overload), so a command with unbounded output
+ * cannot exhaust the JVM heap. If the output exceeds the cap, the process is destroyed and an
+ * {@link IOException} is thrown.
  *
  * <h3>Example Usage</h3>
  * <pre>
@@ -116,6 +121,38 @@ public class ProcessExecutor implements AutoCloseable {
      * the timeout of process execution
      */
     public static final long DEFAULT_TIMEOUT = getLong(PROCESS_EXECUTION_TIMEOUT_PROPERTY_NAME, DEFAULT_PROCESS_EXECUTION_TIMEOUT);
+
+    /**
+     * The default property value for the maximum size of the process output : 8 MB
+     */
+    public static final String DEFAULT_PROCESS_EXECUTION_MAX_OUTPUT_SIZE_PROPERTY_VALUE = "8388608";
+
+    /**
+     * The default value for the maximum size of the process output in bytes : 8 MB
+     */
+    public static final long DEFAULT_MAX_OUTPUT_SIZE = parseLong(DEFAULT_PROCESS_EXECUTION_MAX_OUTPUT_SIZE_PROPERTY_VALUE);
+
+    /**
+     * The property name for the maximum size of the process output : "process.execution.max-output-size"
+     *
+     * @see #DEFAULT_MAX_OUTPUT_SIZE
+     */
+    @ConfigurationProperty(
+            type = long.class,
+            defaultValue = DEFAULT_PROCESS_EXECUTION_MAX_OUTPUT_SIZE_PROPERTY_VALUE,
+            source = SYSTEM_PROPERTIES_SOURCE
+    )
+    public static final String PROCESS_EXECUTION_MAX_OUTPUT_SIZE_PROPERTY_NAME = "process.execution.max-output-size";
+
+    /**
+     * The default maximum size of the process output in bytes : 8 MB, unless the system property
+     * {@value #PROCESS_EXECUTION_MAX_OUTPUT_SIZE_PROPERTY_NAME} overrides it.
+     * <p>
+     * The process output is buffered in memory before being written to the caller's stream, so this
+     * cap protects the JVM from an {@link OutOfMemoryError} caused by commands with large output.
+     * </p>
+     */
+    public static final long MAX_OUTPUT_SIZE = getLong(PROCESS_EXECUTION_MAX_OUTPUT_SIZE_PROPERTY_NAME, DEFAULT_MAX_OUTPUT_SIZE);
 
     private static final ProcessManager PROCESS_MANAGER = INSTANCE;
 
@@ -198,23 +235,51 @@ public class ProcessExecutor implements AutoCloseable {
 
     /**
      * Execute current process.
+     * <p>
+     * The process output is buffered in memory up to {@link #MAX_OUTPUT_SIZE} bytes (8 MB by default).
+     * If the output exceeds that cap, the process is destroyed and an {@link IOException} is thrown
+     * without writing anything to {@code outputStream}.
+     * </p>
      *
      * @param outputStream output stream for process normal or error input stream.
      * @param timeout      the timeout value
      * @param timeUnit     {@link TimeUnit}
-     * @throws IOException      if process execution is failed.
+     * @throws IOException      if process execution is failed, or the process output exceeds {@link #MAX_OUTPUT_SIZE}
      * @throws TimeoutException if the execution is timeout over specified <code>timeout</code> and <code>timeUnit</code>
      * @throws IllegalStateException    if this executor has been {@link #close() closed}
      */
     public void execute(@Nonnull OutputStream outputStream, long timeout, @Nonnull TimeUnit timeUnit) throws IOException, TimeoutException {
+        execute(outputStream, timeout, timeUnit, MAX_OUTPUT_SIZE);
+    }
+
+    /**
+     * Execute current process.
+     * <p>
+     * The process output is buffered in memory up to {@code maxOutputSize} bytes, which bounds the
+     * memory footprint of commands with large output. If the output exceeds the cap, the process is
+     * destroyed and an {@link IOException} is thrown without writing anything to {@code outputStream}.
+     * Pass {@link Long#MAX_VALUE} to remove the cap (the previous unbounded behavior).
+     * </p>
+     *
+     * @param outputStream  output stream for process normal or error input stream.
+     * @param timeout       the timeout value
+     * @param timeUnit      {@link TimeUnit}
+     * @param maxOutputSize the maximum number of output bytes to buffer, must be positive
+     * @throws IOException              if process execution is failed, or the process output exceeds {@code maxOutputSize}
+     * @throws TimeoutException         if the execution is timeout over specified <code>timeout</code> and <code>timeUnit</code>
+     * @throws IllegalStateException    if this executor has been {@link #close() closed}
+     * @throws IllegalArgumentException if {@code maxOutputSize} is not positive
+     */
+    public void execute(@Nonnull OutputStream outputStream, long timeout, @Nonnull TimeUnit timeUnit, long maxOutputSize) throws IOException, TimeoutException {
         if (this.closed.get()) {
             throw new IllegalStateException("This ProcessExecutor has been closed");
         }
+        assertTrue(maxOutputSize > 0, () -> "The 'maxOutputSize' must be positive");
 
         // The reference to the running process, so that it can be destroyed on the caller's timeout
         AtomicReference<Process> processReference = new AtomicReference<>();
 
-        Future<byte[]> future = executor.submit(() -> {
+        Future<FastByteArrayOutputStream> future = executor.submit(() -> {
             // Use ProcessBuilder with merged stderr so we only need to drain one stream,
             // avoiding the classic stdout/stderr deadlock caused by sequential draining.
             // The command array is passed as-is: arguments containing whitespace are NOT
@@ -232,8 +297,15 @@ public class ProcessExecutor implements AutoCloseable {
             int exitValue = -1;
             try {
                 PROCESS_MANAGER.addUnfinishedProcess(process);
-                // Copy the merged standard + error output stream
-                copy(processInputStream, targetOutputStream);
+                try {
+                    // Copy the merged standard + error output stream, bounded by maxOutputSize
+                    copyBounded(processInputStream, targetOutputStream, maxOutputSize);
+                } catch (IOException e) {
+                    // The output overflowed the cap (or the stream failed) : destroy the process
+                    // so that it neither floods the memory nor stays behind as an orphan
+                    destroyProcess(process);
+                    throw e;
+                }
 
                 // wait for the process being executed
                 boolean finished = process.waitFor(timeout, timeUnit);
@@ -260,12 +332,13 @@ public class ProcessExecutor implements AutoCloseable {
                     logger.trace("The command['{}'] is executed with exit value : {}", arrayToString(this.command), exitValue);
                 }
             }
-            return targetOutputStream.toByteArray();
+            return targetOutputStream;
         });
 
         try {
-            byte[] bytes = future.get(timeout, timeUnit);
-            copy(new FastByteArrayInputStream(bytes), outputStream);
+            FastByteArrayOutputStream processOutput = future.get(timeout, timeUnit);
+            // Write the buffered output directly, avoiding an extra full byte[] copy
+            processOutput.writeTo(outputStream);
         } catch (TimeoutException e) {
             // Interrupt the worker thread, and destroy the process (which becomes an orphan
             // otherwise) referenced by the worker above
@@ -289,6 +362,29 @@ public class ProcessExecutor implements AutoCloseable {
             throw new IOException(format("The command['{}'] execution was interrupted", arrayToString(this.command)), e);
         } catch (Exception e) {
             throw wrap(e, IOException.class);
+        }
+    }
+
+    /**
+     * Copies at most {@code maxBytes} bytes from {@code inputStream} to {@code outputStream}.
+     *
+     * @param inputStream  the process output (merged standard + error stream)
+     * @param outputStream the in-memory buffer
+     * @param maxBytes     the maximum number of bytes to copy
+     * @throws IOException if the process output exceeds {@code maxBytes}, or an I/O error occurs
+     */
+    private void copyBounded(InputStream inputStream, OutputStream outputStream, long maxBytes) throws IOException {
+        byte[] buffer = new byte[8192];
+        long total = 0;
+        int read;
+        while ((read = inputStream.read(buffer)) != -1) {
+            total += read;
+            if (total > maxBytes) {
+                String message = format("The command['{}'] execution output exceeds the maximum size : {} bytes",
+                        arrayToString(this.command), maxBytes);
+                throw new IOException(message);
+            }
+            outputStream.write(buffer, 0, read);
         }
     }
 

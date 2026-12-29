@@ -58,7 +58,7 @@ import static java.util.Optional.of;
  * - Reading or modifying the content directly as CharSequence</p>
  *
  * <h3>Example Usage</h3>
- * <pre>
+ * <pre>{@code
  * // Creating an instance of ResourceProcessor
  * ResourceProcessor resourceProcessor = new ResourceProcessor(processingEnv, StandardLocation.SOURCE_OUTPUT);
  *
@@ -75,7 +75,7 @@ import static java.util.Optional.of;
  *     // Process binary data
  *     return null;
  * });
- * </pre>
+ * }</pre>
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see FilerProcessor
