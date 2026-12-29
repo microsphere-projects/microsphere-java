@@ -12,6 +12,8 @@ import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -22,7 +24,6 @@ import java.util.stream.Stream;
 
 import static io.microsphere.collection.ListUtils.newArrayList;
 import static io.microsphere.collection.MapUtils.newLinkedHashMap;
-import static io.microsphere.collection.SetUtils.newHashSet;
 import static io.microsphere.invoke.MethodHandlesLookupUtils.findPublicStatic;
 import static io.microsphere.logging.LoggerFactory.getLogger;
 import static io.microsphere.reflect.FieldUtils.findAllDeclaredFields;
@@ -38,7 +39,10 @@ import static io.microsphere.util.ClassUtils.isSimpleType;
 import static io.microsphere.util.StackTraceUtils.getCallerClassNameInStackTrace;
 import static java.lang.reflect.Array.get;
 import static java.lang.reflect.Array.getLength;
+import static java.util.Collections.emptyList;
 import static java.util.Collections.emptyMap;
+import static java.util.Collections.newSetFromMap;
+import static java.util.Collections.unmodifiableList;
 import static java.util.Collections.unmodifiableMap;
 
 /**
@@ -448,33 +452,118 @@ public abstract class ReflectionUtils implements Utils {
         if (object == null) {
             return emptyMap();
         }
-        Set<Object> visitedInstances = newHashSet();
+        // Identity-based set : cycle detection must rely on reference equality,
+        // so that distinct-but-equal objects are never mistaken for the same instance
+        Set<Object> visitedInstances = newSetFromMap(new IdentityHashMap<>());
         return readFieldsAsMap(object, visitedInstances);
     }
 
     static Map<String, Object> readFieldsAsMap(Object object, Set<Object> visitedInstances) {
-        if (object == null) {
+        if (object == null || !visitedInstances.add(object)) {
+            // null input, or a genuine back-edge (cycle) : cut the recursion
             return emptyMap();
         }
-        Class<?> type = object.getClass();
-        Set<Field> allDeclaredFields = findAllDeclaredFields(type, MemberUtils::isNonStatic);
-        visitedInstances.add(object);
-        LinkedHashMap<String, Object> fieldsAsMap = newLinkedHashMap(allDeclaredFields.size());
-        for (Field field : allDeclaredFields) {
-            String fieldName = field.getName();
-            Class<?> fieldValueType = field.getType();
-            Object fieldValue = getFieldValue(true, object, field);
-            if (fieldValue != null && !visitedInstances.add(fieldValue)) {
-                continue;
+        try {
+            Class<?> type = object.getClass();
+            Set<Field> allDeclaredFields = findAllDeclaredFields(type, MemberUtils::isNonStatic);
+            LinkedHashMap<String, Object> fieldsAsMap = newLinkedHashMap(allDeclaredFields.size());
+            for (Field field : allDeclaredFields) {
+                String fieldName = field.getName();
+                Class<?> fieldValueType = field.getType();
+                Object fieldValue = getFieldValue(true, object, field);
+                fieldsAsMap.put(fieldName, readFieldValue(fieldValue, fieldValueType, visitedInstances));
             }
-
-            if (!isPrimitive(fieldValueType) && !isSimpleType(fieldValueType)) {
-                fieldValue = readFieldsAsMap(fieldValue, visitedInstances);
-            }
-
-            fieldsAsMap.put(fieldName, fieldValue);
+            return unmodifiableMap(fieldsAsMap);
+        } finally {
+            // Remove on exit : only back-edges are blocked, while shared references
+            // reached through sibling paths are still expanded
+            visitedInstances.remove(object);
         }
-        return unmodifiableMap(fieldsAsMap);
+    }
+
+    static Object readFieldValue(Object fieldValue, Class<?> fieldValueType, Set<Object> visitedInstances) {
+        if (fieldValue == null) {
+            return isPrimitive(fieldValueType) || isSimpleType(fieldValueType) ? null : emptyMap();
+        }
+        if (isPrimitive(fieldValueType) || isSimpleType(fieldValueType)) {
+            return fieldValue;
+        }
+        return readNestedValue(fieldValue, visitedInstances);
+    }
+
+    /**
+     * Converts a nested value into its structured representation : simple values are returned
+     * as-is, {@link Collection}s and arrays are expanded into {@link List}s, {@link Map}s are
+     * expanded entry by entry, and any other object is read as a fields map. Container contents
+     * are expanded by their elements, never by reflecting the container's own internal fields.
+     */
+    static Object readNestedValue(Object value, Set<Object> visitedInstances) {
+        if (value == null) {
+            return null;
+        }
+        Class<?> valueType = value.getClass();
+        if (isSimpleType(valueType) || valueType.isEnum() || value instanceof Class) {
+            return value;
+        }
+        if (value instanceof Collection) {
+            return readCollectionAsList((Collection<?>) value, visitedInstances);
+        }
+        if (value instanceof Map) {
+            return readMapAsMap((Map<?, ?>) value, visitedInstances);
+        }
+        if (valueType.isArray()) {
+            return readArrayAsList(value, visitedInstances);
+        }
+        return readFieldsAsMap(value, visitedInstances);
+    }
+
+    static List<Object> readCollectionAsList(Collection<?> collection, Set<Object> visitedInstances) {
+        if (!visitedInstances.add(collection)) {
+            // back-edge : cut the cycle
+            return emptyList();
+        }
+        try {
+            List<Object> values = newArrayList(collection.size());
+            for (Object element : collection) {
+                values.add(readNestedValue(element, visitedInstances));
+            }
+            return unmodifiableList(values);
+        } finally {
+            visitedInstances.remove(collection);
+        }
+    }
+
+    static Map<Object, Object> readMapAsMap(Map<?, ?> map, Set<Object> visitedInstances) {
+        if (!visitedInstances.add(map)) {
+            // back-edge : cut the cycle
+            return emptyMap();
+        }
+        try {
+            Map<Object, Object> values = newLinkedHashMap(map.size());
+            for (Map.Entry<?, ?> entry : map.entrySet()) {
+                values.put(entry.getKey(), readNestedValue(entry.getValue(), visitedInstances));
+            }
+            return unmodifiableMap(values);
+        } finally {
+            visitedInstances.remove(map);
+        }
+    }
+
+    static List<Object> readArrayAsList(Object array, Set<Object> visitedInstances) {
+        if (!visitedInstances.add(array)) {
+            // back-edge : cut the cycle
+            return emptyList();
+        }
+        try {
+            int length = getLength(array);
+            List<Object> values = newArrayList(length);
+            for (int i = 0; i < length; i++) {
+                values.add(readNestedValue(get(array, i), visitedInstances));
+            }
+            return unmodifiableList(values);
+        } finally {
+            visitedInstances.remove(array);
+        }
     }
 
     /**
