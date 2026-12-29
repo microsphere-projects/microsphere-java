@@ -41,7 +41,7 @@ public abstract class ExceptionUtils implements Utils {
      * On JDK1.3 and earlier, the cause exception will not be shown
      * unless the specified throwable alters printStackTrace.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * try {
      *     // some code that may throw an exception
@@ -69,7 +69,7 @@ public abstract class ExceptionUtils implements Utils {
      * Otherwise, a new instance of the target type is created using suitable constructor arguments
      * derived from the source exception.</p>
      *
-     * <h3>Example Usages</h3>
+     * <h4>Example Usages</h4>
      * <pre>{@code
      * try {
      *     // some code that throws an IOException
@@ -106,7 +106,7 @@ public abstract class ExceptionUtils implements Utils {
     /**
      * <p>Creates a new instance of the specified Throwable class using its default constructor.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * try {
      *     // some code that may throw an exception
@@ -128,7 +128,7 @@ public abstract class ExceptionUtils implements Utils {
     /**
      * <p>Creates a new instance of the specified Throwable class with the provided detail message.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * try {
      *     // some code that may throw an exception
@@ -151,7 +151,7 @@ public abstract class ExceptionUtils implements Utils {
     /**
      * <p>Creates a new instance of the specified Throwable class with the provided cause.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * try {
      *     // some code that may throw an exception
@@ -174,7 +174,7 @@ public abstract class ExceptionUtils implements Utils {
     /**
      * <p>Creates a new instance of the specified Throwable class with the provided detail message and cause.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * try {
      *     // some code that may throw an exception
@@ -201,7 +201,7 @@ public abstract class ExceptionUtils implements Utils {
      * <p>This method formats the message using the provided pattern and arguments, then creates a new instance
      * of the target Throwable type with both the formatted message and the cause.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * try {
      *     // some code that may throw an exception
@@ -236,7 +236,7 @@ public abstract class ExceptionUtils implements Utils {
      * the provided constructor arguments. It is particularly useful when the exact combination
      * of constructor parameters is known and needs to be dynamically applied.</p>
      *
-     * <h3>Example Usages</h3>
+     * <h4>Example Usages</h4>
      * <pre>{@code
      * try {
      *     // some code that may throw an exception
@@ -272,7 +272,7 @@ public abstract class ExceptionUtils implements Utils {
      * Otherwise, a new instance of the target type is created using suitable constructor arguments
      * derived from the source exception.</p>
      *
-     * <h3>Example Usages</h3>
+     * <h4>Example Usages</h4>
      * <pre>{@code
      * try {
      *     // some code that throws an IOException

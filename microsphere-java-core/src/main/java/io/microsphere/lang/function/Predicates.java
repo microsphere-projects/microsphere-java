@@ -37,7 +37,7 @@ public interface Predicates {
      * <p>This constant is useful when you need to return or pass a zero-length array of predicates,
      * ensuring type safety and avoiding unnecessary allocations.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Predicate<String>[] emptyPredicates = Predicates.EMPTY_PREDICATE_ARRAY;
      * }</pre>
@@ -52,7 +52,7 @@ public interface Predicates {
      * ensuring type safety and avoiding unnecessary allocations.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Predicate<String>[] emptyPredicates = Predicates.emptyArray();
      * }</pre>
@@ -73,7 +73,7 @@ public interface Predicates {
      * This method is useful when you need a no-op predicate that accepts all inputs.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Predicate<String> predicate = Predicates.alwaysTrue();
      * boolean result = predicate.test("anyValue"); // result will always be true
@@ -95,7 +95,7 @@ public interface Predicates {
      * This method is useful when you need a predicate that rejects all inputs.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Predicate<String> predicate = Predicates.alwaysFalse();
      * boolean result = predicate.test("anyValue"); // result will always be false
@@ -118,7 +118,7 @@ public interface Predicates {
      * returning <code>true</code> only if all predicates return <code>true</code>. It uses short-circuit evaluation, meaning it stops testing as soon as one predicate returns <code>false</code>.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Predicate<Integer> isPositive = i -> i > 0;
      * Predicate<Integer> isEven = i -> i % 2 == 0;
@@ -158,7 +158,7 @@ public interface Predicates {
      * returning <code>true</code> if any predicate returns <code>true</code>. It uses short-circuit evaluation, meaning it stops testing as soon as one predicate returns <code>true</code>.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Predicate<Integer> isPositive = i -> i > 0;
      * Predicate<Integer> isEven = i -> i % 2 == 0;

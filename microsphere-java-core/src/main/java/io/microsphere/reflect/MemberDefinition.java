@@ -35,7 +35,7 @@ import static java.util.Objects.nonNull;
  * {@link ReflectiveDefinition} class by adding support for member names and lazy resolution of the
  * actual reflection object.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * public class FieldDefinition extends MemberDefinition<Field> {
  *
@@ -66,7 +66,7 @@ import static java.util.Objects.nonNull;
  * methods, fields, or constructors by overriding the {@link #resolveMember()} method.
  *
  * @param <M> the type of the member, which must be a subclass of {@link Member}
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Member
  * @see ConstructorDefinition
  * @see FieldDefinition

@@ -32,7 +32,7 @@ import static java.util.Collections.unmodifiableSet;
  * entries. It returns an immutable set of matching jar entries.
  * </p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * // Example 1: Scan all entries recursively from a JAR URL
  * SimpleJarEntryScanner scanner = new SimpleJarEntryScanner();
@@ -52,7 +52,7 @@ import static java.util.Collections.unmodifiableSet;
  * Set<JarEntry> entries = scanner.scan(jarFile, false);
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see JarEntry
  * @see JarFile
  * @see JarEntryFilter
@@ -72,8 +72,10 @@ public class SimpleJarEntryScanner {
      * @param jarURL    {@link URL} of {@link JarFile} or {@link JarEntry}
      * @param recursive recursive
      * @return Read-only {@link Set}
-     * @throws IllegalArgumentException <ul> <li>{@link JarUtils#resolveRelativePath(URL)}
-     * @throws IOException              <ul> <li>{@link JarUtils#toJarFile(URL)}
+     * @throws IllegalArgumentException if the JAR URL can not be resolved, refer to
+     *                                  {@link JarUtils#resolveRelativePath(URL)}
+     * @throws IOException              if the JAR file can not be opened, refer to
+     *                                  {@link JarUtils#toJarFile(URL)}
      */
     @Nonnull
     @Immutable

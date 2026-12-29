@@ -35,7 +35,7 @@ import static org.openjdk.jmh.annotations.Mode.AverageTime;
 /**
  * {@link ReflectionUtils} Benchmark
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ReflectionUtils
  * @since 1.0.0
  */

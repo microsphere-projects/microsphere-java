@@ -65,7 +65,7 @@ public abstract class StringUtils implements Utils {
      *
      * <p>Whitespace is defined by the {@link Character#isWhitespace(char)} method.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * StringUtils.isBlank(null)      = true
      * StringUtils.isBlank("")        = true
@@ -97,7 +97,7 @@ public abstract class StringUtils implements Utils {
      * <p>A string is considered not blank if it contains at least one non-whitespace character.
      * This method is the inverse of {@link #isBlank(String)}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * StringUtils.isNotBlank(null)      = false
      * StringUtils.isNotBlank("")        = false
@@ -120,7 +120,7 @@ public abstract class StringUtils implements Utils {
      * <p>A <code>null</code> or empty input String returns an empty array.
      * If the delimiter is not found, an array containing just the input String is returned.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * StringUtils.split(null, ',')       = []
      * StringUtils.split("", ';')         = []
@@ -144,7 +144,7 @@ public abstract class StringUtils implements Utils {
      * <p>A <code>null</code> or empty input String returns an empty array.
      * If the delimiter is not found, an array containing just the input String is returned.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * StringUtils.split(null, ",")       = []
      * StringUtils.split("", null)        = []
@@ -202,7 +202,7 @@ public abstract class StringUtils implements Utils {
      * <p>This method is case-sensitive and uses the {@link String#contains(CharSequence)} method.
      * A <code>null</code> CharSequence returns <code>false</code>.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * StringUtils.contains(null, null)     = false
      * StringUtils.contains(null, "abc")    = false
@@ -231,7 +231,7 @@ public abstract class StringUtils implements Utils {
      * <p>This method is case-sensitive and uses the {@link String#startsWith(String)} method.
      * A <code>null</code> reference for either parameter returns <code>false</code>.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * StringUtils.startsWith(null, null)     = false
      * StringUtils.startsWith(null, "abc")    = false
@@ -261,7 +261,7 @@ public abstract class StringUtils implements Utils {
      * <p>This method is case-sensitive and uses the {@link String#endsWith(String)} method.
      * A <code>null</code> reference for either parameter returns <code>false</code>.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * StringUtils.endsWith(null, null)     = false
      * StringUtils.endsWith(null, "abc")    = false
@@ -298,7 +298,7 @@ public abstract class StringUtils implements Utils {
      *
      * <p>A <code>null</code> reference passed to this method is a no-op.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * StringUtils.replace(null, *, *)        = null
      * StringUtils.replace("", *, *)          = ""
@@ -328,7 +328,7 @@ public abstract class StringUtils implements Utils {
      *
      * <p>A <code>null</code> reference passed to this method is a no-op.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * StringUtils.replace(null, *, *, *)         = null
      * StringUtils.replace("", *, *, *)           = ""
@@ -391,7 +391,7 @@ public abstract class StringUtils implements Utils {
      * <p>A <code>null</code> input String returns <code>null</code>.
      * A <code>null</code> tag returns <code>null</code>.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * StringUtils.substringBetween(null, *)            = null
      * StringUtils.substringBetween("", "")             = ""
@@ -418,7 +418,7 @@ public abstract class StringUtils implements Utils {
      * A <code>null</code> open/close returns <code>null</code> (no match).
      * An empty ("") open and close returns an empty string.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * StringUtils.substringBetween("wx[b]yz", "[", "]") = "b"
      * StringUtils.substringBetween(null, *, *)          = null
@@ -462,7 +462,7 @@ public abstract class StringUtils implements Utils {
      *
      * <p>If nothing is found, the string input is returned.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * StringUtils.substringBefore(null, *)      = null
      * StringUtils.substringBefore("", *)        = ""
@@ -505,7 +505,7 @@ public abstract class StringUtils implements Utils {
      *
      * <p>If nothing is found, the empty string is returned.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * StringUtils.substringAfter(null, *)      = null
      * StringUtils.substringAfter("", *)        = ""
@@ -547,7 +547,7 @@ public abstract class StringUtils implements Utils {
      *
      * <p>If nothing is found, the string input is returned.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * StringUtils.substringBeforeLast(null, *)      = null
      * StringUtils.substringBeforeLast("", *)        = ""
@@ -587,7 +587,7 @@ public abstract class StringUtils implements Utils {
      *
      * <p>If nothing is found, the empty string is returned.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * StringUtils.substringAfterLast(null, *)      = null
      * StringUtils.substringAfterLast("", *)        = ""
@@ -627,7 +627,7 @@ public abstract class StringUtils implements Utils {
      * <p><code>null</code> will return <code>false</code>.
      * An empty String (length()=0) will return <code>true</code>.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * StringUtils.isNumeric(null)   = false
      * StringUtils.isNumeric("")     = true
@@ -663,7 +663,7 @@ public abstract class StringUtils implements Utils {
      * {@link Character#isWhitespace(char)}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <ul>
      *     <li>{@code containsWhitespace(null)} returns {@code false}</li>
      *     <li>{@code containsWhitespace("")} returns {@code false}</li>
@@ -689,7 +689,7 @@ public abstract class StringUtils implements Utils {
      * If the input is {@code null} or empty, it will be returned as-is.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <ul>
      *     <li>{@code trimWhitespace(null)} returns {@code null}</li>
      *     <li>{@code trimWhitespace("")} returns {@code ""}</li>
@@ -716,7 +716,7 @@ public abstract class StringUtils implements Utils {
      * If the input is {@code null} or empty, it will be returned as-is.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <ul>
      *     <li>{@code trimLeadingWhitespace(null)} returns {@code null}</li>
      *     <li>{@code trimLeadingWhitespace("")} returns {@code ""}</li>
@@ -744,7 +744,7 @@ public abstract class StringUtils implements Utils {
      * If the input is {@code null} or empty, it will be returned as-is.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <ul>
      *     <li>{@code trimTrailingWhitespace(null)} returns {@code null}</li>
      *     <li>{@code trimTrailingWhitespace("")} returns {@code ""}</li>
@@ -772,7 +772,7 @@ public abstract class StringUtils implements Utils {
      * it will be returned as-is.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <ul>
      *     <li>{@code trimAllWhitespace(null)} returns {@code null}</li>
      *     <li>{@code trimAllWhitespace("")} returns {@code ""}</li>
@@ -796,7 +796,7 @@ public abstract class StringUtils implements Utils {
      * A {@code null} or empty input will be returned as-is.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <ul>
      *     <li>{@code capitalize(null)} returns {@code null}</li>
      *     <li>{@code capitalize("")} returns {@code ""}</li>
@@ -821,7 +821,7 @@ public abstract class StringUtils implements Utils {
      * A {@code null} or empty input will be returned as-is.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <ul>
      *     <li>{@code uncapitalize(null)} returns {@code null}</li>
      *     <li>{@code uncapitalize("")} returns {@code ""}</li>
@@ -842,7 +842,7 @@ public abstract class StringUtils implements Utils {
      * Convert the given {@link Collection} into a {@code String} array.
      * <p>The {@code Collection} must contain {@code String} elements only.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * StringUtils.toStringArray(null)               = []
      * StringUtils.toStringArray(new ArrayList<>())  = []
@@ -865,7 +865,7 @@ public abstract class StringUtils implements Utils {
      * {@link String#valueOf(Object)}. If the array contains only one element, that element's String representation
      * is returned without the delimiter.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * StringUtils.arrayToString(null, ",")           = ""
      * StringUtils.arrayToString(new Object[]{}, ",") = ""

@@ -39,7 +39,7 @@ import static io.microsphere.util.ArrayUtils.isEmpty;
  * through {@link #DefaultDeserializer(Predicate)}. On runtimes without filter support the original
  * (unfiltered) behavior is preserved.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * byte[] serializedData = ...; // previously serialized data
  * DefaultDeserializer deserializer = DefaultDeserializer.INSTANCE;

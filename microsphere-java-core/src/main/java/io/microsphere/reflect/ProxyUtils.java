@@ -53,7 +53,7 @@ public abstract class ProxyUtils implements Utils {
      *     <li>It is not an array type</li>
      * </ul>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class ExampleClass {
      *     public void exampleMethod() {}

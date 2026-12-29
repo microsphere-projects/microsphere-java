@@ -29,7 +29,7 @@ import java.net.URL;
  * <p>Implementations should define how the specific resource (e.g., JAR file, exploded directory)
  * should be interpreted and converted into an appropriate {@link Artifact} instance.</p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * public class MyArtifactResourceResolver implements ArtifactResourceResolver {
  *     public Artifact resolve(URL resourceURL) {

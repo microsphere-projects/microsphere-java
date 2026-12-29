@@ -30,7 +30,7 @@ import io.microsphere.annotation.Nullable;
  * may be layered with proxies or decorators.
  * </p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  *
  * <pre>{@code
  * public class MyWrapper implements Wrapper {

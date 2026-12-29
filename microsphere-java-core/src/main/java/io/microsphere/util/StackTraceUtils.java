@@ -25,7 +25,7 @@ import static java.lang.Thread.currentThread;
 /**
  * The utility class for Stack Trace
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see StackTraceElement
  * @since 1.0.0
  */
@@ -117,7 +117,7 @@ public abstract class StackTraceUtils implements Utils {
      * <p>This method is useful for inspecting the sequence of method calls that led to the current point of execution.
      * It can be used for debugging, logging, or monitoring purposes.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * StackTraceElement[] stackTrace = StackTraceUtils.getStackTrace();
      * for (StackTraceElement element : stackTrace) {

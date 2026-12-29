@@ -24,7 +24,7 @@ import io.microsphere.annotation.Nonnull;
  * <p>Implementations of this interface can perform operations on a {@link Wrapper}
  * object, potentially modifying or enhancing the wrapper instance during processing.</p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * public class LoggingWrapperProcessor implements WrapperProcessor<MyWrapper> {
  *     public MyWrapper process(MyWrapper wrapper) {

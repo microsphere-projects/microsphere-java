@@ -118,7 +118,7 @@ public abstract class TypeUtils implements Utils {
     /**
      * Checks if the given object is an instance of {@link Class}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeUtils.isClass(String.class); // returns true
      * TypeUtils.isClass(Integer.TYPE); // returns true (for primitive types)
@@ -136,7 +136,7 @@ public abstract class TypeUtils implements Utils {
     /**
      * Checks if the given class is the {@link Object} class.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeUtils.isObjectClass(Object.class); // returns true
      * TypeUtils.isObjectClass(String.class); // returns false
@@ -153,7 +153,7 @@ public abstract class TypeUtils implements Utils {
     /**
      * Checks if the given object is the {@link Object} type.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeUtils.isObjectType(Object.class); // returns true
      * TypeUtils.isObjectType(String.class); // returns false
@@ -170,7 +170,7 @@ public abstract class TypeUtils implements Utils {
     /**
      * Checks if the given object is an instance of {@link ParameterizedType}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeUtils.isParameterizedType(List.class); // returns false (raw type)
      * TypeUtils.isParameterizedType(ArrayList.class); // returns false (raw type)
@@ -188,7 +188,7 @@ public abstract class TypeUtils implements Utils {
     /**
      * Checks if the given object is an instance of {@link TypeVariable}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeVariable<?> typeVariable = List.class.getTypeParameters()[0]; // E
      * TypeUtils.isTypeVariable(typeVariable); // returns true
@@ -208,7 +208,7 @@ public abstract class TypeUtils implements Utils {
     /**
      * Checks if the given object is an instance of {@link WildcardType}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeVariable<?> typeVariable = List.class.getTypeParameters()[0]; // E
      * WildcardType wildcardType = (WildcardType) typeVariable.getBounds()[0]; // ? extends Object
@@ -229,7 +229,7 @@ public abstract class TypeUtils implements Utils {
     /**
      * Checks if the given object is an instance of {@link GenericArrayType}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class Example {
      *    public <T> T[] valueOf(T... values) {
@@ -254,7 +254,7 @@ public abstract class TypeUtils implements Utils {
      * Checks if the given type is a concrete actual type, which means it is either a {@link Class} or a
      * {@link ParameterizedType}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class Example {
      *    public <T> T[] valueOf(T... values) {
@@ -293,7 +293,7 @@ public abstract class TypeUtils implements Utils {
      * returns its raw type (e.g., {@code List}). If the type is not a parameterized type,
      * it simply returns the original type.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeUtils.getRawType(List.class); // returns List.class
      *
@@ -323,7 +323,7 @@ public abstract class TypeUtils implements Utils {
      * returns its raw class (e.g., {@code List.class}). If the type is a plain class (e.g., {@code String}),
      * it simply returns the same class. If the type does not represent a class, this method returns null.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeUtils.getRawClass(List.class); // returns List.class
      *
@@ -350,7 +350,7 @@ public abstract class TypeUtils implements Utils {
      * Determines whether one type can be assigned from another type, similar to the semantics of
      * {@link Class#isAssignableFrom(Class)}. This method considers both raw types and parameterized types.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Type listType = new ArrayList<String>().getClass().getGenericSuperclass(); // ParameterizedType for List<String>
      * Type superType = List.class;
@@ -383,7 +383,7 @@ public abstract class TypeUtils implements Utils {
      * <p>This method bridges between raw {@link Class} and more complex {@link Type} hierarchies,
      * delegating to a more specific implementation that handles type compatibility checks.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Class<?> superClass = List.class;
      * Type targetType = new ArrayList<String>().getClass().getGenericSuperclass(); // ParameterizedType for List<String>
@@ -423,7 +423,7 @@ public abstract class TypeUtils implements Utils {
      * <p>This method is useful when working with generic types and parameterized types, especially when trying to determine
      * the actual type parameters used in a class hierarchy or interface implementation.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class ExampleClass implements List<String> {
      *     // implementation details...
@@ -455,7 +455,7 @@ public abstract class TypeUtils implements Utils {
      * <p>This method is useful when working with generic types and parameterized types, especially when trying to determine
      * the actual type parameters used in a class hierarchy or interface implementation.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class ExampleClass implements List<String> {
      *     // implementation details...
@@ -483,7 +483,7 @@ public abstract class TypeUtils implements Utils {
      * <p>This method resolves generic type information and returns the concrete {@link Class} representations of the type arguments.
      * If a type argument cannot be resolved to a class (e.g., it's a wildcard or type variable), it will be omitted from the result.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class ExampleClass implements Map<String, Integer> {
      *     // implementation details...
@@ -512,7 +512,7 @@ public abstract class TypeUtils implements Utils {
      * of the type argument at the specified index. If the type argument cannot be resolved to a class (e.g., it's
      * a wildcard or type variable), this method will return null.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class ExampleClass implements List<String> {
      *     // implementation details...
@@ -554,7 +554,7 @@ public abstract class TypeUtils implements Utils {
      * <p>This method is useful when working with generic types and parameterized types, especially when trying to determine
      * the actual type parameters used in a class hierarchy or interface implementation.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class ExampleClass implements List<String> {
      *     // implementation details...
@@ -765,7 +765,7 @@ public abstract class TypeUtils implements Utils {
      *
      * <p>This method is useful when analyzing generic type information for classes that extend other generic classes.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class ExampleClass extends HashMap<String, Integer> {}
      *
@@ -792,7 +792,7 @@ public abstract class TypeUtils implements Utils {
      *
      * <p>This method is useful when analyzing generic type information for classes that implement generic interfaces.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class ExampleClass implements List<String>, Map<String, Integer> {}
      *
@@ -821,7 +821,7 @@ public abstract class TypeUtils implements Utils {
      * <p>This method does not include hierarchical types — only the immediate generic information
      * related to the given type is considered.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class ExampleClass implements List<String>, Map<String, Integer> {}
      *
@@ -848,7 +848,7 @@ public abstract class TypeUtils implements Utils {
      * <p>This method is useful when analyzing generic type information for a class and its entire inheritance hierarchy,
      * especially when dealing with complex generic structures.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class ExampleClass implements List<String>, Map<String, Integer> {}
      *
@@ -875,7 +875,7 @@ public abstract class TypeUtils implements Utils {
      * <p>This method collects all generic superclasses and implemented interfaces for the provided type,
      * traversing up through its hierarchy. It's particularly useful when dealing with complex generic structures.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class ExampleClass extends HashMap<String, Integer> implements List<String> {}
      *
@@ -907,7 +907,7 @@ public abstract class TypeUtils implements Utils {
      * <p>This method is useful when analyzing complete generic type information for a class,
      * including its entire inheritance hierarchy.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class ExampleClass extends HashMap<String, Integer> implements List<String> {}
      *
@@ -936,7 +936,7 @@ public abstract class TypeUtils implements Utils {
      *
      * <p>This method is useful when analyzing generic type information for classes that extend other generic classes.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class ExampleClass extends HashMap<String, Integer> {}
      *
@@ -964,7 +964,7 @@ public abstract class TypeUtils implements Utils {
      *
      * <p>This method is useful when analyzing generic type information for classes that implement generic interfaces.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class ExampleClass implements List<String>, Map<String, Integer> {}
      *
@@ -993,7 +993,7 @@ public abstract class TypeUtils implements Utils {
      * <p>This method does not traverse up the class hierarchy — only the immediate generic information
      * directly related to the given type is considered.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class ExampleClass implements List<String>, Map<String, Integer> {}
      *
@@ -1021,7 +1021,7 @@ public abstract class TypeUtils implements Utils {
      * <p>This method is useful when analyzing generic type information for a class and its entire inheritance hierarchy,
      * especially when dealing with complex generic structures.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class ExampleClass extends HashMap<String, Integer> implements List<String> {}
      *
@@ -1049,7 +1049,7 @@ public abstract class TypeUtils implements Utils {
      * <p>This method collects all generic superclasses and implemented interfaces for the provided type,
      * traversing up through its hierarchy. It's particularly useful when dealing with complex generic structures.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class ExampleClass extends HashMap<String, Integer> implements List<String> {}
      *
@@ -1082,7 +1082,7 @@ public abstract class TypeUtils implements Utils {
      * <p>This method is useful when analyzing complete generic type information for a class,
      * including its entire inheritance hierarchy.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class ExampleClass extends HashMap<String, Integer> implements List<String> {}
      *
@@ -1135,7 +1135,7 @@ public abstract class TypeUtils implements Utils {
      * <p>If the type is a parameterized type, this method returns the name of its raw type.
      * If the type is an array, it will return the JVM-style array type descriptor (e.g., "[Ljava.lang.String;").</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeUtils.getClassName(String.class); // returns "java.lang.String"
      *
@@ -1167,7 +1167,7 @@ public abstract class TypeUtils implements Utils {
      * <p>This method is useful when working with collections of generic types and parameterized types,
      * especially when trying to obtain readable class names from complex type information.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ParameterizedType listType = (ParameterizedType) new ArrayList<String>().getClass().getGenericSuperclass();
      * ParameterizedType mapType = (ParameterizedType) new HashMap<String, Integer>().getClass().getGenericSuperclass();
@@ -1200,7 +1200,7 @@ public abstract class TypeUtils implements Utils {
      * and implemented interfaces. It is particularly useful when working with classes that extend or implement
      * parameterized types.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class ExampleClass extends HashMap<String, Integer> implements List<String> {}
      *
@@ -1265,7 +1265,7 @@ public abstract class TypeUtils implements Utils {
      * and implemented interfaces, then attempts to resolve them into actual {@link Class} objects. Type arguments that
      * cannot be resolved to a concrete class (e.g., wildcards or unresolved type variables) are omitted from the result.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class ExampleClass extends HashMap<String, Integer> implements List<String> {}
      *
@@ -1297,7 +1297,7 @@ public abstract class TypeUtils implements Utils {
      * <p>If the type is a {@link ParameterizedType}, this method attempts to convert its raw type.
      * Returns null if the type cannot be converted to a class.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Convert a simple class type
      * Class<?> stringClass = TypeUtils.asClass(String.class);
@@ -1344,7 +1344,7 @@ public abstract class TypeUtils implements Utils {
      * <p>If the type is a {@link GenericArrayType}, it is returned directly.
      * Returns null if the type cannot be converted to a generic array type.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class Example {
      *    public <T> T[] valueOf(T... values) {
@@ -1384,7 +1384,7 @@ public abstract class TypeUtils implements Utils {
      * <p>If the type is a parameterized type, it is returned directly.
      * Returns null if the type cannot be converted to a parameterized type.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * List<String> list = new ArrayList<>();
      * ParameterizedType parameterizedType = (ParameterizedType) list.getClass().getGenericSuperclass();
@@ -1424,7 +1424,7 @@ public abstract class TypeUtils implements Utils {
      * <p>If the type is a {@link TypeVariable}, it is returned directly.
      * Returns null if the type cannot be converted to a type variable.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Get a TypeVariable from a generic class
      * TypeVariable<?> typeVariable = List.class.getTypeParameters()[0]; // E
@@ -1463,7 +1463,7 @@ public abstract class TypeUtils implements Utils {
      * <p>If the type is a {@link WildcardType}, it is returned directly.
      * Returns null if the type cannot be converted to a wildcard type.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Get a WildcardType from a TypeVariable's bound
      * TypeVariable<?> typeVariable = List.class.getTypeParameters()[0]; // E
@@ -1505,7 +1505,7 @@ public abstract class TypeUtils implements Utils {
      * the {@link GenericArrayType}. For a raw array class, it returns the result of
      * {@link Class#getComponentType()}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // With a generic array type
      * public <T> T[] createArray() { return null; }
@@ -1549,7 +1549,7 @@ public abstract class TypeUtils implements Utils {
      * <p>This method handles various types including raw classes, parameterized types,
      * generic arrays, and primitive types. Returns null if the input is null.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeUtils.getTypeName(String.class); // returns "java.lang.String"
      *
@@ -1578,7 +1578,7 @@ public abstract class TypeUtils implements Utils {
      * generic arrays, and primitive types. It is useful when working with collections
      * of generic types to obtain readable type names.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Type listType = new ArrayList<String>().getClass().getGenericSuperclass(); // ParameterizedType for List<String>
      * Type mapType = new HashMap<String, Integer>().getClass().getGenericSuperclass(); // ParameterizedType for AbstractMap<String, Integer>

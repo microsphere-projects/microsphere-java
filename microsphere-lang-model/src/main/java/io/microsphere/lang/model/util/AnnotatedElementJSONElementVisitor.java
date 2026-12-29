@@ -43,7 +43,7 @@ import static io.microsphere.util.Assert.assertNotNull;
  * processing environment to gather information about the annotated elements and constructs JSON
  * representations accordingly.</p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  *
  * <p>Suppose you have a custom annotation:</p>
  *

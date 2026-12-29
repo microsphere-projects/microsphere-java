@@ -59,7 +59,7 @@ public interface ConstructorUtils extends Utils {
      * If the input {@code type} is {@code null}, an empty list is returned.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeElement typeElement = ...; // Obtain a valid TypeElement
      * List<ExecutableElement> constructors = getDeclaredConstructors(typeElement);
@@ -95,7 +95,7 @@ public interface ConstructorUtils extends Utils {
      * If the input {@code type} is {@code null}, an empty list is returned.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror typeMirror = ...; // Obtain a valid TypeMirror
      * List<ExecutableElement> constructors = getDeclaredConstructors(typeMirror);
@@ -131,7 +131,7 @@ public interface ConstructorUtils extends Utils {
      * If the input {@code type} is {@code null}, or no matching constructor is found, {@code null} is returned.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeElement typeElement = ...; // Obtain a valid TypeElement
      * Type[] paramTypes = new Type[] { String.class, int.class };
@@ -159,7 +159,7 @@ public interface ConstructorUtils extends Utils {
      * If the input {@code type} is {@code null}, or no matching constructor is found, {@code null} is returned.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror typeMirror = ...; // Obtain a valid TypeMirror
      * Type[] paramTypes = new Type[] { String.class, int.class };
@@ -191,7 +191,7 @@ public interface ConstructorUtils extends Utils {
      * The provided filters can be used to selectively include only those constructors that match the criteria.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeElement typeElement = ...; // Obtain a valid TypeElement
      * // Get all declared constructors
@@ -248,7 +248,7 @@ public interface ConstructorUtils extends Utils {
      * is {@code null}, an empty list is returned.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror typeMirror = ...; // Obtain a valid TypeMirror
      *

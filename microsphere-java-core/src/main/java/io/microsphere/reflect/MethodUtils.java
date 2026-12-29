@@ -110,7 +110,7 @@ public abstract class MethodUtils implements Utils {
 
     /**
      * The property name of banned methods : "microsphere.reflect.banned-methods"
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * System.setProperty(BANNED_METHODS_PROPERTY_NAME, "java.lang.String#substring() | java.lang.String#substring(int,int)")
      * Method method = MethodUtils.findMethod(String.class, "substring", int.class, int.class); // returns null
@@ -198,7 +198,7 @@ public abstract class MethodUtils implements Utils {
      * {@code fully.qualified.ClassName#methodName(parameter.Type1,parameter.Type2)}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Set the system property to ban specific methods
      * System.setProperty(MethodUtils.BANNED_METHODS_PROPERTY_NAME,
@@ -242,7 +242,7 @@ public abstract class MethodUtils implements Utils {
      * present in the cache, it will not be overwritten.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Ban the String.substring(int, int) method
      * MethodUtils.banMethod(String.class, "substring", int.class, int.class);
@@ -274,7 +274,7 @@ public abstract class MethodUtils implements Utils {
      * <p>This method is useful when filtering methods to exclude those that are declared by a specific class,
      * for example, when searching for overridden methods in subclasses.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Find all methods in MyClass excluding those declared by MySuperClass
      * List<Method> filteredMethods = MethodUtils.findMethods(MyClass.class,
@@ -295,7 +295,7 @@ public abstract class MethodUtils implements Utils {
      * <p>This method retrieves only the methods that are directly declared in the specified class,
      * without including any methods from its superclasses or interfaces.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Get all declared methods in MyClass
      * List<Method> declaredMethods = MethodUtils.getDeclaredMethods(MyClass.class);
@@ -317,7 +317,7 @@ public abstract class MethodUtils implements Utils {
      * <p>This method retrieves only the public methods that are directly declared in the specified class,
      * without including any methods from its superclasses or interfaces.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Get all public methods declared in MyClass
      * List<Method> publicMethods = MethodUtils.getMethods(MyClass.class);
@@ -339,7 +339,7 @@ public abstract class MethodUtils implements Utils {
      * <p>This method retrieves all methods that are declared in the specified class and its superclasses,
      * including those from interfaces implemented by the class and its ancestors.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Get all declared methods in MyClass, including inherited ones
      * List<Method> allDeclaredMethods = MethodUtils.getAllDeclaredMethods(MyClass.class);
@@ -361,7 +361,7 @@ public abstract class MethodUtils implements Utils {
      * <p>This method retrieves all public methods that are declared in the specified class and its superclasses,
      * including those from interfaces implemented by the class and its ancestors.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Get all public methods of MyClass, including inherited ones
      * List<Method> allPublicMethods = MethodUtils.getAllMethods(MyClass.class);
@@ -386,7 +386,7 @@ public abstract class MethodUtils implements Utils {
      * <p>This method retrieves only the methods that are directly declared in the specified class,
      * without including any methods from its superclasses or interfaces.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Get all declared methods in MyClass
      * List<Method> declaredMethods = MethodUtils.findDeclaredMethods(MyClass.class);
@@ -416,7 +416,7 @@ public abstract class MethodUtils implements Utils {
      * <p>This method retrieves only the public methods that are explicitly declared in the given class,
      * excluding any methods from its superclasses or interfaces.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Get all public methods declared in MyClass
      * List<Method> publicMethods = MethodUtils.findMethods(MyClass.class);
@@ -446,7 +446,7 @@ public abstract class MethodUtils implements Utils {
      * <p>This method returns only the methods that are explicitly declared in the given class,
      * and does not include any methods from superclasses or interfaces.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Get all declared methods in MyClass
      * List<Method> declaredMethods = MethodUtils.findAllDeclaredMethods(MyClass.class);
@@ -476,7 +476,7 @@ public abstract class MethodUtils implements Utils {
      * <p>This method retrieves all public methods that are declared in the specified class and its superclasses,
      * including those from interfaces implemented by the class and its ancestors.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Get all public methods of MyClass, including inherited ones
      * List<Method> allPublicMethods = MethodUtils.findAllMethods(MyClass.class);
@@ -507,7 +507,7 @@ public abstract class MethodUtils implements Utils {
      * inherited methods should be included, whether only public methods should be considered,
      * and optional filtering predicates.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <h4>Basic Usage</h4>
      * <pre>{@code
      * // Get all public methods of MyClass including inherited ones
@@ -574,7 +574,7 @@ public abstract class MethodUtils implements Utils {
      * <p>This method searches for a method with the given name in the specified class and its superclasses,
      * returning the first match found. If no method is found, this method returns {@code null}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Find a method named "toString" in the MyClass class
      * Method method = MethodUtils.findMethod(MyClass.class, "toString");
@@ -601,7 +601,7 @@ public abstract class MethodUtils implements Utils {
      * returning the first match found. The search is cached to improve performance on repeated calls.
      * If no matching method is found, this method returns {@code null}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Find a method named "toString" with no parameters in MyClass
      * Method method = MethodUtils.findMethod(MyClass.class, "toString");
@@ -638,7 +638,7 @@ public abstract class MethodUtils implements Utils {
      * its superclasses (if the class is not an interface), and its implemented interfaces. It returns the
      * first matching method found.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Find a method named "exampleMethod" with no parameters
      * Method method1 = MethodUtils.findDeclaredMethod(MyClass.class, "exampleMethod");
@@ -689,7 +689,7 @@ public abstract class MethodUtils implements Utils {
      * <p>This method dynamically retrieves the class of the target object and searches for the appropriate method
      * to invoke based on the method name and argument types. It supports both instance and static methods.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example class with an instance method
      * public class MyClass {
@@ -730,7 +730,7 @@ public abstract class MethodUtils implements Utils {
      * <p>When {@code forceAccess} is {@code true}, this method allows invocation of non-public methods by
      * setting accessible flag before invoking.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class User {
      *     private String secret() {
@@ -761,7 +761,7 @@ public abstract class MethodUtils implements Utils {
      * <p>This method dynamically searches for a method in the specified class that matches the method name
      * and argument types, and then invokes it. It supports both instance and static methods.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class ExampleClass {
      *     public String greet(String name) {
@@ -800,7 +800,7 @@ public abstract class MethodUtils implements Utils {
      * <p>This overload is useful when the invocation target is represented by a super type or interface,
      * or when private/protected methods need to be accessed via reflection.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class BaseService {
      *     protected String ping(String name) {
@@ -843,7 +843,7 @@ public abstract class MethodUtils implements Utils {
      * calling {@link #invokeMethod(Object, Class, String, Object...)} with a null instance to indicate that
      * the method is static.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class ExampleClass {
      *     public static int add(int a, int b) {
@@ -876,7 +876,7 @@ public abstract class MethodUtils implements Utils {
      * <p>When {@code forceAccess} is {@code true}, this method attempts to make the target method
      * accessible before invocation, allowing reflective access to non-public static methods.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class SecretMath {
      *     private static int sum(int a, int b) {
@@ -909,7 +909,7 @@ public abstract class MethodUtils implements Utils {
      * <p>This method is specifically designed to invoke static methods. If the provided method is not static,
      * it may result in an exception during invocation.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class ExampleClass {
      *     public static int multiply(int a, int b) {
@@ -942,7 +942,7 @@ public abstract class MethodUtils implements Utils {
      * <p>If {@code forceAccess} is {@code true}, this method tries to enable access to non-public
      * static methods before invocation.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class Internal {
      *     private static String echo(String value) {
@@ -984,7 +984,7 @@ public abstract class MethodUtils implements Utils {
      *
      * <p>If the underlying method is an instance method, it is invoked
      * using dynamic method lookup as documented in The Java Language
-     * Specification, section {@jls 15.12.4.4}; in particular,
+     * Specification, section 15.12.4.4; in particular,
      * overriding based on the runtime type of the target object may occur.
      *
      * <p>If the underlying method is static, the class that declared
@@ -999,7 +999,7 @@ public abstract class MethodUtils implements Utils {
      * underlying method return type is void, the invocation returns
      * null.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class ExampleClass {
      *     public String greet(String name) {
@@ -1052,7 +1052,7 @@ public abstract class MethodUtils implements Utils {
      * If {@code forceAccess} is {@code true}, it attempts to make the method accessible before invoking,
      * which allows calling non-public methods when the runtime permits it.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class Demo {
      *     private String hello(String name) {
@@ -1125,7 +1125,7 @@ public abstract class MethodUtils implements Utils {
      * such as being declared in a subclass of the declaring class of the overridden method, having the same name and signature,
      * not being private or static, and having a return type that is a subtype of the overridden method's return type.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class Parent {
      *     public void sayHello() {
@@ -1153,8 +1153,8 @@ public abstract class MethodUtils implements Utils {
      * @param overrider  the method that may override the other method
      * @param overridden the method that may be overridden
      * @return {@code true} if and only if the first method overrides the second
-     * @jls 8.4.8 Inheritance, Overriding, and Hiding
-     * @jls 9.4.1 Inheritance and Overriding
+     * @see <a href="https://docs.oracle.com/javase/specs/jls/se8/html/jls-8.html#jls-8.4.8">JLS 8.4.8 Inheritance, Overriding, and Hiding</a>
+     * @see <a href="https://docs.oracle.com/javase/specs/jls/se8/html/jls-9.html#jls-9.4.1">JLS 9.4.1 Inheritance and Overriding</a>
      */
     public static boolean overrides(@Nullable Method overrider, @Nullable Method overridden) {
 
@@ -1223,7 +1223,7 @@ public abstract class MethodUtils implements Utils {
      * provided overriding method to locate the first method it overrides. The search includes
      * both superclasses and interfaces.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class Parent {
      *     public void exampleMethod() {}
@@ -1268,7 +1268,7 @@ public abstract class MethodUtils implements Utils {
      * as the {@code overrider} method, and checks whether it is actually overridden by the provided method.
      * If a matching overridden method is found, it is returned; otherwise, this method returns {@code null}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class Parent {
      *     public void exampleMethod(String arg) {
@@ -1314,7 +1314,7 @@ public abstract class MethodUtils implements Utils {
      * default, synthetic, or a bridge method. If such a method is found, it is returned; otherwise,
      * this method returns {@code null}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * @FunctionalInterface
      * interface MyFunctionalInterface {
@@ -1372,7 +1372,7 @@ public abstract class MethodUtils implements Utils {
      * <p>The signature includes the fully qualified name of the declaring class,
      * the method name, and the parameter types in parentheses.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Method method = String.class.getMethod("substring", int.class, int.class);
      * String signature = MethodUtils.getSignature(method);
@@ -1394,7 +1394,7 @@ public abstract class MethodUtils implements Utils {
      * <p>The generated signature follows the format: {@code declaringClassName#methodName(paramType1,paramType2,...)}.
      * This utility method is primarily used internally to create unique identifiers for methods.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String signature = MethodUtils.buildSignature(String.class, "substring", new Class[]{int.class, int.class});
      * System.out.println(signature);  // Output: java.lang.String#substring(int,int)
@@ -1453,7 +1453,7 @@ public abstract class MethodUtils implements Utils {
      * <p>This utility method helps determine if a method belongs directly to the root class {@code Object},
      * which is useful when filtering out methods that are common to all Java objects and not specific to a subclass.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Method toStringMethod = String.class.getMethod("toString");
      * boolean isObjectMethod = MethodUtils.isObjectMethod(toStringMethod);
@@ -1482,7 +1482,7 @@ public abstract class MethodUtils implements Utils {
      * <p>This utility method is useful for identifying methods that provide custom implementations
      * of standard {@code Object} methods (like {@code toString}, {@code equals}, etc.) in subclasses.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Method toStringMethod = MyClass.class.getMethod("toString");
      * boolean isOverridden = MethodUtils.isOverridenObjectMethod(toStringMethod);
@@ -1502,12 +1502,12 @@ public abstract class MethodUtils implements Utils {
     }
 
     /**
-     * Checks if the specified method is annotated with {@link jdk.internal.reflect.CallerSensitive}.
+     * Checks if the specified method is annotated with {@code jdk.internal.reflect.CallerSensitive}.
      *
      * <p>The {@code CallerSensitive} annotation indicates that the method's behavior may be influenced by the caller's context.
      * This is typically used in internal Java APIs to restrict or alter behavior based on the calling class.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Method defineClassMethod = ClassLoader.class.getDeclaredMethod("defineClass", String.class, byte[].class, int.class, int.class);
      * boolean isCallerSensitive = MethodUtils.isCallerSensitiveMethod(defineClassMethod);
@@ -1515,8 +1515,7 @@ public abstract class MethodUtils implements Utils {
      * }</pre>
      *
      * @param method the method to check, may be null
-     * @return <code>true</code> if the method is non-null and annotated with {@link jdk.internal.reflect.CallerSensitive}; false otherwise
-     * @see jdk.internal.reflect.CallerSensitive
+     * @return <code>true</code> if the method is non-null and annotated with {@code jdk.internal.reflect.CallerSensitive}; false otherwise
      */
     public static boolean isCallerSensitiveMethod(@Nullable Method method) {
         return isAnnotationPresent(method, CALLER_SENSITIVE_ANNOTATION_CLASS);
@@ -1527,7 +1526,7 @@ public abstract class MethodUtils implements Utils {
      *
      * <p>A method is considered an "is" getter if it starts with "is", has no parameters, and returns a boolean type.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class Example {
      *     private boolean active;
@@ -1557,7 +1556,7 @@ public abstract class MethodUtils implements Utils {
      *
      * <p>A method is considered a getter if it starts with "get", has no parameters, and does not return void.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class Example {
      *     private String name;
@@ -1587,7 +1586,7 @@ public abstract class MethodUtils implements Utils {
      *
      * <p>A method is considered a setter if it starts with "set", has exactly one parameter, and returns void.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class Example {
      *     private String name;
@@ -1618,7 +1617,7 @@ public abstract class MethodUtils implements Utils {
      * <p>This utility method safely retrieves the name of a method, returning {@code null} if the method is {@code null}.
      * It is useful for logging or debugging purposes where method names are needed without risking a {@code NullPointerException}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Method method = String.class.getMethod("substring", int.class, int.class);
      * String methodName = MethodUtils.getMethodName(method);
@@ -1643,7 +1642,7 @@ public abstract class MethodUtils implements Utils {
      * <p>This utility method is useful for validating method signatures, especially when working with reflection
      * to ensure that a method matches expected parameter counts.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Method method = String.class.getMethod("substring", int.class, int.class);
      * boolean hasTwoParameters = MethodUtils.matchesParameterCount(method, 2);
@@ -1672,7 +1671,7 @@ public abstract class MethodUtils implements Utils {
      * <p>This utility method is useful for validating method signatures, especially when working with reflection
      * to ensure that a method matches expected return types.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Method method = String.class.getMethod("substring", int.class, int.class);
      * boolean returnsString = MethodUtils.matchesReturnType(method, String.class);
@@ -1708,7 +1707,7 @@ public abstract class MethodUtils implements Utils {
      * <p>This method removes all entries from the {@link #bannedMethodsCache}, effectively
      * allowing all previously banned methods to be discoverable again by {@link #findMethod(Class, String, Class[])}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Clear all banned methods
      * MethodUtils.clearBannedMethodsCache();

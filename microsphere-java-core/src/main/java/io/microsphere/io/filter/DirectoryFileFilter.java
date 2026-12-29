@@ -23,8 +23,8 @@ import java.io.File;
 /**
  * This filter accepts {@link File} objects that are directories.
  *
- * <h3>Example Usage</h3>
- * <h4>Example 1 - Using the Singleton Instance</h4>
+ * <h2>Example Usage</h2>
+ * <h3>Example 1 - Using the Singleton Instance</h3>
  * <pre>{@code
  * File dir = new File(".");
  * File[] files = dir.listFiles(DirectoryFileFilter.INSTANCE);

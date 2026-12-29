@@ -31,18 +31,18 @@ import static java.util.stream.StreamSupport.stream;
  * Implementations of this interface provide methods to add, remove, and retrieve event listeners,
  * and may support additional features such as ordering based on listener priority.
  *
- * <h3>Example Usage</h3>
- * <pre>
+ * <h2>Example Usage</h2>
+ * <pre>{@code
  * public class MyListenable implements Listenable<MyEventListener> {
  *     // Implementation details...
  * }
  *
  * Listenable<MyEventListener> listenable = new MyListenable();
  * listenable.addEventListener(new MyEventListener());
- * </pre>
+ * }</pre>
  *
  * @param <E> the type of the {@link EventListener} supported by this component
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see EventDispatcher
  * @since 1.0.0
  */
@@ -57,7 +57,7 @@ public interface Listenable<E extends EventListener<?>> {
      *   <li>The class of the listener is not a final class.</li>
      * </ul>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * Here's how you might use this method in practice:
      * <pre>{@code
      * EventListener<MyEvent> listener = new MyEventListener();
@@ -118,8 +118,6 @@ public interface Listenable<E extends EventListener<?>> {
      * Remove a {@link EventListener event listener}
      *
      * @param listener a {@link EventListener event listener}
-     * @return If remove successfully, return <code>true</code>.
-     * If current {@link EventListener} is existed, return <code>false</code>
      */
     void removeEventListener(@Nonnull E listener) throws IllegalArgumentException;
 
@@ -127,8 +125,6 @@ public interface Listenable<E extends EventListener<?>> {
      * Remove a {@link EventListener event listener}
      *
      * @param listeners the {@link EventListener event listeners}
-     * @return If remove successfully, return <code>true</code>.
-     * If current {@link EventListener} is existed, return <code>false</code>
      * @throws IllegalArgumentException if any element of <code>listeners</code> is not concrete instance
      */
     default void removeEventListeners(@Nonnull Iterable<E> listeners) throws IllegalArgumentException {
@@ -138,7 +134,6 @@ public interface Listenable<E extends EventListener<?>> {
     /**
      * Remove all {@link EventListener event listeners}
      *
-     * @return a amount of removed listeners
      */
     default void removeAllEventListeners() {
         removeEventListeners(getAllEventListeners());

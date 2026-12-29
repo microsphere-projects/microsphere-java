@@ -18,7 +18,7 @@ import static io.microsphere.constants.FileConstants.CLASS_EXTENSION;
  *     <li>Checking if its name ends with the ".class" extension</li>
  * </ul>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * JarFile jarFile = new JarFile("example.jar");
  * Enumeration<JarEntry> entries = jarFile.stream()

@@ -7,7 +7,7 @@ import static io.microsphere.util.SizeUtils.BOOLEAN_BYTES_SIZE;
 /**
  * Java {@code boolean} or {@link Boolean} type {@link Serializer} and {@link Deserializer} Class
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see AbstractSerializer
  * @since 1.0.0
  */

@@ -13,7 +13,7 @@ import static io.microsphere.util.Assert.assertNotNull;
  * {@link Throwable}. This is useful for functional constructs where operations may throw checked exceptions that need
  * to be handled or rethrown.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * // Using ThrowableSupplier to read a file content
  * ThrowableSupplier<String> fileReader = () -> {
@@ -100,7 +100,7 @@ public interface ThrowableSupplier<T> {
      * handler, which wraps it into a {@link RuntimeException}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Using the static execute method with default exception handling
      * String content = ThrowableSupplier.execute(() -> {
@@ -125,7 +125,7 @@ public interface ThrowableSupplier<T> {
      * If the supplier or exception handler is null, a {@link NullPointerException} will be thrown.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Using a custom exception handler to return a default value
      * String content = execute(

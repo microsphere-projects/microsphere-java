@@ -47,7 +47,7 @@ import static java.util.Collections.unmodifiableList;
 /**
  * Jar Utility class
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see JarEntry
  * @see JarFile
  * @since 1.0.0
@@ -71,7 +71,7 @@ public abstract class JarUtils implements Utils {
      * this method returns {@code null}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * URL jarURL = new URL("jar:file:/path/to/file.jar!/entry");
      * JarFile jarFile = JarUtils.toJarFile(jarURL);
@@ -120,7 +120,7 @@ public abstract class JarUtils implements Utils {
      * <p>This method extracts the part of the URL after the archive entry separator (e.g., "!/")
      * and decodes it to provide a normalized relative path within the JAR archive.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * URL jarURL = new URL("jar:file:/path/to/file.jar!/com/example/resource.txt");
      * String relativePath = JarUtils.resolveRelativePath(jarURL);
@@ -149,7 +149,7 @@ public abstract class JarUtils implements Utils {
      * point to a valid JAR or file resource, this method returns {@code null}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * URL jarURL = new URL("jar:file:/path/to/file.jar!/com/example/resource.txt");
      * String absolutePath = JarUtils.resolveJarAbsolutePath(jarURL);
@@ -173,7 +173,7 @@ public abstract class JarUtils implements Utils {
      * <p>This method iterates through all entries in the given JAR file and applies the filter to selectively include
      * or exclude entries. If the provided {@link JarFile} is null or empty, an empty list is returned.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * JarFile jarFile = new JarFile("example.jar");
      * JarEntryFilter classFileFilter = entry -> entry.getName().endsWith(".class");
@@ -198,7 +198,7 @@ public abstract class JarUtils implements Utils {
     /**
      * Filters the given iterable of {@link JarEntry} instances using the specified {@link JarEntryFilter}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   List<JarEntry> entries = // ... obtain jar entries
      *   JarEntryFilter filter = entry -> entry.getName().endsWith(".xml");
@@ -230,7 +230,7 @@ public abstract class JarUtils implements Utils {
      * an exception may be thrown or a null value returned depending on underlying behavior.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * URL jarURL = new URL("jar:file:/path/to/file.jar!/com/example/resource.txt");
      * JarEntry jarEntry = JarUtils.findJarEntry(jarURL);
@@ -266,7 +266,7 @@ public abstract class JarUtils implements Utils {
      * they will be recreated under the target directory.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * File jarFile = new File("example.jar");
      * File outputDir = new File("/path/to/output");
@@ -290,7 +290,7 @@ public abstract class JarUtils implements Utils {
      * under the target directory.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * File jarFile = new File("example.jar");
      * File outputDir = new File("/path/to/output");
@@ -321,7 +321,7 @@ public abstract class JarUtils implements Utils {
      * entries that are accepted by the filter. If no filter is provided (i.e., {@code null}), all entries will be extracted.
      * The directory structure within the JAR is preserved under the target directory.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * JarFile jarFile = new JarFile("example.jar");
      * File outputDir = new File("/path/to/output");
@@ -355,7 +355,7 @@ public abstract class JarUtils implements Utils {
      * the resolved path will be extracted.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * URL jarURL = new URL("jar:file:/path/to/file.jar!/com/example/");
      * File outputDir = new File("/path/to/output");
@@ -418,7 +418,7 @@ public abstract class JarUtils implements Utils {
      * If the relative path is empty, it is treated as the root directory of the JAR.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * URL jarURL = new URL("jar:file:/path/to/file.jar!/");
      * boolean isDirectory = JarUtils.isDirectoryEntry(jarURL);
@@ -454,7 +454,7 @@ public abstract class JarUtils implements Utils {
      * Extracts the specified JAR entries from the given {@link JarFile} into the target directory,
      * preserving the original directory structure.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   JarFile jarFile = new JarFile("example.jar");
      *   List<JarEntry> entries = JarUtils.filter(jarFile, entry -> entry.getName().endsWith(".class"));

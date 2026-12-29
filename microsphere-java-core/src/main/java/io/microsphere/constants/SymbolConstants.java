@@ -79,7 +79,7 @@ public interface SymbolConstants {
     char DOT_CHAR = '.';
 
     /**
-     * The and char : '&'
+     * The and char : '&amp;'
      */
     char AND_CHAR = '&';
 
@@ -89,7 +89,7 @@ public interface SymbolConstants {
     char EQUAL_CHAR = '=';
 
     /**
-     * The less than char : '<'
+     * The less than char : '&lt;'
      */
     char LESS_THAN_CHAR = '<';
 
@@ -233,7 +233,7 @@ public interface SymbolConstants {
     String DOT = ".";
 
     /**
-     * The and symbol : "&"
+     * The and symbol : "&amp;"
      */
     String AND = "&";
 
@@ -243,12 +243,12 @@ public interface SymbolConstants {
     String EQUAL = "=";
 
     /**
-     * The less than symbol : "<"
+     * The less than symbol : "&lt;"
      */
     String LESS_THAN = "<";
 
     /**
-     * The less than or equal to symbol : "<="
+     * The less than or equal to symbol : "&lt;="
      */
     String LESS_THAN_OR_EQUAL_TO = "<=";
 

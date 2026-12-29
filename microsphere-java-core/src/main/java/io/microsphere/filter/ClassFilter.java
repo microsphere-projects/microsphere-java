@@ -9,7 +9,7 @@ package io.microsphere.filter;
  * <p>Implementations of this interface can be used to filter classes based on specific criteria,
  * such as whether they are interfaces, annotations, or belong to a particular package.</p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * public class MyTestClassFilter implements ClassFilter {
  *     public boolean accept(Class<?> clazz) {
@@ -20,7 +20,7 @@ package io.microsphere.filter;
  *
  * <p>This example filters only annotation types.</p>
  *
- * @author <a href="mercyblitz@gmail.com">Mercy</a>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Class
  * @see Filter
  * @since 1.0.0

@@ -203,7 +203,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method returns an array containing the specified elements. The type of the returned array is inferred
      * from the type of the first element passed, or from the context if the method is used in a typed assignment.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String[] strings = ArrayUtils.of("one", "two", "three");
      * Integer[] integers = ArrayUtils.of(1, 2, 3);
@@ -224,7 +224,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method returns an array containing the specified elements. The type of the returned array is explicitly
      * defined by the method's return type.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * boolean[] booleans = ArrayUtils.ofBooleans(true, false, true);
      * }</pre>
@@ -243,7 +243,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method returns an array containing the specified elements. The type of the returned array is explicitly
      * defined by the method's return type.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * byte[] bytes = ArrayUtils.ofBytes((byte) 1, (byte) 2, (byte) 3);
      * }</pre>
@@ -262,7 +262,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method returns an array containing the specified elements. The type of the returned array is explicitly
      * defined by the method's return type.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * char[] chars = ArrayUtils.ofChars('a', 'b', 'c');
      * }</pre>
@@ -281,7 +281,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method returns an array containing the specified elements. The type of the returned array is explicitly
      * defined by the method's return type.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * short[] shorts = ArrayUtils.ofShorts((short) 1, (short) 2, (short) 3);
      * }</pre>
@@ -300,7 +300,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method returns an array containing the specified elements. The type of the returned array is explicitly
      * defined by the method's return type.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * int[] ints = ArrayUtils.ofInts(1, 2, 3);
      * }</pre>
@@ -319,7 +319,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method returns an array containing the specified elements. The type of the returned array is explicitly
      * defined by the method's return type.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * long[] longs = ArrayUtils.ofLongs(1L, 2L, 3L);
      * }</pre>
@@ -338,7 +338,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method returns an array containing the specified elements. The type of the returned array is explicitly
      * defined by the method's return type.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * float[] floats = ArrayUtils.ofFloats(1.0f, 2.0f, 3.0f);
      * }</pre>
@@ -357,7 +357,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method returns an array containing the specified elements. The type of the returned array is explicitly
      * defined by the method's return type.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * double[] doubles = ArrayUtils.ofDoubles(1.0, 2.0, 3.0);
      * }</pre>
@@ -376,7 +376,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method returns an array containing the specified elements. The type of the returned array is inferred
      * from the type of the first element passed, or from the context if the method is used in a typed assignment.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String[] strings = ArrayUtils.ofArray("one", "two", "three");
      * Integer[] integers = ArrayUtils.ofArray(1, 2, 3);
@@ -398,7 +398,7 @@ public abstract class ArrayUtils implements Utils {
      * {@code null}. It ensures that you always have a valid array to work with, even if the original array was
      * {@code null}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String[] nonNullArray = ArrayUtils.nullSafeArray(null); // returns an empty String array
      * String[] anotherNonNullArray = ArrayUtils.nullSafeArray(new String[] {"one", "two"}); // returns the original array
@@ -418,7 +418,7 @@ public abstract class ArrayUtils implements Utils {
      *
      * <p>If the array is {@code null}, this method returns {@code 0}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * int length = ArrayUtils.length(new boolean[] { true, false }); // returns 2
      * int nullArrayLength = ArrayUtils.length((boolean[]) null); // returns 0
@@ -436,7 +436,7 @@ public abstract class ArrayUtils implements Utils {
      *
      * <p>If the array is {@code null}, this method returns {@code 0}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * int length = ArrayUtils.length(new byte[] { 1, 2 }); // returns 2
      * int nullArrayLength = ArrayUtils.length((byte[]) null); // returns 0
@@ -454,7 +454,7 @@ public abstract class ArrayUtils implements Utils {
      *
      * <p>If the array is {@code null}, this method returns {@code 0}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * int length = ArrayUtils.length(new char[] { 'a', 'b' }); // returns 2
      * int nullArrayLength = ArrayUtils.length((char[]) null); // returns 0
@@ -472,7 +472,7 @@ public abstract class ArrayUtils implements Utils {
      *
      * <p>If the array is {@code null}, this method returns {@code 0}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * int length = ArrayUtils.length(new short[] { 1, 2 }); // returns 2
      * int nullArrayLength = ArrayUtils.length((short[]) null); // returns 0
@@ -490,7 +490,7 @@ public abstract class ArrayUtils implements Utils {
      *
      * <p>If the array is {@code null}, this method returns {@code 0}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * int length = ArrayUtils.length(new int[] { 1, 2, 3 }); // returns 3
      * int nullArrayLength = ArrayUtils.length((int[]) null); // returns 0
@@ -508,7 +508,7 @@ public abstract class ArrayUtils implements Utils {
      *
      * <p>If the array is {@code null}, this method returns {@code 0}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * int length = ArrayUtils.length(new long[] { 1L, 2L }); // returns 2
      * int nullArrayLength = ArrayUtils.length((long[]) null); // returns 0
@@ -526,7 +526,7 @@ public abstract class ArrayUtils implements Utils {
      *
      * <p>If the array is {@code null}, this method returns {@code 0}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * int length = ArrayUtils.length(new float[] { 1.0f, 2.0f }); // returns 2
      * int nullArrayLength = ArrayUtils.length((float[]) null); // returns 0
@@ -544,7 +544,7 @@ public abstract class ArrayUtils implements Utils {
      *
      * <p>If the array is {@code null}, this method returns {@code 0}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * int length = ArrayUtils.length(new double[] { 1.0, 2.0 }); // returns 2
      * int nullArrayLength = ArrayUtils.length((double[]) null); // returns 0
@@ -562,7 +562,7 @@ public abstract class ArrayUtils implements Utils {
      *
      * <p>If the array is {@code null}, this method returns {@code 0}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Integer[] integers = {1, 2, 3};
      * int length = ArrayUtils.length(integers); // returns 3
@@ -584,7 +584,7 @@ public abstract class ArrayUtils implements Utils {
      *
      * <p>If the array is {@code null}, this method returns {@code 0}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Integer[] integers = {1, 2, 3};
      * int size = ArrayUtils.size(integers); // returns 3
@@ -607,7 +607,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method returns {@code true} if the specified array has zero elements or is {@code null}.
      * It provides a convenient way to check for emptiness without explicitly handling null cases.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * boolean[] emptyArray = {};
      * boolean result1 = ArrayUtils.isEmpty(emptyArray); // returns true
@@ -631,7 +631,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method returns {@code true} if the specified array has zero elements or is {@code null}.
      * It provides a convenient way to check for emptiness without explicitly handling null cases.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * byte[] emptyArray = {};
      * boolean result1 = ArrayUtils.isEmpty(emptyArray); // returns true
@@ -655,7 +655,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method returns {@code true} if the specified array has zero elements or is {@code null}.
      * It provides a convenient way to check for emptiness without explicitly handling null cases.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * char[] emptyArray = {};
      * boolean result1 = ArrayUtils.isEmpty(emptyArray); // returns true
@@ -679,7 +679,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method returns {@code true} if the specified array has zero elements or is {@code null}.
      * It provides a convenient way to check for emptiness without explicitly handling null cases.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * short[] emptyArray = {};
      * boolean result1 = ArrayUtils.isEmpty(emptyArray); // returns true
@@ -703,7 +703,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method returns {@code true} if the specified array has zero elements or is {@code null}.
      * It provides a convenient way to check for emptiness without explicitly handling null cases.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * int[] emptyArray = {};
      * boolean result1 = ArrayUtils.isEmpty(emptyArray); // returns true
@@ -727,7 +727,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method returns {@code true} if the specified array has zero elements or is {@code null}.
      * It provides a convenient way to check for emptiness without explicitly handling null cases.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * long[] emptyArray = {};
      * boolean result1 = ArrayUtils.isEmpty(emptyArray); // returns true
@@ -751,7 +751,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method returns {@code true} if the specified array has zero elements or is {@code null}.
      * It provides a convenient way to check for emptiness without explicitly handling null cases.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * float[] emptyArray = {};
      * boolean result1 = ArrayUtils.isEmpty(emptyArray); // returns true
@@ -775,7 +775,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method returns {@code true} if the specified array has zero elements or is {@code null}.
      * It provides a convenient way to check for emptiness without explicitly handling null cases.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * double[] emptyArray = {};
      * boolean result1 = ArrayUtils.isEmpty(emptyArray); // returns true
@@ -799,7 +799,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method returns {@code true} if the specified array has zero elements or is {@code null}.
      * It provides a convenient way to check for emptiness without explicitly handling null cases.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Integer[] integers = {};
      * boolean result1 = ArrayUtils.isEmpty(integers); // returns true
@@ -825,7 +825,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method returns {@code true} if the specified array has at least one element.
      * It provides a convenient way to check for non-emptiness without explicitly handling null cases.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * boolean[] emptyArray = {};
      * boolean result1 = ArrayUtils.isNotEmpty(emptyArray); // returns false
@@ -849,7 +849,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method returns {@code true} if the specified array has at least one element.
      * It provides a convenient way to check for non-emptiness without explicitly handling null cases.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * byte[] emptyArray = {};
      * boolean result1 = ArrayUtils.isNotEmpty(emptyArray); // returns false
@@ -873,7 +873,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method returns {@code true} if the specified array has at least one element.
      * It provides a convenient way to check for non-emptiness without explicitly handling null cases.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * char[] emptyArray = {};
      * boolean result1 = ArrayUtils.isNotEmpty(emptyArray); // returns false
@@ -897,7 +897,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method returns {@code true} if the specified array has at least one element.
      * It provides a convenient way to check for non-emptiness without explicitly handling null cases.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * short[] emptyArray = {};
      * boolean result1 = ArrayUtils.isNotEmpty(emptyArray); // returns false
@@ -921,7 +921,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method returns {@code true} if the specified array has at least one element.
      * It provides a convenient way to check for non-emptiness without explicitly handling null cases.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * int[] emptyArray = {};
      * boolean result1 = ArrayUtils.isNotEmpty(emptyArray); // returns false
@@ -945,7 +945,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method returns {@code true} if the specified array has at least one element.
      * It provides a convenient way to check for non-emptiness without explicitly handling null cases.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * long[] emptyArray = {};
      * boolean result1 = ArrayUtils.isNotEmpty(emptyArray); // returns false
@@ -969,7 +969,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method returns {@code true} if the specified array has at least one element.
      * It provides a convenient way to check for non-emptiness without explicitly handling null cases.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * float[] emptyArray = {};
      * boolean result1 = ArrayUtils.isNotEmpty(emptyArray); // returns false
@@ -993,7 +993,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method returns {@code true} if the specified array has at least one element.
      * It provides a convenient way to check for non-emptiness without explicitly handling null cases.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * double[] emptyArray = {};
      * boolean result1 = ArrayUtils.isNotEmpty(emptyArray); // returns false
@@ -1017,7 +1017,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method returns {@code true} if the specified array has at least one element.
      * It provides a convenient way to check for non-emptiness without explicitly handling null cases.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Integer[] nonEmptyArray = {1, 2, 3};
      * boolean result1 = ArrayUtils.isNotEmpty(nonEmptyArray); // returns true
@@ -1043,7 +1043,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method checks if the two provided arrays are equal by comparing each element. The arrays are considered equal
      * if they have the same length and all corresponding elements are equal.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * boolean[] array1 = {true, false, true};
      * boolean[] array2 = {true, false, true};
@@ -1070,7 +1070,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method checks if the two provided arrays are equal by comparing each element. The arrays are considered equal
      * if they have the same length and all corresponding elements are equal.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * byte[] array1 = {1, 2, 3};
      * byte[] array2 = {1, 2, 3};
@@ -1097,7 +1097,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method checks if the two provided arrays are equal by comparing each element. The arrays are considered equal
      * if they have the same length and all corresponding elements are equal.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * char[] array1 = {'a', 'b', 'c'};
      * char[] array2 = {'a', 'b', 'c'};
@@ -1124,7 +1124,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method checks if the two provided arrays are equal by comparing each element. The arrays are considered equal
      * if they have the same length and all corresponding elements are equal.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * short[] array1 = {1, 2, 3};
      * short[] array2 = {1, 2, 3};
@@ -1151,7 +1151,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method checks if the two provided arrays are equal by comparing each element. The arrays are considered equal
      * if they have the same length and all corresponding elements are equal.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * int[] array1 = {1, 2, 3};
      * int[] array2 = {1, 2, 3};
@@ -1178,7 +1178,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method checks if the two provided arrays are equal by comparing each element. The arrays are considered equal
      * if they have the same length and all corresponding elements are equal.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * long[] array1 = {1L, 2L, 3L};
      * long[] array2 = {1L, 2L, 3L};
@@ -1205,7 +1205,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method checks if the two provided arrays are equal by comparing each element. The arrays are considered equal
      * if they have the same length and all corresponding elements are equal.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * float[] array1 = {1.0f, 2.0f, 3.0f};
      * float[] array2 = {1.0f, 2.0f, 3.0f};
@@ -1232,7 +1232,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method checks if the two provided arrays are equal by comparing each element. The arrays are considered equal
      * if they have the same length and all corresponding elements are equal.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * double[] array1 = {1.0, 2.0, 3.0};
      * double[] array2 = {1.0, 2.0, 3.0};
@@ -1259,7 +1259,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method checks if the two provided arrays are equal by comparing each element. The arrays are considered equal
      * if they have the same length and all corresponding elements are equal according to their own {@code equals} methods.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String[] array1 = {"one", "two", "three"};
      * String[] array2 = {"one", "two", "three"};
@@ -1290,7 +1290,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method uses the provided {@link Enumeration} and converts it into an array. The type of the returned array
      * is determined by the specified component type.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Vector<String> vector = new Vector<>(Arrays.asList("one", "two", "three"));
      * String[] array = ArrayUtils.asArray(vector.elements(), String.class);
@@ -1313,7 +1313,7 @@ public abstract class ArrayUtils implements Utils {
      * is determined by the specified component type. Internally, it delegates to {@link #asArray(Collection, Class)}
      * after converting the iterable to a collection.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * List<String> list = Arrays.asList("one", "two", "three");
      * String[] array = ArrayUtils.asArray(list, String.class);
@@ -1336,7 +1336,7 @@ public abstract class ArrayUtils implements Utils {
      * is determined by the specified component type. Internally, it uses reflection to create a new array instance
      * of the desired type and populates it with elements from the collection.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * List<String> list = Arrays.asList("one", "two", "three");
      * String[] array = ArrayUtils.asArray(list, String.class);
@@ -1358,7 +1358,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method uses reflection to create a new array instance of the specified component type and length.
      * It provides a flexible way to instantiate arrays dynamically at runtime.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String[] stringArray = ArrayUtils.newArray(String.class, 3);
      * Integer[] integerArray = ArrayUtils.newArray(Integer.class, 5);
@@ -1381,7 +1381,7 @@ public abstract class ArrayUtils implements Utils {
      * If the 'one' element is not an array, it will be placed as the first element in the resulting array followed by the elements from 'others'.
      * If the 'one' element is an array, this method delegates to {@link #combineArray(Object[], Object[]...)}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String single = "first";
      * String[] others = {"second", "third"};
@@ -1422,7 +1422,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method takes an initial array and a variable number of additional arrays, combining all into
      * a single new array. It is useful for merging multiple arrays efficiently while maintaining type safety.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String[] array1 = {"one", "two"};
      * String[] array2 = {"three", "four"};
@@ -1452,7 +1452,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method takes an initial array and a variable number of additional arrays, combining all into
      * a single new array. It is useful for merging multiple arrays efficiently while maintaining type safety.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String[] array1 = {"one", "two"};
      * String[] array2 = {"three", "four"};
@@ -1510,7 +1510,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method is a convenience utility that allows for functional-style iteration over primitive arrays.
      * The consumer receives each element in turn; if the array is null or empty, no action is performed.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * boolean[] booleans = {true, false, true};
      * ArrayUtils.forEach(booleans, value -> System.out.println("Value: " + value));
@@ -1529,7 +1529,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method is a convenience utility that allows for functional-style iteration over primitive arrays.
      * The consumer receives each element in turn; if the array is null or empty, no action is performed.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * byte[] bytes = {(byte) 1, (byte) 2, (byte) 3};
      * ArrayUtils.forEach(bytes, value -> System.out.println("Value: " + value));
@@ -1548,7 +1548,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method is a convenience utility that allows for functional-style iteration over primitive arrays.
      * The consumer receives each element in turn; if the array is null or empty, no action is performed.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * char[] chars = {'a', 'b', 'c'};
      * ArrayUtils.forEach(chars, value -> System.out.println("Value: " + value));
@@ -1567,7 +1567,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method is a convenience utility that allows for functional-style iteration over primitive arrays.
      * The consumer receives each element in turn; if the array is null or empty, no action is performed.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * short[] shorts = {(short) 1, (short) 2, (short) 3};
      * ArrayUtils.forEach(shorts, value -> System.out.println("Value: " + value));
@@ -1586,7 +1586,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method is a convenience utility that allows for functional-style iteration over primitive arrays.
      * The consumer receives each element in turn; if the array is null or empty, no action is performed.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * int[] ints = {1, 2, 3};
      * ArrayUtils.forEach(ints, value -> System.out.println("Value: " + value));
@@ -1605,7 +1605,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method is a convenience utility that allows for functional-style iteration over primitive arrays.
      * The consumer receives each element in turn; if the array is null or empty, no action is performed.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * long[] longs = {1L, 2L, 3L};
      * ArrayUtils.forEach(longs, value -> System.out.println("Value: " + value));
@@ -1624,7 +1624,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method is a convenience utility that allows for functional-style iteration over primitive arrays.
      * The consumer receives each element in turn; if the array is null or empty, no action is performed.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * float[] floats = {1.0f, 2.0f, 3.0f};
      * ArrayUtils.forEach(floats, value -> System.out.println("Value: " + value));
@@ -1643,7 +1643,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method is a convenience utility that allows for functional-style iteration over primitive arrays.
      * The consumer receives each element in turn; if the array is null or empty, no action is performed.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * double[] doubles = {1.0, 2.0, 3.0};
      * ArrayUtils.forEach(doubles, value -> System.out.println("Value: " + value));
@@ -1662,7 +1662,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method is a convenience utility that allows for functional-style iteration over arrays.
      * The consumer receives each element in turn; if the array is null or empty, no action is performed.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String[] strings = {"one", "two", "three"};
      * ArrayUtils.forEach(strings, value -> System.out.println("Value: " + value));
@@ -1682,7 +1682,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method allows for functional-style iteration over a primitive boolean array, where both the index and the element
      * can be used in the operation. If the array is null or empty, no action is performed.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * boolean[] booleans = {true, false, true};
      * ArrayUtils.forEach(booleans, (index, value) -> System.out.println("Index: " + index + ", Value: " + value));
@@ -1705,7 +1705,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method allows for functional-style iteration over a primitive byte array, where both the index and the element
      * can be used in the operation. If the array is null or empty, no action is performed.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * byte[] bytes = {(byte) 1, (byte) 2, (byte) 3};
      * ArrayUtils.forEach(bytes, (index, value) -> System.out.println("Index: " + index + ", Value: " + value));
@@ -1728,7 +1728,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method allows for functional-style iteration over a primitive char array, where both the index and the element
      * can be used in the operation. If the array is null or empty, no action is performed.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * char[] chars = {'a', 'b', 'c'};
      * ArrayUtils.forEach(chars, (index, value) -> System.out.println("Index: " + index + ", Value: " + value));
@@ -1751,7 +1751,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method allows for functional-style iteration over a primitive short array, where both the index and the element
      * can be used in the operation. If the array is null or empty, no action is performed.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * short[] shorts = {(short) 1, (short) 2, (short) 3};
      * ArrayUtils.forEach(shorts, (index, value) -> System.out.println("Index: " + index + ", Value: " + value));
@@ -1774,7 +1774,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method allows for functional-style iteration over a primitive int array, where both the index and the element
      * can be used in the operation. If the array is null or empty, no action is performed.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * int[] ints = {1, 2, 3};
      * ArrayUtils.forEach(ints, (index, value) -> System.out.println("Index: " + index + ", Value: " + value));
@@ -1797,7 +1797,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method allows for functional-style iteration over a primitive long array, where both the index and the element
      * can be used in the operation. If the array is null or empty, no action is performed.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * long[] longs = {1L, 2L, 3L};
      * ArrayUtils.forEach(longs, (index, value) -> System.out.println("Index: " + index + ", Value: " + value));
@@ -1820,7 +1820,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method allows for functional-style iteration over a primitive float array, where both the index and the element
      * can be used in the operation. If the array is null or empty, no action is performed.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * float[] floats = {1.0f, 2.0f, 3.0f};
      * ArrayUtils.forEach(floats, (index, value) -> System.out.println("Index: " + index + ", Value: " + value));
@@ -1843,7 +1843,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method allows for functional-style iteration over a primitive double array, where both the index and the element
      * can be used in the operation. If the array is null or empty, no action is performed.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * double[] doubles = {1.0, 2.0, 3.0};
      * ArrayUtils.forEach(doubles, (index, value) -> System.out.println("Index: " + index + ", Value: " + value));
@@ -1866,7 +1866,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method allows for functional-style iteration over an array, where both the index and the element
      * can be used in the operation. If the array is null or empty, no action is performed.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String[] strings = {"apple", "banana", "cherry"};
      * ArrayUtils.forEach(strings, (index, value) -> System.out.println("Index: " + index + ", Value: " + value));
@@ -1891,7 +1891,7 @@ public abstract class ArrayUtils implements Utils {
      * that matches the specified value according to the equality check for primitive booleans. If no match
      * is found, or if the array is null or empty, it returns {@code false}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * boolean[] array = {true, false, true};
      * boolean result1 = ArrayUtils.contains(array, true);  // returns true
@@ -1920,7 +1920,7 @@ public abstract class ArrayUtils implements Utils {
     /**
      * Checks if the specified byte array contains the given value using binary search.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   byte[] sorted = {1, 2, 3, 4, 5};
      *   boolean found = ArrayUtils.contains(sorted, (byte) 3); // returns true
@@ -1941,7 +1941,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method assumes that the array is sorted and uses the binary search algorithm to determine
      * whether the array contains the specified value. If the array is not sorted, the result may be incorrect.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * char[] sortedArray = {'a', 'b', 'c', 'd'};
      * boolean result1 = ArrayUtils.contains(sortedArray, 'b'); // returns true
@@ -1967,7 +1967,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method assumes that the array is sorted and uses the binary search algorithm to determine
      * whether the array contains the specified value. If the array is not sorted, the result may be incorrect.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * short[] sortedArray = {1, 2, 3, 4};
      * boolean result1 = ArrayUtils.contains(sortedArray, (short) 2); // returns true
@@ -1993,7 +1993,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method assumes that the array is sorted and uses the binary search algorithm to determine
      * whether the array contains the specified value. If the array is not sorted, the result may be incorrect.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * int[] sortedArray = {1, 2, 3, 4};
      * boolean result1 = ArrayUtils.contains(sortedArray, 2); // returns true
@@ -2019,7 +2019,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method assumes that the array is sorted and uses the binary search algorithm to determine
      * whether the array contains the specified value. If the array is not sorted, the result may be incorrect.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * long[] sortedArray = {1L, 2L, 3L, 4L};
      * boolean result1 = ArrayUtils.contains(sortedArray, 2L); // returns true
@@ -2045,7 +2045,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method assumes that the array is sorted and uses the binary search algorithm to determine
      * whether the array contains the specified value. If the array is not sorted, the result may be incorrect.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * float[] sortedArray = {1.0f, 2.0f, 3.0f, 4.0f};
      * boolean result1 = ArrayUtils.contains(sortedArray, 2.0f); // returns true
@@ -2071,7 +2071,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method assumes that the array is sorted and uses the binary search algorithm to determine
      * whether the array contains the specified value. If the array is not sorted, the result may be incorrect.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * double[] sortedArray = {1.0, 2.0, 3.0, 4.0};
      * boolean result1 = ArrayUtils.contains(sortedArray, 2.0); // returns true
@@ -2098,7 +2098,7 @@ public abstract class ArrayUtils implements Utils {
      * that matches the specified value according to the equality check defined by {@link Object#equals(Object)}.
      * If no match is found, or if the array is null or empty, it returns {@code false}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String[] array = {"apple", "banana", "cherry"};
      * boolean result1 = ArrayUtils.contains(array, "banana");  // returns true
@@ -2132,7 +2132,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method delegates to {@link Arrays#toString(Object[])} to generate a string representation
      * of the provided array. If the array is null, it returns "null".</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String[] strings = {"apple", "banana", "cherry"};
      * String result1 = ArrayUtils.arrayToString(strings);
@@ -2161,7 +2161,7 @@ public abstract class ArrayUtils implements Utils {
      * <p>This method reverses the order of elements in the given array. The reversal is done in-place,
      * meaning that no additional memory is used for the operation, and the original array is modified directly.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String[] strings = {"one", "two", "three"};
      * ArrayUtils.reverse(strings);
@@ -2181,7 +2181,6 @@ public abstract class ArrayUtils implements Utils {
      * @param <T> the type of elements in the array
      * @return the reversed array (same reference as input)
      * @throws NullPointerException if the provided array is null
-     * @see jdk.internal.util.ArraysSupport#reverse(Object[])
      */
     @Nonnull
     public static <T> T[] reverse(@Nonnull T[] a) {
@@ -2213,7 +2212,6 @@ public abstract class ArrayUtils implements Utils {
      * (Forks jdk.internal.util.ArraysSupport#toArrayReversed(Collection, Object[])).
      *
      * @throws ArrayStoreException if coll contains elements that can't be stored in the array
-     * @see jdk.internal.util.ArraysSupport#toArrayReversed(Collection, Object[])
      */
     @Nonnull
     public static <T> T[] toArrayReversed(@Nonnull Collection<?> coll, @Nonnull T[] array) {

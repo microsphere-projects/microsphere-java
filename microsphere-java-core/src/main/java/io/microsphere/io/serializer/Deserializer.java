@@ -26,13 +26,12 @@ import java.io.IOException;
  * Implementations of this interface must be thread-safe.
  * </p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * Deserializer<String> deserializer = bytes -> new String(bytes, StandardCharsets.UTF_8);
  * String data = deserializer.deserialize("Hello, World!".getBytes(StandardCharsets.UTF_8));
  * System.out.println(data); // Output: Hello, World!
  * }</pre>
- * </p>
  *
  * @param <T> the type to be deserialized from a byte array
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>

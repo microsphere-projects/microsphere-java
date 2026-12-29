@@ -32,7 +32,7 @@ import static java.util.Objects.nonNull;
  * It dynamically checks for the presence of the required classes and methods at runtime, ensuring compatibility with
  * different JDK versions.</p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * ProcessIdResolver resolver = new ModernProcessIdResolver();
  * if (resolver.supports()) {
@@ -43,7 +43,7 @@ import static java.util.Objects.nonNull;
  * }
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ProcessIdResolver
  * @see java.lang.ProcessHandle
  * @since 1.0.0

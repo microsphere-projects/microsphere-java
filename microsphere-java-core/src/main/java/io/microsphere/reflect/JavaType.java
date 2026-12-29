@@ -67,7 +67,7 @@ import static java.util.Objects.hash;
  *     <li>Determine if this type is an instance of another type ({@link #as(Class)})</li>
  * </ul>
  * <p>
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  *  private static HashMap<Integer, List<String>> mapField;
  *
@@ -187,7 +187,7 @@ public class JavaType implements Serializable {
      * <p>This method provides access to the raw type information encapsulated by this JavaType instance,
      * which can be useful when further low-level type operations are required.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *  private static HashMap<Integer, List<String>> mapField;
      *
@@ -217,7 +217,7 @@ public class JavaType implements Serializable {
      *     <li>{@link Kind#UNKNOWN} if the type cannot be classified</li>
      * </ul>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *  private static HashMap<Integer, List<String>> mapField;
      *
@@ -295,7 +295,7 @@ public class JavaType implements Serializable {
      * <p>This method returns the direct superclass of the type represented by this JavaType instance.
      * The returned JavaType may be {@code null} if the type does not have a superclass (e.g., for the {@link Object} class).</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *  private static HashMap<Integer, List<String>> mapField;
      *
@@ -330,7 +330,7 @@ public class JavaType implements Serializable {
      * that the underlying type directly implements. If the type does not implement any interfaces,
      * or if it represents a primitive or void type, then an empty array is returned.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * JavaType javaType = JavaType.from(ArrayList.class); // ArrayList<E>
      * JavaType[] interfaces = javaType.getInterfaces();   // e.g., List<E>, RandomAccess, etc.
@@ -361,7 +361,7 @@ public class JavaType implements Serializable {
      * <p>This method provides access to individual interfaces that the underlying type directly implements.
      * The returned JavaType represents the specific interface at the given index in the array of interfaces.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * JavaType javaType = JavaType.from(ArrayList.class); // ArrayList<E>
      * JavaType listInterface = javaType.getInterface(0);  // List<E>
@@ -369,7 +369,7 @@ public class JavaType implements Serializable {
      *
      * @param interfaceIndex the index of the interface to retrieve
      * @return the JavaType representing the interface at the specified index
-     * @throws IndexOutOfBoundsException if the index is out of range (index < 0 || index >= number of interfaces)
+     * @throws IndexOutOfBoundsException if the index is out of range (index &lt; 0 || index >= number of interfaces)
      */
     @Nonnull
     public JavaType getInterface(int interfaceIndex) throws IndexOutOfBoundsException {
@@ -383,7 +383,7 @@ public class JavaType implements Serializable {
      * such as the key and value types in a parameterized type like {@code Map<K, V>}.
      * The returned array contains one element for each generic type argument.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *  private static HashMap<Integer, List<String>> mapField;
      *
@@ -425,7 +425,7 @@ public class JavaType implements Serializable {
      *
      * @param genericTypeIndex the index of the generic type argument to retrieve
      * @return the JavaType representing the generic type argument at the specified index
-     * @throws IndexOutOfBoundsException if the index is out of range (index < 0 || index >= number of generic type arguments)
+     * @throws IndexOutOfBoundsException if the index is out of range (index &lt; 0 || index >= number of generic type arguments)
      */
     @Nonnull
     public JavaType getGenericType(int genericTypeIndex) throws IndexOutOfBoundsException {
@@ -439,7 +439,7 @@ public class JavaType implements Serializable {
      * and returns a corresponding JavaType instance if the assignment is valid. If the target class
      * cannot be assigned, then {@code null} is returned.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *  private static HashMap<Integer, List<String>> mapField;
      *
@@ -473,7 +473,7 @@ public class JavaType implements Serializable {
      * It will return null if the type cannot be resolved to a class, such as when it represents
      * a parameterized type, wildcard type, or generic array type.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *  private static HashMap<Integer, List<String>> mapField;
      *
@@ -499,7 +499,7 @@ public class JavaType implements Serializable {
      * such as {@code List<String>}. If the underlying type is not a parameterized type,
      * this method will return null.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *  private static HashMap<Integer, List<String>> mapField;
      *
@@ -523,7 +523,7 @@ public class JavaType implements Serializable {
      * such as {@code T} in a generic class definition. If the underlying type is not
      * a type variable, this method will return null.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class Example<T> {
      *     private T value;
@@ -549,7 +549,7 @@ public class JavaType implements Serializable {
      * such as {@code ? extends Number} or {@code ? super String}. If the underlying type is not
      * a wildcard type, this method will return null.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class Example {
      *     private List<? extends Number> list;
@@ -575,7 +575,7 @@ public class JavaType implements Serializable {
      * such as {@code T[]}. If the underlying type is not a generic array type,
      * this method will return null.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class Example {
      *     private Integer[] numbers;
@@ -600,7 +600,7 @@ public class JavaType implements Serializable {
      * <p>A source JavaType is the origin of a chain of derived types. This method returns true if this JavaType
      * has no associated source, meaning it's at the top of the derivation hierarchy.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * JavaType javaType = JavaType.from(ArrayList.class); // ArrayList<E>
      * boolean isSourceType = javaType.isSource();         // true (no source)
@@ -619,7 +619,7 @@ public class JavaType implements Serializable {
      * This method returns true if calling {@link #getRootSource()} returns null, indicating that this type
      * is not derived from any other type in the hierarchy.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * JavaType javaType = JavaType.from(ArrayList.class); // ArrayList<E>
      * boolean isRootSource = javaType.isRootSource();     // true (no source)
@@ -637,7 +637,7 @@ public class JavaType implements Serializable {
      * <p>This method returns true if the underlying type is a standard class or interface,
      * as opposed to a parameterized type, type variable, wildcard type, or generic array type.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * JavaType javaType = JavaType.from(String.class);
      * boolean isClass = javaType.isClass(); // true, because String is a regular class
@@ -660,7 +660,7 @@ public class JavaType implements Serializable {
      * or {@code Map<Integer, List<String>>}. This method returns true if the underlying type is
      * a parameterized type.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * private static HashMap<Integer, List<String>> mapField;
      *
@@ -683,7 +683,7 @@ public class JavaType implements Serializable {
      * typically used in generic class or method declarations. For example, in a generic class
      * like {@code public class Box<T>}, {@code T} is a type variable.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class Example<T> {
      *     private T value;
@@ -708,7 +708,7 @@ public class JavaType implements Serializable {
      * often used in generic programming to denote an unspecified type. Examples include
      * {@code ? extends Number} or {@code ? super String}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class Example {
      *     private List<?> list;
@@ -733,7 +733,7 @@ public class JavaType implements Serializable {
      * type variable, wildcard type, or another generic array type. For example, {@code List<String>[]}
      * or {@code T[][]} where {@code T} is a type variable.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class Example {
      *     private List<String>[] listArray;
@@ -758,7 +758,7 @@ public class JavaType implements Serializable {
      * category such as a class, parameterized type, type variable, wildcard type, or generic array type.
      * An unknown type typically indicates that the type information is unavailable or could not be resolved.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * JavaType javaType = JavaType.from((Type) null);
      * boolean isUnknown = javaType.isUnknownType(); // true -> UNKNOWN type
@@ -801,7 +801,7 @@ public class JavaType implements Serializable {
      * a JavaType instance based on the field's generic type. If the field is not found, it returns
      * a special "unknown" JavaType.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class Example {
      *     private Map<String, Integer> exampleField;
@@ -830,7 +830,7 @@ public class JavaType implements Serializable {
      * to represent it. The resulting JavaType can be used for further type inspection
      * and manipulation.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class Example {
      *     private Map<String, Integer> exampleField;
@@ -858,7 +858,7 @@ public class JavaType implements Serializable {
      * a JavaType instance based on the method's generic return type. If the method is not found, it returns
      * a special "unknown" JavaType.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class Example {
      *     public Map<String, Integer> getExampleMap() {
@@ -890,7 +890,7 @@ public class JavaType implements Serializable {
      * a JavaType to represent it. The resulting JavaType can be used for further type inspection,
      * such as retrieving generic type arguments or resolving parameterized types.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class Example {
      *     public Map<String, Integer> getExampleMap() {
@@ -920,7 +920,7 @@ public class JavaType implements Serializable {
      * JavaType instances based on the method's generic parameter types. If the method is not found, it returns
      * an empty array of JavaType.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class Example {
      *     public void exampleMethod(String param1, Integer param2) {
@@ -952,7 +952,7 @@ public class JavaType implements Serializable {
      * corresponding JavaType objects to represent them. Each JavaType can be used for further type inspection,
      * such as retrieving generic type arguments or resolving parameterized types.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class Example {
      *     public void exampleMethod(String param1, Map<String, Integer> param2) {
@@ -984,7 +984,7 @@ public class JavaType implements Serializable {
      * <p>This method retrieves the generic parameter type at the given index from the method's array
      * of generic parameter types and constructs a corresponding JavaType instance to represent it.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class Example {
      *     public void exampleMethod(String param1, Map<String, Integer> param2) {
@@ -1016,7 +1016,7 @@ public class JavaType implements Serializable {
      * such as retrieving generic type information, interfaces, and supertypes. This is particularly useful when working
      * with generic classes or parameterized types.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * JavaType javaType = JavaType.from(String.class);
      * // javaType now represents String.class with its associated type information
@@ -1040,7 +1040,7 @@ public class JavaType implements Serializable {
      * such as retrieving generic type information, interfaces, and supertypes. This is particularly useful
      * when working with generic types, parameterized types, or when dealing with complex type hierarchies.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class Example {
      *     private Map<String, Integer> exampleField;

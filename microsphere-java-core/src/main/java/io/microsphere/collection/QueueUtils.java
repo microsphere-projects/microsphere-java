@@ -55,7 +55,7 @@ public abstract class QueueUtils implements Utils {
     /**
      * Checks whether the specified {@link Iterable} is an instance of {@link Queue}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Queue<String> queue = new LinkedList<>();
      * boolean result = isQueue(queue); // returns true
@@ -75,7 +75,7 @@ public abstract class QueueUtils implements Utils {
     /**
      * Checks whether the specified {@link Class type} is an instance of {@link Queue}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * boolean result = isQueue(LinkedList.class); // returns true
      *
@@ -93,7 +93,7 @@ public abstract class QueueUtils implements Utils {
     /**
      * Checks whether the specified {@link Iterable} is an instance of {@link Deque}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Deque<String> deque = new LinkedList<>();
      * boolean result = isDeque(deque); // returns true
@@ -113,7 +113,7 @@ public abstract class QueueUtils implements Utils {
     /**
      * Returns an empty immutable queue instance.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Queue<String> empty = emptyQueue();
      * boolean isEmpty = empty.isEmpty(); // returns true
@@ -132,7 +132,7 @@ public abstract class QueueUtils implements Utils {
     /**
      * Returns an empty immutable deque instance.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Deque<String> empty = emptyDeque();
      * boolean isEmpty = empty.isEmpty(); // returns true
@@ -156,7 +156,7 @@ public abstract class QueueUtils implements Utils {
      * Any attempt to modify the returned queue will result in an {@link UnsupportedOperationException}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Queue<String> mutableQueue = new LinkedList<>();
      * mutableQueue.add("Hello");
@@ -183,7 +183,7 @@ public abstract class QueueUtils implements Utils {
      * Any attempt to modify the returned deque will result in an {@link UnsupportedOperationException}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Deque<String> mutableDeque = new LinkedList<>();
      * mutableDeque.add("Hello");
@@ -211,7 +211,7 @@ public abstract class QueueUtils implements Utils {
      * so any attempt to modify the queue will result in an {@link UnsupportedOperationException}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Queue<String> singleton = singletonQueue("Hello");
      * boolean isEmpty = singleton.isEmpty(); // returns false
@@ -237,7 +237,7 @@ public abstract class QueueUtils implements Utils {
      * so any attempt to modify the deque will result in an {@link UnsupportedOperationException}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Deque<String> singleton = singletonDeque("Hello");
      * boolean isEmpty = singleton.isEmpty(); // returns false
@@ -265,7 +265,7 @@ public abstract class QueueUtils implements Utils {
      * depending on the underlying implementation.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Deque<String> deque = new LinkedList<>();
      * deque.addLast("A");
@@ -300,7 +300,7 @@ public abstract class QueueUtils implements Utils {
      * so any attempt to modify it will result in an {@link UnsupportedOperationException}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Queue<String> queue = ofQueue("Hello", "World");
      * System.out.println(queue); // prints [Hello, World]
@@ -324,7 +324,7 @@ public abstract class QueueUtils implements Utils {
     /**
      * Creates a new empty {@link ArrayDeque} instance.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ArrayDeque<String> deque = newArrayDeque();
      * deque.add("Hello");
@@ -343,7 +343,7 @@ public abstract class QueueUtils implements Utils {
     /**
      * Creates a new {@link ArrayDeque} instance with the specified initial capacity.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ArrayDeque<String> deque = newArrayDeque(16);
      * deque.add("Hello");
@@ -364,7 +364,7 @@ public abstract class QueueUtils implements Utils {
     /**
      * Creates a new {@link ArrayDeque} instance containing the specified elements.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ArrayDeque<String> deque = newArrayDeque("Hello", "World");
      * System.out.println(deque); // prints [Hello, World]
@@ -394,7 +394,7 @@ public abstract class QueueUtils implements Utils {
      * ensuring all elements from the input collection are included in the resulting deque.
      * The returned deque is modifiable and allows null elements.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     List<String> list = Arrays.asList("Hello", "World");
      *     ArrayDeque<String> deque = QueueUtils.newArrayDeque(list);
@@ -423,7 +423,7 @@ public abstract class QueueUtils implements Utils {
      * <p>This method provides a convenient way to create an empty priority queue.
      * The returned queue orders elements according to their natural ordering.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Queue<Integer> queue = QueueUtils.newPriorityQueue();
      *     System.out.println(queue.isEmpty()); // Output: true
@@ -447,7 +447,7 @@ public abstract class QueueUtils implements Utils {
      *
      * <p>This method provides a convenient way to create a priority queue with a predefined initial size.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Queue<Integer> queue = QueueUtils.newPriorityQueue(10);
      *     System.out.println(queue.isEmpty()); // Output: true
@@ -467,7 +467,7 @@ public abstract class QueueUtils implements Utils {
      *
      * <p>This method provides a convenient way to create a priority queue with a custom comparator.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Queue<Integer> queue = QueueUtils.newPriorityQueue(Comparator.reverseOrder());
      *     queue.add(1);
@@ -490,7 +490,7 @@ public abstract class QueueUtils implements Utils {
      *
      * <p>This method converts the given {@link Collection} into a {@link PriorityQueue}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Collection<Integer> original = Arrays.asList(3, 1, 2);
      *     Queue<Integer> queue = QueueUtils.newPriorityQueue(original);
@@ -512,7 +512,7 @@ public abstract class QueueUtils implements Utils {
      * <p>This method provides a convenient way to create an empty concurrent linked queue.
      * The returned queue is thread-safe and allows for safe concurrent operations.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Queue<String> queue = QueueUtils.newConcurrentLinkedQueue();
      *     System.out.println(queue.isEmpty()); // Output: true
@@ -534,7 +534,7 @@ public abstract class QueueUtils implements Utils {
      *
      * <p>This method converts the given {@link Collection} into a {@link ConcurrentLinkedQueue}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Collection<String> original = Arrays.asList("a", "b", "c");
      *     Queue<String> queue = QueueUtils.newConcurrentLinkedQueue(original);
@@ -556,7 +556,7 @@ public abstract class QueueUtils implements Utils {
      * <p>This method provides a convenient way to create an empty linked blocking queue.
      * The returned queue is thread-safe and allows for blocking operations.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Queue<String> queue = QueueUtils.newLinkedBlockingQueue();
      *     System.out.println(queue.isEmpty()); // Output: true
@@ -578,7 +578,7 @@ public abstract class QueueUtils implements Utils {
      *
      * <p>This method provides a convenient way to create a linked blocking queue with a predefined capacity.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Queue<String> queue = QueueUtils.newLinkedBlockingQueue(10);
      *     System.out.println(queue.isEmpty()); // Output: true
@@ -598,7 +598,7 @@ public abstract class QueueUtils implements Utils {
      *
      * <p>This method converts the given {@link Collection} into a {@link LinkedBlockingQueue}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Collection<String> original = Arrays.asList("a", "b", "c");
      *     Queue<String> queue = QueueUtils.newLinkedBlockingQueue(original);
@@ -619,7 +619,7 @@ public abstract class QueueUtils implements Utils {
      *
      * <p>This method provides a convenient way to create an empty array blocking queue with a predefined capacity.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Queue<String> queue = QueueUtils.newArrayBlockingQueue(10);
      *     System.out.println(queue.isEmpty()); // Output: true
@@ -642,7 +642,7 @@ public abstract class QueueUtils implements Utils {
      *
      * <p>This method converts the given {@link Collection} into an {@link ArrayBlockingQueue}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Collection<String> original = Arrays.asList("a", "b", "c");
      *     Queue<String> queue = QueueUtils.newArrayBlockingQueue(10, original);
@@ -665,7 +665,7 @@ public abstract class QueueUtils implements Utils {
      * <p>This method provides a convenient way to create an empty priority blocking queue.
      * The returned queue is thread-safe and orders elements according to their natural ordering.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Queue<Integer> queue = QueueUtils.newPriorityBlockingQueue();
      *     System.out.println(queue.isEmpty()); // Output: true
@@ -688,7 +688,7 @@ public abstract class QueueUtils implements Utils {
      *
      * <p>This method converts the given {@link Collection} into a {@link PriorityBlockingQueue}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Collection<Integer> original = Arrays.asList(3, 1, 2);
      *     Queue<Integer> queue = QueueUtils.newPriorityBlockingQueue(original);
@@ -710,7 +710,7 @@ public abstract class QueueUtils implements Utils {
      * <p>This method provides a convenient way to create an empty delay queue.
      * The returned queue is an unbounded queue where elements can only be retrieved after their delay expires.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Queue<DelayedElement> queue = QueueUtils.newDelayQueue();
      *     System.out.println(queue.isEmpty()); // Output: true
@@ -730,7 +730,7 @@ public abstract class QueueUtils implements Utils {
      * <p>This method provides a convenient way to create an empty synchronous queue.
      * The returned queue is a blocking queue with zero capacity where each put operation must wait for a get operation.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Queue<String> queue = QueueUtils.newSynchronousQueue();
      *     System.out.println(queue.isEmpty()); // Output: true
@@ -750,7 +750,7 @@ public abstract class QueueUtils implements Utils {
      * <p>This method provides a convenient way to create an empty linked transfer queue.
      * The returned queue is an unbounded queue for use with producers and consumers that may arrive and depart dynamically.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Queue<String> queue = QueueUtils.newLinkedTransferQueue();
      *     System.out.println(queue.isEmpty()); // Output: true
@@ -772,7 +772,7 @@ public abstract class QueueUtils implements Utils {
      *
      * <p>This method converts the given {@link Collection} into a {@link LinkedTransferQueue}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Collection<String> original = Arrays.asList("a", "b", "c");
      *     Queue<String> queue = QueueUtils.newLinkedTransferQueue(original);

@@ -27,7 +27,7 @@ import static io.microsphere.lang.function.ThrowableSupplier.execute;
 /**
  * Delegating {@link Deque}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see AbstractDeque
  * @since 1.0.0
  */

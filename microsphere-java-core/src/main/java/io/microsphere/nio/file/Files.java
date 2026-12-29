@@ -48,7 +48,7 @@ public abstract class Files implements Utils {
      * the default charset, and then splits the string into lines based on the system line separator.
      * The file input stream is automatically closed after this operation.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * File file = new File("/example.txt");
      * try {
@@ -79,7 +79,7 @@ public abstract class Files implements Utils {
      * the provided charset, and then splits the string into lines based on the system line separator.
      * The file input stream is automatically closed after this operation.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * File file = new File("/example.txt");
      * Charset charset = java.nio.charset.StandardCharsets.UTF_8;
@@ -112,7 +112,7 @@ public abstract class Files implements Utils {
      * the default charset, and then splits the string into lines based on the system line separator.
      * The file input stream is automatically closed after this operation.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Path filePath = Paths.get("/example.txt");
      * try {
@@ -143,7 +143,7 @@ public abstract class Files implements Utils {
      * the provided charset, and then splits the string into lines based on the system line separator.
      * The file input stream is automatically closed after this operation.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Path filePath = Paths.get("/example.txt");
      * Charset charset = java.nio.charset.StandardCharsets.UTF_8;

@@ -18,10 +18,9 @@ import static java.util.Collections.unmodifiableMap;
  *     <li>Retrieve an unmodifiable map of all unfinished processes</li>
  *     <li>Safely destroy a process</li>
  * </ul>
- * </p>
  *
- * <h3>Example Usage</h3>
- * <pre>
+ * <h2>Example Usage</h2>
+ * <pre>{@code
  * // Adding a process
  * Process process = Runtime.getRuntime().exec("some-command");
  * ProcessManager.INSTANCE.addUnfinishedProcess(process, "some-command");
@@ -31,9 +30,9 @@ import static java.util.Collections.unmodifiableMap;
  *
  * // Retrieving all unfinished processes
  * Map<Process, String> processes = ProcessManager.INSTANCE.unfinishedProcessesMap();
- * </pre>
+ * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Process
  * @since 1.0.0
  */

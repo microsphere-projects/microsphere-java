@@ -29,7 +29,7 @@ import static io.microsphere.logging.LoggerFactory.getLogger;
  * event to a common logging method. The logging is performed only if the underlying logger is enabled for
  * the debug level, which helps reduce unnecessary overhead in production environments.</p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * Here's how you can create and register a {@code LoggingFileChangedListener} instance:
  *
  * <pre>{@code

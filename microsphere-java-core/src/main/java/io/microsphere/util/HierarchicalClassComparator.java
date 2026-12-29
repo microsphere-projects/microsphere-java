@@ -46,7 +46,7 @@ public class HierarchicalClassComparator implements Comparator<Class<?>> {
      * Constructs a new {@link HierarchicalClassComparator} instance.
      * Use the {@link #ASCENT} or {@link #DESCENT} singletons for standard usage.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   // Typically use the provided singletons:
      *   Comparator<Class<?>> comparator = HierarchicalClassComparator.ASCENT;
@@ -67,7 +67,6 @@ public class HierarchicalClassComparator implements Comparator<Class<?>> {
      *   <li>If {@code o1} is a superclass or interface of {@code o2}, returns -1 (in ascending order).</li>
      *   <li>If {@code o2} is a superclass or interface of {@code o1}, returns 1 (in ascending order).</li>
      * </ul>
-     * </p>
      * <p>
      * Examples (using ASCENT comparator):
      * <pre>
@@ -76,7 +75,6 @@ public class HierarchicalClassComparator implements Comparator<Class<?>> {
      * compare(String.class, Integer.class) =>  1  // No direct relation, but returns positive
      * compare(String.class, String.class)  =>  0  // Same class
      * </pre>
-     * </p>
      *
      * @param o1 the first class to be compared
      * @param o2 the second class to be compared

@@ -34,11 +34,9 @@ import static io.microsphere.util.ObjectUtils.defaultIfNull;
 import static java.lang.ClassLoader.getSystemClassLoader;
 
 /**
- * The utility class for {@link sun.reflect.ConstantPool} or {@link jdk.internal.reflect.ConstantPool}(JDK 9+
+ * The utility class for {@code sun.reflect.ConstantPool} or {@code jdk.internal.reflect.ConstantPool}(JDK 9+
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
- * @see sun.reflect.ConstantPool
- * @see jdk.internal.reflect.ConstantPool
  * @since 1.0.0
  */
 public abstract class ConstantPoolUtils implements Utils {
@@ -46,17 +44,17 @@ public abstract class ConstantPoolUtils implements Utils {
     private static final Logger logger = getLogger(ConstantPoolUtils.class);
 
     /**
-     * The class name of {@link sun.reflect.ConstantPool}
+     * The class name of {@code sun.reflect.ConstantPool}
      */
     public static final String LEGACY_CONSTANT_POOL_CLASS_NAME = "sun.reflect.ConstantPool";
 
     /**
-     * The class name of {@link jdk.internal.reflect.ConstantPool}
+     * The class name of {@code jdk.internal.reflect.ConstantPool}
      */
     public static final String CONSTANT_POOL_CLASS_NAME = "jdk.internal.reflect.ConstantPool";
 
     /**
-     * The {@link Class} of {@link sun.reflect.ConstantPool} or {@link jdk.internal.reflect.ConstantPool}
+     * The {@code Class} of {@code sun.reflect.ConstantPool} or {@code jdk.internal.reflect.ConstantPool}
      */
     @Nonnull
     public static final Class<?> CONSTANT_POOL_CLASS = loadConstantPoolClass();

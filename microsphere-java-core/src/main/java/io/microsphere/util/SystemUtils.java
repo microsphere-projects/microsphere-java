@@ -35,7 +35,7 @@ import static java.lang.System.getProperty;
 /**
  * The utilities class for {@link System}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see System
  * @since 1.0.0
  */
@@ -573,7 +573,7 @@ public abstract class SystemUtils implements Utils {
      * is being populated. See the documentation of {@link #systemPropertiesCopy} for details.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * SystemUtils.copySystemProperties();
      * }</pre>
@@ -610,7 +610,7 @@ public abstract class SystemUtils implements Utils {
      * until {@link #resetSystemPropertiesCopy()} is called or the snapshot is refreshed.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String javaVersion = SystemUtils.getSystemProperty("java.version");
      * }</pre>
@@ -638,7 +638,7 @@ public abstract class SystemUtils implements Utils {
      * until {@link #resetSystemPropertiesCopy()} is called or the snapshot is refreshed.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String customProperty = SystemUtils.getSystemProperty("my.custom.property", "default-value");
      * }</pre>
@@ -683,7 +683,7 @@ public abstract class SystemUtils implements Utils {
      * {@link #systemPropertiesCopy}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   // After system properties have been cached:
      *   String javaVersion = SystemUtils.getSystemPropertyFromCopy("java.version");

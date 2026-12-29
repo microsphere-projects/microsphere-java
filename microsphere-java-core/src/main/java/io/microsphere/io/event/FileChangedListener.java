@@ -30,7 +30,7 @@ import io.microsphere.io.event.FileChangedEvent.Kind;
  * or selectively override the more specific methods like {@link #onFileCreated(FileChangedEvent)},
  * {@link #onFileModified(FileChangedEvent)}, and {@link #onFileDeleted(FileChangedEvent)}.</p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * Here's an example of how to implement this interface:
  *
  * <pre>{@code

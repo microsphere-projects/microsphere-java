@@ -25,7 +25,7 @@ import java.util.function.Consumer;
  * A delegating implementation of the {@link Iterator} interface that forwards all method calls to a delegate iterator.
  * This class is useful when you want to wrap an existing iterator and potentially override some of its behavior.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * List<String> list = Arrays.asList("a", "b", "c");
  * Iterator<String> iterator = new DelegatingIterator<>(list.iterator());

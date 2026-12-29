@@ -31,7 +31,7 @@ import static java.util.Objects.nonNull;
  * version since introduction, deprecation status, and whether it is currently present in the runtime
  * environment.</p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * // Create a ClassDefinition for a class introduced in version "1.0.0"
  * ClassDefinition definition = new ClassDefinition("1.0.0", "java.util.ArrayList");
@@ -49,7 +49,7 @@ import static java.util.Objects.nonNull;
  * <p>If the class is marked as deprecated, you can retrieve the deprecation details using
  * {@link #getDeprecation()}.</p>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ReflectiveDefinition
  * @since 1.0.0
  */

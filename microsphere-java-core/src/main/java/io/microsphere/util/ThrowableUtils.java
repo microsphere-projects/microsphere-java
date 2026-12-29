@@ -32,7 +32,7 @@ public abstract class ThrowableUtils implements Utils {
      * Retrieves the root cause of the given {@link Throwable} by traversing the cause chain
      * until a throwable with no cause is found.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Exception root = new IllegalArgumentException("root");
      *   Exception wrapped = new RuntimeException("wrapped", root);

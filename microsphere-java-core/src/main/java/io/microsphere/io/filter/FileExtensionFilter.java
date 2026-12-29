@@ -36,7 +36,7 @@ import static io.microsphere.util.SystemUtils.IS_OS_WINDOWS;
  * while it's case-sensitive on other operating systems.
  * </p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * // Create a filter for ".txt" files
  * IOFileFilter txtFilter = FileExtensionFilter.of(".txt");
@@ -51,7 +51,7 @@ import static io.microsphere.util.SystemUtils.IS_OS_WINDOWS;
  * It then uses this filter to list all matching files in the specified directory.
  * </p>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see IOFileFilter
  * @see FileUtils#getFileExtension(String)
  * @since 1.0.0

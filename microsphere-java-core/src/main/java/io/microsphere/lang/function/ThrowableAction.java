@@ -29,7 +29,7 @@ import static io.microsphere.util.Assert.assertNotNull;
  * It can be used as a base for more specific interfaces that require exception handling.
  * </p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * // Simple usage with a lambda expression
  * ThrowableAction action = () -> {
@@ -88,7 +88,7 @@ public interface ThrowableAction {
      * {@link #handleException(Throwable)} method for handling.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Execute an action with default exception handling
      * ThrowableAction action = () -> {
@@ -113,7 +113,7 @@ public interface ThrowableAction {
      * provided {@link Consumer} exception handler for customized handling.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Execute an action with a custom exception handler
      * ThrowableAction action = () -> {

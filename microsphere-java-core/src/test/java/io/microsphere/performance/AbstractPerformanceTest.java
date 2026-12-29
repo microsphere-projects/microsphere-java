@@ -9,7 +9,7 @@ import static java.lang.System.nanoTime;
 /**
  * {@link AbstractPerformanceTest}
  *
- * @author <a href="mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see AbstractPerformanceTest
  * @since 1.0.0
  */

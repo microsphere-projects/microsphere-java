@@ -27,9 +27,9 @@ import io.microsphere.annotation.Nullable;
  * either as simple strings, formatted strings, or with associated exceptions.
  * </p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  *
- * <h4>Basic Usage</h4>
+ * <h3>Basic Usage</h3>
  * <pre>{@code
  * if (logger.isInfoEnabled()) {
  *     logger.info("Application started successfully.");
@@ -59,7 +59,7 @@ import io.microsphere.annotation.Nullable;
  * }
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public interface Logger {
@@ -90,7 +90,7 @@ public interface Logger {
     /**
      * Log a message at the TRACE level according to the specified format
      * and arguments.
-     * <p/>
+     * <p>
      * <p>This form avoids superfluous string concatenation when the logger
      * is disabled for the TRACE level. However, this variant incurs the hidden
      * (and relatively small) cost of creating an <code>Object[]</code> before invoking the method,

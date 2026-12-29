@@ -32,7 +32,7 @@ import static io.microsphere.util.ClassUtils.isAssignableFrom;
  * converters are available.
  * </p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * public class StringToIntegerConverter implements Converter<String, Integer> {
  *     public boolean accept(Class<?> sourceType, Class<?> targetType) {
@@ -66,7 +66,7 @@ import static io.microsphere.util.ClassUtils.isAssignableFrom;
  *
  * @param <S> The source type
  * @param <T> The target type
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 @FunctionalInterface
@@ -119,7 +119,7 @@ public interface Converter<S, T> extends Prioritized {
      * The first converter that accepts the given source and target types will be returned.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Class<String> sourceType = String.class;
      * Class<Integer> targetType = Integer.class;
@@ -149,7 +149,7 @@ public interface Converter<S, T> extends Prioritized {
      * it will be used to perform the conversion. If no suitable converter is found, this method
      * returns {@code null}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String source = "123";
      * Integer result = convertIfPossible(source, Integer.class);

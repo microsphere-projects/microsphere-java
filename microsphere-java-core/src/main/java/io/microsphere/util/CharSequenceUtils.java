@@ -20,7 +20,7 @@ public abstract class CharSequenceUtils implements Utils {
      * Otherwise, it returns the result of calling the {@link CharSequence#length()} method.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <ul>
      *     <li>{@code length(null)} returns {@code 0}</li>
      *     <li>{@code length("")} returns {@code 0}</li>
@@ -42,7 +42,7 @@ public abstract class CharSequenceUtils implements Utils {
      * or has a length of {@code 0}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <ul>
      *     <li>{@code isEmpty(null)} returns {@code true}</li>
      *     <li>{@code isEmpty("")} returns {@code true}</li>
@@ -63,7 +63,7 @@ public abstract class CharSequenceUtils implements Utils {
      * This method returns {@code true} if the provided value is not {@code null} and has a length greater than {@code 0}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <ul>
      *     <li>{@code isNotEmpty(null)} returns {@code false}</li>
      *     <li>{@code isNotEmpty("")} returns {@code false}</li>
@@ -85,7 +85,7 @@ public abstract class CharSequenceUtils implements Utils {
      * {@link Character#isWhitespace(char)}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <ul>
      *     <li>{@code containsWhitespace(null)} returns {@code false}</li>
      *     <li>{@code containsWhitespace("")} returns {@code false}</li>
@@ -117,7 +117,7 @@ public abstract class CharSequenceUtils implements Utils {
      * it will be returned as-is.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <ul>
      *     <li>{@code trimAllWhitespace(null)} returns {@code null}</li>
      *     <li>{@code trimAllWhitespace("")} returns {@code ""}</li>

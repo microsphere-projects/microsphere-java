@@ -39,7 +39,7 @@ import static java.util.stream.Collectors.toList;
  * A utility interface for handling members (such as fields, methods, constructors) from types
  * in the {@link javax.lang.model} package.
  *
- * <h3>Overview</h3>
+ * <h2>Overview</h2>
  * <p>
  * This interface provides a set of static methods to retrieve and filter members of a type,
  * including direct members and those inherited from superclasses and interfaces.
@@ -80,8 +80,8 @@ public interface MemberUtils extends Utils {
      * Returns the directly declared members of the provided {@link TypeMirror}.
      * If the given type is {@code null}, an empty list will be returned.
      *
-     * <h3>Example Usage</h3>
-     * <pre>
+     * <h4>Example Usage</h4>
+     * <pre>{@code
      * TypeMirror typeMirror = ...; // Obtain a valid TypeMirror instance
      * List<? extends Element> members = getDeclaredMembers(typeMirror);
      * if (!members.isEmpty()) {
@@ -89,7 +89,7 @@ public interface MemberUtils extends Utils {
      *         System.out.println("Declared member: " + member);
      *     }
      * }
-     * </pre>
+     * }</pre>
      *
      * @param type the type mirror to retrieve declared members from
      * @return a list of directly declared members, or an empty list if the type is {@code null}
@@ -104,7 +104,7 @@ public interface MemberUtils extends Utils {
      * Returns the directly declared members of the provided {@link TypeElement}.
      * If the given type is {@code null}, an empty list will be returned.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeElement typeElement = ...; // Obtain a valid TypeElement instance
      * List<? extends Element> members = getDeclaredMembers(typeElement);
@@ -128,7 +128,7 @@ public interface MemberUtils extends Utils {
      * Returns all declared members (including those from superclasses and interfaces) of the provided {@link TypeMirror}.
      * If the given type is {@code null}, an empty list will be returned.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror typeMirror = ...; // Obtain a valid TypeMirror instance
      * List<? extends Element> allMembers = getAllDeclaredMembers(typeMirror);
@@ -152,7 +152,7 @@ public interface MemberUtils extends Utils {
      * Returns all declared members (including those from superclasses and interfaces) of the provided {@link TypeElement}.
      * If the given type is {@code null}, an empty list will be returned.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeElement typeElement = ...; // Obtain a valid TypeElement instance
      * List<? extends Element> allMembers = getAllDeclaredMembers(typeElement);
@@ -178,7 +178,7 @@ public interface MemberUtils extends Utils {
      *
      * <p>If the given type is {@code null}, an empty list will be returned.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror typeMirror = ...; // Obtain a valid TypeMirror instance
      * boolean includeSuperMembers = true; // Include members from superclasses/interfaces
@@ -204,7 +204,7 @@ public interface MemberUtils extends Utils {
      *
      * <p>If the given type is {@code null}, an empty list will be returned.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeElement typeElement = ...; // Obtain a valid TypeElement instance
      * boolean includeSuperMembers = true; // Include members from superclasses/interfaces
@@ -229,7 +229,7 @@ public interface MemberUtils extends Utils {
      *
      * <p>If the given type is {@code null}, an empty list will be returned.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror typeMirror = ...; // Obtain a valid TypeMirror instance
      * List<ExecutableElement> methods = findDeclaredMembers(typeMirror,
@@ -257,7 +257,7 @@ public interface MemberUtils extends Utils {
      *
      * <p>If the given type is {@code null}, an empty list will be returned.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeElement typeElement = ...; // Obtain a valid TypeElement instance
      * List<VariableElement> fields = findDeclaredMembers(typeElement,
@@ -289,7 +289,7 @@ public interface MemberUtils extends Utils {
      *
      * <p>If the given type is {@code null}, an empty list will be returned.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror typeMirror = ...; // Obtain a valid TypeMirror instance
      * List<ExecutableElement> methods = findAllDeclaredMembers(typeMirror,
@@ -319,7 +319,7 @@ public interface MemberUtils extends Utils {
      * <p>This method collects all declared members by traversing the type hierarchy and applying
      * the provided filters to narrow down the results.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeElement typeElement = ...; // Obtain a valid TypeElement instance
      * List<VariableElement> fields = findAllDeclaredMembers(typeElement,
@@ -365,7 +365,7 @@ public interface MemberUtils extends Utils {
      *
      * <p>If the given type is {@code null}, an empty list will be returned.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror typeMirror = ...; // Obtain a valid TypeMirror instance
      * boolean includeSuperMembers = true; // Include members from superclasses/interfaces
@@ -396,7 +396,7 @@ public interface MemberUtils extends Utils {
      *
      * <p>If the given type is {@code null}, an empty list will be returned.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeElement typeElement = ...; // Obtain a valid TypeElement instance
      * boolean includeSuperMembers = true; // Include members from superclasses/interfaces

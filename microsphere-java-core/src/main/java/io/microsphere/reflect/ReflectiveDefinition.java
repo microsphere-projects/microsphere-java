@@ -36,16 +36,15 @@ import static java.util.Objects.nonNull;
 
 /**
  * The abstract definition class for Java Reflection.
- * <p>
+ *
  * This class serves as a base for defining reflective constructs such as classes, methods, fields, etc., providing common metadata and functionality including:
  * <ul>
  *     <li>The version since which the construct was introduced</li>
  *     <li>Deprecation information (if applicable)</li>
  *     <li>Class name resolution capabilities</li>
  * </ul>
- * </p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * // Example implementation: ClassDefinition extending ReflectiveDefinition
  * public class ClassDefinition extends ReflectiveDefinition {
@@ -78,9 +77,9 @@ import static java.util.Objects.nonNull;
  * Subclasses should represent metadata about reflective elements in the Java language. This includes handling of:
  * </p>
  * <ul>
- *     <strong>Version Information</strong>: Indicates from which version of the library/framework the reflective element has been available.
- *     <strong>Deprecation Details</strong>: Provides detailed information about why and when an element was deprecated, and optionally suggests replacements.
- *     <strong>Class Name Resolution</strong>: Offers lazy resolution of the actual {@link Class} object via methods like {@link #getResolvedClass()}.
+ *     <li><strong>Version Information</strong>: Indicates from which version of the library/framework the reflective element has been available.</li>
+ *     <li><strong>Deprecation Details</strong>: Provides detailed information about why and when an element was deprecated, and optionally suggests replacements.</li>
+ *     <li><strong>Class Name Resolution</strong>: Offers lazy resolution of the actual {@link Class} object via methods like {@link #getResolvedClass()}.</li>
  * </ul>
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>

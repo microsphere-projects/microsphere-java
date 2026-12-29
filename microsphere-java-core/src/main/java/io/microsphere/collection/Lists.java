@@ -33,7 +33,7 @@ import static java.util.Collections.singletonList;
 /**
  * The utility class for {@link List} for Modern JDK(9+), which supports the feedback if Java Runtime is below JDK 9.
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ListUtils
  * @see List
  * @since 1.0.0
@@ -106,7 +106,7 @@ public abstract class Lists implements Utils {
      * <p>The returned list is serializable and implements the {@link RandomAccess}
      * interface if the implementation class allows.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     List<String> emptyList = Lists.ofList();
      * }</pre>
@@ -137,7 +137,7 @@ public abstract class Lists implements Utils {
      * <p>The returned list is serializable and implements the {@link RandomAccess}
      * interface if the implementation class allows.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     List<String> singleElementList = Lists.ofList("Hello");
      * }</pre>
@@ -170,7 +170,7 @@ public abstract class Lists implements Utils {
      * <p>The returned list is serializable and implements the {@link RandomAccess}
      * interface if the implementation class allows.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     List<String> twoElementList = Lists.ofList("Hello", "World");
      * }</pre>
@@ -204,7 +204,7 @@ public abstract class Lists implements Utils {
      * <p>The returned list is serializable and implements the {@link RandomAccess}
      * interface if the implementation class allows.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     List<String> threeElementList = Lists.ofList("Hello", "World", "Java");
      * }</pre>
@@ -239,7 +239,7 @@ public abstract class Lists implements Utils {
      * <p>The returned list is serializable and implements the {@link RandomAccess}
      * interface if the implementation class allows.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     List<String> fourElementList = Lists.ofList("Hello", "World", "Java", "Lists");
      * }</pre>
@@ -275,7 +275,7 @@ public abstract class Lists implements Utils {
      * <p>The returned list is serializable and implements the {@link RandomAccess}
      * interface if the implementation class allows.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     List<String> fiveElementList = Lists.ofList("Hello", "World", "Java", "Lists", "Example");
      * }</pre>
@@ -342,7 +342,7 @@ public abstract class Lists implements Utils {
      * <p>The returned list is serializable and implements the {@link RandomAccess}
      * interface if the implementation class allows.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     List<String> sevenElementList = Lists.ofList("Hello", "World", "Java", "Lists", "Example", "Seven", "Elements");
      * }</pre>
@@ -381,7 +381,7 @@ public abstract class Lists implements Utils {
      * <p>The returned list is serializable and implements the {@link RandomAccess}
      * interface if the implementation class allows.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     List<String> eightElementList = Lists.ofList("Hello", "World", "Java", "Lists", "Example", "Eight", "Elements", "Demo");
      * }</pre>
@@ -421,7 +421,7 @@ public abstract class Lists implements Utils {
      * <p>The returned list is serializable and implements the {@link RandomAccess}
      * interface if the implementation class allows.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     List<String> nineElementList = Lists.ofList("Hello", "World", "Java", "Lists", "Example", "Nine", "Elements", "Demo", "Test");
      * }</pre>
@@ -496,7 +496,7 @@ public abstract class Lists implements Utils {
      * <p>The returned list is serializable and implements the {@link RandomAccess}
      * interface if the implementation class allows.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     List<String> emptyList = Lists.ofList(); // returns an empty list
      *     List<String> singleElementList = Lists.ofList("Hello"); // returns a list with one element

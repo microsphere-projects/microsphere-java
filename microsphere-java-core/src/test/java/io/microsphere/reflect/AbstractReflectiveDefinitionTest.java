@@ -27,7 +27,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * Abstract {@link ReflectiveDefinition} Test
  *
  * @param <D> the sub-type of {@link ReflectiveDefinition}
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ReflectiveDefinition
  * @since 1.0.0
  */

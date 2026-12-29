@@ -130,7 +130,7 @@ public class BeanMetadata {
     /**
      * Create a {@link BeanMetadata} instance from the specified bean class.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Create BeanMetadata for a simple Java Bean
      * BeanMetadata metadata = BeanMetadata.of(Person.class);

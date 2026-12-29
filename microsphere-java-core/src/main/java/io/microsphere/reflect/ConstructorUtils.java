@@ -62,9 +62,8 @@ public abstract class ConstructorUtils implements Utils {
      *   <li>Is not private ({@link MemberUtils#isPrivate(Member)})</li>
      *   <li>Has no parameters (i.e., parameter count is less than 1)</li>
      * </ul>
-     * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Constructor<?> constructor = MyClass.class.getConstructor();
      * boolean isValid = isNonPrivateConstructorWithoutParameters(constructor);
@@ -85,7 +84,7 @@ public abstract class ConstructorUtils implements Utils {
      * if any of them is non-private and has no parameters.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * boolean result = hasNonPrivateConstructorWithoutParameters(MyClass.class);
      * }</pre>
@@ -114,7 +113,7 @@ public abstract class ConstructorUtils implements Utils {
      * such as visibility, parameter types, or other custom criteria.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <h4>Basic Filtering</h4>
      * <pre>{@code
      * List<Constructor<?>> constructors = findConstructors(MyClass.class);
@@ -153,7 +152,7 @@ public abstract class ConstructorUtils implements Utils {
      * constructors with specific characteristics such as visibility, parameter types, or other custom criteria.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <h4>Basic Filtering</h4>
      * <pre>{@code
      * List<Constructor<?>> constructors = findDeclaredConstructors(MyClass.class);
@@ -191,7 +190,7 @@ public abstract class ConstructorUtils implements Utils {
      * It wraps the underlying reflective operation and handles exceptions via the {@link ThrowableSupplier} execution.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Constructor<MyClass> constructor = getConstructor(MyClass.class, String.class, int.class);
      * }</pre>
@@ -215,7 +214,7 @@ public abstract class ConstructorUtils implements Utils {
      * It wraps the underlying reflective operation and handles exceptions via the {@link ThrowableSupplier} execution.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Constructor<MyClass> constructor = getDeclaredConstructor(MyClass.class, String.class, int.class);
      * }</pre>
@@ -238,7 +237,7 @@ public abstract class ConstructorUtils implements Utils {
      * If no such constructor is found, it returns {@code null} and logs a trace message indicating the failure.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <h4>Finding a Constructor</h4>
      * <pre>{@code
      * Constructor<MyClass> constructor = findConstructor(MyClass.class, String.class, int.class);
@@ -279,7 +278,7 @@ public abstract class ConstructorUtils implements Utils {
      * {@code forceAccess = false}, so normal Java access checks apply.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Person person = newInstance(Person.class, "Mercy", 18);
      * }</pre>
@@ -303,7 +302,7 @@ public abstract class ConstructorUtils implements Utils {
      * constructor accessible before invocation, which allows use of non-public constructors.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <h4>Invoke Public Constructor</h4>
      * <pre>{@code
      * User user = newInstance(false, User.class, "Alice");
@@ -339,7 +338,7 @@ public abstract class ConstructorUtils implements Utils {
      * {@link #newInstance(boolean, Constructor, Object...)} with {@code forceAccess = false}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Constructor<MyClass> constructor = MyClass.class.getConstructor(String.class, int.class);
      * MyClass instance = newInstance(constructor, "hello", 42);
@@ -364,7 +363,7 @@ public abstract class ConstructorUtils implements Utils {
      * access checks apply.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <h4>Invoke a Public Constructor Without Forcing Access</h4>
      * <pre>{@code
      * Constructor<MyClass> constructor = MyClass.class.getConstructor(String.class);

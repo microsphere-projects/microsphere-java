@@ -56,7 +56,7 @@ public abstract class ListUtils implements Utils {
     /**
      * Checks if the specified object is an instance of {@link List}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     List<String> list = Arrays.asList("a", "b", "c");
      *     boolean result1 = ListUtils.isList(list);  // returns true
@@ -78,7 +78,7 @@ public abstract class ListUtils implements Utils {
     /**
      * Checks if the specified type is assignable from {@link List}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     boolean result1 = ListUtils.isList(ArrayList.class);  // returns true
      *     boolean result2 = ListUtils.isList(String.class);     // returns false
@@ -95,7 +95,7 @@ public abstract class ListUtils implements Utils {
     /**
      * Retrieves the first element from the specified list.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     List<Integer> numbers = Arrays.asList(1, 2, 3);
      *     Integer firstNumber = first(numbers); // returns 1
@@ -116,7 +116,7 @@ public abstract class ListUtils implements Utils {
     /**
      * Retrieves the last element from the specified list.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     List<Integer> numbers = Arrays.asList(1, 2, 3);
      *     Integer lastNumber = last(numbers); // returns 3
@@ -142,7 +142,7 @@ public abstract class ListUtils implements Utils {
      * The returned list is unmodifiable, meaning that any attempt to change its contents
      * will result in an {@link UnsupportedOperationException}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     List<String> fruits = ListUtils.of("apple", "banana", "cherry");
      *     System.out.println(fruits); // Output: [apple, banana, cherry]
@@ -173,7 +173,7 @@ public abstract class ListUtils implements Utils {
      * unmodifiable, meaning any attempt to modify it will throw an
      * {@link UnsupportedOperationException}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     List<String> fruits = ListUtils.ofList("apple", "banana", "cherry");
      *     System.out.println(fruits); // Output: [apple, banana, cherry]
@@ -203,7 +203,7 @@ public abstract class ListUtils implements Utils {
      * If the iterable is already a list, it will be wrapped in an unmodifiable list.
      * Otherwise, the elements will be copied into a new list.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Set<String> fruits = new HashSet<>(Arrays.asList("apple", "banana", "cherry"));
      *     List<String> fruitsList = ListUtils.ofList(fruits);
@@ -240,7 +240,7 @@ public abstract class ListUtils implements Utils {
      * Otherwise, the elements will be copied into a new list using the underlying iterator,
      * and the result will be wrapped in an unmodifiable list.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Vector<String> vector = new Vector<>(Arrays.asList("one", "two", "three"));
      *     List<String> list = ListUtils.ofList(vector.elements());
@@ -267,7 +267,7 @@ public abstract class ListUtils implements Utils {
      * Otherwise, the elements will be copied into a new list using the underlying iteration,
      * and the result will be wrapped in an unmodifiable list.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     List<String> fruits = ListUtils.ofList(Arrays.asList("apple", "banana", "cherry").iterator());
      *     System.out.println(fruits); // Output: [apple, banana, cherry]
@@ -299,7 +299,7 @@ public abstract class ListUtils implements Utils {
      * <p>This method provides a convenient way to create an empty array list with default initial capacity.
      * The returned list is modifiable and will grow dynamically as elements are added.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     List<String> list = ListUtils.newArrayList();
      *     System.out.println(list.isEmpty()); // Output: true
@@ -322,7 +322,7 @@ public abstract class ListUtils implements Utils {
      * <p>This method provides a convenient way to create an array list with a predefined initial size,
      * which can help optimize performance when the number of elements to be added is known in advance.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     List<String> list = ListUtils.newArrayList(10);
      *     System.out.println(list.isEmpty()); // Output: true
@@ -347,7 +347,7 @@ public abstract class ListUtils implements Utils {
      * using {@link CollectionUtils#toIterable(Enumeration)} and then delegates to
      * {@link #newLinkedList(Iterable)} to construct the list.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Vector<String> vector = new Vector<>(Arrays.asList("apple", "banana", "cherry"));
      *     List<String> list = ListUtils.newArrayList(vector.elements());
@@ -374,7 +374,7 @@ public abstract class ListUtils implements Utils {
      * <p>If the given {@link Iterable} is {@code null}, an empty array list will be returned.
      * Otherwise, the elements will be iterated and added to a new array list.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     List<String> fruits = Arrays.asList("apple", "banana", "cherry");
      *     List<String> listCopy = ListUtils.newArrayList(fruits);
@@ -404,7 +404,7 @@ public abstract class ListUtils implements Utils {
      * <p>If the given {@link Iterator} is {@code null}, an empty array list will be returned.
      * Otherwise, the elements will be iterated and added to a new array list.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     List<String> fruits = Arrays.asList("apple", "banana", "cherry");
      *     List<String> listCopy = ListUtils.newArrayList(fruits.iterator());
@@ -433,7 +433,7 @@ public abstract class ListUtils implements Utils {
      * <p>This method provides a convenient way to create an empty linked list.
      * The returned list is modifiable and allows for efficient insertions and deletions.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     List<String> list = ListUtils.newLinkedList();
      *     System.out.println(list.isEmpty()); // Output: true
@@ -457,7 +457,7 @@ public abstract class ListUtils implements Utils {
      * using {@link CollectionUtils#toIterable(Enumeration)} and then delegates to
      * {@link #newLinkedList(Iterable)} to construct the list.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Vector<String> vector = new Vector<>(Arrays.asList("apple", "banana", "cherry"));
      *     List<String> list = ListUtils.newLinkedList(vector.elements());
@@ -485,7 +485,7 @@ public abstract class ListUtils implements Utils {
      * Otherwise, the elements will be iterated and added to a new linked list.</p>
      *
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     List<String> fruits = Arrays.asList("apple", "banana", "cherry");
      *     List<String> listCopy = ListUtils.newLinkedList(fruits);
@@ -514,7 +514,7 @@ public abstract class ListUtils implements Utils {
      * <p>If the given {@link Iterator} is {@code null}, an empty linked list will be returned.
      * Otherwise, the elements will be iterated and added to a new linked list.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     List<String> fruits = Arrays.asList("apple", "banana", "cherry");
      *     List<String> listCopy = ListUtils.newLinkedList(fruits.iterator());
@@ -542,7 +542,7 @@ public abstract class ListUtils implements Utils {
      *
      * <p>If the given array is empty, the {@link IllegalArgumentException} will be thrown</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     String[] fruits = {"apple", "banana", "cherry"};
      *     List<String> fruitList = ListUtils.ofArrayList(fruits);
@@ -580,7 +580,7 @@ public abstract class ListUtils implements Utils {
      * allowing for efficient insertions and deletions. If the array is empty or {@code null},
      * an {@link IllegalArgumentException} will be thrown.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     String[] fruits = {"apple", "banana", "cherry"};
      *     List<String> fruitList = ListUtils.ofLinkedList(fruits);
@@ -615,7 +615,7 @@ public abstract class ListUtils implements Utils {
      * to each element along with its index. It is useful when operations need to take into account the position
      * of the element in the list.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     List<String> fruits = Arrays.asList("apple", "banana", "cherry");
      *     ListUtils.forEach(fruits, (index, fruit) -> System.out.println("Index: " + index + ", Fruit: " + fruit));
@@ -647,7 +647,7 @@ public abstract class ListUtils implements Utils {
      * <p>This method ignores the index of elements and directly applies the provided consumer
      * to each element in the list. It is useful when the operation does not require the element's index.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     List<String> fruits = Arrays.asList("apple", "banana", "cherry");
      *     ListUtils.forEach(fruits, fruit -> System.out.println("Fruit: " + fruit));
@@ -672,7 +672,7 @@ public abstract class ListUtils implements Utils {
     /**
      * Adds the specified element to the list if it is not already present.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   List<String> list = new ArrayList<>(Arrays.asList("a", "b"));
      *   ListUtils.addIfAbsent(list, "c"); // returns true, list = ["a", "b", "c"]
@@ -694,7 +694,7 @@ public abstract class ListUtils implements Utils {
      * <p>This method provides a convenient way to create an empty copy-on-write array list.
      * The returned list is thread-safe and allows for safe concurrent reads and writes.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     List<String> list = ListUtils.newCopyOnWriteArrayList();
      *     System.out.println(list.isEmpty()); // Output: true
@@ -716,7 +716,7 @@ public abstract class ListUtils implements Utils {
      *
      * <p>This method converts the given {@link Collection} into a {@link CopyOnWriteArrayList}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     List<String> original = Arrays.asList("apple", "banana", "cherry");
      *     List<String> list = ListUtils.newCopyOnWriteArrayList(original);

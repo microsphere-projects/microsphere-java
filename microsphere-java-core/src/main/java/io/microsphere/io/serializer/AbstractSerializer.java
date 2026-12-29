@@ -11,16 +11,16 @@ import static io.microsphere.reflect.JavaType.from;
 import static io.microsphere.util.SizeUtils.UNBOUND_BYTES_SIZE;
 
 /**
- * Convenience base class for {@link Serializer} and {@liink Deserializer} implementations that handles null-safety
+ * Convenience base class for {@link Serializer} and {@link Deserializer} implementations that handles null-safety
  * and fixed-length byte-array validation, delegating the actual encode/decode logic to
  * {@link #doSerialize(Object)} and {@link #doDeserialize(byte[])}.
  *
  * <p>The expected serialized byte-array length is determined by {@link #calcBytesLength()}.
  * Sub-classes that always produce arrays of a fixed size (e.g. 4 bytes for {@link Integer})
  * should override this method to return that size; those with variable-length output should
- * return {@link IOUtils#UNBOUND_BYTES_SIZE}.
+ * return {@link io.microsphere.util.SizeUtils#UNBOUND_BYTES_SIZE}.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  *   public class IntegerSerializer extends AbstractSerializer<Integer> {
  *
@@ -49,7 +49,7 @@ import static io.microsphere.util.SizeUtils.UNBOUND_BYTES_SIZE;
  * }</pre>
  *
  * @param <T> Serialized/Deserialized type
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public abstract class AbstractSerializer<T> implements Serializer<T>, Deserializer<T> {
@@ -105,7 +105,7 @@ public abstract class AbstractSerializer<T> implements Serializer<T>, Deserializ
     }
 
     /**
-     * Returns the expected length of the serialized byte array, or {@link IOUtils#UNBOUND_BYTES_SIZE}
+     * Returns the expected length of the serialized byte array, or {@link io.microsphere.util.SizeUtils#UNBOUND_BYTES_SIZE}
      * if variable-length serialization is used.
      *
      * @return the fixed bytes length (e.g. {@code 4} for {@code Integer}), or {@code -1}
@@ -118,7 +118,7 @@ public abstract class AbstractSerializer<T> implements Serializer<T>, Deserializ
      * Calculates the expected fixed serialized byte-array length.
      * Sub-classes with a fixed-size representation must override this to return the correct size.
      *
-     * @return the fixed byte length, or {@link IOUtils#UNBOUND_BYTES_SIZE} ({@code -1}) for variable-length
+     * @return the fixed byte length, or {@link io.microsphere.util.SizeUtils#UNBOUND_BYTES_SIZE} ({@code -1}) for variable-length
      */
     protected abstract int calcBytesLength();
 

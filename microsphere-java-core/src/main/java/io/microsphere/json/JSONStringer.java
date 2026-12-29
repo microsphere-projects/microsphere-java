@@ -34,7 +34,7 @@ import static java.util.Arrays.fill;
  * Implements {@link JSONObject#toString} and {@link JSONArray#toString}. Most application
  * developers should use those methods directly and disregard this API.
  * <p>
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * JSONObject object = ...
  * String json = object.toString();

@@ -38,7 +38,7 @@ import static java.util.Collections.unmodifiableSet;
  * resource URL, or archive file. It supports filtering based on classloader, package recursion,
  * and custom predicates.</p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  *
  * <p>Scan all classes in a package without loading them:</p>
  * <pre>{@code
@@ -58,7 +58,7 @@ import static java.util.Collections.unmodifiableSet;
  * Set<Class<?>> filteredClasses = scanner.scan(classLoader, archiveFile, false, myFilter);
  * }</pre>
  *
- * @author <a href="mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see SimpleClassScanner
  * @since 1.0.0
  */

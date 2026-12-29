@@ -35,7 +35,7 @@ import static io.microsphere.util.ClassUtils.getType;
  * it is treated as having a default priority value of -1. If both objects lack the
  * annotation, they are considered equal in priority.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * List<Object> list = new ArrayList<>();
  * list.add(new HighPriorityService());
@@ -64,7 +64,7 @@ public class PriorityComparator implements Comparator<Object> {
     /**
      * Compares two objects based on the value of their {@link javax.annotation.Priority} annotation.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   PriorityComparator comparator = PriorityComparator.INSTANCE;
      *   int result = comparator.compare(serviceA, serviceB);

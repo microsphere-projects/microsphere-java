@@ -42,7 +42,7 @@ import static java.util.stream.Stream.of;
  * <p>This resolver looks for artifact information in the {@code META-INF/MANIFEST.MF} file of a JAR or directory.
  * It extracts the artifact ID and version using configurable manifest attributes.</p>
  *
- * <h3>Configuration Options</h3>
+ * <h2>Configuration Options</h2>
  * <p>You can customize which manifest attributes are used to extract the artifact ID and version by setting system properties:</p>
  *
  * <ul>
@@ -122,7 +122,7 @@ public class ManifestArtifactResourceResolver extends StreamArtifactResourceReso
      * <p>This property allows users to customize which manifest attributes should be used to determine the artifact ID.
      * By default, it uses the values defined in {@link #DEFAULT_ARTIFACT_ID_ATTRIBUTE_NAMES_PROPERTY_VALUE}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   -Dmicrosphere.artifact-id.manifest-attribute-names=Custom-Name,Implementation-Title
      * }</pre>
@@ -141,7 +141,7 @@ public class ManifestArtifactResourceResolver extends StreamArtifactResourceReso
      * <p>This property allows users to customize which manifest attributes should be used to determine the artifact version.
      * By default, it uses the values defined in {@link #DEFAULT_VERSION_ATTRIBUTE_NAMES_PROPERTY_VALUE}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   -Dmicrosphere.artifact-version.manifest-attribute-names=Custom-Version,Implementation-Version
      * }</pre>

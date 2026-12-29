@@ -72,7 +72,7 @@ public abstract class MapUtils implements Utils {
      * is a map. It returns {@code true} if the object is an instance of {@link Map},
      * otherwise {@code false}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * System.out.println(MapUtils.isMap(new HashMap<>())); // true
      * System.out.println(MapUtils.isMap(new ArrayList<>())); // false
@@ -93,7 +93,7 @@ public abstract class MapUtils implements Utils {
      * implements the {@link Map} interface. It returns {@code true} if the class
      * is assignable from {@link Map}, indicating that it is a map type.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * System.out.println(MapUtils.isMap(HashMap.class)); // true
      * System.out.println(MapUtils.isMap(List.class));    // false
@@ -113,7 +113,7 @@ public abstract class MapUtils implements Utils {
      * <p>A map is considered empty if it contains no key-value mappings.
      * This method provides a null-safe way to check for emptiness.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Map<String, Integer> map1 = new HashMap<>();
      * System.out.println(isEmpty(map1)); // true
@@ -137,7 +137,7 @@ public abstract class MapUtils implements Utils {
      *
      * <p>This method provides a null-safe way to determine if a map contains one or more key-value mappings.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Map<String, Integer> map1 = new HashMap<>();
      * System.out.println(isNotEmpty(map1)); // false
@@ -162,7 +162,7 @@ public abstract class MapUtils implements Utils {
      * <p>This method provides a null-safe way to obtain the size of a map. It avoids
      * {@link NullPointerException} by returning zero when the input map is {@code null}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Map<String, Integer> map1 = new HashMap<>();
      * map1.put("one", 1);
@@ -190,7 +190,7 @@ public abstract class MapUtils implements Utils {
      * with one entry. The resulting map is thread-safe and cannot be modified
      * after creation.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Map<String, Integer> map = MapUtils.of("one", 1);
      * System.out.println(map.get("one")); // Output: 1
@@ -214,7 +214,7 @@ public abstract class MapUtils implements Utils {
      * <p>This method provides a convenient way to create a small, read-only map with two entries.
      * The resulting map is thread-safe and cannot be modified after creation.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Map<String, Integer> map = MapUtils.of("one", 1, "two", 2);
      * System.out.println(map.get("one")); // Output: 1
@@ -241,7 +241,7 @@ public abstract class MapUtils implements Utils {
      * <p>This method provides a convenient way to create a small, read-only map with three entries.
      * The resulting map is thread-safe and cannot be modified after creation.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Map<String, Integer> map = MapUtils.of("one", 1, "two", 2, "three", 3);
      * System.out.println(map.get("one"));   // Output: 1
@@ -271,7 +271,7 @@ public abstract class MapUtils implements Utils {
      * <p>This method provides a convenient way to create a small, read-only map with four entries.
      * The resulting map is thread-safe and cannot be modified after creation.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Map<String, Integer> map = MapUtils.of("one", 1, "two", 2, "three", 3, "four", 4);
      * System.out.println(map.get("one"));   // Output: 1
@@ -304,7 +304,7 @@ public abstract class MapUtils implements Utils {
      * <p>This method provides a convenient way to create a small, read-only map with five entries.
      * The resulting map is thread-safe and cannot be modified after creation.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Map<String, Integer> map = MapUtils.of("one", 1, "two", 2, "three", 3, "four", 4, "five", 5);
      * System.out.println(map.get("one"));   // Output: 1
@@ -342,7 +342,7 @@ public abstract class MapUtils implements Utils {
      * {@code MapUtils.of("key1", "value1", "key2", "value2")}.
      * The resulting map is thread-safe and cannot be modified after creation.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Map<String, Integer> map = MapUtils.of("one", 1, "two", 2);
      * System.out.println(map.get("one")); // Output: 1
@@ -367,7 +367,7 @@ public abstract class MapUtils implements Utils {
      * <p>This method offers a convenient way to construct a small, read-only map using pre-defined entries.
      * The resulting map is thread-safe and cannot be modified after creation.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Map<String, Integer> entry1 = new AbstractMap.SimpleEntry<>("one", 1);
      * Map<String, Integer> entry2 = new AbstractMap.SimpleEntry<>("two", 2);
@@ -404,7 +404,7 @@ public abstract class MapUtils implements Utils {
      * <p>This method provides a convenient way to create a small, read-only map with one entry.
      * The resulting map is thread-safe and cannot be modified after creation.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Map<String, Integer> map = MapUtils.ofMap("one", 1);
      * System.out.println(map.get("one")); // Output: 1
@@ -430,7 +430,7 @@ public abstract class MapUtils implements Utils {
      * {@code MapUtils.ofMap("key1", "value1", "key2", "value2")}.
      * The resulting map is thread-safe and cannot be modified after creation.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Map<String, Integer> map = MapUtils.ofMap("one", 1, "two", 2);
      * System.out.println(map.get("one")); // Output: 1
@@ -462,7 +462,7 @@ public abstract class MapUtils implements Utils {
      * Creates a new empty {@link HashMap} with the default initial capacity (16) and
      * the default load factor (0.75).
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *  HashMap<String, Integer> map = MapUtils.newHashMap();
      *  map.put("one", 1);
@@ -483,7 +483,7 @@ public abstract class MapUtils implements Utils {
      * Creates a new {@link HashMap} with the specified initial capacity and
      * the default load factor (0.75).
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * HashMap<String, Integer> map = MapUtils.newHashMap(10);
      * map.put("one", 1);
@@ -507,7 +507,7 @@ public abstract class MapUtils implements Utils {
      * <p>The initial capacity refers to the number of buckets in the hash table, while the load factor
      * determines how full the hash table can get before its capacity is automatically increased.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * HashMap<String, Integer> map = MapUtils.newHashMap(10, 0.75f);
      * map.put("one", 1);
@@ -533,7 +533,7 @@ public abstract class MapUtils implements Utils {
      * from an existing map. The order of the entries in the resulting HashMap is not guaranteed, as HashMap does not
      * maintain any specific order.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Map<String, Integer> originalMap = new HashMap<>();
      * originalMap.put("one", 1);
@@ -559,7 +559,7 @@ public abstract class MapUtils implements Utils {
      * Creates a new empty {@link LinkedHashMap} with the default initial capacity (16) and
      * the default load factor (0.75).
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * LinkedHashMap<String, Integer> map = MapUtils.newLinkedHashMap();
      * map.put("one", 1);
@@ -580,7 +580,7 @@ public abstract class MapUtils implements Utils {
      * Creates a new {@link LinkedHashMap} with the specified initial capacity and
      * the default load factor (0.75).
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * LinkedHashMap<String, Integer> map = MapUtils.newLinkedHashMap(10);
      * map.put("one", 1);
@@ -604,7 +604,7 @@ public abstract class MapUtils implements Utils {
      * <p>The initial capacity refers to the number of buckets in the hash table, while the load factor
      * determines how full the hash table can get before its capacity is automatically increased.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * LinkedHashMap<String, Integer> map = MapUtils.newLinkedHashMap(10, 0.75f);
      * map.put("one", 1);
@@ -635,7 +635,7 @@ public abstract class MapUtils implements Utils {
      *   <li>If set to {@code false}, the map will be ordered by insertion order.</li>
      * </ul>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * LinkedHashMap<String, Integer> map = MapUtils.newLinkedHashMap(10, 0.75f, true);
      * map.put("one", 1);
@@ -663,7 +663,7 @@ public abstract class MapUtils implements Utils {
      * from an existing map. The iteration order of the resulting map is based on insertion order unless the original map
      * was an instance of {@link LinkedHashMap} with access order enabled.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Map<String, Integer> originalMap = new HashMap<>();
      * originalMap.put("one", 1);
@@ -689,7 +689,7 @@ public abstract class MapUtils implements Utils {
      * Creates a new empty {@link ConcurrentHashMap} with the default initial capacity (16) and
      * the default load factor (0.75), using the default concurrency level.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *  ConcurrentHashMap<String, Integer> map = MapUtils.newConcurrentHashMap();
      *  map.put("one", 1);
@@ -713,7 +713,7 @@ public abstract class MapUtils implements Utils {
      * <p>This method provides a convenient way to initialize a ConcurrentHashMap with a known
      * initial size, which can help reduce the frequency of rehash operations as elements are added.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *  ConcurrentHashMap<String, Integer> map = MapUtils.newConcurrentHashMap(10);
      *  map.put("one", 1);
@@ -737,7 +737,7 @@ public abstract class MapUtils implements Utils {
      * <p>The initial capacity refers to the number of buckets in the hash table, while the load factor
      * determines how full the hash table can get before its capacity is automatically increased.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *  ConcurrentHashMap<String, Integer> map = MapUtils.newConcurrentHashMap(10, 0.75f);
      *  map.put("one", 1);
@@ -763,7 +763,7 @@ public abstract class MapUtils implements Utils {
      * <p>This method provides a convenient way to create a new ConcurrentHashMap instance that contains all the key-value pairs
      * from an existing map. The returned map is thread-safe and suitable for concurrent access scenarios.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Map<String, Integer> originalMap = new HashMap<>();
      * originalMap.put("one", 1);
@@ -791,7 +791,7 @@ public abstract class MapUtils implements Utils {
      * <p>This method provides a convenient way to create a TreeMap with default settings,
      * ensuring that the keys will be sorted according to their natural ordering.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TreeMap<String, Integer> treeMap = MapUtils.newTreeMap();
      * treeMap.put("banana", 2);
@@ -819,7 +819,7 @@ public abstract class MapUtils implements Utils {
      * <p>This method provides a convenient way to create a TreeMap with a custom ordering strategy,
      * allowing for flexible sorting based on the provided comparator.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Comparator<String> descendingOrder = Collections.reverseOrder();
      * TreeMap<String, Integer> treeMap = MapUtils.newTreeMap(descendingOrder);
@@ -850,7 +850,7 @@ public abstract class MapUtils implements Utils {
      * from an existing map. The keys in the resulting TreeMap will be sorted according to their natural ordering,
      * or by the comparator used by the provided map if it is a sorted map.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Map<String, Integer> originalMap = new HashMap<>();
      * originalMap.put("banana", 2);
@@ -882,7 +882,7 @@ public abstract class MapUtils implements Utils {
      * from an existing SortedMap. The keys in the resulting TreeMap will be sorted according to the comparator used by
      * the provided map, or by natural ordering if the map uses natural ordering.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * SortedMap<String, Integer> originalSortedMap = new TreeMap<>();
      * originalSortedMap.put("banana", 2);
@@ -920,7 +920,7 @@ public abstract class MapUtils implements Utils {
      *   <li>{@link HashMap} as the default fallback</li>
      * </ul>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Map<String, Integer> original = new HashMap<>();
      * original.put("one", 1);
@@ -964,7 +964,7 @@ public abstract class MapUtils implements Utils {
      * <p>This method is useful when you want to create a HashMap with a known initial size
      * and use the predefined fixed load factor ({@value #FIXED_LOAD_FACTOR}), which helps in minimizing resizing operations.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Map<String, Integer> map = MapUtils.newFixedHashMap(10);
      * map.put("one", 1);
@@ -988,7 +988,7 @@ public abstract class MapUtils implements Utils {
      * <p>This method is useful when you want to create a LinkedHashMap with a known initial size
      * and use the predefined fixed load factor ({@value #FIXED_LOAD_FACTOR}), which helps in minimizing resizing operations.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Map<String, Integer> map = MapUtils.newFixedLinkedHashMap(10);
      * map.put("one", 1);
@@ -1012,7 +1012,7 @@ public abstract class MapUtils implements Utils {
      * <p>This method creates a fixed-size, immutable map from the given collection by applying the entryMapper
      * function to each element to obtain key-value mappings. The resulting map is thread-safe and cannot be modified.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * List<User> users = Arrays.asList(new User("1", "Alice"), new User("2", "Bob"));
      *
@@ -1055,7 +1055,7 @@ public abstract class MapUtils implements Utils {
      * <p>This method returns a fixed entry implementation that does not allow modification of its contents.
      * The returned entry is suitable for use in read-only contexts, such as populating immutable maps.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Map.Entry<String, Integer> entry = MapUtils.ofEntry("one", 1);
      * System.out.println(entry.getKey());   // Output: one
@@ -1088,7 +1088,7 @@ public abstract class MapUtils implements Utils {
      * <p>This method returns a read-only entry implementation that does not allow modification of its contents.
      * It is suitable for use in read-only contexts, such as populating immutable maps.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Map.Entry<String, Integer> entry = MapUtils.immutableEntry("one", 1);
      * System.out.println(entry.getKey());   // Output: one
@@ -1154,7 +1154,7 @@ public abstract class MapUtils implements Utils {
      * a separate map. This is particularly useful for configuration properties or data
      * that needs to be organized in a tree-like structure.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Map<String, Object> flatMap = new LinkedHashMap<>();
      * flatMap.put("a.b.1", "value1");
@@ -1262,7 +1262,7 @@ public abstract class MapUtils implements Utils {
      * <p>This method provides a convenient way to create an empty concurrent skip list map.
      * The returned map is thread-safe and allows for efficient concurrent operations.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Map<String, String> map = MapUtils.newConcurrentSkipListMap();
      *     System.out.println(map.isEmpty()); // Output: true
@@ -1285,7 +1285,7 @@ public abstract class MapUtils implements Utils {
      *
      * <p>This method converts the given {@link Map} into a {@link ConcurrentSkipListMap}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Map<String, String> original = new HashMap<>();
      *     original.put("key", "value");
@@ -1309,7 +1309,7 @@ public abstract class MapUtils implements Utils {
      * <p>This method provides a convenient way to create an empty weak hash map.
      * The returned map allows weak reference keys that can be garbage collected.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Map<String, String> map = MapUtils.newWeakHashMap();
      *     System.out.println(map.isEmpty()); // Output: true
@@ -1332,7 +1332,7 @@ public abstract class MapUtils implements Utils {
      *
      * <p>This method provides a convenient way to create a weak hash map with a predefined initial size.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Map<String, String> map = MapUtils.newWeakHashMap(16);
      *     System.out.println(map.isEmpty()); // Output: true
@@ -1353,7 +1353,7 @@ public abstract class MapUtils implements Utils {
      *
      * <p>This method converts the given {@link Map} into a {@link WeakHashMap}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Map<String, String> original = new HashMap<>();
      *     original.put("key", "value");
@@ -1377,7 +1377,7 @@ public abstract class MapUtils implements Utils {
      * <p>This method provides a convenient way to create an empty identity hash map.
      * The returned map uses reference equality instead of object equality for key comparisons.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Map<String, String> map = MapUtils.newIdentityHashMap();
      *     System.out.println(map.isEmpty()); // Output: true
@@ -1400,7 +1400,7 @@ public abstract class MapUtils implements Utils {
      *
      * <p>This method provides a convenient way to create an identity hash map with a predefined initial size.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Map<String, String> map = MapUtils.newIdentityHashMap(16);
      *     System.out.println(map.isEmpty()); // Output: true
@@ -1421,7 +1421,7 @@ public abstract class MapUtils implements Utils {
      *
      * <p>This method converts the given {@link Map} into an {@link IdentityHashMap}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Map<String, String> original = new HashMap<>();
      *     original.put("key", "value");

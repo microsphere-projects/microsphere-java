@@ -47,7 +47,7 @@ public interface ConfigurationPropertyReader extends Prioritized {
      * for decoding the content. It internally delegates to {@link #read(Reader)} after wrapping the
      * input stream into an {@link InputStreamReader}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ConfigurationPropertiesReader reader = ...; // Obtain an instance
      * try (InputStream inputStream = new FileInputStream("config.properties")) {
@@ -74,7 +74,7 @@ public interface ConfigurationPropertyReader extends Prioritized {
      * into a string using {@link io.microsphere.io.IOUtils#copyToString(Reader)}, then delegating
      * to {@link #read(String)} to perform the actual parsing and loading.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ConfigurationPropertiesReader reader = ...; // Obtain an instance
      * try (Reader fileReader = new FileReader("config.properties")) {
@@ -101,7 +101,7 @@ public interface ConfigurationPropertyReader extends Prioritized {
      * This method parses and loads configuration properties from the given string content.
      * The format of the content is determined by the specific implementation of this interface.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ConfigurationPropertiesReader reader = ...; // Obtain an instance
      * String content = "property1=value1\nproperty2=value2";

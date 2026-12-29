@@ -57,7 +57,7 @@ public abstract class SetUtils implements Utils {
      * <p>This method returns {@code true} if the provided iterable is a {@link Set}, ensuring that
      * operations like duplicate elimination and order independence are already handled by the implementation.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Set<String> set = new HashSet<>();
      * set.add("apple");
@@ -82,7 +82,7 @@ public abstract class SetUtils implements Utils {
      * <p>This method returns {@code true} if the provided type is a {@link Set} interface or its sub-interface,
      * or the implementation class of {@link Set} interface.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * boolean result1 = SetUtils.isSet(Set.class);        // returns true
      * boolean result2 = SetUtils.isSet(HashSet.class);    // returns true
@@ -105,7 +105,7 @@ public abstract class SetUtils implements Utils {
      * and returns it as an unmodifiable view. If the input array is null or empty,
      * an empty set is returned.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Set<String> set1 = SetUtils.of("apple", "banana", "apple");
      * // returns an unmodifiable set containing ["apple", "banana"]
@@ -134,7 +134,7 @@ public abstract class SetUtils implements Utils {
      * and returns it as an unmodifiable view. If the input array is null or empty,
      * an empty set is returned.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Set<String> set1 = SetUtils.ofSet("apple", "banana", "apple");
      * // returns an unmodifiable set containing ["apple", "banana"]
@@ -173,7 +173,7 @@ public abstract class SetUtils implements Utils {
      * ensuring uniqueness, and returns it as an unmodifiable view. If the enumeration is null or has no elements,
      * an empty set is returned.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Vector<String> vector = new Vector<>();
      * vector.add("apple");
@@ -213,7 +213,7 @@ public abstract class SetUtils implements Utils {
      * ensuring uniqueness, and returns it as an unmodifiable view. If the iterable is null or empty,
      * an empty set is returned.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * List<String> list = Arrays.asList("apple", "banana", "apple");
      * Set<String> set1 = SetUtils.ofSet(list);
@@ -245,7 +245,7 @@ public abstract class SetUtils implements Utils {
      * <p>This method adds all elements from the provided collection to a new set, ensuring uniqueness,
      * and returns it as an unmodifiable view. If the collection is null or empty, an empty set is returned.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * List<String> list = Arrays.asList("apple", "banana", "apple");
      * Set<String> set1 = SetUtils.ofSet(list);
@@ -272,7 +272,7 @@ public abstract class SetUtils implements Utils {
      * ensuring uniqueness, and returns it as an unmodifiable view. If both the collection and varargs array are null or empty,
      * an empty set is returned.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * List<String> list = Arrays.asList("apple", "banana");
      * Set<String> set1 = SetUtils.ofSet(list, "orange", "grape");
@@ -321,7 +321,7 @@ public abstract class SetUtils implements Utils {
      * <p>This method iterates through the given iterable and adds each element to the newly created set,
      * ensuring uniqueness. If the input iterable is null or empty, a new empty set will still be returned.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * List<String> list = Arrays.asList("apple", "banana", "apple");
      * Set<String> set = SetUtils.newHashSet(list);
@@ -351,7 +351,7 @@ public abstract class SetUtils implements Utils {
      * ensuring all elements from the input collection are included in the resulting set.
      * The returned set is not thread-safe and allows null elements.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * List<String> list = Arrays.asList("apple", "banana", "apple");
      * Set<String> set = SetUtils.newHashSet(list);
@@ -377,7 +377,7 @@ public abstract class SetUtils implements Utils {
      * ensuring uniqueness. The insertion order is not preserved as it uses {@link HashSet}.
      * If the input array is null or empty, a new empty set will still be returned.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Set<String> set1 = SetUtils.newHashSet("apple", "banana", "apple");
      * // returns a hash set containing ["apple", "banana"]
@@ -410,7 +410,7 @@ public abstract class SetUtils implements Utils {
      * <p>This method provides a convenient way to instantiate an empty {@link HashSet} instance.
      * The returned set is not thread-safe and allows null elements.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Set<String> set = SetUtils.newHashSet();
      * // returns a new empty hash set with default initial capacity (16) and load factor (0.75)
@@ -430,7 +430,7 @@ public abstract class SetUtils implements Utils {
      * <p>This method provides a convenient way to instantiate an empty {@link HashSet} instance
      * with the given initial capacity. The returned set is not thread-safe and allows null elements.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Set<String> set = SetUtils.newHashSet(32);
      * // returns a new empty hash set with initial capacity of 32 and default load factor (0.75)
@@ -451,7 +451,7 @@ public abstract class SetUtils implements Utils {
      * <p>This method provides a convenient way to instantiate an empty {@link HashSet} instance
      * with the given initial capacity and load factor. The returned set is not thread-safe and allows null elements.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Set<String> set = SetUtils.newHashSet(32, 0.5f);
      * // returns a new empty hash set with initial capacity of 32 and load factor of 0.5
@@ -472,7 +472,7 @@ public abstract class SetUtils implements Utils {
      * <p>This method iterates through the given iterable and adds each element to the newly created set,
      * preserving insertion order. If the input iterable is null or empty, an empty set will still be returned.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * List<String> list = Arrays.asList("apple", "banana", "apple");
      * Set<String> set = SetUtils.newLinkedHashSet(list);
@@ -519,7 +519,7 @@ public abstract class SetUtils implements Utils {
      * ensuring all elements from the input collection are included in the resulting set while preserving insertion order.
      * The returned set is not thread-safe and allows null elements.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * List<String> list = Arrays.asList("apple", "banana", "apple");
      * Set<String> set = SetUtils.newLinkedHashSet(list);
@@ -545,7 +545,7 @@ public abstract class SetUtils implements Utils {
      * ensuring uniqueness while preserving the insertion order. If the input array is null or empty,
      * a new empty set will still be returned.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Set<String> set1 = SetUtils.newLinkedHashSet("apple", "banana", "apple");
      * // returns a linked hash set containing ["apple", "banana"]
@@ -578,7 +578,7 @@ public abstract class SetUtils implements Utils {
      * <p>This method provides a convenient way to instantiate an empty {@link LinkedHashSet} instance.
      * The returned set is not thread-safe and allows null elements.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Set<String> set = SetUtils.newLinkedHashSet();
      * // returns a new empty linked hash set with default initial capacity (16) and load factor (0.75)
@@ -598,7 +598,7 @@ public abstract class SetUtils implements Utils {
      * <p>This method provides a convenient way to instantiate an empty {@link LinkedHashSet} instance
      * with the given initial capacity. The returned set is not thread-safe and allows null elements.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Set<String> set = SetUtils.newLinkedHashSet(32);
      * // returns a new empty linked hash set with initial capacity of 32 and default load factor (0.75)
@@ -619,7 +619,7 @@ public abstract class SetUtils implements Utils {
      * <p>This method provides a convenient way to instantiate an empty {@link LinkedHashSet} instance
      * with the given initial capacity and load factor. The returned set is not thread-safe and allows null elements.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Set<String> set = SetUtils.newLinkedHashSet(32, 0.5f);
      * // returns a new empty linked hash set with initial capacity of 32 and load factor of 0.5
@@ -642,7 +642,7 @@ public abstract class SetUtils implements Utils {
      * with the given initial capacity and a fixed load factor defined by {@link MapUtils#FIXED_LOAD_FACTOR}.
      * The returned set is not thread-safe and allows null elements.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Set<String> set = SetUtils.newFixedHashSet(32);
      * // returns a new empty hash set with initial capacity of 32 and fixed load factor
@@ -665,7 +665,7 @@ public abstract class SetUtils implements Utils {
      * with the given initial capacity and a fixed load factor defined by {@link MapUtils#FIXED_LOAD_FACTOR}.
      * The returned set is not thread-safe and allows null elements.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Set<String> set = SetUtils.newFixedLinkedHashSet(32);
      * // returns a new empty linked hash set with initial capacity of 32 and fixed load factor
@@ -687,7 +687,7 @@ public abstract class SetUtils implements Utils {
      * <p>This method provides a convenient way to instantiate an empty {@link TreeSet} instance.
      * The returned set is not thread-safe and does not allow null elements.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Set<String> set = SetUtils.newTreeSet();
      * // returns a new empty tree set with natural ordering
@@ -707,7 +707,7 @@ public abstract class SetUtils implements Utils {
      * <p>This method provides a convenient way to instantiate an empty {@link TreeSet} instance
      * with a custom comparator for ordering. The returned set is not thread-safe and does not allow null elements.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Set<String> set = SetUtils.newTreeSet(Comparator.reverseOrder());
      * // returns a new empty tree set with reverse ordering
@@ -729,7 +729,7 @@ public abstract class SetUtils implements Utils {
      * The elements will be sorted according to their natural order. If the input collection is null or empty,
      * an empty set will still be returned.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * List<String> list = Arrays.asList("banana", "apple", "cherry");
      * Set<String> set = SetUtils.newTreeSet(list);
@@ -755,7 +755,7 @@ public abstract class SetUtils implements Utils {
      * preserving the comparator used by the original sorted set. If the input sorted set is null or empty,
      * an empty set will still be returned.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * SortedSet<String> sortedSet = new TreeSet<>(Arrays.asList("banana", "apple", "cherry"));
      * Set<String> set = SetUtils.newTreeSet(sortedSet);
@@ -780,7 +780,7 @@ public abstract class SetUtils implements Utils {
      * <p>This method provides a convenient way to create an empty copy-on-write array set.
      * The returned set is thread-safe and allows for safe concurrent reads and writes.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Set<String> set = SetUtils.newCopyOnWriteArraySet();
      *     System.out.println(set.isEmpty()); // Output: true
@@ -802,7 +802,7 @@ public abstract class SetUtils implements Utils {
      *
      * <p>This method converts the given {@link Collection} into a {@link CopyOnWriteArraySet}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Set<String> original = Arrays.asList("apple", "banana", "cherry");
      *     Set<String> set = SetUtils.newCopyOnWriteArraySet(original);
@@ -824,7 +824,7 @@ public abstract class SetUtils implements Utils {
      * <p>This method provides a convenient way to create an empty concurrent skip list set.
      * The returned set is thread-safe and allows for efficient concurrent operations.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Set<String> set = SetUtils.newConcurrentSkipListSet();
      *     System.out.println(set.isEmpty()); // Output: true
@@ -846,7 +846,7 @@ public abstract class SetUtils implements Utils {
      *
      * <p>This method converts the given {@link Collection} into a {@link ConcurrentSkipListSet}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Set<String> original = Arrays.asList("apple", "banana", "cherry");
      *     Set<String> set = SetUtils.newConcurrentSkipListSet(original);
@@ -867,7 +867,7 @@ public abstract class SetUtils implements Utils {
      *
      * <p>This method converts the given {@link SortedSet} into a {@link ConcurrentSkipListSet}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     SortedSet<String> original = new TreeSet<>(Arrays.asList("apple", "banana", "cherry"));
      *     Set<String> set = SetUtils.newConcurrentSkipListSet(original);

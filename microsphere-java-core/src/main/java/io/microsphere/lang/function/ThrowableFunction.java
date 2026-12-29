@@ -31,7 +31,7 @@ import static io.microsphere.util.Assert.assertNotNull;
  * It also provides default methods for composing functions and handling exceptions gracefully.
  * </p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * // <h3>Example Usage</h3>
  * ThrowableFunction<String, Integer> parser = Integer::valueOf;
@@ -153,7 +153,7 @@ public interface ThrowableFunction<T, R> {
      * {@link #handleException(Object, Throwable)} method.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ThrowableFunction<String, Integer> parser = Integer::valueOf;
      *
@@ -183,7 +183,7 @@ public interface ThrowableFunction<T, R> {
      * it is passed to the provided {@code exceptionHandler} for handling, allowing custom fallback behavior.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ThrowableFunction<String, Integer> parser = Integer::valueOf;
      *

@@ -24,7 +24,7 @@ import io.microsphere.lang.Prioritized;
  * <p>This class dispatches events directly on the calling thread, ensuring sequential execution of listeners.
  * It is suitable for simple use cases where asynchronous or parallel processing is not required.</p>
  *
- * <h3>Key Features</h3>
+ * <h2>Key Features</h2>
  * <ul>
  *     <li><strong>Synchronous Dispatching:</strong> Events are processed immediately on the thread that calls {@link #dispatch(Event)}.</li>
  *     <li><strong>Ordered Listener Execution:</strong> Listeners are executed in the order determined by their priority (via the {@link Prioritized} interface).</li>
@@ -46,7 +46,7 @@ import io.microsphere.lang.Prioritized;
  * <h3>Execution Model</h3>
  * <p>All event listeners are executed sequentially on the same thread that invokes the {@link #dispatch(Event)} method. This ensures predictable execution order but may impact performance if any listener performs long-running operations.</p>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see AbstractEventDispatcher
  * @see EventDispatcher
  * @see EventListener

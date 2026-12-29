@@ -34,7 +34,7 @@ import static io.microsphere.collection.CollectionUtils.singletonIterator;
  * {@link UnsupportedOperationException} because the deque is designed to be immutable.
  * </p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * SingletonDeque<String> deque = new SingletonDeque<>("Hello");
  *

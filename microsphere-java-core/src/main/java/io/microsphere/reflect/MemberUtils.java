@@ -63,7 +63,7 @@ public abstract class MemberUtils implements Utils {
     /**
      * Checks whether the specified {@link Member} is declared as {@code static}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class Example {
      *     static int staticField;
@@ -96,7 +96,7 @@ public abstract class MemberUtils implements Utils {
     /**
      * Checks whether the specified {@link Member} is declared as {@code abstract}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public abstract class AbstractExample {
      *     abstract void abstractMethod();
@@ -129,7 +129,7 @@ public abstract class MemberUtils implements Utils {
     /**
      * Checks whether the specified {@link Member} is declared as non-static.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class Example {
      *     static int staticField;
@@ -162,7 +162,7 @@ public abstract class MemberUtils implements Utils {
     /**
      * Checks whether the specified {@link Member} is declared as {@code final}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class Example {
      *     final int finalField = 0;
@@ -195,7 +195,7 @@ public abstract class MemberUtils implements Utils {
     /**
      * Checks whether the specified {@link Member} is declared as {@code private}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class Example {
      *     private int privateField;
@@ -228,7 +228,7 @@ public abstract class MemberUtils implements Utils {
     /**
      * Checks whether the specified {@link Member} is declared as {@code public}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class Example {
      *     public int publicField;
@@ -263,7 +263,7 @@ public abstract class MemberUtils implements Utils {
     /**
      * Checks whether the specified {@link Member} is declared as non-private.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class Example {
      *     private int privateField;
@@ -316,7 +316,7 @@ public abstract class MemberUtils implements Utils {
      * If it is, the object is casted and returned as a {@link Member}. Otherwise, this method returns
      * {@code null}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Field field = Example.class.getField("publicField");
      * Member member1 = MemberUtils.asMember(field);

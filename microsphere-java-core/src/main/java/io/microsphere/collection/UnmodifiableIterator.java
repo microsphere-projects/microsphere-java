@@ -26,7 +26,7 @@ import java.util.function.Consumer;
  * This class extends the {@link ReadOnlyIterator}, which throws an exception when the
  * remove operation is attempted.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  *   List<String> list = Arrays.asList("one", "two", "three");
  *   Iterator<String> unmodifiableIterator = new UnmodifiableIterator<>(list.iterator());

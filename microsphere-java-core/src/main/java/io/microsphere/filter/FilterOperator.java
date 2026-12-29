@@ -10,7 +10,7 @@ import static io.microsphere.util.ArrayUtils.length;
  *
  * <p>Each operator defines how the results of applying multiple filters are combined to produce a final result.</p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <ul>
  *   <li>{@code AND}: Returns true only if all filters accept the object.</li>
  *   <li>{@code OR}: Returns true if at least one filter accepts the object.</li>
@@ -36,7 +36,7 @@ import static io.microsphere.util.ArrayUtils.length;
  * result = xorFilter.accept("Apricot"); // returns true because only one condition is satisfied.
  * }</pre>
  *
- * @author <a href="mercyblitz@gmail.com">Mercy</a>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Filter
  * @see FilterUtils
  * @since 1.0.0
@@ -44,7 +44,7 @@ import static io.microsphere.util.ArrayUtils.length;
 public enum FilterOperator {
 
     /**
-     * &
+     * &amp;
      */
     AND {
         @Override

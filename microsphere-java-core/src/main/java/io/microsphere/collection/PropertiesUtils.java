@@ -112,7 +112,7 @@ public abstract class PropertiesUtils implements Utils {
      *
      * <p>This method provides a convenient way to create an empty properties object.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Properties props = PropertiesUtils.newProperties();
      *     System.out.println(props.isEmpty()); // Output: true
@@ -133,7 +133,7 @@ public abstract class PropertiesUtils implements Utils {
      *
      * <p>This method provides a convenient way to create a properties object with default properties.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     Properties defaults = new Properties();
      *     defaults.setProperty("default.key", "default.value");
@@ -155,7 +155,7 @@ public abstract class PropertiesUtils implements Utils {
      * <p>The provided string values are joined using the system file separator to form a single content string,
      * which is then parsed as a standard Java properties format.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     // Load properties from multiple lines
      *     Properties props = PropertiesUtils.loadProperties(

@@ -28,7 +28,7 @@ import static io.microsphere.util.Assert.assertNotNull;
 /**
  * {@link ConfigurationPropertyGenerator} class based on Java Reflection API
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * ConfigurationProperty property = new ConfigurationProperty("server.port", Integer.class);
  * property.setValue(8080);

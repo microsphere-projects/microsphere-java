@@ -51,7 +51,7 @@ import static java.lang.reflect.Array.set;
  * <p>This class extends {@link SimpleAnnotationValueVisitor6} to process annotation values and convert
  * them into appropriate Java objects such as primitives, strings, enums, classes, annotations, and arrays.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * // Create an instance with default settings
  * ResolvableAnnotationValueVisitor visitor = new ResolvableAnnotationValueVisitor();
@@ -61,7 +61,7 @@ import static java.lang.reflect.Array.set;
  * Object resolvedValue = annotationValue.accept(visitor, executableElement);
  * }</pre>
  *
- * <h4>Custom behavior examples</h4>
+ * <h3>Custom behavior examples</h3>
  * <pre>{@code
  * // Create an instance that represents Class values as strings
  * ResolvableAnnotationValueVisitor visitor = new ResolvableAnnotationValueVisitor(true);

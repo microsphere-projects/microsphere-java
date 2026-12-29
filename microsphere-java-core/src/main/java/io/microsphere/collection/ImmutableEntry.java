@@ -28,7 +28,7 @@ import java.util.Map;
  * the key and value cannot be changed, and calling {@link #setValue(Object)} will throw an
  * {@link UnsupportedOperationException}.</p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * ImmutableEntry<String, Integer> entry = ImmutableEntry.of("age", 30);
  * System.out.println(entry.getKey());   // Output: age

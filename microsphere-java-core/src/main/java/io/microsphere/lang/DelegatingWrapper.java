@@ -33,7 +33,7 @@ import static io.microsphere.constants.SymbolConstants.QUOTE;
  * implemented by subclasses.
  * </p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * public class MyWrapper implements DelegatingWrapper {
  *     private final Object delegate;

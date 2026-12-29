@@ -31,7 +31,7 @@ import static io.microsphere.util.ClassUtils.getTypeName;
  * {@code ConfigurationProperty} is a class that represents a configuration property
  * with its name, type, value, default value, requirement status, description, and metadata.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * ConfigurationProperty property = new ConfigurationProperty("server.port", Integer.class);
  * property.setValue(8080);
@@ -242,7 +242,7 @@ public class ConfigurationProperty {
          * Retrieves the set of sources associated with this configuration property.
          * If the sources set is null, it will be initialized with an empty linked hash set.
          *
-         * <h3>Example Usage</h3>
+         * <h4>Example Usage</h4>
          * <pre>{@code
          * ConfigurationProperty.Metadata metadata = new ConfigurationProperty.Metadata();
          * metadata.getSources().add("source1");
@@ -266,7 +266,7 @@ public class ConfigurationProperty {
          * Retrieves the set of targets associated with this configuration property.
          * If the targets set is null, it will be initialized with an empty linked hash set.
          *
-         * <h3>Example Usage</h3>
+         * <h4>Example Usage</h4>
          * <pre>{@code
          * ConfigurationProperty.Metadata metadata = new ConfigurationProperty.Metadata();
          * metadata.getTargets().add("target1");

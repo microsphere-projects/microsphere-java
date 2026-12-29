@@ -99,7 +99,7 @@ public abstract class BeanUtils implements Utils {
      * {@link #DEFAULT_BEAN_PROPERTIES_MAX_RESOLVED_DEPTH_PROPERTY_VALUE}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Setting the system property to limit the resolution depth
      * System.setProperty(BEAN_PROPERTIES_MAX_RESOLVED_DEPTH_PROPERTY_NAME, "50");
@@ -161,7 +161,7 @@ public abstract class BeanUtils implements Utils {
      * {@link #BEAN_PROPERTIES_MAX_RESOLVED_DEPTH}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class Person {
      *     private String name;
@@ -216,7 +216,7 @@ public abstract class BeanUtils implements Utils {
      * {@code maxResolvedDepth} is reached.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class Person {
      *     private String name;
@@ -283,7 +283,7 @@ public abstract class BeanUtils implements Utils {
      * necessary for Java Beans operations.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class Person {
      *     private String name;
@@ -315,7 +315,7 @@ public abstract class BeanUtils implements Utils {
      * has a write method, that method is returned. Otherwise, {@code null} is returned.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Finding a write method for a simple property
      * BeanMetadata metadata = BeanMetadata.of(Person.class);
@@ -363,7 +363,7 @@ public abstract class BeanUtils implements Utils {
      * a trace log message will be recorded.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Finding a property descriptor for a simple property
      * BeanMetadata metadata = BeanMetadata.of(Person.class);
@@ -411,7 +411,7 @@ public abstract class BeanUtils implements Utils {
      * used to track the current depth of recursion and is incremented upon each call.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class Person {
      *     private String name;

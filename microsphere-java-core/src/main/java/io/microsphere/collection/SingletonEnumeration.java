@@ -29,7 +29,7 @@ import java.util.NoSuchElementException;
  * {@link NoSuchElementException} on subsequent calls to {@link #nextElement()}.
  * </p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * String item = "Hello";
  * SingletonEnumeration<String> enumeration = new SingletonEnumeration<>(item);
@@ -45,7 +45,7 @@ import java.util.NoSuchElementException;
  * </pre>
  *
  * @param <E> The type of the element in this enumeration.
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 @Immutable

@@ -25,7 +25,7 @@ import io.microsphere.annotation.Nullable;
  * increment, decrement, and value retrieval. This class extends {@link Number}, allowing it to be used
  * in contexts where a numeric representation is required.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * MutableInteger i = MutableInteger.of(5);
  *
@@ -60,7 +60,7 @@ public class MutableInteger extends Number {
      *
      * @return the current integer value
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * MutableInteger i = new MutableInteger(5);
      * int currentValue = i.get(); // retrieves the current value
@@ -77,7 +77,7 @@ public class MutableInteger extends Number {
      * @param newValue the new value to set
      * @return this instance of {@link MutableInteger}
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * MutableInteger i = new MutableInteger(0);
      * i.set(10); // sets the value to 10
@@ -96,7 +96,7 @@ public class MutableInteger extends Number {
      * @param newValue the new value to set
      * @return the previous value before the update
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * MutableInteger i = new MutableInteger(5);
      * int oldValue = i.getAndSet(10); // sets the value to 10, returns 5
@@ -118,7 +118,7 @@ public class MutableInteger extends Number {
      *
      * @return the value before incrementing
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * MutableInteger i = new MutableInteger(5);
      * int oldValue = i.getAndIncrement(); // increments the value to 6, returns 5
@@ -138,7 +138,7 @@ public class MutableInteger extends Number {
      *
      * @return the value before decrementing
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * MutableInteger i = new MutableInteger(5);
      * int oldValue = i.getAndDecrement(); // decrements the value to 4, returns 5
@@ -159,7 +159,7 @@ public class MutableInteger extends Number {
      * @param delta the value to add to the current value
      * @return the previous value before the addition
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * MutableInteger i = new MutableInteger(5);
      * int oldValue = i.getAndAdd(3); // adds 3 to the current value (5), returns 5
@@ -181,7 +181,7 @@ public class MutableInteger extends Number {
      *
      * @return the updated value after incrementing
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * MutableInteger i = new MutableInteger(5);
      * int newValue = i.incrementAndGet(); // increments the value to 6, returns 6
@@ -201,7 +201,7 @@ public class MutableInteger extends Number {
      *
      * @return the updated value after decrementing
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * MutableInteger i = new MutableInteger(5);
      * int newValue = i.decrementAndGet(); // decrements the value to 4, returns 4
@@ -222,7 +222,7 @@ public class MutableInteger extends Number {
      * @param delta the value to add to the current value
      * @return the updated value after adding the delta
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * MutableInteger i = new MutableInteger(5);
      * int newValue = i.addAndGet(3); // adds 3 to the current value (5), returns 8
@@ -249,7 +249,7 @@ public class MutableInteger extends Number {
      *
      * @return the current integer value
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * MutableInteger i = new MutableInteger(7);
      * int value = i.intValue(); // retrieves the current integer value
@@ -289,7 +289,7 @@ public class MutableInteger extends Number {
      *
      * @return the current value as a {@code float}
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * MutableInteger i = new MutableInteger(5);
      * float value = i.floatValue(); // retrieves the current value as a float
@@ -309,7 +309,7 @@ public class MutableInteger extends Number {
      *
      * @return the current value as a {@code double}
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * MutableInteger i = new MutableInteger(5);
      * double value = i.doubleValue(); // retrieves the current value as a double
@@ -343,7 +343,7 @@ public class MutableInteger extends Number {
      * @param value the initial value for the {@link MutableInteger}
      * @return a new instance of {@link MutableInteger} initialized with the given value
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * MutableInteger i = MutableInteger.of(10); // creates an MutableInteger with initial value 10
      * System.out.println(i.get()); // prints 10

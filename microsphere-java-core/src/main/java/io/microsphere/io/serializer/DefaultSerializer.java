@@ -32,7 +32,7 @@ import java.io.Serializable;
  * serialization framework.
  * </p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * // Create an instance of DefaultSerializer
  * Serializer<MySerializableObject> serializer = new DefaultSerializer();
@@ -41,7 +41,6 @@ import java.io.Serializable;
  * MySerializableObject obj = new MySerializableObject("example");
  * byte[] serializedData = serializer.serialize(obj);
  * }</pre>
- * </p>
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0

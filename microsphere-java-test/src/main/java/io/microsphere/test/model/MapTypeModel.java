@@ -25,7 +25,7 @@ import java.util.TreeMap;
 /**
  * {@link Map} Type model
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public class MapTypeModel {

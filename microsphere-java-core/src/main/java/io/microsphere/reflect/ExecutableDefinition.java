@@ -38,7 +38,7 @@ import static java.util.Objects.hash;
  * The definition class for Java Reflection {@link Executable}, which serves as a base class for executable members
  * like methods and constructors. It provides common functionality to store and resolve parameter types based on their class names.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * public class MethodDefinition extends ExecutableDefinition<Method> {
  *     public MethodDefinition(Version since, String declaredClassName, String name, String... parameterClassNames) {

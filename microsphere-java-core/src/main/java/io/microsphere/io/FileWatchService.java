@@ -30,7 +30,7 @@ import java.io.File;
  * experiences an event (e.g., creation, modification, deletion), the associated listeners are notified.
  * </p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * // Example 1: Watching a single file with a single listener and specific event kinds
  * FileWatchService watchService = ...; // implementation instance

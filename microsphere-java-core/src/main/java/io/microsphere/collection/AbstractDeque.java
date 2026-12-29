@@ -31,7 +31,7 @@ import java.util.NoSuchElementException;
  * <p>The default implementations in this class make assumptions about the behavior of other methods,
  * so subclasses should ensure consistent behavior when overriding any of these methods.</p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * public class SimpleDeque<E> extends AbstractDeque<E> {
  *     private final List<E> list = new ArrayList<>();
