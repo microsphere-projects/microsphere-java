@@ -156,6 +156,50 @@ class ReflectionUtilsTest {
     }
 
     @Test
+    void testReadFieldsAsMapWithSharedReference() {
+        Child shared = new Child();
+        Parent parent = new Parent();
+        parent.first = shared;
+        parent.second = shared;
+
+        Map<String, Object> map = readFieldsAsMap(parent);
+        Map<String, Object> first = (Map<String, Object>) map.get("first");
+        Map<String, Object> second = (Map<String, Object>) map.get("second");
+        assertEquals("child", first.get("name"));
+        // The shared reference must be expanded again instead of being dropped as a false cycle
+        assertEquals("child", second.get("name"));
+    }
+
+    @Test
+    void testReadFieldsAsMapWithCollections() {
+        Parent parent = new Parent();
+        parent.children = asList(new Child());
+        parent.childMap = new HashMap<>();
+        parent.childMap.put("c", new Child());
+
+        Map<String, Object> map = readFieldsAsMap(parent);
+        // Collections are expanded by their elements, not by reflecting JDK-internal fields
+        List<Object> children = (List<Object>) map.get("children");
+        assertEquals(1, children.size());
+        assertEquals("child", ((Map<String, Object>) children.get(0)).get("name"));
+
+        Map<Object, Object> childMap = (Map<Object, Object>) map.get("childMap");
+        assertEquals("child", ((Map<String, Object>) childMap.get("c")).get("name"));
+    }
+
+    @Test
+    void testReadFieldsAsMapCycleProtection() {
+        T t = new T();
+        t.self = t;
+        t.other = new T();
+
+        Map<String, Object> map = readFieldsAsMap(t);
+        // The self back-edge is cut as an empty map
+        assertTrue(((Map<String, Object>) map.get("self")).isEmpty());
+        assertFalse(((Map<String, Object>) map.get("other")).isEmpty());
+    }
+
+    @Test
     void testConstants() {
         assertEquals("sun.reflect.Reflection", SUN_REFLECT_REFLECTION_CLASS_NAME);
         assertEquals("java.lang.StackWalker", STACK_WALKER_CLASS_NAME);
@@ -191,6 +235,22 @@ class ReflectionUtilsTest {
         } else {
             assertNull(getCallerClassInSunReflectReflection(0));
         }
+    }
+
+    static class Child {
+
+        private final String name = "child";
+    }
+
+    static class Parent {
+
+        private Child first;
+
+        private Child second;
+
+        private List<Child> children;
+
+        private Map<String, Child> childMap;
     }
 
     static class T extends Data {
