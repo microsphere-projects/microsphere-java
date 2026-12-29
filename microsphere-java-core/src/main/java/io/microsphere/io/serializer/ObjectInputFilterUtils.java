@@ -50,7 +50,7 @@ import static io.microsphere.util.ClassLoaderUtils.loadClass;
  *     becomes a no-op, i.e. deserialization keeps its original (unfiltered) behavior.</li>
  * </ol>
  *
- * <h3>Default policy</h3>
+ * <h2>Default policy</h2>
  * <p>When no custom class filter is supplied, the installed filter rejects a curated list of well-known
  * deserialization gadget classes/package prefixes and enforces resource limits (nesting depth, array
  * length, object references and stream bytes). Everything else is left {@code UNDECIDED} so legitimate

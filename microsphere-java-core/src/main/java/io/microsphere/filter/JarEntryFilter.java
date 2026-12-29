@@ -9,7 +9,7 @@ import java.util.jar.JarEntry;
  * A filter for {@link JarEntry} objects. Implementations of this interface can be used to
  * selectively process or ignore entries within a JAR file.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <p>A simple implementation might accept only entries whose names end with a ".class"
  * extension:
  *

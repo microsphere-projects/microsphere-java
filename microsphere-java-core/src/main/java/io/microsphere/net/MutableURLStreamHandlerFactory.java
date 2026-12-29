@@ -36,7 +36,7 @@ import static io.microsphere.collection.MapUtils.newHashMap;
  * programmatically.
  * </p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * MutableURLStreamHandlerFactory factory = new MutableURLStreamHandlerFactory();
  *

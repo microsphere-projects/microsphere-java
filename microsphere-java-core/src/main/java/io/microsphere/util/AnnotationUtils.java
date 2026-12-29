@@ -104,12 +104,12 @@ public abstract class AnnotationUtils implements Utils {
     static final Predicate<? super Method> ANNOTATION_DECLARED_METHOD_PREDICATE = and(NON_OBJECT_METHOD_PREDICATE, NON_ANNOTATION_INTERFACE_METHOD_PREDICATE);
 
     /**
-     * The annotation class name of {@linkplain jdk.internal.reflect.CallerSensitive}
+     * The annotation class name of {@code jdk.internal.reflect.CallerSensitive}
      */
     public static final String CALLER_SENSITIVE_ANNOTATION_CLASS_NAME = "jdk.internal.reflect.CallerSensitive";
 
     /**
-     * The annotation {@link Class} of {@linkplain jdk.internal.reflect.CallerSensitive} that may be <code>null</code>
+     * The annotation {@link Class} of {@code jdk.internal.reflect.CallerSensitive} that may be <code>null</code>
      */
     public static final Class<? extends Annotation> CALLER_SENSITIVE_ANNOTATION_CLASS = (Class<? extends Annotation>) resolveClass(CALLER_SENSITIVE_ANNOTATION_CLASS_NAME);
 
@@ -125,7 +125,7 @@ public abstract class AnnotationUtils implements Utils {
      * <p>This method is useful when determining if an element corresponds to a class,
      * which can be important in annotation processing or reflection-based operations.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Class<?> clazz = String.class;
      * boolean result = AnnotationUtils.isType(clazz); // true
@@ -144,7 +144,7 @@ public abstract class AnnotationUtils implements Utils {
      *
      * <p>This method compares the type of the provided annotation with the expected annotation type.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * @Target(TYPE)
      * @Retention(RUNTIME)
@@ -199,7 +199,7 @@ public abstract class AnnotationUtils implements Utils {
      * <p>This method searches for an annotation of the specified type, considering both
      * direct annotations and meta-annotations (annotations on annotations).</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * @Target(TYPE)
      * @Retention(RUNTIME)
@@ -255,7 +255,7 @@ public abstract class AnnotationUtils implements Utils {
      * <p>This method is useful when searching for specific annotations based on custom filtering logic.
      * The search includes directly declared annotations but does not include meta-annotations.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Find an annotation by type using a predicate
      * @Target(ElementType.TYPE)
@@ -298,7 +298,7 @@ public abstract class AnnotationUtils implements Utils {
      * to Java elements like classes or methods. This method checks if the provided annotation is used
      * as a meta-annotation on its annotation type.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * @Target(TYPE)
      * @Retention(RUNTIME)
@@ -348,7 +348,7 @@ public abstract class AnnotationUtils implements Utils {
      *
      * <p>A meta-annotation is an annotation that applies to another annotation type rather than directly to Java elements like classes or methods.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * @Target(TYPE)
      * @Retention(RUNTIME)
@@ -399,7 +399,7 @@ public abstract class AnnotationUtils implements Utils {
      *
      * <p>A meta-annotation is an annotation that applies to another annotation type rather than directly to Java elements like classes or methods.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Example 1: Checking if @Target is a meta-annotation
      * boolean result = AnnotationUtils.isMetaAnnotation(Target.class);
@@ -457,7 +457,7 @@ public abstract class AnnotationUtils implements Utils {
      * <p>A meta-annotation is an annotation that applies to another annotation type,
      * typically used to define composed annotations or custom structured annotations.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * @Target(TYPE)
      * @Retention(RUNTIME)
@@ -516,7 +516,7 @@ public abstract class AnnotationUtils implements Utils {
      *
      * <p>A meta-annotation is an annotation that applies to another annotation type rather than directly to Java elements like classes or methods.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * @Target(TYPE)
      * @Retention(RUNTIME)
@@ -558,7 +558,7 @@ public abstract class AnnotationUtils implements Utils {
      *
      * <p>A meta-annotation is an annotation that applies to another annotation type rather than directly to Java elements like classes or methods.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * @Target(TYPE)
      * @Retention(RUNTIME)
@@ -612,7 +612,7 @@ public abstract class AnnotationUtils implements Utils {
      * <p>This method is particularly useful when you need to inspect all annotations directly applied
      * to a class, method, or field, including those inherited from superclasses.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * @Target(TYPE)
      * @Retention(RUNTIME)
@@ -657,7 +657,7 @@ public abstract class AnnotationUtils implements Utils {
      *
      * <p>This method returns only the annotations directly present on the element itself, excluding any inherited annotations or meta-annotations.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * @Target(TYPE)
      * @Retention(RUNTIME)
@@ -708,7 +708,7 @@ public abstract class AnnotationUtils implements Utils {
      * <p>This method is particularly useful when you need to inspect all annotations directly applied
      * to a class, method, or field, including those inherited from superclasses.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * @Target(TYPE)
      * @Retention(RUNTIME)
@@ -770,7 +770,7 @@ public abstract class AnnotationUtils implements Utils {
      * to a class, including those inherited from superclasses. It ensures that each annotation is only included once,
      * even if it appears in multiple levels of the class hierarchy.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * @Target(TYPE)
      * @Retention(RUNTIME)
@@ -833,7 +833,7 @@ public abstract class AnnotationUtils implements Utils {
      *
      * <p>This method returns only the annotations directly present on the element itself, excluding any inherited annotations or meta-annotations.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * @Target(TYPE)
      * @Retention(RUNTIME)
@@ -896,7 +896,7 @@ public abstract class AnnotationUtils implements Utils {
      * {@link #filterAnnotations(List, Predicate[])} method. If the input array is empty or null,
      * it returns an empty list.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * @Target(TYPE)
      * @Retention(RUNTIME)
@@ -1025,7 +1025,7 @@ public abstract class AnnotationUtils implements Utils {
      * <p>This method iterates through the provided annotations, attempting to retrieve the value of the
      * named attribute from each. It returns the first non-null value found.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * @Target(TYPE)
      * @Retention(RUNTIME)
@@ -1069,7 +1069,7 @@ public abstract class AnnotationUtils implements Utils {
      * <p>This method uses reflection to find the method with the matching name in the annotation's type,
      * and then invokes it on the provided annotation instance to get the attribute value.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * @Retention(RetentionPolicy.RUNTIME)
      * @Target(ElementType.TYPE)
@@ -1105,7 +1105,7 @@ public abstract class AnnotationUtils implements Utils {
      * in the {@link Object} or {@link Annotation} interfaces. These methods represent the attributes of the annotation,
      * and their return values are obtained by invoking them on the provided annotation instance.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * @Retention(RetentionPolicy.RUNTIME)
      * @Target(ElementType.TYPE)
@@ -1139,7 +1139,7 @@ public abstract class AnnotationUtils implements Utils {
      * <p>This method extracts only the attributes whose names match those provided in the
      * {@code attributeNamesToFilter} array. If no attribute names are provided, it returns an empty map.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * @Retention(RetentionPolicy.RUNTIME)
      * @Target(ElementType.TYPE)
@@ -1177,7 +1177,7 @@ public abstract class AnnotationUtils implements Utils {
      * Find the attributes map from the specified annotation by the {@link Method attribute method}
      * filters.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Annotation annotation = ExampleClass.class.getAnnotation(CustomAnnotation.class);
      *   Map<String, Object> attrs = AnnotationUtils.findAttributesMap(
@@ -1209,7 +1209,7 @@ public abstract class AnnotationUtils implements Utils {
      * <p>This method is useful when verifying the presence of a specific annotation among an array,
      * especially for processing annotations on classes, methods, or fields.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * @Retention(RetentionPolicy.RUNTIME)
      * @Target(ElementType.TYPE)
@@ -1245,7 +1245,7 @@ public abstract class AnnotationUtils implements Utils {
      * <p>This method is useful when verifying the presence of a specific annotation among a collection,
      * especially for processing annotations on classes, methods, or fields.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * @Retention(RetentionPolicy.RUNTIME)
      * @Target(ElementType.TYPE)
@@ -1284,7 +1284,7 @@ public abstract class AnnotationUtils implements Utils {
      * <p>This method is useful when verifying the presence of a specific annotation among an iterable collection,
      * especially for processing annotations on classes, methods, or fields.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * @Retention(RetentionPolicy.RUNTIME)
      * @Target(ElementType.TYPE)
@@ -1330,7 +1330,7 @@ public abstract class AnnotationUtils implements Utils {
      * <p>This method is particularly useful when dealing with multiple elements (e.g., classes, methods)
      * and you want to determine if at least one of them has a specific annotation.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * @Retention(RetentionPolicy.RUNTIME)
      * @Target(ElementType.TYPE)
@@ -1386,7 +1386,7 @@ public abstract class AnnotationUtils implements Utils {
      * or inherited annotations. It is useful when you need to verify if a specific annotation exists directly on a class,
      * method, or field.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * @Retention(RetentionPolicy.RUNTIME)
      * @Target(ElementType.TYPE)
@@ -1425,7 +1425,7 @@ public abstract class AnnotationUtils implements Utils {
      * on another annotation. It only checks for direct presence and does not search through
      * inherited or nested annotations.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * @Retention(RetentionPolicy.RUNTIME)
      * @Target(ElementType.TYPE)
@@ -1465,7 +1465,7 @@ public abstract class AnnotationUtils implements Utils {
      * <p>This method iterates through the provided collection of annotation types and verifies that each one
      * is directly present on the element. It does not consider meta-annotations or inherited annotations.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * @Retention(RetentionPolicy.RUNTIME)
      * @Target(ElementType.TYPE)
@@ -1525,7 +1525,7 @@ public abstract class AnnotationUtils implements Utils {
      * <p>This method iterates through the provided collection of annotation types and verifies that each one
      * is directly present on the annotation's type. It does not consider meta-annotations or inherited annotations.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * @Retention(RetentionPolicy.RUNTIME)
      * @Target(ElementType.TYPE)
@@ -1578,7 +1578,7 @@ public abstract class AnnotationUtils implements Utils {
      * <p>This method is useful when determining if a given method represents an attribute of an annotation,
      * as methods defined in the {@link Annotation} interface are common to all annotation types.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Method[] methods = Override.class.getMethods();
      * for (Method method : methods) {
@@ -1599,12 +1599,12 @@ public abstract class AnnotationUtils implements Utils {
     }
 
     /**
-     * Checks whether the {@link jdk.internal.reflect.CallerSensitive} annotation is present in the current runtime environment.
+     * Checks whether the {@code jdk.internal.reflect.CallerSensitive} annotation is present in the current runtime environment.
      *
      * <p>This method returns {@code true} if the annotation class can be resolved, indicating that the JVM supports it;
      * otherwise, it returns {@code false}, which may suggest that the annotation is not available or not accessible.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * boolean isPresent = AnnotationUtils.isCallerSensitivePresent();
      * if (isPresent) {
@@ -1614,7 +1614,7 @@ public abstract class AnnotationUtils implements Utils {
      * }
      * }</pre>
      *
-     * @return {@code true} if the {@link jdk.internal.reflect.CallerSensitive} annotation is present; {@code false} otherwise
+     * @return {@code true} if the {@code jdk.internal.reflect.CallerSensitive} annotation is present; {@code false} otherwise
      */
     public static boolean isCallerSensitivePresent() {
         return nonNull(CALLER_SENSITIVE_ANNOTATION_CLASS);
@@ -1629,7 +1629,7 @@ public abstract class AnnotationUtils implements Utils {
      * to define other annotations rather than being applied directly to business logic.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Check standard Java meta-annotations
      * System.out.println(AnnotationUtils.isNativeAnnotationType(Target.class));      // true
@@ -1666,7 +1666,7 @@ public abstract class AnnotationUtils implements Utils {
      * direct annotations and meta-annotations (annotations on annotations). It traverses the
      * annotation hierarchy to find the first matching meta-annotation.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * @Target(TYPE)
      * @Retention(RUNTIME)
@@ -1723,7 +1723,7 @@ public abstract class AnnotationUtils implements Utils {
      * direct annotations and meta-annotations (annotations on annotations). It traverses the
      * annotation hierarchy to find all matching meta-annotations.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * @Target(TYPE)
      * @Retention(RUNTIME)

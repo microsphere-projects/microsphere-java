@@ -206,7 +206,7 @@ public abstract class ReflectionUtils implements Utils {
      * can be used to retrieve caller class information. This class and its methods are specific
      * to the Sun/HotSpot JVM and may not be present or functional on other JVM implementations.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * if (ReflectionUtils.isSupportedSunReflectReflection()) {
      *     System.out.println("sun.reflect.Reflection is supported.");
@@ -230,7 +230,7 @@ public abstract class ReflectionUtils implements Utils {
      * available. If not supported (e.g., non-Sun/HotSpot JVM), it falls back to using
      * the {@link StackTraceElement} approach.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class Example {
      *     public void exampleMethod() {
@@ -240,7 +240,7 @@ public abstract class ReflectionUtils implements Utils {
      * }
      * }</pre>
      *
-     * <h3>Performance Consideration</h3>
+     * <h4>Performance Consideration</h4>
      * <p>On Sun/HotSpot JVMs, this method is highly efficient as it leverages
      * internal JVM mechanisms. On other JVMs, a stack trace-based approach is used,
      * which may be less performant but ensures compatibility.</p>
@@ -302,7 +302,7 @@ public abstract class ReflectionUtils implements Utils {
      * If not supported (e.g., non-Sun/HotSpot JVM), it falls back to using
      * the {@link StackTraceElement} approach.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * public class Example {
      *     public void testMethod() {
@@ -364,7 +364,7 @@ public abstract class ReflectionUtils implements Utils {
      * <p>This method is useful for converting any array type (including nested arrays) into a list structure.
      * If the array contains nested arrays, they will be recursively converted into lists as well.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String[] stringArray = {"apple", "banana", "cherry"};
      * List<String> stringList = ReflectionUtils.toList(stringArray);
@@ -407,7 +407,7 @@ public abstract class ReflectionUtils implements Utils {
      * provided they are not primitive or simple types (e.g., String, Number).
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class Person {
      *     private String name;
@@ -485,7 +485,7 @@ public abstract class ReflectionUtils implements Utils {
      * restrictions introduced in JDK 9+. It avoids direct dependency on the presence of the class, which
      * may not be available in earlier JDK versions.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * try {
      *     Field field = MyClass.class.getDeclaredField("myField");
@@ -515,7 +515,7 @@ public abstract class ReflectionUtils implements Utils {
      * restrictions introduced in JDK 9+. It avoids direct dependency on the presence of the class, which
      * may not be available in earlier JDK versions.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Class<?> exceptionClass = SomeException.class;
      * if (ReflectionUtils.isInaccessibleObjectException(exceptionClass)) {

@@ -37,7 +37,7 @@ import static io.microsphere.util.ClassLoaderUtils.findURLClassLoader;
  * {@link Prioritized#MIN_PRIORITY}, making it the lowest priority unless overridden.
  * </p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * public class ClassicURLClassPathHandle implements URLClassPathHandle {
  *
@@ -62,7 +62,7 @@ import static io.microsphere.util.ClassLoaderUtils.findURLClassLoader;
  * }
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ClassicURLClassPathHandle
  * @see ModernURLClassPathHandle
  * @see Prioritized

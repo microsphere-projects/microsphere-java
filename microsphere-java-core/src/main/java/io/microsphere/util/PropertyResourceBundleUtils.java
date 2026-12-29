@@ -19,7 +19,7 @@ import static java.util.Locale.getDefault;
 /**
  * {@link PropertyResourceBundle} Utility class
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see PropertyResourceBundle
  * @since 1.0.0
  */
@@ -32,7 +32,7 @@ public abstract class PropertyResourceBundleUtils implements Utils {
      * If not explicitly set, the value of this property defaults to the platform's file encoding ({@link SystemUtils#FILE_ENCODING}).
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Setting the default encoding to UTF-8 programmatically
      * System.setProperty(PropertyResourceBundleUtils.DEFAULT_ENCODING_PROPERTY_NAME, "UTF-8");
@@ -51,7 +51,7 @@ public abstract class PropertyResourceBundleUtils implements Utils {
      * specified by {@link #DEFAULT_ENCODING_PROPERTY_NAME}. If not explicitly set, it falls back to
      * the platform's file encoding ({@link SystemUtils#FILE_ENCODING}).
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Programmatically setting the default encoding to UTF-8
      * System.setProperty(PropertyResourceBundleUtils.DEFAULT_ENCODING_PROPERTY_NAME, "UTF-8");
@@ -76,7 +76,7 @@ public abstract class PropertyResourceBundleUtils implements Utils {
      * getBundle(baseName, PropertyResourceBundleUtils.DEFAULT_ENCODING);
      * }</pre>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ResourceBundle bundle = PropertyResourceBundleUtils.getBundle("my.resources.Messages");
      * }</pre>
@@ -100,7 +100,7 @@ public abstract class PropertyResourceBundleUtils implements Utils {
      * encoding for reading the properties file. It uses the default locale ({@link Locale#getDefault()})
      * and the thread context class loader to locate and load the bundle.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Load a ResourceBundle with a specific encoding (e.g., UTF-8)
      * ResourceBundle bundle = PropertyResourceBundleUtils.getBundle("my.resources.Messages", "UTF-8");
@@ -125,7 +125,7 @@ public abstract class PropertyResourceBundleUtils implements Utils {
      * using the specified encoding for reading the properties file. It uses the thread context class loader
      * to locate and load the bundle.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Load a ResourceBundle for a specific locale and encoding
      * ResourceBundle bundle = PropertyResourceBundleUtils.getBundle("my.resources.Messages", Locale.FRENCH, "UTF-8");
@@ -151,7 +151,7 @@ public abstract class PropertyResourceBundleUtils implements Utils {
      * <p>This method loads the resource bundle with the given base name and locale,
      * using the specified class loader and character encoding for reading the properties file.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Load a ResourceBundle with a specific locale, class loader, and encoding
      * ClassLoader loader = MyClass.class.getClassLoader();

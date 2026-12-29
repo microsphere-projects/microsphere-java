@@ -15,7 +15,7 @@ import static io.microsphere.util.StringUtils.isBlank;
  * This filter can be configured to match either exact package names or include sub-packages.
  * </p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <ul>
  *     <li>To filter classes exactly in the package "io.microsphere":<br>
  *         {@code new PackageNameClassNameFilter("io.microsphere", false)}
@@ -25,7 +25,7 @@ import static io.microsphere.util.StringUtils.isBlank;
  *     </li>
  * </ul>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see PackageNameClassNameFilter
  * @since 1.0.0
  */

@@ -20,7 +20,7 @@ import static java.util.Collections.unmodifiableSet;
  * It supports both recursive and non-recursive scanning operations.
  * </p>
  *
- * <h3>Features</h3>
+ * <h2>Features</h2>
  * <ul>
  *     <li>Scans files and directories based on provided filters.</li>
  *     <li>Supports recursive scanning of subdirectories.</li>

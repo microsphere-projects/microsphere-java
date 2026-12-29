@@ -26,7 +26,7 @@ import io.microsphere.annotation.Immutable;
  * {@link EmptyIterator#INSTANCE}, ensuring consistent behavior across uses.
  * </p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * Iterable<String> emptyIterable = EmptyIterable.INSTANCE;
  * for (String item : emptyIterable) {

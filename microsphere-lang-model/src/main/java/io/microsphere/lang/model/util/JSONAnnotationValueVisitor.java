@@ -47,7 +47,7 @@ import static io.microsphere.lang.model.util.TypeUtils.getTypeName;
  * This class extends {@link SimpleAnnotationValueVisitor6} and is designed to work with Java annotation
  * processing tools to generate JSON representations of annotation values.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * // Example 1: Visiting a simple annotation value
  * AnnotationValue value = ...; // e.g., a String, int, or boolean value

@@ -41,7 +41,7 @@ import static io.microsphere.util.ObjectUtils.defaultIfNull;
  * or other cross-cutting concerns.
  * </p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * BlockingQueue<String> delegate = new LinkedBlockingQueue<>();
  * DelegatingBlockingQueue<String> queue = new DelegatingBlockingQueue<>(delegate);

@@ -13,7 +13,7 @@ import io.microsphere.annotation.Nullable;
  * need to be accepted without any filtering logic.
  * </p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * // Get the singleton instance
  * ClassFilter filter = TrueClassFilter.INSTANCE;

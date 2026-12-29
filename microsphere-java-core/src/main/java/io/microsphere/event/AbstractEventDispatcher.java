@@ -52,7 +52,7 @@ import static java.util.Collections.unmodifiableList;
  * type, and supports dispatching events using a specified execution strategy (e.g., sequential or parallel). It also
  * supports sorting of listeners based on their priority via the {@link Prioritized} interface.</p>
  *
- * <h3>Key Features</h3>
+ * <h2>Key Features</h2>
  * <ul>
  *     <li><strong>Listener Registration:</strong> Supports adding and removing event listeners with type safety.</li>
  *     <li><strong>Event Dispatching:</strong> Dispatches events to all relevant listeners using an execution strategy defined by an {@link Executor}.</li>
@@ -82,7 +82,7 @@ import static java.util.Collections.unmodifiableList;
  * <h3>Extending This Class</h3>
  * <p>Subclasses must provide a concrete implementation of the {@link #getExecutor()} method that defines how events should be dispatched.</p>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see EventDispatcher
  * @see EventListener
  * @see Event

@@ -3,7 +3,7 @@ package io.microsphere.performance;
 /**
  * {@link PerformanceAction}
  *
- * @author <a href="mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see PerformanceAction
  * @since 1.0.0
  */

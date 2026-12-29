@@ -81,7 +81,7 @@ public abstract class AccessibleObjectUtils implements Utils {
      *       but only if it is not already accessible.</li>
      * </ul>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Field field = MyClass.class.getDeclaredField("myField");
      * boolean success = AccessibleObjectUtils.trySetAccessible(field);
@@ -114,7 +114,7 @@ public abstract class AccessibleObjectUtils implements Utils {
      * the {@code object} must be {@code null}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <h4>Testing Access to an Instance Field</h4>
      * <pre>{@code
      * MyClass instance = new MyClass();

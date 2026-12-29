@@ -50,7 +50,7 @@ public abstract class ExecutorUtils implements Utils {
      * ensuring that all provided executors are shut down properly upon application exit.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ExecutorService executor1 = Executors.newFixedThreadPool(2);
      * ExecutorService executor2 = Executors.newSingleThreadExecutor();
@@ -77,7 +77,7 @@ public abstract class ExecutorUtils implements Utils {
      * Otherwise, no action is taken and the method returns {@code false}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ExecutorService executor = Executors.newFixedThreadPool(2);
      * boolean isShutdown = ExecutorUtils.shutdown(executor);
@@ -111,7 +111,7 @@ public abstract class ExecutorUtils implements Utils {
      * null, no action is taken and the method returns {@code false}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ExecutorService executor = Executors.newFixedThreadPool(2);
      * boolean isShutdown = ExecutorUtils.shutdown(executor);

@@ -30,7 +30,7 @@ import static java.lang.annotation.RetentionPolicy.SOURCE;
 /**
  * The marker annotation indicates a feature is experimental, it could be changed or even be removed in the future.
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 @Documented

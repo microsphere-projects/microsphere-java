@@ -51,7 +51,7 @@ import static java.util.Collections.unmodifiableSet;
  *     <li><strong>Package name to class names:</strong> Maps package names to the set of fully qualified class names belonging to them.</li>
  * </ul>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * // Get the singleton instance
  * ClassDataRepository repository = ClassDataRepository.INSTANCE;

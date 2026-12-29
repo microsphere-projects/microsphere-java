@@ -64,7 +64,7 @@ import static javax.lang.model.type.TypeKind.ARRAY;
 /**
  * The utilities class for type in the package "javax.lang.model.*"
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public interface TypeUtils extends Utils {
@@ -106,7 +106,7 @@ public interface TypeUtils extends Utils {
      * built-in types like void, and commonly used basic classes like String or Number.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Element intElement = ...; // represents 'int'
      * boolean isSimple = TypeUtils.isSimpleType(intElement); // returns true
@@ -127,15 +127,13 @@ public interface TypeUtils extends Utils {
      * A simple type is one that can be directly represented without further resolution,
      * such as primitive types, built-in types like void, or commonly recognized basic types.
      *
-     * <p>
      * Examples of simple types include:
      * <ul>
      *     <li>Primitive types: int, boolean, char, etc.</li>
      *     <li>Built-in types: void, java.lang.String, java.lang.Number</li>
      * </ul>
-     * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror intType = ...; // represents 'int'
      * boolean isSimple = TypeUtils.isSimpleType(intType); // returns true
@@ -160,7 +158,7 @@ public interface TypeUtils extends Utils {
      * is made based on whether both are null.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Element element = ...; // represents a type like String
      * Type type = ...; // represents the same type as the element
@@ -188,7 +186,7 @@ public interface TypeUtils extends Utils {
      * is made based on whether both are null.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Element stringElement = ...; // represents 'java.lang.String'
      * boolean isSame = TypeUtils.isSameType(stringElement, "java.lang.String"); // returns true
@@ -214,7 +212,7 @@ public interface TypeUtils extends Utils {
      * represent the same type. If both are {@code null}, they are considered the same.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror stringTypeMirror = element.asType(); // represents 'java.lang.String'
      * Type stringType = Class.forName("java.lang.String");
@@ -246,7 +244,7 @@ public interface TypeUtils extends Utils {
      * the same.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror stringTypeMirror = element.asType(); // represents 'java.lang.String'
      * boolean isSame = TypeUtils.isSameType(stringTypeMirror, "java.lang.String"); // returns true
@@ -275,7 +273,7 @@ public interface TypeUtils extends Utils {
      * If the provided TypeMirror is null, the method returns false.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror arrayTypeMirror = processingEnv.getTypeUtils().getArrayType(...); // represents an array type
      * boolean isArray = TypeUtils.isArrayType(arrayTypeMirror); // returns true
@@ -300,7 +298,7 @@ public interface TypeUtils extends Utils {
      * If the provided Element is null, the method returns false.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Element arrayElement = ...; // represents an array type like String[]
      * boolean isArray = TypeUtils.isArrayType(arrayElement); // returns true
@@ -326,7 +324,7 @@ public interface TypeUtils extends Utils {
      * the method returns false.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror enumTypeMirror = element.asType(); // represents an enum type like MyEnum
      * boolean isEnum = TypeUtils.isEnumType(enumTypeMirror); // returns true
@@ -353,7 +351,7 @@ public interface TypeUtils extends Utils {
      * the method returns false.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Element enumElement = ...; // represents an enum type like MyEnum
      * boolean isEnum = TypeUtils.isEnumType(enumElement); // returns true
@@ -373,7 +371,7 @@ public interface TypeUtils extends Utils {
      * Checks whether the given {@link TypeMirror} represents a class type.
      * A class type is determined by checking if its corresponding element has the kind of a class.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror classTypeMirror = element.asType(); // represents a class like MyClass
      * boolean isClass = TypeUtils.isClassType(classTypeMirror); // returns true
@@ -394,7 +392,7 @@ public interface TypeUtils extends Utils {
      * Checks whether the given Element represents a class type.
      * A class type is determined by checking if its corresponding element has the kind of a class.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Element classElement = ...; // represents a class like MyClass
      * boolean isClass = TypeUtils.isClassType(classElement); // returns true
@@ -414,7 +412,7 @@ public interface TypeUtils extends Utils {
      * Checks whether the given {@link TypeMirror} represents a primitive type.
      * A primitive type is one of the predefined types in Java such as int, boolean, etc.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror intTypeMirror = processingEnv.getTypeUtils().getPrimitiveType(TypeKind.INT);
      * boolean isPrimitive = TypeUtils.isPrimitiveType(intTypeMirror); // returns true
@@ -434,7 +432,7 @@ public interface TypeUtils extends Utils {
      * Checks whether the given Element represents a primitive type.
      * A primitive type is one of the predefined types in Java such as int, boolean, etc.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Element intElement = ...; // represents 'int'
      * boolean isPrimitive = TypeUtils.isPrimitiveType(intElement); // returns true
@@ -454,7 +452,7 @@ public interface TypeUtils extends Utils {
      * Checks whether the given {@link TypeMirror} represents an interface type.
      * An interface type is determined by checking if its corresponding element has the kind of an interface.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror interfaceTypeMirror = element.asType(); // represents an interface like MyInterface
      * boolean isInterface = TypeUtils.isInterfaceType(interfaceTypeMirror); // returns true
@@ -475,7 +473,7 @@ public interface TypeUtils extends Utils {
      * Checks whether the given Element represents an interface type.
      * An interface type is determined by checking if its corresponding element has the kind of an interface.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Element interfaceElement = ...; // represents an interface like MyInterface
      * boolean isInterface = TypeUtils.isInterfaceType(interfaceElement); // returns true
@@ -495,7 +493,7 @@ public interface TypeUtils extends Utils {
      * Checks whether the given {@link TypeMirror} represents an annotation type.
      * An annotation type is determined by checking if its corresponding element has the kind of an annotation.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror annotationTypeMirror = element.asType(); // represents an annotation like MyAnnotation
      * boolean isAnnotation = TypeUtils.isAnnotationType(annotationTypeMirror); // returns true
@@ -516,7 +514,7 @@ public interface TypeUtils extends Utils {
      * Checks whether the given Element represents an annotation type.
      * An annotation type is determined by checking if its corresponding element has the kind of an annotation.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Element annotationElement = ...; // represents an annotation like MyAnnotation
      * boolean isAnnotation = TypeUtils.isAnnotationType(annotationElement); // returns true
@@ -541,7 +539,7 @@ public interface TypeUtils extends Utils {
      * it returns false.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Element classElement = ...; // represents a class like MyClass
      * boolean isType = TypeUtils.isTypeElement(classElement); // returns true
@@ -562,7 +560,7 @@ public interface TypeUtils extends Utils {
      * A TypeElement is a type that corresponds to a class, interface, enum, or annotation type
      * that has been explicitly defined in the source code.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror classTypeMirror = element.asType(); // represents a class like MyClass
      * boolean isType = TypeUtils.isTypeElement(classTypeMirror); // returns true
@@ -590,7 +588,7 @@ public interface TypeUtils extends Utils {
      * A declared type is a type that corresponds to a class, interface, enum, or annotation type
      * that has been explicitly defined in the source code.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Element classElement = ...; // represents a class like MyClass
      * boolean isDeclared = TypeUtils.isDeclaredType(classElement); // returns true
@@ -611,7 +609,7 @@ public interface TypeUtils extends Utils {
      * A declared type is a type that corresponds to a class, interface, enum, or annotation type
      * that has been explicitly defined in the source code.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror classTypeMirror = element.asType(); // represents a class like MyClass
      * boolean isDeclared = TypeUtils.isDeclaredType(classTypeMirror); // returns true
@@ -638,7 +636,7 @@ public interface TypeUtils extends Utils {
      * enum, or annotation type. If the element is null or not a TypeElement, this method returns null.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Element classElement = ...; // represents a class like MyClass
      * TypeElement typeElement = TypeUtils.ofTypeElement(classElement); // returns a valid TypeElement
@@ -665,7 +663,7 @@ public interface TypeUtils extends Utils {
      * this method returns null.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror classTypeMirror = element.asType(); // represents a class like MyClass
      * TypeElement typeElement = TypeUtils.ofTypeElement(classTypeMirror); // returns a valid TypeElement
@@ -691,7 +689,7 @@ public interface TypeUtils extends Utils {
      * {@link TypeElement}. If the declared type is null, or if it cannot be resolved to a type element,
      * this method returns null.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * DeclaredType declaredType = ...; // represents a declared type like MyClass
      * TypeElement typeElement = TypeUtils.ofTypeElement(declaredType); // returns a valid TypeElement if available
@@ -722,7 +720,7 @@ public interface TypeUtils extends Utils {
      * Then, the TypeMirror is converted to a DeclaredType if it represents a declared type.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Element classElement = ...; // represents a class like MyClass
      * DeclaredType declaredType = TypeUtils.ofDeclaredType(classElement); // returns a valid DeclaredType
@@ -745,7 +743,7 @@ public interface TypeUtils extends Utils {
      * A declared type is a type that corresponds to a class, interface, enum, or annotation type
      * that has been explicitly defined in the source code.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror classTypeMirror = element.asType(); // represents a class like MyClass
      * DeclaredType declaredType = TypeUtils.ofDeclaredType(classTypeMirror); // returns a valid DeclaredType
@@ -770,7 +768,7 @@ public interface TypeUtils extends Utils {
      * Converts an array of Elements to a List of TypeMirrors.
      * If the input array is null or empty, returns an empty list.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Element classElement = ...; // represents a class like MyClass
      * Element interfaceElement = ...; // represents an interface like MyInterface
@@ -794,7 +792,7 @@ public interface TypeUtils extends Utils {
      * Converts a collection of Elements to a list of TypeMirrors.
      * Optionally applies an array of predicates to filter the resulting TypeMirrors.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Element classElement = ...; // represents a class like MyClass
      * Element interfaceElement = ...; // represents an interface like MyInterface
@@ -825,7 +823,7 @@ public interface TypeUtils extends Utils {
      * Converts an array of TypeMirrors to a List of TypeElements.
      * If the input array is null or empty, returns an empty list.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror classTypeMirror = element.asType(); // represents a class like MyClass
      * TypeMirror interfaceTypeMirror = element.asType(); // represents an interface like MyInterface
@@ -849,7 +847,7 @@ public interface TypeUtils extends Utils {
      * Converts a collection of TypeMirrors to a list of TypeElements.
      * Optionally applies an array of predicates to filter the resulting TypeElements.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror classTypeMirror = element.asType(); // represents a class like MyClass
      * TypeMirror interfaceTypeMirror = element.asType(); // represents an interface like MyInterface
@@ -873,7 +871,7 @@ public interface TypeUtils extends Utils {
      * Converts a collection of TypeMirrors to a list of TypeElements.
      * Optionally applies an array of predicates to filter the resulting TypeElements.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror classTypeMirror = element.asType(); // represents a class like MyClass
      * TypeMirror interfaceTypeMirror = element.asType(); // represents an interface like MyInterface
@@ -903,7 +901,7 @@ public interface TypeUtils extends Utils {
      * Converts an array of Elements to a List of DeclaredTypes.
      * If the input array is null or empty, returns an empty list.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Element classElement = ...; // represents a class like MyClass
      * Element interfaceElement = ...; // represents an interface like MyInterface
@@ -927,7 +925,7 @@ public interface TypeUtils extends Utils {
      * Converts a collection of Elements to a list of DeclaredTypes.
      * Optionally applies an array of predicates to filter the resulting DeclaredTypes.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Element classElement = ...; // represents a class like MyClass
      * Element interfaceElement = ...; // represents an interface like MyInterface
@@ -951,7 +949,7 @@ public interface TypeUtils extends Utils {
      * Converts a collection of Elements to a list of DeclaredTypes.
      * Optionally applies an array of predicates to filter the resulting DeclaredTypes.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Element classElement = ...; // represents a class like MyClass
      * Element interfaceElement = ...; // represents an interface like MyInterface
@@ -993,7 +991,7 @@ public interface TypeUtils extends Utils {
      * <p>If the provided TypeElement is null or represents a class without a superclass
      * (e.g., {@link Object}, an interface, or an enum), this method returns null.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeElement type = ...; // represents a class like MyClass which extends SomeBaseClass
      * TypeElement superClass = TypeUtils.getTypeElementOfSuperclass(type);
@@ -1020,7 +1018,7 @@ public interface TypeUtils extends Utils {
      * Retrieves all TypeElements representing the superclasses and interfaces in the hierarchy of the given TypeElement.
      * This includes both direct and indirect superclasses as well as implemented interfaces from the entire hierarchy.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeElement type = processingEnv.getElementUtils().getTypeElement("com.example.MyClass");
      * List<TypeElement> superTypes = TypeUtils.getAllTypeElementsOfSuperTypes(type);
@@ -1047,7 +1045,7 @@ public interface TypeUtils extends Utils {
      * Retrieves all TypeElements representing the superclasses in the hierarchy of the given TypeElement.
      * This includes direct and indirect superclasses, but excludes interfaces.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeElement type = processingEnv.getElementUtils().getTypeElement("com.example.MyClass");
      * List<TypeElement> superclasses = TypeUtils.getAllTypeElementsOfSuperclasses(type);
@@ -1071,7 +1069,7 @@ public interface TypeUtils extends Utils {
      * This method only returns interfaces directly declared on the specified type,
      * and does not include superinterfaces from the entire hierarchy.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeElement type = processingEnv.getElementUtils().getTypeElement("com.example.MyClass");
      * List<TypeElement> interfaces = TypeUtils.getTypeElementsOfInterfaces(type);
@@ -1094,7 +1092,7 @@ public interface TypeUtils extends Utils {
      * Retrieves all TypeElements representing the interfaces implemented in the entire hierarchy of the given TypeElement.
      * This includes both directly and indirectly implemented interfaces from superclasses and superinterfaces.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeElement type = processingEnv.getElementUtils().getTypeElement("com.example.MyClass");
      * List<TypeElement> interfaces = TypeUtils.getAllTypeElementsOfInterfaces(type);
@@ -1122,7 +1120,7 @@ public interface TypeUtils extends Utils {
      *
      * <p>This method does not traverse the entire hierarchy. It only includes direct relationships.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeElement type = processingEnv.getElementUtils().getTypeElement("com.example.MyClass");
      * List<TypeElement> directTypes = TypeUtils.getTypeElements(type);
@@ -1150,7 +1148,7 @@ public interface TypeUtils extends Utils {
      * - Direct and hierarchical superclasses
      * - Direct and hierarchical interfaces
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeElement type = processingEnv.getElementUtils().getTypeElement("com.example.MyClass");
      * List<TypeElement> allTypes = TypeUtils.getAllTypeElements(type);
@@ -1186,7 +1184,7 @@ public interface TypeUtils extends Utils {
      * <li>{@code includeSuperInterfaces} - Whether to include direct or hierarchical interfaces based on the value of includeHierarchicalTypes.</li>
      * </ul>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeElement type = processingEnv.getElementUtils().getTypeElement("com.example.MyClass");
      *
@@ -1226,7 +1224,7 @@ public interface TypeUtils extends Utils {
      * This method only returns interfaces that are directly declared on the specified type,
      * and does not include superinterfaces from the entire hierarchy.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeElement type = processingEnv.getElementUtils().getTypeElement("com.example.MyClass");
      * List<TypeElement> interfaces = TypeUtils.findTypeElementsOfInterfaces(type);
@@ -1250,7 +1248,7 @@ public interface TypeUtils extends Utils {
      * Retrieves all TypeElements representing the superclasses in the hierarchy of the given TypeElement.
      * This includes direct and indirect superclasses, but excludes interfaces.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeElement type = processingEnv.getElementUtils().getTypeElement("com.example.MyClass");
      * List<TypeElement> superclasses = TypeUtils.findAllTypeElementsOfSuperclasses(type);
@@ -1274,7 +1272,7 @@ public interface TypeUtils extends Utils {
      * Retrieves all TypeElements representing the interfaces implemented in the entire hierarchy of the given TypeElement.
      * This includes both directly and indirectly implemented interfaces from superclasses and superinterfaces.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeElement type = processingEnv.getElementUtils().getTypeElement("com.example.MyClass");
      * List<TypeElement> interfaces = TypeUtils.findAllTypeElementsOfInterfaces(type);
@@ -1298,7 +1296,7 @@ public interface TypeUtils extends Utils {
      * This includes both direct and indirect superclasses as well as implemented interfaces from the entire hierarchy.
      * Optionally applies an array of predicates to filter the resulting TypeElements.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeElement type = processingEnv.getElementUtils().getTypeElement("com.example.MyClass");
      * List<TypeElement> superTypes = TypeUtils.findAllTypeElementsOfSuperTypes(type);
@@ -1330,7 +1328,7 @@ public interface TypeUtils extends Utils {
      * - Whether to include hierarchical types (e.g., superclasses and interfaces)
      * - Whether to include superclasses and/or interfaces based on the inclusion criteria</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeElement type = processingEnv.getElementUtils().getTypeElement("com.example.MyClass");
      *
@@ -1377,7 +1375,7 @@ public interface TypeUtils extends Utils {
      * If the provided Element is null or does not represent a type with a superclass,
      * this method will return null.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Element typeElement = processingEnv.getElementUtils().getTypeElement("com.example.MyClass");
      * DeclaredType superClassType = TypeUtils.getDeclaredTypeOfSuperclass(typeElement);
@@ -1404,7 +1402,7 @@ public interface TypeUtils extends Utils {
      * If the provided TypeMirror is null or does not represent a type with a superclass,
      * this method will return null.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror type = processingEnv.getTypeUtils().getDeclaredType(typeElement);
      * DeclaredType superClassType = TypeUtils.getDeclaredTypeOfSuperclass(type);
@@ -1428,7 +1426,7 @@ public interface TypeUtils extends Utils {
      * This method only returns interfaces that are directly declared on the specified type,
      * and does not include interfaces from superclasses or superinterfaces.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Element typeElement = processingEnv.getElementUtils().getTypeElement("com.example.MyClass");
      * List<DeclaredType> interfaces = TypeUtils.getDeclaredTypesOfInterfaces(typeElement);
@@ -1452,7 +1450,7 @@ public interface TypeUtils extends Utils {
      * This method only returns interfaces that are directly declared on the specified type,
      * and does not include interfaces from superclasses or superinterfaces.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror type = processingEnv.getTypeUtils().getDeclaredType(typeElement);
      * List<DeclaredType> interfaces = TypeUtils.getDeclaredTypesOfInterfaces(type);
@@ -1476,7 +1474,7 @@ public interface TypeUtils extends Utils {
      * This includes both direct and indirect superclasses, traversing up through the entire type hierarchy.
      * If the provided Element is null or does not have any superclasses, an empty list is returned.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Element typeElement = processingEnv.getElementUtils().getTypeElement("com.example.MyClass");
      * List<DeclaredType> superclasses = TypeUtils.getAllDeclaredTypesOfSuperclasses(typeElement);
@@ -1499,7 +1497,7 @@ public interface TypeUtils extends Utils {
      * Retrieves a list of DeclaredTypes representing all superclasses in the hierarchy of the given TypeMirror.
      * This includes both direct and indirect superclasses, traversing up through the entire type hierarchy.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror type = processingEnv.getTypeUtils().getDeclaredType(typeElement);
      * List<DeclaredType> superclasses = TypeUtils.getAllDeclaredTypesOfSuperclasses(type);
@@ -1523,7 +1521,7 @@ public interface TypeUtils extends Utils {
      * of the given Element. This includes both directly and indirectly implemented interfaces from
      * superclasses and superinterfaces.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Element typeElement = processingEnv.getElementUtils().getTypeElement("com.example.MyClass");
      * List<DeclaredType> interfaces = TypeUtils.getAllDeclaredTypesOfInterfaces(typeElement);
@@ -1548,7 +1546,7 @@ public interface TypeUtils extends Utils {
      * of the given TypeMirror. This includes both directly and indirectly implemented interfaces from
      * superclasses and superinterfaces.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror type = processingEnv.getTypeUtils().getDeclaredType(typeElement);
      * List<DeclaredType> interfaces = TypeUtils.getAllDeclaredTypesOfInterfaces(type);
@@ -1573,7 +1571,7 @@ public interface TypeUtils extends Utils {
      * of the given Element. This includes both direct and indirect superclasses as well as implemented
      * interfaces from the entire hierarchy.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Element typeElement = processingEnv.getElementUtils().getTypeElement("com.example.MyClass");
      * List<DeclaredType> superTypes = TypeUtils.getAllDeclaredTypesOfSuperTypes(typeElement);
@@ -1597,7 +1595,7 @@ public interface TypeUtils extends Utils {
      * of the given TypeMirror. This includes both direct and indirect superclasses as well as implemented
      * interfaces from the entire hierarchy.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror type = processingEnv.getTypeUtils().getDeclaredType(typeElement);
      * List<DeclaredType> superTypes = TypeUtils.getAllDeclaredTypesOfSuperTypes(type);
@@ -1623,7 +1621,7 @@ public interface TypeUtils extends Utils {
      * - Direct and hierarchical superclasses
      * - Direct and hierarchical interfaces implemented by the type
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Element typeElement = processingEnv.getElementUtils().getTypeElement("com.example.MyClass");
      * List<DeclaredType> allTypes = TypeUtils.getAllDeclaredTypes(typeElement);

@@ -57,7 +57,7 @@ public abstract class FieldUtils implements Utils {
     /**
      * Find the specified object's declared {@link Field} by its name.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class Example {
      *     private String testField;
@@ -87,7 +87,7 @@ public abstract class FieldUtils implements Utils {
      * <p>This method recursively searches for the field in the given class and its superclasses until it finds the field
      * or reaches the top of the class hierarchy (i.e., the {@code Object} class).</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class Example {
      *     private String testField;
@@ -131,7 +131,7 @@ public abstract class FieldUtils implements Utils {
      * <p>This method searches for a field with the specified name and type in the given class. If the field is not found,
      * it recursively checks the superclasses until it finds a matching field or reaches the top of the class hierarchy.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class Example {
      *     private String testField;
@@ -162,7 +162,7 @@ public abstract class FieldUtils implements Utils {
      * the provided predicates to further filter the field. If any predicate evaluates to false, this method returns
      * {@code null}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class Example {
      *     private String testField;
@@ -194,7 +194,7 @@ public abstract class FieldUtils implements Utils {
      * <p>This method attempts to find the declared field by name in the given class and then retrieves its value.
      * If the field is not found or is not accessible, an appropriate exception may be thrown.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class Example {
      *     private static String testField = "Hello, World!";
@@ -231,7 +231,7 @@ public abstract class FieldUtils implements Utils {
      * <p>When {@code forceAccess} is {@code true}, this method attempts to make the field accessible
      * before reading its value. This is useful for private or protected static fields.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class Example {
      *     private static String SECRET = "Hidden";
@@ -265,7 +265,7 @@ public abstract class FieldUtils implements Utils {
      * <p>This method gets the value of the specified static field. If the field is not accessible,
      * an attempt will be made to make it accessible.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class Example {
      *     private static String testField = "Static Value";
@@ -296,7 +296,7 @@ public abstract class FieldUtils implements Utils {
      * <p>If {@code forceAccess} is enabled, this method tries to make the field accessible before
      * reading the value. Passing {@code null} for {@code field} returns {@code null}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class Example {
      *     private static int PORT = 8080;
@@ -327,7 +327,7 @@ public abstract class FieldUtils implements Utils {
      * <p>This method finds the declared field by name in the given class and sets its value to the provided value.
      * If the field is not found or cannot be accessed, an appropriate exception may be thrown.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class Example {
      *     private static String testField = "Original Value";
@@ -359,7 +359,7 @@ public abstract class FieldUtils implements Utils {
      * <p>When {@code forceAccess} is {@code true}, this method attempts to make the field accessible
      * before reading and updating it. The previous field value is returned.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class Example {
      *     private static String MODE = "DEV";
@@ -389,7 +389,7 @@ public abstract class FieldUtils implements Utils {
      * <p>This method collects all public fields from the specified class and its superclasses (including interfaces),
      * and applies optional filtering conditions to select only the desired fields.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class Example {
      *     public int publicField;
@@ -429,7 +429,7 @@ public abstract class FieldUtils implements Utils {
      * <p>This method collects all declared fields from the specified class and its superclasses (including interfaces),
      * and applies optional filtering conditions to select only the desired fields.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class Example {
      *     private String privateField;
@@ -470,7 +470,7 @@ public abstract class FieldUtils implements Utils {
      * <p>This method uses reflection to find the field and wraps any exceptions
      * thrown during execution in an unchecked exception.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class Example {
      *     private String exampleField;
@@ -502,7 +502,7 @@ public abstract class FieldUtils implements Utils {
      * with {@code forceAccess=false}. It will read public fields directly and may throw an
      * access-related exception for non-public fields.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class Example {
      *     private String message = "Hello";
@@ -533,7 +533,7 @@ public abstract class FieldUtils implements Utils {
      * <p>When {@code forceAccess} is {@code true}, this method attempts to make the target field accessible
      * before reading its value, which is useful for private or protected fields.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class Example {
      *     private String secret = "Hidden";
@@ -566,7 +566,7 @@ public abstract class FieldUtils implements Utils {
      * <p>This method first delegates to {@link #getFieldValue(Object, String)}. If the resolved field value
      * is {@code null}, it returns the provided {@code defaultValue} instead.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class Example {
      *     private String label;
@@ -612,7 +612,7 @@ public abstract class FieldUtils implements Utils {
      * <p>This method is useful when the target field may be private or protected and you want a single call
      * that both reads the field and substitutes a default value when the actual field value is {@code null}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class Example {
      *     private String name;
@@ -660,7 +660,7 @@ public abstract class FieldUtils implements Utils {
      * with {@code forceAccess=false}. Use this method when the target field is accessible and you
      * want a type-safe lookup by field name and declared type.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class Example {
      *     public String name = "Microsphere";
@@ -706,7 +706,7 @@ public abstract class FieldUtils implements Utils {
      * <p>This variant is useful when the field may be non-public and you want to verify the field type
      * before reading its value.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class Example {
      *     private String secret = "typed";
@@ -742,7 +742,7 @@ public abstract class FieldUtils implements Utils {
      * with {@code forceAccess=false}. Use this method when the field is already accessible,
      * or when you are reading public members.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class Example {
      *     public String name = "Microsphere";
@@ -784,7 +784,7 @@ public abstract class FieldUtils implements Utils {
      * <p>When {@code forceAccess} is {@code true}, this method tries to make the field accessible
      * before reading its value. If {@code field} is {@code null}, this method returns {@code null}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class Example {
      *     private String secret = "Reflection";
@@ -844,7 +844,7 @@ public abstract class FieldUtils implements Utils {
      * <p>This method finds the declared field by its name in the class of the provided instance and sets its value
      * to the provided value. If the field is not found or cannot be accessed, an appropriate exception will be thrown.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class Example {
      *     private String exampleField = "Original Value";
@@ -887,7 +887,7 @@ public abstract class FieldUtils implements Utils {
      * <p>When {@code forceAccess} is {@code true}, this method attempts to make the field accessible
      * before reading and writing its value.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class Example {
      *     private String mode = "DEV";
@@ -924,7 +924,7 @@ public abstract class FieldUtils implements Utils {
      * <p>This method accesses and modifies the field's value using reflection. If the field is not accessible,
      * an attempt will be made to make it accessible. If access fails, an exception will be thrown.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class Example {
      *     private String exampleField = "Initial Value";
@@ -956,9 +956,6 @@ public abstract class FieldUtils implements Utils {
      * @param field    The {@link Field} object representing the field to modify
      * @param value    The new value to assign to the field
      * @return The previous value of the field before modification, or {@code null} if the field was not found or inaccessible
-     * @throws IllegalAccessException   if this {@code Field} object is enforcing Java language access control and the
-     *                                  underlying field is inaccessible or final; or if this {@code Field} object has
-     *                                  no write access.
      * @throws IllegalArgumentException if the specified object is not an instance of the class or interface declaring
      *                                  the underlying field (or a subclass or implementor thereof), or if an unwrapping
      *                                  conversion fails.
@@ -975,7 +972,7 @@ public abstract class FieldUtils implements Utils {
      * <p>This method returns the previous field value and only writes when the new value differs
      * from the current value.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class Example {
      *     private int port = 8080;
@@ -1040,7 +1037,7 @@ public abstract class FieldUtils implements Utils {
      * <p>This method is useful when validating field types at runtime, especially when working with reflection-based operations,
      * such as injection frameworks, dynamic proxies, or generic utilities.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class Example {
      *     private String testField;

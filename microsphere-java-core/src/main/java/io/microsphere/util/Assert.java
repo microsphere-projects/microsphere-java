@@ -41,7 +41,7 @@ import static java.lang.reflect.Array.getLength;
 /**
  * The utility class for Assertion
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public abstract class Assert {
@@ -50,7 +50,7 @@ public abstract class Assert {
      * Assert a boolean expression, throwing an {@code IllegalArgumentException}
      * if the expression evaluates to {@code false}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     assertTrue(i > 0, "The value must be greater than zero");
      * }</pre>
@@ -68,7 +68,7 @@ public abstract class Assert {
     /**
      * Assert a boolean expression, throwing an {@code IllegalArgumentException}
      * if the expression evaluates to {@code false}.
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * assertTrue(i > 0, () -> "The value '" + i + "' must be greater than zero");
      * }</pre>
@@ -86,7 +86,7 @@ public abstract class Assert {
 
     /**
      * Assert that an object is {@code null}.
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     assertNull(value, "The value must be null");
      * }</pre>
@@ -103,7 +103,7 @@ public abstract class Assert {
 
     /**
      * Assert that an object is {@code null}.
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * assertNull(value, () -> "The value '" + value + "' must be null");
      * }</pre>
@@ -121,7 +121,7 @@ public abstract class Assert {
 
     /**
      * Assert that an object is not {@code null}.
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     assertNotNull(clazz, "The class must not be null");
      * }</pre>
@@ -138,7 +138,7 @@ public abstract class Assert {
 
     /**
      * Assert that an object is not {@code null}.
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * assertNotNull(entity.getId(), () -> "ID for entity " + entity.getName() + " must not be null");
      * }</pre>
@@ -156,7 +156,7 @@ public abstract class Assert {
 
     /**
      * Assert that a string is not empty ("").
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * assertNotEmpty(entity.getName(), "Name for entity " + entity.getName() + " must not be empty");
      * }</pre>
@@ -173,7 +173,7 @@ public abstract class Assert {
 
     /**
      * Assert that a string is not empty ("").
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * assertNotEmpty(entity.getName(), () -> "Name for entity " + entity.getName() + " must not be empty");
      * }</pre>
@@ -190,7 +190,7 @@ public abstract class Assert {
 
     /**
      * Assert that a string is not blank.
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * assertNotBlank(entity.getName(), "Name for entity " + entity.getName() + " must not be blank");
      * }</pre>
@@ -207,7 +207,7 @@ public abstract class Assert {
 
     /**
      * Assert that a string is not blank.
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * assertNotBlank(entity.getName(), () -> "Name for entity " + entity.getName() + " must not be blank");
      * }</pre>
@@ -225,7 +225,7 @@ public abstract class Assert {
     /**
      * Assert that an array contains elements; that is, it must not be
      * {@code null} and must contain at least one element.
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     assertNotEmpty(array, "The array must contain elements");
      * }</pre>
@@ -243,7 +243,7 @@ public abstract class Assert {
     /**
      * Assert that an array contains elements; that is, it must not be
      * {@code null} and must contain at least one element.
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * assertNotEmpty(array, () -> "The " + arrayType + " array must contain elements");
      * }</pre>
@@ -262,7 +262,7 @@ public abstract class Assert {
     /**
      * Assert that a collection contains elements; that is, it must not be
      * {@code null} and must contain at least one element.
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     assertNotEmpty(collection, "Collection must contain elements");
      * }</pre>
@@ -281,7 +281,7 @@ public abstract class Assert {
     /**
      * Assert that a collection contains elements; that is, it must not be
      * {@code null} and must contain at least one element.
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * assertNotEmpty(collection, () -> "The " + collectionType + " collection must contain elements");
      * }</pre>
@@ -301,7 +301,7 @@ public abstract class Assert {
     /**
      * Assert that a Map contains entries; that is, it must not be {@code null}
      * and must contain at least one entry.
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     assertNotEmpty(map, "Map must contain entries");
      * }</pre>
@@ -319,7 +319,7 @@ public abstract class Assert {
     /**
      * Assert that a Map contains entries; that is, it must not be {@code null}
      * and must contain at least one entry.
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * assertNotEmpty(map, () -> "The " + mapType + " map must contain entries");
      * }</pre>
@@ -338,7 +338,7 @@ public abstract class Assert {
     /**
      * Assert that an array contains no {@code null} elements.
      * <p>Note: Does not complain if the array is empty!
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     assertNoNullElements(array, "The array must contain non-null elements");
      * }</pre>
@@ -360,7 +360,7 @@ public abstract class Assert {
     /**
      * Assert that an array contains no {@code null} elements.
      * <p>Note: Does not complain if the array is empty!
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * assertNoNullElements(array, () -> "The " + arrayType + " array must contain non-null elements");
      * }</pre>
@@ -383,7 +383,7 @@ public abstract class Assert {
     /**
      * Assert that a elements contains no {@code null} elements.
      * <p>Note: Does not complain if the elements is empty!
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     assertNoNullElements(elements, "Elements must contain non-null elements");
      * }</pre>
@@ -405,7 +405,7 @@ public abstract class Assert {
     /**
      * Assert that a elements contains no {@code null} elements.
      * <p>Note: Does not complain if the elements is empty!
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * assertNoNullElements(elements, () -> "Collection " + collectionName + " must contain non-null elements");
      * }</pre>
@@ -428,7 +428,7 @@ public abstract class Assert {
     /**
      * Assert the index is valid for the given array.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * assertArrayIndex(array, index); // throws IllegalArgumentException if index is invalid
      * }</pre>
@@ -454,7 +454,7 @@ public abstract class Assert {
     /**
      * Assert the provided object is an array.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * assertArrayType(new String[]{"one", "two"}); // passes
      * assertArrayType("notAnArray");              // throws IllegalArgumentException
@@ -474,7 +474,7 @@ public abstract class Assert {
     /**
      * Assert that the field with the specified name in the given object's class matches the expected type.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class Example {
      *     private String name;

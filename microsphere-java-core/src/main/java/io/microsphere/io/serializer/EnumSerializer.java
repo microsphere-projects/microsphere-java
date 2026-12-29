@@ -19,7 +19,7 @@ import static java.lang.Byte.MAX_VALUE;
  * silently map to different constants. If the enum type evolves, the stability of the constant
  * order must be guaranteed, or a name-based serialization should be used instead.
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public class EnumSerializer<E extends Enum> implements Serializer<E>, Deserializer<E> {

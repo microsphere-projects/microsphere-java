@@ -60,7 +60,7 @@ import static java.util.Collections.unmodifiableList;
  *     <li>Hierarchical types (recursive search through superclasses and interfaces)</li>
  * </ul>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * // Find all hierarchical types of String.class including itself
  * TypeFinder<Class<?>> finder = TypeFinder.classFinder(String.class, TypeFinder.Include.HIERARCHICAL);
@@ -81,7 +81,7 @@ import static java.util.Collections.unmodifiableList;
  * }</pre>
  *
  * @param <T> the specific type to find related types from
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Type
  * @since 1.0.0
  */
@@ -118,7 +118,7 @@ public class TypeFinder<T> {
     /**
      * Constructs a new {@code TypeFinder} with the specified type and configuration options.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   TypeFinder<Class<?>> finder = new TypeFinder<>(
      *       ArrayList.class,
@@ -158,7 +158,7 @@ public class TypeFinder<T> {
      * Returns all related types based on the configuration of this {@code TypeFinder},
      * without applying any filters.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   TypeFinder<Class<?>> finder = TypeFinder.classFinder(ArrayList.class, TypeFinder.Include.HIERARCHICAL);
      *   List<Class<?>> types = finder.getTypes();
@@ -176,7 +176,7 @@ public class TypeFinder<T> {
     /**
      * Finds related types that match all the specified filters.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   TypeFinder<Class<?>> finder = TypeFinder.classFinder(HashMap.class, TypeFinder.Include.HIERARCHICAL);
      *   List<Class<?>> interfaces = finder.findTypes(Class::isInterface);
@@ -196,7 +196,7 @@ public class TypeFinder<T> {
     /**
      * Performs the actual type finding logic by collecting related types and applying filters.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   // Typically invoked internally by findTypes:
      *   TypeFinder<Class<?>> finder = TypeFinder.classFinder(LinkedList.class, TypeFinder.Include.HIERARCHICAL);
@@ -230,7 +230,7 @@ public class TypeFinder<T> {
     /**
      * Retrieves the direct super types (superclass and/or interfaces) of the given type.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   TypeFinder<Class<?>> finder = TypeFinder.classFinder(ArrayList.class, TypeFinder.Include.HIERARCHICAL);
      *   // Internally called as:
@@ -279,7 +279,7 @@ public class TypeFinder<T> {
     /**
      * Returns the superclass of the given type using the configured function.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   TypeFinder<Class<?>> finder = TypeFinder.classFinder(HashMap.class, TypeFinder.Include.SUPER_CLASS);
      *   // Internally: getSuperClass(HashMap.class) returns AbstractMap.class
@@ -296,7 +296,7 @@ public class TypeFinder<T> {
     /**
      * Returns the interfaces directly implemented by the given type using the configured function.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   TypeFinder<Class<?>> finder = TypeFinder.classFinder(ArrayList.class, TypeFinder.Include.INTERFACES);
      *   // Internally: getInterfaces(ArrayList.class) returns [List, RandomAccess, Cloneable, Serializable]
@@ -313,7 +313,7 @@ public class TypeFinder<T> {
     /**
      * Recursively adds the super types of the given type to the accumulated list.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   TypeFinder<Class<?>> finder = TypeFinder.classFinder(LinkedList.class, TypeFinder.Include.HIERARCHICAL);
      *   // Internally, addSuperTypes is called recursively to collect:
@@ -374,7 +374,7 @@ public class TypeFinder<T> {
     /**
      * Creates a {@code TypeFinder} for {@link Class} types using the specified include options.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   TypeFinder<Class<?>> finder = TypeFinder.classFinder(ArrayList.class,
      *       TypeFinder.Include.SELF, TypeFinder.Include.INTERFACES);
@@ -397,7 +397,7 @@ public class TypeFinder<T> {
     /**
      * Creates a {@code TypeFinder} for {@link Class} types with explicit boolean configuration.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   TypeFinder<Class<?>> finder = TypeFinder.classFinder(HashMap.class,
      *       true,  // includeSelf
@@ -428,7 +428,7 @@ public class TypeFinder<T> {
      * Unlike {@link #classFinder(Class, Include...)}, this method resolves generic superclass and
      * generic interface types.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   TypeFinder<Type> finder = TypeFinder.genericTypeFinder(ArrayList.class,
      *       TypeFinder.Include.SELF, TypeFinder.Include.HIERARCHICAL);
@@ -453,7 +453,7 @@ public class TypeFinder<T> {
      * Unlike {@link #classFinder(Class, boolean, boolean, boolean, boolean)}, this method resolves
      * generic superclass and generic interface types.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   TypeFinder<Type> finder = TypeFinder.genericTypeFinder(HashMap.class,
      *       true,  // includeSelf

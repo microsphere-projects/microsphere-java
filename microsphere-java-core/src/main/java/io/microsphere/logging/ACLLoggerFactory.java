@@ -28,7 +28,7 @@ import static org.apache.commons.logging.LogFactory.getLog;
  * creating and managing instances of the {@link Logger} interface backed by ACL's
  * {@link org.apache.commons.logging.Log}.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * Normally, this factory is automatically discovered and used when Apache Commons Logging
  * is present on the classpath. However, it can also be explicitly set as the logging
  * provider:
@@ -45,7 +45,7 @@ import static org.apache.commons.logging.LogFactory.getLog;
  * precedence among other available logging frameworks. The higher the number, the lower
  * the priority.
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see LoggerFactory
  * @see org.apache.commons.logging.Log
  * @since 1.0.0

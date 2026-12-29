@@ -34,7 +34,7 @@ import static java.util.Objects.requireNonNull;
  * Unlike the standard implementation, it does not perform synchronization, making it faster but unsafe for concurrent use.
  * </p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * byte[] data = "Hello, World!".getBytes(StandardCharsets.UTF_8);
  * FastByteArrayInputStream inputStream = new FastByteArrayInputStream(data);

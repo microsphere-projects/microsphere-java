@@ -27,7 +27,7 @@ import java.util.Objects;
  * <p>It provides methods to set, get, and reset the value, as well as utility methods like
  * {@link #equals(Object)}, {@link #hashCode()}, and {@link #toString()} for general usage.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * // Create an empty ValueHolder for String type
  * ValueHolder<String> stringHolder = new ValueHolder<>();
@@ -54,7 +54,7 @@ public class ValueHolder<V> {
     /**
      * Constructs an empty {@link ValueHolder} with a {@code null} initial value.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ValueHolder<String> holder = new ValueHolder<>();
      *   System.out.println(holder.getValue()); // Output: null
@@ -67,7 +67,7 @@ public class ValueHolder<V> {
     /**
      * Constructs a {@link ValueHolder} with the specified initial value.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ValueHolder<Integer> holder = new ValueHolder<>(42);
      *   System.out.println(holder.getValue()); // Output: 42
@@ -82,7 +82,7 @@ public class ValueHolder<V> {
     /**
      * Returns the currently held value.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ValueHolder<String> holder = ValueHolder.of("Hello");
      *   String value = holder.getValue(); // "Hello"
@@ -98,7 +98,7 @@ public class ValueHolder<V> {
     /**
      * Sets the held value to the specified value.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ValueHolder<Double> holder = new ValueHolder<>();
      *   holder.setValue(3.14);
@@ -114,7 +114,7 @@ public class ValueHolder<V> {
     /**
      * Resets the held value to {@code null}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ValueHolder<String> holder = ValueHolder.of("data");
      *   holder.reset();
@@ -130,7 +130,7 @@ public class ValueHolder<V> {
      * Checks whether this {@link ValueHolder} is equal to another object. Two {@link ValueHolder}
      * instances are considered equal if they hold equal values as determined by {@link Objects#equals(Object, Object)}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ValueHolder<Integer> holder1 = ValueHolder.of(100);
      *   ValueHolder<Integer> holder2 = ValueHolder.of(100);
@@ -155,7 +155,7 @@ public class ValueHolder<V> {
     /**
      * Returns the hash code of the held value using {@link Objects#hashCode(Object)}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ValueHolder<String> holder = ValueHolder.of("key");
      *   int hash = holder.hashCode(); // hash code of "key"
@@ -172,7 +172,7 @@ public class ValueHolder<V> {
      * Returns a string representation of this {@link ValueHolder} in the format
      * {@code ValueHolder{value=...}}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ValueHolder<String> holder = ValueHolder.of("test");
      *   System.out.println(holder.toString()); // Output: ValueHolder{value=test}
@@ -190,7 +190,7 @@ public class ValueHolder<V> {
     /**
      * Creates a new {@link ValueHolder} containing the specified value.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   ValueHolder<String> holder = ValueHolder.of("Hello World");
      *   System.out.println(holder.getValue()); // Output: Hello World

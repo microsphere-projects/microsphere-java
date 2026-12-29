@@ -10,7 +10,7 @@ import static io.microsphere.constants.SymbolConstants.DOT;
 /**
  * {@link ClassFilter} implementation that filters classes based on their package name.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>
  * // Create a filter for classes in the "io.microsphere" package only
  * PackageNameClassFilter filter = new PackageNameClassFilter("io.microsphere", false);

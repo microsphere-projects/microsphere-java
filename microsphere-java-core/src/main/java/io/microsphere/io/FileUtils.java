@@ -27,7 +27,7 @@ import static java.nio.file.Files.isSymbolicLink;
 /**
  * {@link File} Utility
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see FileUtils
  * @since 1.0.0
  */
@@ -45,7 +45,7 @@ public abstract class FileUtils implements Utils {
      * <p>If the {@code targetFile} is not under the specified {@code parentDirectory}, this method returns
      * {@code null}. If the paths are equal, an empty string is returned.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <ul>
      *   <li>{@code resolveRelativePath(new File("/home/user"), new File("/home/user/docs/file.txt"))} returns
      *       {@code "docs/file.txt"}</li>
@@ -83,7 +83,7 @@ public abstract class FileUtils implements Utils {
     /**
      * Gets the extension of a file name, if any.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <ul>
      *   <li>{@code getFileExtension("file.txt")} returns {@code "txt"}</li>
      *   <li>{@code getFileExtension("file.tar.gz")} returns {@code "gz"}</li>
@@ -106,7 +106,7 @@ public abstract class FileUtils implements Utils {
      *
      * <p>If the directory does not exist, it is considered already deleted, and this method returns 0.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <ul>
      *   <li>{@code deleteDirectory(new File("/tmp/testDir"))} deletes the directory and all its contents,
      *       returning the total count of deleted files and directories.</li>
@@ -147,7 +147,7 @@ public abstract class FileUtils implements Utils {
      * If any file or sub-directory cannot be deleted, an IOException is thrown after attempting to delete as many as possible.
      * </p>1
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * File dir = new File("/path/to/directory");
      * int deletedCount = cleanDirectory(dir);
@@ -173,7 +173,7 @@ public abstract class FileUtils implements Utils {
      * <p>If the provided {@code file} is a directory, this method deletes all sub-directories and files,
      * then deletes the directory itself. If it's a regular file, it deletes that single file.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <ul>
      *   <li>{@code forceDelete(new File("/tmp/file.txt"))} deletes the file and returns {@code 1}</li>
      *   <li>{@code forceDelete(new File("/tmp/testDir"))} deletes the directory and all its contents,
@@ -204,7 +204,7 @@ public abstract class FileUtils implements Utils {
      * <p>If the provided {@code file} is a directory, this method schedules all sub-directories and files,
      * then schedules the directory itself. If it's a regular file, it schedules that single file.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <ul>
      *   <li>{@code forceDeleteOnExit(new File("/tmp/file.txt"))} schedules the file for deletion on exit.</li>
      *   <li>{@code forceDeleteOnExit(new File("/tmp/testDir"))} schedules the directory and all its contents for deletion on exit.</li>
@@ -228,7 +228,7 @@ public abstract class FileUtils implements Utils {
      * it schedules the directory for deletion and recursively schedules all files
      * and subdirectories for deletion.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <ul>
      *   <li>{@code deleteDirectoryOnExit(new File("/tmp/testDir"))} ensures that the directory and all its contents are deleted when the JVM exits.</li>
      *   <li>{@code deleteDirectoryOnExit(new File("/nonexistent/dir"))} does nothing since the directory does not exist.</li>
@@ -277,7 +277,7 @@ public abstract class FileUtils implements Utils {
      * <p>If the provided {@code directory} is not valid (i.e., it does not exist, or it is not a directory),
      * this method returns an empty file array.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <ul>
      *   <li>{@code listFiles(new File("/tmp"))} returns an array of files in the "/tmp" directory.</li>
      *   <li>{@code listFiles(new File("/nonexistent/dir"))} returns an empty file array since the directory does not exist.</li>
@@ -303,7 +303,7 @@ public abstract class FileUtils implements Utils {
     /**
      * Determines if the provided {@link File} is a symbolic link.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <ul>
      *   <li>{@code isSymlink(new File("/path/to/symlink"))} returns {@code true} if it's a symbolic link.</li>
      *   <li>{@code isSymlink(new File("/path/to/regularfile"))} returns {@code false} as it's not a symbolic link.</li>
@@ -324,7 +324,7 @@ public abstract class FileUtils implements Utils {
      * <p>This method wraps the call to {@link File#getCanonicalFile()} in a try-catch block to handle any
      * checked exceptions via the {@link io.microsphere.lang.function.ThrowableSupplier} utility.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <ul>
      *   <li>{@code getCanonicalFile(new File("relative/path"))} returns the canonical file object.</li>
      *   <li>If the file does not exist or I/O error occurs, it will propagate as an unchecked exception.</li>

@@ -70,7 +70,7 @@ public interface ElementUtils extends Utils {
      * <p>This method serves as a convenience wrapper around {@link ElementKind#isClass()}.
      * It also guards against null input by returning {@code false} when the argument is null.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ElementKind classKind = ElementKind.CLASS;
      * boolean result = isClass(classKind); // returns true
@@ -98,7 +98,7 @@ public interface ElementUtils extends Utils {
      * It also guards against null input by returning {@code false} when the argument is null.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ElementKind interfaceKind = ElementKind.INTERFACE;
      * boolean result = isInterface(interfaceKind); // returns true
@@ -128,7 +128,7 @@ public interface ElementUtils extends Utils {
      * <p>This method serves as a convenience wrapper that combines the checks for class and interface kinds.
      * It also guards against null input by safely delegating to the respective methods.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ElementKind classKind = ElementKind.CLASS;
      * boolean result = isDeclaredType(classKind); // returns true
@@ -160,7 +160,7 @@ public interface ElementUtils extends Utils {
      * It also guards against null input by returning {@code false} when the argument is null.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ElementKind fieldKind = ElementKind.FIELD;
      * boolean result = isField(fieldKind); // returns true
@@ -190,7 +190,7 @@ public interface ElementUtils extends Utils {
      * <p>This method serves as a convenience wrapper around {@link ElementKind#isExecutable()}.
      * It also guards against null input by returning {@code false} when the argument is null.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ElementKind methodKind = ElementKind.METHOD;
      * boolean result = isExecutable(methodKind); // returns true
@@ -235,7 +235,7 @@ public interface ElementUtils extends Utils {
      * <p>This method serves as a convenience wrapper that combines the checks for field and executable kinds.
      * It also guards against null input by safely delegating to the respective methods.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ElementKind fieldKind = ElementKind.FIELD;
      * boolean result = isMember(fieldKind); // returns true
@@ -267,7 +267,7 @@ public interface ElementUtils extends Utils {
      * It also guards against null input by returning {@code false} when the argument is null.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ElementKind staticInitKind = ElementKind.STATIC_INIT;
      * boolean result = isInitializer(staticInitKind); // returns true
@@ -312,7 +312,7 @@ public interface ElementUtils extends Utils {
      * <p>This method serves as a convenience wrapper around {@link ElementKind#isVariable()}.
      * It also guards against null input by returning {@code false} when the argument is null.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ElementKind enumConstantKind = ElementKind.ENUM_CONSTANT;
      * boolean result = isVariable(enumConstantKind); // returns true
@@ -370,7 +370,7 @@ public interface ElementUtils extends Utils {
      * If the provided {@code elementType} is {@code null}, this method returns {@link ElementKind#OTHER}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ElementType typeElement = ElementType.TYPE;
      * ElementKind result = toElementKind(typeElement); // returns ElementKind.CLASS
@@ -410,7 +410,7 @@ public interface ElementUtils extends Utils {
      * If either argument is null, the comparison will return {@code false}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ElementKind classKind = ElementKind.CLASS;
      * ElementType typeElement = ElementType.TYPE;
@@ -442,7 +442,7 @@ public interface ElementUtils extends Utils {
      * {@link ElementKind}. If any match is found, the method returns {@code true}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ElementKind classKind = ElementKind.CLASS;
      * boolean result = matchesElementType(classKind, ElementType.TYPE, ElementType.METHOD); // returns true
@@ -482,7 +482,7 @@ public interface ElementUtils extends Utils {
      * It delegates to {@link #matchesElementType(ElementKind, ElementType...)} for the actual comparison.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Element element = ...; // an Element of kind CLASS
      * boolean result = matchesElementType(element, ElementType.TYPE, ElementType.TYPE_USE); // returns true
@@ -511,7 +511,7 @@ public interface ElementUtils extends Utils {
      * Otherwise, it compares the kind of the element with the provided {@link ElementKind}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Element element = ...; // an Element of kind METHOD
      * ElementKind methodKind = ElementKind.METHOD;
@@ -535,7 +535,7 @@ public interface ElementUtils extends Utils {
      * <p>This method verifies if the provided element has the {@link Modifier#PUBLIC} modifier
      * and does not have the {@link Modifier#STATIC} modifier.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Element methodElement = ...; // an Element with PUBLIC and non-STATIC modifiers
      * boolean result = isPublicNonStatic(methodElement); // returns true
@@ -561,7 +561,7 @@ public interface ElementUtils extends Utils {
      * Otherwise, it verifies that the element contains all the provided modifiers.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Element methodElement = ...; // an Element with PUBLIC and STATIC modifiers
      * boolean result = hasModifiers(methodElement, Modifier.PUBLIC, Modifier.STATIC); // returns true
@@ -596,7 +596,7 @@ public interface ElementUtils extends Utils {
      * <p>This method applies a logical AND combination of all provided predicates to filter the elements.
      * If the input list is empty or the predicates array is null or empty, an empty list is returned.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * List<Element> elements = ...; // a list of Elements
      *
@@ -642,7 +642,7 @@ public interface ElementUtils extends Utils {
      * It uses {@link TypeUtils#isSameType(Element, CharSequence)} to perform type comparison.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ExecutableElement methodElement = ...; // an executable element with parameters
      * boolean result = matchParameterTypes(methodElement, String.class, int.class); // returns true if parameter types match
@@ -668,7 +668,7 @@ public interface ElementUtils extends Utils {
      * It uses {@link TypeUtils#isSameType(Element, CharSequence)} to perform the type comparison.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * List<? extends VariableElement> parameters = executableElement.getParameters();
      * boolean result = matchParameterTypes(parameters, String.class, int.class); // returns true if types match
@@ -694,7 +694,7 @@ public interface ElementUtils extends Utils {
      * types match the provided array of type names.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * List<? extends VariableElement> parameters = executableElement.getParameters();
      *

@@ -27,8 +27,7 @@ import static io.microsphere.util.ObjectUtils.defaultIfNull;
  * This allows the iteration over a sequence of elements using the enhanced for loop (for-each loop)
  * or other constructs that expect an {@link Iterable}.
  * </p>
- * <p>
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  *     Iterator<String> iterator = Arrays.asList("one", "two", "three").iterator();
  *     Iterable<String> iterable = new IterableAdapter<>(iterator);
@@ -37,7 +36,6 @@ import static io.microsphere.util.ObjectUtils.defaultIfNull;
  *         System.out.println(value);
  *     }
  *  }</pre>
- * </p>
  *
  * @param <T> the type of elements returned by the iterator.
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>

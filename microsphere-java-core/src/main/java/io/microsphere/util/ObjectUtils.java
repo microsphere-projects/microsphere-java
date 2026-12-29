@@ -38,7 +38,7 @@ public abstract class ObjectUtils implements Utils {
      * Applies the given function to the source object if it is non-null, otherwise returns null.
      * This method helps to avoid NullPointerException when chaining operations on potentially null objects.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String name = ObjectUtils.nullSafe(user, User::getName); // returns user.getName() if user is not null, otherwise null
      * Integer length = ObjectUtils.nullSafe(name, String::length); // returns name.length() if name is not null, otherwise null
@@ -58,7 +58,7 @@ public abstract class ObjectUtils implements Utils {
     /**
      * Returns the given object if it is non-null, otherwise returns the default value supplied by the {@link Supplier}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String result = ObjectUtils.defaultIfNull(null, () -> "default"); // returns "default"
      * String result2 = ObjectUtils.defaultIfNull("value", () -> "default"); // returns "value"
@@ -77,7 +77,7 @@ public abstract class ObjectUtils implements Utils {
     /**
      * Returns the given object if it is non-null, otherwise returns the default value.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String result = ObjectUtils.defaultIfNull(null, "default"); // returns "default"
      * String result2 = ObjectUtils.defaultIfNull("value", "default"); // returns "value"
@@ -99,7 +99,7 @@ public abstract class ObjectUtils implements Utils {
      * Returns the given object if it is non-null, otherwise throws a {@link NullPointerException} with a formatted message
      * provided by the {@link Supplier}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String result = ObjectUtils.requireNonNull("value", () -> "Object cannot be null"); // returns "value"
      * String result2 = ObjectUtils.requireNonNull(null, () -> "{} cannot be null", "Something"); // throws NullPointerException with message "Something cannot be null"
@@ -120,7 +120,7 @@ public abstract class ObjectUtils implements Utils {
      * Returns the given object if it is non-null, otherwise throws a {@link NullPointerException} with a message
      * provided by the {@link Supplier}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String result = ObjectUtils.requireNonNull("value", () -> "Object cannot be null"); // returns "value"
      * String result2 = ObjectUtils.requireNonNull(null, () -> "Object cannot be null"); // throws NullPointerException with message "Object cannot be null"

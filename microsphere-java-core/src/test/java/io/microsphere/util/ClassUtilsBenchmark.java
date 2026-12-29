@@ -33,7 +33,7 @@ import static java.util.concurrent.TimeUnit.SECONDS;
 /**
  * {@link ClassUtils} Benchmark
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see StackTraceUtils
  * @since 1.0.0
  */

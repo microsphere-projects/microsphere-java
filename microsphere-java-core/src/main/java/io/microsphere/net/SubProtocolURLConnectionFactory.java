@@ -33,7 +33,7 @@ import java.util.List;
  * and for creating the appropriate connection if possible.
  * </p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * public class MySubProtocolURLConnectionFactory implements SubProtocolURLConnectionFactory {
  *     @Override

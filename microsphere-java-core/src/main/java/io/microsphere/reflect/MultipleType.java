@@ -35,7 +35,7 @@ import static java.util.Objects.hash;
  * such as generic type resolution or complex type signatures in reflective operations.
  * </p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * // Create a MultipleType instance from two types:
  * MultipleType typePair = MultipleType.of(String.class, Integer.class);

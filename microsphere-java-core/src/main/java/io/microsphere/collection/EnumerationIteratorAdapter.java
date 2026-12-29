@@ -31,7 +31,7 @@ import static java.util.Collections.emptyEnumeration;
  * {@link Iterator}.
  * </p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * Enumeration<String> enumeration = ...; // some legacy enumeration source
  * Iterator<String> iterator = new EnumerationIteratorAdapter<>(enumeration);

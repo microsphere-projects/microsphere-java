@@ -26,7 +26,7 @@ import java.util.Iterator;
  * {@link #remove()} method, which throws an {@link IllegalStateException},
  * indicating that removal is not supported.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * public class MyReadOnlyIterator extends ReadOnlyIterator<String> {
  *     private String[] data = {"apple", "banana", "cherry"};

@@ -57,7 +57,7 @@ import static javax.lang.model.util.ElementFilter.methodsIn;
 /**
  * The utilities class for method in the package "javax.lang.model."
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public interface MethodUtils extends Utils {
@@ -68,7 +68,7 @@ public interface MethodUtils extends Utils {
      * <p>This method returns a list of methods directly declared in the given type element,
      * excluding inherited methods. If the provided type element is {@code null}, an empty list is returned.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeElement typeElement = ...; // Obtain a valid TypeElement
      * List<ExecutableElement> methods = getDeclaredMethods(typeElement);
@@ -93,7 +93,7 @@ public interface MethodUtils extends Utils {
      * <p>This method returns a list of methods directly declared in the given type mirror,
      * excluding inherited methods. If the provided type mirror is {@code null}, an empty list is returned.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror typeMirror = ...; // Obtain a valid TypeMirror
      * List<ExecutableElement> methods = getDeclaredMethods(typeMirror);
@@ -118,7 +118,7 @@ public interface MethodUtils extends Utils {
      * <p>This method returns a list of methods directly declared in the given type element, including those
      * inherited from superclasses and interfaces. If the provided type element is {@code null}, an empty list is returned.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeElement typeElement = ...; // Obtain a valid TypeElement
      * List<ExecutableElement> methods = getAllDeclaredMethods(typeElement);
@@ -143,7 +143,7 @@ public interface MethodUtils extends Utils {
      * <p>This method returns a list of methods directly declared in the given type mirror, including those
      * inherited from superclasses and interfaces. If the provided type mirror is {@code null}, an empty list is returned.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror typeMirror = ...; // Obtain a valid TypeMirror
      * List<ExecutableElement> methods = getAllDeclaredMethods(typeMirror);
@@ -169,7 +169,7 @@ public interface MethodUtils extends Utils {
      * excluding inherited methods. If the provided type element is {@code null}, an empty list is returned.
      * Additional filters can be applied to narrow down the list of methods based on custom criteria.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeElement typeElement = ...; // Obtain a valid TypeElement
      * List<ExecutableElement> methods = findDeclaredMethods(typeElement);
@@ -204,7 +204,7 @@ public interface MethodUtils extends Utils {
      * excluding inherited methods. If the provided type mirror is {@code null}, an empty list is returned.
      * Additional filters can be applied to narrow down the list of methods based on custom criteria.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror typeMirror = ...; // Obtain a valid TypeMirror
      * List<ExecutableElement> methods = findDeclaredMethods(typeMirror);
@@ -236,7 +236,7 @@ public interface MethodUtils extends Utils {
      * Find all declared methods of the specified type element, including those inherited from superclasses and interfaces,
      * and exclude methods declared in the specified excluded types.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeElement typeElement = ...; // Obtain a valid TypeElement
      * List<ExecutableElement> methods = findAllDeclaredMethods(typeElement);
@@ -273,7 +273,7 @@ public interface MethodUtils extends Utils {
      * including those inherited from superclasses and interfaces. If the provided type mirror is {@code null},
      * an empty list is returned. Additional filtering can be applied to exclude methods declared in specific types.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror typeMirror = ...; // Obtain a valid TypeMirror
      * List<ExecutableElement> methods = findAllDeclaredMethods(typeMirror);
@@ -311,7 +311,7 @@ public interface MethodUtils extends Utils {
      * <p>This method returns a list of executable elements representing public non-static methods directly declared in the given type element.
      * If the provided type element is {@code null}, an empty list is returned.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeElement typeElement = ...; // Obtain a valid TypeElement
      * List<ExecutableElement> methods = findPublicNonStaticMethods(typeElement);
@@ -346,7 +346,7 @@ public interface MethodUtils extends Utils {
      * <p>This method returns a list of executable elements representing public non-static methods directly declared in the given type.
      * If the provided type is {@code null}, an empty list is returned.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror typeMirror = ...; // Obtain a valid TypeMirror
      * List<ExecutableElement> methods = findPublicNonStaticMethods(typeMirror);
@@ -388,7 +388,7 @@ public interface MethodUtils extends Utils {
      * including those inherited from superclasses and interfaces. If the provided type element is {@code null},
      * an empty list is returned. Additional filters can be applied to narrow down the list of methods based on custom criteria.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeElement typeElement = ...; // Obtain a valid TypeElement
      * List<ExecutableElement> methods = findAllDeclaredMethods(typeElement);
@@ -424,7 +424,7 @@ public interface MethodUtils extends Utils {
      * inherited from superclasses and interfaces. If the provided type mirror is {@code null}, an empty list is returned.
      * Additional filters can be applied to narrow down the list of methods based on custom criteria.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror typeMirror = ...; // Obtain a valid TypeMirror
      * List<ExecutableElement> methods = findAllDeclaredMethods(typeMirror);
@@ -459,7 +459,7 @@ public interface MethodUtils extends Utils {
      * optionally including those inherited from superclasses and interfaces. If the provided type is {@code null},
      * an empty list is returned. Additional filters can be applied to narrow down the list of methods based on custom criteria.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror typeMirror = ...; // Obtain a valid TypeMirror
      * List<ExecutableElement> methods = filterDeclaredMethods(typeMirror, false);
@@ -505,7 +505,7 @@ public interface MethodUtils extends Utils {
      * <p>This method determines whether the provided executable element represents a method.
      * If the element is {@code null}, the method returns {@code false}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ExecutableElement executableElement = ...; // Obtain a valid ExecutableElement
      * boolean isMethod = MethodUtils.isMethod(executableElement);
@@ -529,7 +529,7 @@ public interface MethodUtils extends Utils {
      * <p>This method verifies if the provided executable element represents a method that is both public and non-static.
      * If the method is {@code null}, the method returns {@code false}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ExecutableElement method = ...; // Obtain a valid ExecutableElement
      * boolean isPublicNonStatic = MethodUtils.isPublicNonStaticMethod(method);
@@ -554,7 +554,7 @@ public interface MethodUtils extends Utils {
      * If no method with the specified name is found, it returns {@code null}.
      * The search considers methods declared directly in the type, excluding inherited methods.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeElement typeElement = ...; // Obtain a valid TypeElement
      * String methodName = "myMethod";
@@ -583,7 +583,7 @@ public interface MethodUtils extends Utils {
      * If no method with the specified name is found, it returns {@code null}.
      * The search considers methods declared directly in the type, excluding inherited methods.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror typeMirror = ...; // Obtain a valid TypeMirror
      * String methodName = "myMethod";
@@ -612,7 +612,7 @@ public interface MethodUtils extends Utils {
      * directly declared in the provided type element, excluding inherited methods.
      * If no matching method is found, it returns {@code null}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeElement typeElement = ...; // Obtain a valid TypeElement
      * String methodName = "myMethod";
@@ -643,7 +643,7 @@ public interface MethodUtils extends Utils {
      * directly declared in the provided type mirror, excluding inherited methods.
      * If no matching method is found, it returns {@code null}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror typeMirror = ...; // Obtain a valid TypeMirror
      * String methodName = "myMethod";
@@ -676,7 +676,7 @@ public interface MethodUtils extends Utils {
      * directly declared in the provided type element, excluding inherited methods.
      * If no matching method is found, it returns {@code null}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeElement typeElement = ...; // Obtain a valid TypeElement
      * String methodName = "myMethod";
@@ -707,7 +707,7 @@ public interface MethodUtils extends Utils {
      * directly declared in the provided type mirror, excluding inherited methods.
      * If no matching method is found, it returns {@code null}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TypeMirror typeMirror = ...; // Obtain a valid TypeMirror
      * String methodName = "myMethod";
@@ -740,7 +740,7 @@ public interface MethodUtils extends Utils {
      * declaring method. It utilizes the processing environment to determine method overriding using
      * the {@link Elements#overrides(ExecutableElement, ExecutableElement, TypeElement)} method.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ProcessingEnvironment processingEnv = ...; // Obtain a valid ProcessingEnvironment
      * TypeElement typeElement = ...; // The type in which to find the overridden method
@@ -773,7 +773,7 @@ public interface MethodUtils extends Utils {
      * containing only the methods that satisfy all the provided conditions. If no method matches,
      * an empty list is returned. If no filters are provided, the original list is returned unchanged.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * List<ExecutableElement> methods = MethodUtils.getDeclaredMethods(typeElement);
      * List<ExecutableElement> publicNonStaticMethods = MethodUtils.filterMethods(methods, MethodUtils::isPublicNonStaticMethod);
@@ -823,7 +823,7 @@ public interface MethodUtils extends Utils {
      * <p>If the provided method is null, this method returns null.
      * Otherwise, it returns the simple name of the method as a string.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ExecutableElement method = ...; // Obtain a valid ExecutableElement representing a method
      * String methodName = MethodUtils.getMethodName(method);
@@ -848,7 +848,7 @@ public interface MethodUtils extends Utils {
      * <p>If the provided method is null, this method returns null.
      * Otherwise, it returns the fully qualified name of the method's return type.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ExecutableElement method = ...; // Obtain a valid ExecutableElement representing a method
      * String returnTypeName = MethodUtils.getReturnTypeName(method);
@@ -873,7 +873,7 @@ public interface MethodUtils extends Utils {
      * <p>This method returns a list of type mirrors representing the parameter types of the provided method.
      * If the method is {@code null} or has no parameters, an empty list is returned.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ExecutableElement method = ...; // Obtain a valid ExecutableElement representing a method
      * List<TypeMirror> parameterTypeMirrors = MethodUtils.getMethodParameterTypeMirrors(method);
@@ -917,7 +917,7 @@ public interface MethodUtils extends Utils {
      * of the parameter types of the provided method. If the method is {@code null} or has no parameters,
      * an empty array is returned.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ExecutableElement method = ...; // Obtain a valid ExecutableElement representing a method
      * String[] parameterTypeNames = MethodUtils.getMethodParameterTypeNames(method);
@@ -949,7 +949,7 @@ public interface MethodUtils extends Utils {
      * and parameter types as specified. If the method is null or any of the parameters are null,
      * the result will be false.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ExecutableElement method = ...; // Obtain a valid ExecutableElement
      * boolean isMatch = matches(method, "myMethod", String.class, int.class);
@@ -976,7 +976,7 @@ public interface MethodUtils extends Utils {
      * and parameter type names as specified. If the method is null or any of the parameters are null,
      * the result will be false.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ExecutableElement method = ...; // Obtain a valid ExecutableElement
      * boolean isMatch = matches(method, "myMethod", "java.lang.String", "int");
@@ -1003,7 +1003,7 @@ public interface MethodUtils extends Utils {
      * with the given method name. If either the method or the method name is {@code null},
      * the comparison is performed using {@link Objects#equals(Object, Object)}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ExecutableElement method = ...; // Obtain a valid ExecutableElement
      * boolean isMatch = MethodUtils.matchesMethodName(method, "myMethod");
@@ -1030,7 +1030,7 @@ public interface MethodUtils extends Utils {
      * and parameter types as specified. If the method is null or any of the parameters are null,
      * the result will be false.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ExecutableElement method = ...; // Obtain a valid ExecutableElement
      * boolean isMatch = MethodUtils.matchesMethod(method, "myMethod", String.class, int.class);
@@ -1067,7 +1067,7 @@ public interface MethodUtils extends Utils {
      * and parameter type names as specified. If the method is null or any of the parameters are null,
      * the result will be false.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ExecutableElement method = ...; // Obtain a valid ExecutableElement
      * boolean isMatch = MethodUtils.matchesMethod(method, "myMethod", "java.lang.String", "int");
@@ -1102,7 +1102,7 @@ public interface MethodUtils extends Utils {
      * <p>This method retrieves the element that directly encloses the provided method.
      * If the method is {@code null}, the method returns {@code null}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ExecutableElement method = ...; // Obtain a valid ExecutableElement
      * Element enclosingElement = MethodUtils.getEnclosingElement(method);
@@ -1128,7 +1128,7 @@ public interface MethodUtils extends Utils {
      * such as standard Java types like {@link Object}, when searching or filtering through methods.
      * If no excluded types are provided, the predicate will allow all methods.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Predicate<ExecutableElement> excludeObjectMethods = methodPredicateForExcludedTypes(Object.class);
      * List<ExecutableElement> filteredMethods = findDeclaredMethods(typeMirror, excludeObjectMethods);

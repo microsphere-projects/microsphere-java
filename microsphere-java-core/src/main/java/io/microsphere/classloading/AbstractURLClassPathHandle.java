@@ -44,7 +44,7 @@ import static java.lang.ClassLoader.getSystemClassLoader;
  * where fine-grained control over class loader URLs is required, such as dynamic removal or modification of URLs from
  * a class loader.
  *
- * <h3>Key Features:</h3>
+ * <h2>Key Features:</h2>
  * <ul>
  *   <li>Supports reflective manipulation of internal JVM class loading structures.</li>
  *   <li>Provides abstraction over different versions of JVM internals (e.g., classic vs modern JDK).</li>
@@ -69,7 +69,7 @@ import static java.lang.ClassLoader.getSystemClassLoader;
  * }
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ClassicURLClassPathHandle
  * @see ModernURLClassPathHandle
  * @see URLClassPathHandle

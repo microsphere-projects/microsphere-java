@@ -35,7 +35,7 @@ import static java.util.Arrays.copyOf;
  * It extends the standard {@link ByteArrayOutputStream} and optimizes buffer growth and writing operations.
  * </p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * FastByteArrayOutputStream output = new FastByteArrayOutputStream();
  * try {

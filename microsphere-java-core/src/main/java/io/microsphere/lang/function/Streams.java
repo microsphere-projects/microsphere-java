@@ -49,7 +49,7 @@ public interface Streams {
      * <p> This method is useful for converting an array into a {@link Stream} to enable
      * functional-style operations such as filtering, mapping, and collecting.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String[] names = {"Alice", "Bob", "Charlie"};
      * Stream<String> stream = Streams.stream(names);
@@ -73,7 +73,7 @@ public interface Streams {
      * or a {@link Set}) into a {@link Stream}, enabling functional-style operations such as filtering,
      * mapping, and collecting.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * List<String> names = Arrays.asList("Alice", "Bob", "Charlie");
      * Stream<String> stream = Streams.stream(names);
@@ -96,7 +96,7 @@ public interface Streams {
      * <p> This method creates a sequential stream from the input array, then applies the given predicate
      * to retain only the elements that match the condition.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String[] names = {"Alice", "Bob", "Charlie"};
      * Stream<String> filteredStream = Streams.filterStream(names, name -> name.startsWith("C"));
@@ -120,7 +120,7 @@ public interface Streams {
      * <p> This method creates a sequential stream from the input {@link Iterable}, then applies the given predicate
      * to retain only the elements that match the condition.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * List<String> names = Arrays.asList("Alice", "Bob", "Charlie");
      * Stream<String> filteredStream = Streams.filterStream(names, name -> name.startsWith("B"));
@@ -143,7 +143,7 @@ public interface Streams {
      * <p> This method converts the input array into a {@link List}, then applies the given predicate
      * to retain only the elements that match the condition.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String[] names = {"Alice", "Bob", "Charlie"};
      * List<String> filteredList = Streams.filterList(names, name -> name.startsWith("A"));
@@ -166,7 +166,7 @@ public interface Streams {
      * <p> This method converts the input {@link Iterable} into a {@link Stream}, applies the given predicate
      * to retain only the elements that match the condition, and then collects the result into a new {@link List}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * List<String> names = Arrays.asList("Alice", "Bob", "Charlie");
      * List<String> filteredList = Streams.filterList(names, name -> name.startsWith("B"));
@@ -189,7 +189,7 @@ public interface Streams {
      * <p> This method converts the input array into a new {@link Set} using {@link SetUtils#ofSet(Object[])},
      * then applies the given predicate to retain only the elements that match the condition.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String[] names = {"Alice", "Bob", "Charlie"};
      * Set<String> filteredSet = Streams.filterSet(names, name -> name.startsWith("A"));
@@ -217,7 +217,7 @@ public interface Streams {
      *     <li>Avoid duplicate elements during filtering</li>
      * </ul>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * List<String> names = Arrays.asList("Alice", "Bob", "Charlie", "Anna");
      * Set<String> filteredSet = Streams.filterSet(names, name -> name.startsWith("A"));
@@ -246,14 +246,14 @@ public interface Streams {
      *     <li>Using {@link #filterList(Iterable, Predicate)} for lists to preserve element order and duplicates</li>
      * </ul>
      *
-     * <h3>Example Usage with List</h3>
+     * <h4>Example Usage with List</h4>
      * <pre>{@code
      * List<String> names = Arrays.asList("Alice", "Bob", "Charlie");
      * List<String> filteredList = Streams.filter(names, name -> name.startsWith("B"));
      * System.out.println(filteredList);  // Output: [Bob]
      * }</pre>
      *
-     * <h3>Example Usage with Set</h3>
+     * <h4>Example Usage with Set</h4>
      * <pre>{@code
      * Set<String> names = new LinkedHashSet<>(Arrays.asList("Alice", "Bob", "Charlie", "Anna"));
      * Set<String> filteredSet = Streams.filter(names, name -> name.startsWith("A"));
@@ -279,7 +279,7 @@ public interface Streams {
      * <em>all</em> predicates to be included in the resulting collection. The return type matches the input's
      * collection type (either a {@link List} or a {@link Set}) based on the same logic used by {@link #filter(Iterable, Predicate)}.
      *
-     * <h3>Example Usage with List</h3>
+     * <h4>Example Usage with List</h4>
      * <pre>{@code
      * List<String> names = Arrays.asList("Alice", "Anna", "Bob", "Andrew");
      * List<String> filtered = Streams.filterAll(names,
@@ -289,7 +289,7 @@ public interface Streams {
      * System.out.println(filtered);  // Output: [Alice, Andrew]
      * }</pre>
      *
-     * <h3>Example Usage with Set</h3>
+     * <h4>Example Usage with Set</h4>
      * <pre>{@code
      * Set<String> names = new LinkedHashSet<>(Arrays.asList("Alice", "Anna", "Bob", "Andrew"));
      * Set<String> filtered = Streams.filterAll(names,
@@ -317,7 +317,7 @@ public interface Streams {
      * <p> This method applies all provided predicates as a single condition where an element must satisfy
      * <em>all</em> predicates to be included in the resulting list.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String[] names = {"Alice", "Anna", "Bob", "Andrew"};
      * List<String> filtered = Streams.filterAllList(names,
@@ -345,7 +345,7 @@ public interface Streams {
      * <em>all</em> predicates to be included in the resulting set. The returned {@link Set} maintains insertion order
      * using a {@link LinkedHashSet}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String[] names = {"Alice", "Anna", "Bob", "Andrew"};
      * Set<String> filtered = Streams.filterAllSet(names,
@@ -373,7 +373,7 @@ public interface Streams {
      * <em>at least one</em> predicate to be included in the resulting collection. The return type matches the input's
      * collection type (either a {@link List} or a {@link Set}) based on the same logic used by {@link #filter(Iterable, Predicate)}.
      *
-     * <h3>Example Usage with List</h3>
+     * <h4>Example Usage with List</h4>
      * <pre>{@code
      * List<String> names = Arrays.asList("Alice", "Anna", "Bob", "Andrew");
      * List<String> filtered = Streams.filterAny(names,
@@ -383,7 +383,7 @@ public interface Streams {
      * System.out.println(filtered);  // Output: [Anna, Bob]
      * }</pre>
      *
-     * <h3>Example Usage with Set</h3>
+     * <h4>Example Usage with Set</h4>
      * <pre>{@code
      * Set<String> names = new LinkedHashSet<>(Arrays.asList("Alice", "Anna", "Bob", "Andrew"));
      * Set<String> filtered = Streams.filterAny(names,
@@ -412,7 +412,7 @@ public interface Streams {
      * <em>at least one</em> predicate to be included in the resulting list. The order of elements is preserved,
      * and duplicates are allowed if they exist in the input array.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String[] names = {"Alice", "Anna", "Bob", "Andrew"};
      * List<String> filtered = Streams.filterAnyList(names,
@@ -440,7 +440,7 @@ public interface Streams {
      * <em>at least one</em> predicate to be included in the resulting set. The returned {@link Set} maintains insertion order
      * using a {@link LinkedHashSet}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String[] names = {"Alice", "Anna", "Bob", "Andrew"};
      * Set<String> filtered = Streams.filterAnySet(names,
@@ -472,7 +472,7 @@ public interface Streams {
      * <p> If the input is a {@link List}, the method respects the list's iteration order. For a {@link Set},
      * especially a {@link LinkedHashSet}, it maintains insertion order during filtering.
      *
-     * <h3>Example Usage with List</h3>
+     * <h4>Example Usage with List</h4>
      * <pre>{@code
      * List<String> names = Arrays.asList("Alice", "Anna", "Bob", "Andrew");
      * String result = Streams.filterFirst(names,
@@ -482,7 +482,7 @@ public interface Streams {
      * System.out.println(result);  // Output: Alice
      * }</pre>
      *
-     * <h3>Example Usage with Set</h3>
+     * <h4>Example Usage with Set</h4>
      * <pre>{@code
      * Set<String> names = new LinkedHashSet<>(Arrays.asList("Alice", "Anna", "Bob", "Andrew"));
      * String result = Streams.filterFirst(names,

@@ -35,9 +35,7 @@ import static io.microsphere.collection.CollectionUtils.unmodifiableIterator;
  * It is intended to be used for creating immutable snapshots of deques where modification attempts are not allowed.
  * </p>
  *
- * <p>
- * <h3>Example Usage</h3>
- * </p>
+ * <h2>Example Usage</h2>
  *
  * <pre>{@code
  * Deque<String> mutableDeque = new LinkedList<>();
@@ -51,7 +49,7 @@ import static io.microsphere.collection.CollectionUtils.unmodifiableIterator;
  * </p>
  *
  * @param <E> the type of elements held in this deque
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Deque
  * @see CollectionUtils#unmodifiableIterator(Iterator)
  * @since 1.0.0

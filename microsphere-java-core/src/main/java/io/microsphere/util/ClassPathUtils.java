@@ -27,7 +27,7 @@ import static java.util.Collections.emptySet;
 /**
  * {@link ClassPathUtils} is an abstract utility class that provides methods for retrieving various class path-related information.
  *
- * <h3>Key Features:</h3>
+ * <h2>Key Features:</h2>
  * <ul>
  *     <li>Retrieving bootstrap class paths</li>
  *     <li>Retrieving application class paths</li>
@@ -111,7 +111,7 @@ public abstract class ClassPathUtils implements Utils {
      * <p>If {@link RuntimeMXBean#isBootClassPathSupported()} returns <code>false</code>,
      * this method will return an empty set.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Set<String> bootClassPaths = ClassPathUtils.getBootstrapClassPaths();
      * for (String path : bootClassPaths) {
@@ -133,7 +133,7 @@ public abstract class ClassPathUtils implements Utils {
      *
      * <p>This method provides access to the class paths used by the Java runtime for loading application classes.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Set<String> classPaths = ClassPathUtils.getClassPaths();
      * for (String path : classPaths) {
@@ -157,7 +157,7 @@ public abstract class ClassPathUtils implements Utils {
      * (see {@link ClassLoaderUtils#getDefaultClassLoader()}), this method returns the location URL of that class.
      * Otherwise, it returns <code>null</code>.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String className = "io.microsphere.util.ClassPathUtils";
      * URL classLocation = ClassPathUtils.getRuntimeClassLocation(className);
@@ -189,7 +189,7 @@ public abstract class ClassPathUtils implements Utils {
      * primitive type, array type, or synthetic type, or if a security manager prevents access to the protection domain,
      * this method returns <code>null</code>.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Class<?> type = io.microsphere.util.ClassPathUtils.class;
      * URL classLocation = ClassPathUtils.getRuntimeClassLocation(type);

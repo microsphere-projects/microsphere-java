@@ -29,7 +29,7 @@ import static io.microsphere.util.Assert.assertNotNull;
  *
  * <p>This is a functional interface whose functional method is {@link #apply(Object, Object)}.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * ThrowableBiFunction<Integer, Integer, Integer> divide = (a, b) -> {
  *     if (b == 0) throw new ArithmeticException("Division by zero");
@@ -78,7 +78,7 @@ public interface ThrowableBiFunction<T, U, R> {
      * <p>If an exception is thrown during the execution of the function, it will be handled by the
      * {@link #DEFAULT_EXCEPTION_HANDLER}, which wraps the exception into a {@link RuntimeException} and throws it.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ThrowableBiFunction<Integer, Integer, Integer> divide = (a, b) -> {
      *     if (b == 0) throw new ArithmeticException("Division by zero");
@@ -109,7 +109,7 @@ public interface ThrowableBiFunction<T, U, R> {
      * <p>If an exception is thrown during the execution of the function, it will be handled by the
      * specified {@link ExceptionHandler}, which provides custom logic to recover or respond to the error.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ThrowableBiFunction<Integer, Integer, Integer> divide = (a, b) -> {
      *     if (b == 0) throw new ArithmeticException("Division by zero");

@@ -32,7 +32,7 @@ import static java.util.Collections.singleton;
 /**
  * The utility class for {@link Set} for Modern JDK(9+), which supports the feedback if Java Runtime is below JDK 9.
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see SetUtils
  * @since 1.0.0
  */
@@ -106,7 +106,7 @@ public abstract class Sets implements Utils {
      * for Set.of() fails, it gracefully degrades to returning an empty set via
      * {@link java.util.Collections#emptySet()}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Set<String> emptySet = Sets.ofSet();
      * }</pre>
@@ -141,7 +141,7 @@ public abstract class Sets implements Utils {
      * for Set.of() fails, it gracefully degrades to using
      * {@link java.util.Collections#singleton(Object)}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Set<String> singleElementSet = Sets.ofSet("apple");
      * }</pre>
@@ -178,7 +178,7 @@ public abstract class Sets implements Utils {
      * for Set.of() fails, it gracefully degrades to using the internal utility method
      * {@link io.microsphere.collection.SetUtils#of(Object...)}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Set<String> pairSet = Sets.ofSet("apple", "banana");
      * }</pre>
@@ -215,7 +215,7 @@ public abstract class Sets implements Utils {
      * for Set.of() fails, it gracefully degrades to using the internal utility method
      * {@link io.microsphere.collection.SetUtils#of(Object...)}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Set<String> trioSet = Sets.ofSet("apple", "banana", "cherry");
      * }</pre>
@@ -253,7 +253,7 @@ public abstract class Sets implements Utils {
      * for Set.of() fails, it gracefully degrades to using the internal utility method
      * {@link io.microsphere.collection.SetUtils#of(Object...)}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Set<String> quadSet = Sets.ofSet("apple", "banana", "cherry", "date");
      * }</pre>
@@ -321,7 +321,7 @@ public abstract class Sets implements Utils {
      * for Set.of() fails, it gracefully degrades to using the internal utility method
      * {@link io.microsphere.collection.SetUtils#of(Object...)}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Set<String> hexSet = Sets.ofSet("apple", "banana", "cherry", "date", "elderberry", "fig");
      * }</pre>
@@ -362,7 +362,7 @@ public abstract class Sets implements Utils {
      * for Set.of() fails, it gracefully degrades to using the internal utility method
      * {@link io.microsphere.collection.SetUtils#of(Object...)}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Set<String> heptadSet = Sets.ofSet("a", "b", "c", "d", "e", "f", "g");
      * }</pre>
@@ -404,7 +404,7 @@ public abstract class Sets implements Utils {
      * for Set.of() fails, it gracefully degrades to using the internal utility method
      * {@link io.microsphere.collection.SetUtils#ofSet(Object...)}
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Set<String> octetSet = Sets.ofSet("a", "b", "c", "d", "e", "f", "g", "h");
      * }</pre>
@@ -447,7 +447,7 @@ public abstract class Sets implements Utils {
      * for Set.of() fails, it gracefully degrades to using the internal utility method
      * {@link io.microsphere.collection.SetUtils#of(Object...)}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Set<String> nonadSet = Sets.ofSet("a", "b", "c", "d", "e", "f", "g", "h", "i");
      * }</pre>
@@ -491,7 +491,7 @@ public abstract class Sets implements Utils {
      * for Set.of() fails, it gracefully degrades to using the internal utility method
      * {@link io.microsphere.collection.SetUtils#of(Object...)}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Set<String> decadSet = Sets.ofSet("a", "b", "c", "d", "e", "f", "g", "h", "i", "j");
      * }</pre>
@@ -536,7 +536,7 @@ public abstract class Sets implements Utils {
      * for Set.of() fails, it gracefully degrades to using the internal utility method
      * {@link io.microsphere.collection.SetUtils#of(Object...)}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Set<String> varArgsSet = Sets.ofSet("apple", "banana", "cherry");
      * }</pre>

@@ -37,7 +37,7 @@ import static io.microsphere.text.FormatUtils.format;
  * It is designed to be non-thread-safe and intended for single-thread usage.
  * </p>
  *
- * <h3>Key Features</h3>
+ * <h2>Key Features</h2>
  * <ul>
  *     <li>Value initialization with static factory methods.</li>
  *     <li>Conditional comparison to detect changes in value.</li>
@@ -79,7 +79,7 @@ import static io.microsphere.text.FormatUtils.format;
  * </p>
  *
  * @param <T> the type of the value being configured
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public class Configurer<T> {
@@ -98,7 +98,7 @@ public class Configurer<T> {
      * Constructs a {@link Configurer} with the specified name and no initial value.
      * The value can be set later using {@link #value(Object)} or {@link #value(Supplier)}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Configurer<Integer> configurer = new Configurer<>("timeout");
      *   configurer.value(30).apply(val -> System.out.println("Timeout: " + val));
@@ -114,7 +114,7 @@ public class Configurer<T> {
      * Constructs a {@link Configurer} with an unnamed configuration entry whose value
      * is eagerly resolved from the given {@link Supplier}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Configurer<String> configurer = new Configurer<>(() -> System.getenv("SERVICE_URL"));
      *   configurer.on(Objects::nonNull).apply(url -> System.out.println("URL: " + url));
@@ -129,7 +129,7 @@ public class Configurer<T> {
     /**
      * Constructs a {@link Configurer} with an unnamed configuration entry and the given value.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Configurer<Integer> configurer = new Configurer<>(5000);
      *   configurer.on(val -> val > 0).apply(val -> System.out.println("Timeout ms: " + val));
@@ -145,7 +145,7 @@ public class Configurer<T> {
      * Constructs a {@link Configurer} with the specified name and a value eagerly resolved
      * from the given {@link Supplier}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Configurer<String> configurer = new Configurer<>("db.host", () -> System.getProperty("db.host"));
      *   configurer.on(Objects::nonNull).apply(host -> connectTo(host));
@@ -162,7 +162,7 @@ public class Configurer<T> {
      * Constructs a {@link Configurer} with the specified name and initial value.
      * This is the primary constructor that initializes the internal log builder.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Configurer<Integer> configurer = new Configurer<>("retryCount", 3);
      *   configurer.on(val -> val >= 0)
@@ -183,7 +183,7 @@ public class Configurer<T> {
      * Creates a new {@link Configurer} with the same name and the specified value,
      * replacing the current configuration value.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Configurer.configure("timeout")
      *             .value(30)
@@ -203,7 +203,7 @@ public class Configurer<T> {
      * Creates a new {@link Configurer} with the same name and a value eagerly resolved
      * from the given {@link Supplier}, replacing the current configuration value.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Configurer.configure("serviceUrl")
      *             .value(() -> System.getProperty("service.url", "http://localhost:8080"))
@@ -224,7 +224,7 @@ public class Configurer<T> {
      * If the current value equals the compared value, the current value is discarded (set to {@code null})
      * to indicate that no change has occurred.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Configurer.configure("maxConnections", 100)
      *             .compare(() -> loadPreviousMaxConnections())
@@ -244,7 +244,7 @@ public class Configurer<T> {
      * value is discarded (set to {@code null}) to indicate that no configuration change occurred.
      * This is useful for avoiding unnecessary updates when the value has not changed.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Configurer.configure("retryCount", 3)
      *             .compare(3)
@@ -269,7 +269,7 @@ public class Configurer<T> {
      * to {@code false}, the current value is discarded (set to {@code null}) and subsequent
      * operations in the chain will be skipped.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Configurer.configure("timeout", 30)
      *             .on(val -> val > 0 && val <= 300)
@@ -293,7 +293,7 @@ public class Configurer<T> {
      * If the current value is {@code null} or the function returns {@code null},
      * the resulting configurer will hold a {@code null} value.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Configurer.configure("timeout", "5000")
      *             .as(Integer::parseInt)
@@ -330,7 +330,7 @@ public class Configurer<T> {
      * non-{@code null}. If the value has been discarded by a prior {@link #compare} or {@link #on}
      * operation, the consumer is not invoked. This method always logs the outcome.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Configurer.configure("maxPoolSize", 20)
      *             .compare(10)
@@ -354,7 +354,7 @@ public class Configurer<T> {
      * Creates a new {@link Configurer} with the specified name and no initial value.
      * The value can be set later using {@link #value(Object)} or {@link #value(Supplier)}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Configurer.<Integer>configure("connectionTimeout")
      *             .value(5000)
@@ -374,7 +374,7 @@ public class Configurer<T> {
     /**
      * Creates a new {@link Configurer} with the specified name and initial value.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Configurer.configure("retryCount", 3)
      *             .compare(previousRetryCount)
@@ -396,7 +396,7 @@ public class Configurer<T> {
      * Creates a new {@link Configurer} with the specified name and a value eagerly resolved
      * from the given {@link Supplier}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Configurer.configure("cacheSize", () -> Integer.getInteger("cache.size", 256))
      *             .on(size -> size > 0)
@@ -416,7 +416,7 @@ public class Configurer<T> {
     /**
      * Creates a new unnamed {@link Configurer} with the specified value.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Configurer.configure(Duration.ofSeconds(30))
      *             .as(Duration::toMillis)
@@ -436,7 +436,7 @@ public class Configurer<T> {
      * Creates a new unnamed {@link Configurer} with a value eagerly resolved from the given
      * {@link Supplier}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Configurer.configure(() -> System.getenv("LOG_LEVEL"))
      *             .on(level -> level != null && !level.isEmpty())

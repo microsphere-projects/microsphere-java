@@ -41,7 +41,7 @@ import static io.microsphere.util.ClassLoaderUtils.resolveClass;
  * factory since JDK 9+, and falls back to loading the handler class via its fully qualified name
  * for JDK 8 and below.</p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * URLStreamHandlerFactory factory = new StandardURLStreamHandlerFactory();
  * URL.setURLStreamHandlerFactory(factory);

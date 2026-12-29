@@ -19,7 +19,7 @@ package io.microsphere.test;
 import java.util.function.BiFunction;
 
 /**
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public interface BF3<T, U, R> extends BiFunction<T, U, R> {

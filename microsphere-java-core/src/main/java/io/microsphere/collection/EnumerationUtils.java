@@ -38,7 +38,7 @@ public abstract class EnumerationUtils implements Utils {
     /**
      * Checks if the given object is an instance of {@link Enumeration}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * boolean result = EnumerationUtils.isEnumeration(someObject);
      * if (result) {
@@ -59,7 +59,7 @@ public abstract class EnumerationUtils implements Utils {
     /**
      * Checks if the given class type is assignable from {@link Enumeration}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * boolean result = EnumerationUtils.isEnumeration(SomeEnumClass.class);
      * if (result) {
@@ -80,7 +80,7 @@ public abstract class EnumerationUtils implements Utils {
      * <p>Internally, this method delegates to {@link #ofEnumeration(Object[])} to create a new
      * enumeration based on the given array of elements.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Enumeration<String> en = EnumerationUtils.of("one", "two", "three");
      * while (en.hasMoreElements()) {
@@ -103,7 +103,7 @@ public abstract class EnumerationUtils implements Utils {
      * <p>This method constructs a new {@link ArrayEnumeration} instance backed by the given array,
      * allowing sequential read-only access to the array elements.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Enumeration<String> en = EnumerationUtils.ofEnumeration("apple", "banana", "cherry");
      * while (en.hasMoreElements()) {

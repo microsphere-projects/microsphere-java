@@ -26,7 +26,7 @@ import static java.nio.charset.Charset.defaultCharset;
 /**
  * The Utilities class for {@link Charset}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Charset
  * @since 1.0.0
  */

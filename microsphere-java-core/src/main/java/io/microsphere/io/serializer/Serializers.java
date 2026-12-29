@@ -38,7 +38,7 @@ import static java.util.Collections.emptyList;
  * retrieve the most compatible serializer for a given type, and get serializers based on priority.
  * </p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * Serializers serializers = new Serializers();
  * serializers.loadSPI(); // Load all available serializers from SPI

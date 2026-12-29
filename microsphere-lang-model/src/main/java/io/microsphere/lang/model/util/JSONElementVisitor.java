@@ -40,7 +40,7 @@ import static java.lang.Boolean.FALSE;
  * JSON-based representations of various Java language elements such as packages, types, methods,
  * fields, and type parameters.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * public class CustomJSONElementVisitor extends JSONElementVisitor {
  *     // Implement specific visit methods to customize JSON generation

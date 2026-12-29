@@ -35,7 +35,7 @@ import static java.util.Objects.requireNonNull;
  * ensuring correct interpretation of non-ASCII characters. By default, it uses the platform's default encoding unless
  * explicitly configured otherwise.</p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>
  * // Create a control with UTF-8 encoding
  * ResourceBundle.Control utf8Control = new PropertyResourceBundleControl("UTF-8");
@@ -79,7 +79,7 @@ public class PropertyResourceBundleControl extends ResourceBundle.Control {
     /**
      * Constructs a {@link PropertyResourceBundleControl} with the default encoding.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   PropertyResourceBundleControl control = new PropertyResourceBundleControl();
      *   String encoding = control.getEncoding();
@@ -105,7 +105,7 @@ public class PropertyResourceBundleControl extends ResourceBundle.Control {
     /**
      * Returns the list of supported formats for the given base name, restricted to properties files only.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   PropertyResourceBundleControl control = PropertyResourceBundleControl.DEFAULT_CONTROL;
      *   List<String> formats = control.getFormats("my.resources.Messages");
@@ -125,7 +125,7 @@ public class PropertyResourceBundleControl extends ResourceBundle.Control {
      * Creates a new {@link ResourceBundle} instance for the given parameters, reading the properties
      * file with the configured character encoding.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   PropertyResourceBundleControl control = PropertyResourceBundleControl.DEFAULT_CONTROL;
      *   ResourceBundle bundle = control.newBundle(

@@ -19,10 +19,9 @@ package io.microsphere.classloading;
 import io.microsphere.annotation.Nonnull;
 
 /**
- * Modern {@link URLClassPathHandle} for {@link jdk.internal.loader.URLClassPath} since JDK 9
+ * Modern {@link URLClassPathHandle} for {@code jdk.internal.loader.URLClassPath} since JDK 9
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
- * @see jdk.internal.loader.URLClassPath
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ClassicURLClassPathHandle
  * @see URLClassPathHandle
  * @since 1.0.0

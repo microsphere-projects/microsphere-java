@@ -38,7 +38,7 @@ import static java.util.Objects.hash;
  * <p>This class implements the {@link Enumeration} interface and is suitable for scenarios
  * where read-only sequential access to array elements is required.</p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * String[] data = {"one", "two", "three"};
  * ArrayEnumeration<String> enumeration = new ArrayEnumeration<>(data);
@@ -48,7 +48,7 @@ import static java.util.Objects.hash;
  * }</pre>
  *
  * @param <E> the type of elements in the array
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public class ArrayEnumeration<E> implements Enumeration<E> {

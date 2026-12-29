@@ -49,7 +49,7 @@ public interface ConfigurationPropertyLoader extends Prioritized {
     /**
      * Loads a list of {@link ConfigurationProperty} instances.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ConfigurationPropertyLoader loader = ...; // Obtain an instance of a concrete implementation
      * List<ConfigurationProperty> properties = loader.load();
@@ -71,7 +71,7 @@ public interface ConfigurationPropertyLoader extends Prioritized {
      * Loads all {@link ConfigurationProperty} instances by loading and executing all available
      * {@link ConfigurationPropertyLoader} services via Java SPI mechanism.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * List<ConfigurationProperty> properties = ConfigurationPropertyLoader.generateAll();
      * for (ConfigurationProperty property : properties) {
@@ -82,7 +82,6 @@ public interface ConfigurationPropertyLoader extends Prioritized {
      * }</pre>
      *
      * @return a list of loaded {@link ConfigurationProperty} instances, or an empty list if no loaders are found
-     * @throws Throwable if any error occurs during generation
      * @see #load()
      * @see ServiceLoaderUtils#loadServicesList(Class)
      */

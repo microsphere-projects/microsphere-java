@@ -28,7 +28,7 @@ import static java.util.concurrent.ForkJoinPool.commonPool;
  * <p>
  * The default constructor uses {@link ForkJoinPool#commonPool() JDK common thread pool}.
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ForkJoinPool#commonPool()
  * @since 1.0.0
  */

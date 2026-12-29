@@ -38,7 +38,7 @@ import static java.lang.Boolean.FALSE;
  * It's designed for single-threaded use or must be externally synchronized when used concurrently.
  * </p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * // Example 1: Conditional mapping
  * String result = Functional.value("Hello")
@@ -59,7 +59,7 @@ import static java.lang.Boolean.FALSE;
  * }</pre>
  *
  * @param <V> The type of the value being operated on
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public class Functional<V> {
@@ -75,7 +75,7 @@ public class Functional<V> {
     /**
      * Constructs a new {@link Functional} instance with the given name and value.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   // Subclass creating a named Functional wrapper
      *   Functional<String> func = new Functional<>("greeting", "Hello, World!");
@@ -94,7 +94,7 @@ public class Functional<V> {
      * subsequent operations ({@link #as(Function)}, {@link #apply(Consumer)}) will be executed;
      * otherwise, they will be skipped. If the value is {@code null}, the predicate is not evaluated.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Functional.value("microsphere")
      *       .on(s -> s.startsWith("micro"))
@@ -121,7 +121,7 @@ public class Functional<V> {
      * wrapping the result. If the previous {@link #on(Predicate)} did not match, the transformation
      * is skipped and this instance is returned as-is.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Functional<Integer> length = Functional.value("Hello")
      *       .on(s -> s.length() > 3)
@@ -145,7 +145,7 @@ public class Functional<V> {
      * Applies the given {@link Consumer} to the current value as a terminal operation.
      * If the previous {@link #on(Predicate)} did not match, the consumer is not invoked.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Functional.value(99)
      *       .on(n -> n > 50)
@@ -169,7 +169,7 @@ public class Functional<V> {
      * Returns a string representation of this {@link Functional} instance, including its name,
      * value, and current match state.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   String text = Functional.of("config", "debug").toString();
      *   // Output: Functional{name='config', value=debug, matched=null}
@@ -191,7 +191,7 @@ public class Functional<V> {
      * Creates an unnamed {@link Functional} instance whose value is obtained from the given
      * {@link Supplier}. The supplier is evaluated immediately.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Functional<Long> timestamp = Functional.value(System::currentTimeMillis);
      *   timestamp.on(t -> t > 0L)
@@ -210,7 +210,7 @@ public class Functional<V> {
     /**
      * Creates an unnamed {@link Functional} instance wrapping the given value.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Functional.value("Hello, World!")
      *       .on(s -> !s.isEmpty())
@@ -232,7 +232,7 @@ public class Functional<V> {
      * {@link Supplier}. The supplier is evaluated immediately. The name is useful for
      * debugging and identification in {@link #toString()}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Functional<List<String>> items = Functional.of("inventory", () -> fetchItems());
      *   items.on(list -> !list.isEmpty())
@@ -253,7 +253,7 @@ public class Functional<V> {
      * Creates a named {@link Functional} instance wrapping the given value. The name is useful
      * for debugging and identification in {@link #toString()}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   Functional.of("user-email", user.getEmail())
      *       .on(email -> email.contains("@"))

@@ -38,7 +38,7 @@ import static java.util.Objects.hash;
  * of source and target types, ensuring more specific converters (those handling more derived types) receive higher priority.
  * It also includes common functionality such as logging support, null safety in conversion, and proper equals and hashcode behavior.</p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * public class StringToIntegerConverter extends AbstractConverter<String, Integer> {
  *     public boolean accept(Class<?> sourceType, Class<?> targetType) {

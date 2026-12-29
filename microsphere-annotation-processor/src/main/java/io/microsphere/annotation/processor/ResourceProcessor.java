@@ -57,7 +57,7 @@ import static java.util.Optional.of;
  * - Manipulating resources via OutputStream or Writer
  * - Reading or modifying the content directly as CharSequence</p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * // Creating an instance of ResourceProcessor
  * ResourceProcessor resourceProcessor = new ResourceProcessor(processingEnv, StandardLocation.SOURCE_OUTPUT);

@@ -7,7 +7,7 @@ import static io.microsphere.util.SizeUtils.LONG_BYTES_SIZE;
 /**
  * Java {@code long} or {@link Long} type {@link Serializer} and {@link Deserializer} Class
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public final class LongSerializer extends AbstractSerializer<Long> {

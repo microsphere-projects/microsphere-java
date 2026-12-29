@@ -25,7 +25,7 @@ import io.microsphere.annotation.Nonnull;
  * before the actual event handling ({@link EventListener#onEvent(Event)}) takes place. If the method returns
  * <code>true</code>, the event will be processed by this listener; otherwise, it will be skipped.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * ConditionalEventListener<MyEvent> listener = new ConditionalEventListener<>() {
  *     public boolean accept(MyEvent event) {
@@ -42,7 +42,7 @@ import io.microsphere.annotation.Nonnull;
  * <p>In this example, only events marked as "important" are handled by the listener.
  *
  * @param <E> the concrete class of {@link Event}
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see EventListener
  * @since 1.0.0
  */

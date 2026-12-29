@@ -30,23 +30,22 @@ import io.microsphere.lang.Prioritized;
  * a priority value to influence the order in which they are considered when multiple resolvers
  * are available.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * public class MyProcessIdResolver implements ProcessIdResolver {
  *     public int getPriority() {
  *         return ProcessIdResolver.NORMAL_PRIORITY;
  *     }
- *
  *     public boolean supports() {
  *         return true; // or conditionally based on environment
  *     }
- *
  *     public Long current() {
  *         return 12345L; // simulate process ID
  *     }
+ * }
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ModernProcessIdResolver
  * @see ClassicProcessIdResolver
  * @see VirtualMachineProcessIdResolver

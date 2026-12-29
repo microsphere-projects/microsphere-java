@@ -35,7 +35,7 @@ import static java.util.logging.Level.WARNING;
  * It defines priority-based ordering by implementing the {@link Prioritized} interface, ensuring proper loading order
  * when multiple logger factories are present.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * The typical usage involves relying on the static methods provided by the base class:
  *
  * <pre>{@code
@@ -48,7 +48,7 @@ import static java.util.logging.Level.WARNING;
  *
  * <p>The factory is automatically loaded via the ServiceLoader mechanism if registered properly in the configuration files.
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see LoggerFactory
  * @see java.util.logging.Logger
  * @since 1.0.0

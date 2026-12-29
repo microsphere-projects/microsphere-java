@@ -17,7 +17,7 @@ import java.util.Set;
  *
  * @param <S> the type of the scanned source
  * @param <R> the type of the scan result
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Scanner
  * @since 1.0.0
  */

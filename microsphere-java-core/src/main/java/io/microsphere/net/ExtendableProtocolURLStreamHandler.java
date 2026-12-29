@@ -91,7 +91,7 @@ import static java.util.Collections.sort;
  *     <li>{@link #toExternalForm(URL)}</li>
  * </ul>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * Consider a custom protocol handler for "jdbc" supporting sub-protocols like "mysql", "postgresql", etc.:
  *
  * <pre>{@code

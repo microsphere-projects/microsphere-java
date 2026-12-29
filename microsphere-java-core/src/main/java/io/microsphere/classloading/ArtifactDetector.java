@@ -36,7 +36,7 @@ import static java.util.Collections.unmodifiableList;
  * provided during detection. It also allows customization through different {@link ArtifactResourceResolver}
  * implementations that can be loaded via service loading mechanism.</p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * // Create an instance using the default ClassLoader
  * ArtifactDetector detector = new ArtifactDetector();
@@ -67,7 +67,7 @@ import static java.util.Collections.unmodifiableList;
  *
  * <p>Once registered via service loader or manually added, it will be used by the detector accordingly.</p>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Artifact
  * @see ArtifactResourceResolver
  * @see Prioritized

@@ -39,7 +39,7 @@ import static io.microsphere.util.ServiceLoaderUtils.loadServicesList;
  * delegating to a composite chain of factories and handlers discovered via service loading.
  * It ensures extensibility by allowing custom protocol handling through service provider implementations.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * // Register the factory globally with the URL class
  * ServiceLoaderURLStreamHandlerFactory.attach();

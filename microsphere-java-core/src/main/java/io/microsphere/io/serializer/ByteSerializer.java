@@ -26,7 +26,7 @@ import static io.microsphere.util.SizeUtils.BYTE_BYTES_SIZE;
 /**
  * Java {@code byte} or {@link Byte} type {@link Serializer} and {@link Deserializer} Class
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see AbstractSerializer
  * @since 1.0.0
  */

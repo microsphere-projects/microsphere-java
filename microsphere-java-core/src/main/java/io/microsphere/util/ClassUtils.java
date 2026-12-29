@@ -97,7 +97,7 @@ import static java.util.Collections.unmodifiableSet;
 /**
  * {@link Class} utility class
  *
- * @author <a href="mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Class
  * @see ClassLoaderUtils
  * @see ConstructorUtils
@@ -152,7 +152,7 @@ public abstract class ClassUtils implements Utils {
      * {@code void}, {@code boolean}, {@code byte}, {@code char}, {@code short},
      * {@code int}, {@code long}, {@code float}, and {@code double}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   boolean isPrimitive = ClassUtils.PRIMITIVE_TYPES.contains(int.class);   // true
      *   boolean isNotPrimitive = ClassUtils.PRIMITIVE_TYPES.contains(Integer.class); // false
@@ -169,7 +169,7 @@ public abstract class ClassUtils implements Utils {
      * {@link Void}, {@link Boolean}, {@link Byte}, {@link Character}, {@link Short},
      * {@link Integer}, {@link Long}, {@link Float}, and {@link Double}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   boolean isWrapper = ClassUtils.WRAPPER_TYPES.contains(Integer.class); // true
      *   boolean isNotWrapper = ClassUtils.WRAPPER_TYPES.contains(int.class);  // false
@@ -188,7 +188,7 @@ public abstract class ClassUtils implements Utils {
      * {@code boolean[]}, {@code char[]}, {@code byte[]}, {@code short[]},
      * {@code int[]}, {@code long[]}, {@code float[]}, and {@code double[]}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *   boolean isPrimArray = ClassUtils.PRIMITIVE_ARRAY_TYPES.contains(int[].class);      // true
      *   boolean isNotPrimArray = ClassUtils.PRIMITIVE_ARRAY_TYPES.contains(Integer[].class); // false
@@ -327,7 +327,7 @@ public abstract class ClassUtils implements Utils {
     /**
      * Checks if the specified object is an array.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * boolean result1 = ClassUtils.isArray(new int[]{1, 2, 3});  // returns true
      * boolean result2 = ClassUtils.isArray("Hello");             // returns false
@@ -346,7 +346,7 @@ public abstract class ClassUtils implements Utils {
     /**
      * Checks if the specified type is an array.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * boolean result1 = ClassUtils.isArray(int[].class);     // returns true
      * boolean result2 = ClassUtils.isArray(String.class);    // returns false
@@ -374,9 +374,8 @@ public abstract class ClassUtils implements Utils {
      *   <li>Is not an array</li>
      *   <li>Is not abstract</li>
      * </ul>
-     * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * boolean result1 = ClassUtils.isConcreteClass(String.class);  // returns true
      * boolean result2 = ClassUtils.isConcreteClass(List.class);    // returns false (interface)
@@ -413,9 +412,8 @@ public abstract class ClassUtils implements Utils {
      *   <li>Is not an array</li>
      *   <li>Is abstract</li>
      * </ul>
-     * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * abstract class AbstractExample { }
      * class ConcreteExample { }
@@ -436,7 +434,7 @@ public abstract class ClassUtils implements Utils {
     /**
      * Checks if the specified type is an interface.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * boolean result1 = ClassUtils.isInterface(List.class);    // returns true
      * boolean result2 = ClassUtils.isInterface(String.class);  // returns false
@@ -464,9 +462,8 @@ public abstract class ClassUtils implements Utils {
      *   <li>Is not an array</li>
      *   <li>Is not abstract (by default)</li>
      * </ul>
-     * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class ExampleClass {}
      * abstract class AbstractExample {}
@@ -522,7 +519,7 @@ public abstract class ClassUtils implements Utils {
      * A top-level class is a class that is not a local class and not a member class.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class TopLevelClass {}
      *
@@ -558,7 +555,7 @@ public abstract class ClassUtils implements Utils {
      * It also returns {@code false} if the object is {@code null}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Assuming MyClass has an inner class or lambda expression
      * Object syntheticObject = new MyClass$1(); // Example of a synthetic class instance
@@ -583,7 +580,7 @@ public abstract class ClassUtils implements Utils {
      * It also returns {@code false} if the class is {@code null}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Assuming MyClass has an inner class or lambda expression
      * Class<?> syntheticClass = MyClass$1.class; // Example of a synthetic class
@@ -610,7 +607,7 @@ public abstract class ClassUtils implements Utils {
      * that do not follow the naming convention for lambda classes. It also returns {@code false} if the object is {@code null}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Assuming MyClass has a lambda expression
      * Object lambdaObject = (Runnable) () -> System.out.println("Hello, Lambda!");
@@ -636,7 +633,7 @@ public abstract class ClassUtils implements Utils {
      * that do not follow the naming convention for lambda classes. It also returns {@code false} if the class is {@code null}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Assuming MyClass has a lambda expression
      * Class<?> lambdaClass = MyClass$$Lambda$1.class; // Example of a lambda class
@@ -666,7 +663,7 @@ public abstract class ClassUtils implements Utils {
      * or class names that do not follow the naming convention for lambda classes. It also returns {@code false} if the class name is {@code null}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String lambdaClassName = "com.example.MyClass$$Lambda$1"; // Example of a lambda class name
      *
@@ -692,7 +689,7 @@ public abstract class ClassUtils implements Utils {
      * the class is {@code null}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * @FunctionalInterface
      * interface MyFunctionalInterface {
@@ -727,7 +724,7 @@ public abstract class ClassUtils implements Utils {
      * or their corresponding array types. It returns {@code false} otherwise, including for wrapper classes.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * boolean result1 = ClassUtils.isPrimitive(int.class);        // returns true
      * boolean result2 = ClassUtils.isPrimitive(Integer.class);    // returns false (wrapper class)
@@ -753,7 +750,7 @@ public abstract class ClassUtils implements Utils {
      * and {@code false} otherwise. It also returns {@code false} if the class is {@code null}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * final class FinalExample {}
      * class NonFinalExample {}
@@ -791,9 +788,8 @@ public abstract class ClassUtils implements Utils {
      *   <li>{@link Date}</li>
      *   <li>{@link Object}</li>
      * </ul>
-     * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * boolean result1 = ClassUtils.isSimpleType("Hello");  // returns true
      * boolean result2 = ClassUtils.isSimpleType(123);      // returns true
@@ -829,9 +825,8 @@ public abstract class ClassUtils implements Utils {
      *   <li>{@link Date}</li>
      *   <li>{@link Object}</li>
      * </ul>
-     * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * boolean result1 = ClassUtils.isSimpleType(String.class);  // returns true
      * boolean result2 = ClassUtils.isSimpleType(List.class);    // returns false
@@ -849,7 +844,7 @@ public abstract class ClassUtils implements Utils {
     /**
      * Checks if the given object is an instance of {@link CharSequence}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * boolean result1 = ClassUtils.isCharSequence("Hello");     // returns true
      * boolean result2 = ClassUtils.isCharSequence(new StringBuilder("World")); // returns true
@@ -868,7 +863,7 @@ public abstract class ClassUtils implements Utils {
     /**
      * Checks if the given type is a subtype of {@link CharSequence}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     boolean result = ClassUtils.isCharSequence(String.class); // returns true
      *     boolean result2 = ClassUtils.isCharSequence(Integer.class); // returns false
@@ -884,7 +879,7 @@ public abstract class ClassUtils implements Utils {
     /**
      * Checks if the given object is an instance of {@link Number}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * boolean result1 = ClassUtils.isNumber(Integer.valueOf(10));  // returns true
      * boolean result2 = ClassUtils.isNumber(10.5);                 // returns true
@@ -903,7 +898,7 @@ public abstract class ClassUtils implements Utils {
     /**
      * Checks if the given type is a subtype of {@link Number}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      *     boolean result = ClassUtils.isNumber(Integer.class); // returns true
      *     boolean result2 = ClassUtils.isNumber(String.class); // returns false
@@ -919,7 +914,7 @@ public abstract class ClassUtils implements Utils {
     /**
      * Checks if the given object is an instance of {@link Class}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * boolean result1 = ClassUtils.isClass(String.class); // returns true
      * boolean result2 = ClassUtils.isClass("Hello");      // returns false
@@ -936,7 +931,7 @@ public abstract class ClassUtils implements Utils {
     /**
      * Checks if the given object is an instance of {@link Enum}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * enum Color { RED, GREEN, BLUE }
      *
@@ -960,7 +955,7 @@ public abstract class ClassUtils implements Utils {
      * and {@code false} otherwise. It also returns {@code false} if the class is {@code null}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * enum Color { RED, GREEN, BLUE }
      *
@@ -986,7 +981,7 @@ public abstract class ClassUtils implements Utils {
      * If the provided type is neither a primitive nor a wrapper type, {@code null} is returned.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Class<?> result1 = ClassUtils.resolvePrimitiveType(int.class);      // returns int.class
      * Class<?> result2 = ClassUtils.resolvePrimitiveType(Integer.class);  // returns int.class
@@ -1017,7 +1012,7 @@ public abstract class ClassUtils implements Utils {
      * If the provided type is neither a primitive nor a wrapper type, {@code null} is returned.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Class<?> result1 = ClassUtils.resolveWrapperType(int.class);      // returns Integer.class
      * Class<?> result2 = ClassUtils.resolveWrapperType(Integer.class);  // returns Integer.class
@@ -1045,7 +1040,7 @@ public abstract class ClassUtils implements Utils {
      * If the provided type is neither a primitive nor a wrapper type, the primitive type itself is returned.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Class<?> result1 = ClassUtils.tryResolveWrapperType(int.class);      // returns Integer.class
      * Class<?> result2 = ClassUtils.tryResolveWrapperType(Integer.class);  // returns Integer.class
@@ -1073,7 +1068,7 @@ public abstract class ClassUtils implements Utils {
      * If the provided type is neither a primitive nor a wrapper type, the specified default type is returned.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Class<?> result1 = ClassUtils.tryResolveWrapperType(int.class, Object.class);      // returns Integer.class
      * Class<?> result2 = ClassUtils.tryResolveWrapperType(Integer.class, Object.class);  // returns Integer.class
@@ -1110,9 +1105,8 @@ public abstract class ClassUtils implements Utils {
      *   <li>{@link Float}</li>
      *   <li>{@link Double}</li>
      * </ul>
-     * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * boolean result1 = ClassUtils.isWrapperType(Integer.valueOf(10));  // returns true
      * boolean result2 = ClassUtils.isWrapperType(10);                   // returns false (primitive type)
@@ -1142,9 +1136,8 @@ public abstract class ClassUtils implements Utils {
      *   <li>{@link Float}</li>
      *   <li>{@link Double}</li>
      * </ul>
-     * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * boolean result1 = ClassUtils.isWrapperType(Integer.class);  // returns true
      * boolean result2 = ClassUtils.isWrapperType(int.class);      // returns false (primitive type)
@@ -1168,7 +1161,7 @@ public abstract class ClassUtils implements Utils {
      * are equal (considering nested arrays), {@code false} otherwise.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * boolean result1 = ClassUtils.arrayTypeEquals(int[].class, int[].class);           // returns true
      * boolean result2 = ClassUtils.arrayTypeEquals(int[][].class, int[][].class);       // returns true
@@ -1211,7 +1204,7 @@ public abstract class ClassUtils implements Utils {
      * primitive arrays; this is only supported by {@link Class#forName(String)}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Class<?> intClass = ClassUtils.resolvePrimitiveClassForName("int");     // returns int.class
      * Class<?> boolArrayClass = ClassUtils.resolvePrimitiveClassForName("[Z"); // returns boolean[].class
@@ -1243,7 +1236,7 @@ public abstract class ClassUtils implements Utils {
      * or if the class is {@code null}, this method returns {@code null}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String packageName1 = ClassUtils.resolvePackageName(String.class);
      * // returns "java.lang"
@@ -1275,7 +1268,7 @@ public abstract class ClassUtils implements Utils {
      * returns {@code null}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String packageName1 = ClassUtils.resolvePackageName("java.lang.String");
      * // returns "java.lang"
@@ -1305,7 +1298,7 @@ public abstract class ClassUtils implements Utils {
      * will recursively scan subdirectories if the {@code recursive} parameter is set to {@code true}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Find all class names in a directory, recursively
      * Set<String> classNames = ClassUtils.findClassNamesInClassPath("/path/to/classes", true);
@@ -1348,7 +1341,7 @@ public abstract class ClassUtils implements Utils {
      * will recursively scan subdirectories if the {@code recursive} parameter is set to {@code true}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Find all class names in a directory, recursively
      * Set<String> classNames = ClassUtils.findClassNamesInClassPath(new File("/path/to/classes"), true);
@@ -1392,7 +1385,7 @@ public abstract class ClassUtils implements Utils {
      * subdirectories. Only files with the ".class" extension are considered.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Find all class names in a directory, recursively
      * Set<String> classNames = ClassUtils.findClassNamesInDirectory(new File("/path/to/classes"), true);
@@ -1437,7 +1430,7 @@ public abstract class ClassUtils implements Utils {
      * subdirectories within the JAR file. Only entries with the ".class" extension are considered.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Find all class names in a JAR file, recursively
      * Set<String> classNames = ClassUtils.findClassNamesInJarFile(new File("/path/to/library.jar"), true);
@@ -1495,7 +1488,7 @@ public abstract class ClassUtils implements Utils {
      * with dots and removing the ".class" extension.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * File classesDir = new File("/project/target/classes");
      * File classFile = new File("/project/target/classes/com/example/MyClass.class");
@@ -1524,7 +1517,7 @@ public abstract class ClassUtils implements Utils {
      * might start with leading dots.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String className1 = ClassUtils.resolveClassName("com/example/MyClass.class");
      * // Returns: "com.example.MyClass"
@@ -1559,7 +1552,7 @@ public abstract class ClassUtils implements Utils {
     /**
      * Get all super classes from the specified type.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * List<Class<?>> superClasses = ClassUtils.getAllSuperClasses(String.class);
      * // Returns a list containing: [Object.class]
@@ -1589,7 +1582,7 @@ public abstract class ClassUtils implements Utils {
      * is read-only and immutable.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // For a class implementing multiple interfaces
      * class Example implements Runnable, Cloneable {}
@@ -1628,7 +1621,7 @@ public abstract class ClassUtils implements Utils {
      * including superclasses and interfaces. The returned list is read-only and immutable.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class Parent {}
      * interface MyInterface {}
@@ -1662,7 +1655,7 @@ public abstract class ClassUtils implements Utils {
      * is read-only and immutable.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class Parent {}
      * class Child extends Parent {}
@@ -1695,7 +1688,7 @@ public abstract class ClassUtils implements Utils {
      * is read-only and immutable.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * class Parent {}
      * interface MyInterface {}
@@ -1728,7 +1721,7 @@ public abstract class ClassUtils implements Utils {
      * all superclasses are returned.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Find all superclasses of String
      * List<Class<?>> superClasses = ClassUtils.findAllSuperClasses(String.class);
@@ -1763,7 +1756,7 @@ public abstract class ClassUtils implements Utils {
      * all interfaces are returned.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Find all interfaces implemented by ArrayList
      * List<Class<?>> interfaces = ClassUtils.findAllInterfaces(ArrayList.class);
@@ -1798,7 +1791,7 @@ public abstract class ClassUtils implements Utils {
      * all inherited classes are returned.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Find all inherited classes of ArrayList
      * List<Class<?>> inherited = ClassUtils.findAllInheritedClasses(ArrayList.class);
@@ -1837,7 +1830,7 @@ public abstract class ClassUtils implements Utils {
      * are provided, all related classes are returned.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Find all classes related to ArrayList
      * List<Class<?>> allClasses = ClassUtils.findAllClasses(ArrayList.class);
@@ -1875,7 +1868,7 @@ public abstract class ClassUtils implements Utils {
      * The results can be filtered using the provided {@link Predicate} filters.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Find all superclasses of ArrayList
      * List<Class<?>> superClasses = ClassUtils.findTypes(ArrayList.class, false, true, true, false);
@@ -1922,7 +1915,7 @@ public abstract class ClassUtils implements Utils {
      * It returns {@code false} if either of the arguments is {@code null}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * boolean result1 = ClassUtils.isAssignableFrom(List.class, ArrayList.class);  // returns true
      * boolean result2 = ClassUtils.isAssignableFrom(String.class, Object.class);   // returns false
@@ -1965,7 +1958,7 @@ public abstract class ClassUtils implements Utils {
      * If the object is {@code null}, this method returns {@code null}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String str = "Hello";
      * Class<?> clazz = ClassUtils.getClass(str);
@@ -2024,7 +2017,7 @@ public abstract class ClassUtils implements Utils {
      * If the object is {@code null}, this method returns {@code null}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String str = "Hello";
      * String typeName = ClassUtils.getTypeName(str);
@@ -2052,7 +2045,7 @@ public abstract class ClassUtils implements Utils {
      * number of square brackets ("[]"). If the class is {@code null}, this method returns {@code null}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String typeName = ClassUtils.getTypeName(String.class);
      * System.out.println(typeName); // prints: java.lang.String
@@ -2100,7 +2093,7 @@ public abstract class ClassUtils implements Utils {
      * If the class is {@code null}, this method returns {@code null}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String simpleName = ClassUtils.getSimpleName(String.class);
      * System.out.println(simpleName); // prints: String
@@ -2205,7 +2198,7 @@ public abstract class ClassUtils implements Utils {
      * assignable from {@code targetType}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * boolean result1 = ClassUtils.isDerived(ArrayList.class, List.class, Collection.class);
      * // returns true because ArrayList implements List and Collection
@@ -2254,7 +2247,7 @@ public abstract class ClassUtils implements Utils {
      * this method returns {@code null}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * int[] array1D = {1, 2, 3};
      * Class<?> componentType1 = ClassUtils.getTopComponentType(array1D);
@@ -2294,7 +2287,7 @@ public abstract class ClassUtils implements Utils {
      * this method returns {@code null}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Class<?> componentType1 = ClassUtils.getTopComponentType(int[].class);
      * // Returns: int.class
@@ -2341,7 +2334,7 @@ public abstract class ClassUtils implements Utils {
      * This method is null-safe and will return {@code null} if either the object or the cast type is {@code null}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String str = "Hello";
      * CharSequence charSeq = ClassUtils.cast(str, CharSequence.class);
@@ -2385,7 +2378,7 @@ public abstract class ClassUtils implements Utils {
      * is {@code null}, this method returns {@code null}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ProtectionDomain pd = ClassUtils.getProtectionDomain(String.class);
      * // Returns the protection domain of the String class
@@ -2412,7 +2405,7 @@ public abstract class ClassUtils implements Utils {
      * or if the protection domain of the class is {@code null}, this method returns {@code null}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * CodeSource codeSource = ClassUtils.getCodeSource(String.class);
      * // Returns the code source of the String class
@@ -2442,7 +2435,7 @@ public abstract class ClassUtils implements Utils {
      * or code source is {@code null}, this method returns {@code null}.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * URL location = ClassUtils.getCodeSourceLocation(String.class);
      * // Returns the URL location from which the String class was loaded

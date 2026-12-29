@@ -25,8 +25,8 @@ import io.microsphere.annotation.Nonnull;
  * associated with the event. The source can be accessed in a type-safe manner using the {@link #getSource()} method.
  * </p>
  *
- * <h3>Example Usage</h3>
- * <pre>
+ * <h2>Example Usage</h2>
+ * <pre>{@code
  * // Create a new GenericEvent with a String source
  * GenericEvent<String> event = new GenericEvent<>("Hello, World!");
  *
@@ -35,10 +35,10 @@ import io.microsphere.annotation.Nonnull;
  *
  * // Get the timestamp when the event was created
  * long timestamp = event.getTimestamp();
- * </pre>
+ * }</pre>
  *
  * @param <S> the type of the event source
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public class GenericEvent<S> extends Event {

@@ -23,7 +23,7 @@ package io.microsphere.util;
  * for common operations. It helps in organizing utility classes under a common type hierarchy.
  * </p>
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>
  * public final class MyUtils implements Utils {
  *     private MyUtils() {}

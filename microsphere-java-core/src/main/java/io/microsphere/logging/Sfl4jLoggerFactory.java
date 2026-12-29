@@ -25,7 +25,7 @@ import io.microsphere.annotation.Nonnull;
  * All behavior is inherited from {@link Slf4jLoggerFactory}; this class is kept only so that
  * existing code and SPI registrations referencing the old name keep working.
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Slf4jLoggerFactory
  * @since 1.0.0
  * @deprecated The class name is misspelled. Use {@link Slf4jLoggerFactory} instead.

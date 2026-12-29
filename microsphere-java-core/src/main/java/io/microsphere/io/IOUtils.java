@@ -51,7 +51,7 @@ import static java.util.Objects.requireNonNull;
 /**
  * The utilities class for I/O
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Files
  * @see Paths
  * @since 1.0.0
@@ -73,7 +73,7 @@ public abstract class IOUtils implements Utils {
      * <p>This property can be set in system properties or configuration files to customize
      * the default buffer size used by I/O operations within the MicroSphere framework.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Set the custom buffer size property
      * System.setProperty(IOUtils.BUFFER_SIZE_PROPERTY_NAME, "4096");
@@ -100,7 +100,7 @@ public abstract class IOUtils implements Utils {
      * the default charset, and then splits the string into lines based on the system line separator.
      * The input stream is left open after this operation.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * InputStream inputStream = getClass().getResourceAsStream("/example.txt");
      * try {
@@ -131,7 +131,7 @@ public abstract class IOUtils implements Utils {
      * the provided encoding, and then splits the string into lines based on the system line separator.
      * The input stream is left open after this operation.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * InputStream inputStream = getClass().getResourceAsStream("/example.txt");
      * try {
@@ -163,7 +163,7 @@ public abstract class IOUtils implements Utils {
      * the provided charset, and then splits the string into lines based on the system line separator.
      * The input stream is left open after this operation.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * InputStream inputStream = getClass().getResourceAsStream("/example.txt");
      * try {
@@ -196,7 +196,7 @@ public abstract class IOUtils implements Utils {
      * This method leaves the input stream open after copying is done.
      * </p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * InputStream inputStream = new FileInputStream("example.txt");
      * try {
@@ -227,7 +227,7 @@ public abstract class IOUtils implements Utils {
      * <p>This method internally uses {@link #copyToString(InputStream)} to perform the conversion.
      * It leaves the input stream open after the operation is complete.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * InputStream inputStream = getClass().getResourceAsStream("/example.txt");
      * try {
@@ -255,7 +255,7 @@ public abstract class IOUtils implements Utils {
      * <p>This method internally uses {@link #copyToString(InputStream, String)} to perform the conversion.
      * It leaves the input stream open after the operation is complete.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * InputStream inputStream = getClass().getResourceAsStream("/example.txt");
      * try {
@@ -284,7 +284,7 @@ public abstract class IOUtils implements Utils {
      * <p>This method internally uses {@link #copyToString(InputStream, Charset)} to perform the conversion.
      * It leaves the input stream open after the operation is complete.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * InputStream inputStream = getClass().getResourceAsStream("/example.txt");
      * try {
@@ -313,7 +313,7 @@ public abstract class IOUtils implements Utils {
      * <p>This method internally uses {@link #copyToString(Reader)} to perform the conversion.
      * It leaves the reader open after the operation is complete.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Reader reader = new FileReader("example.txt");
      * try {
@@ -340,7 +340,7 @@ public abstract class IOUtils implements Utils {
      * <p>If the provided encoding is blank (null, empty, or whitespace-only), the system's default file encoding
      * ({@link io.microsphere.util.SystemUtils#FILE_ENCODING}) is used.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * try (InputStream inputStream = getClass().getResourceAsStream("/example.txt")) {
      *     String content = IOUtils.copyToString(inputStream, "UTF-8");
@@ -366,7 +366,7 @@ public abstract class IOUtils implements Utils {
      * <p>This method internally uses {@link #copyToString(InputStream, Charset)} to perform the conversion.
      * It leaves the input stream open after the operation is complete.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * try (InputStream inputStream = getClass().getResourceAsStream("/example.txt")) {
      *     String result = IOUtils.copyToString(inputStream);
@@ -391,7 +391,7 @@ public abstract class IOUtils implements Utils {
      * <p>This method reads all available bytes from the input stream and decodes them into a string
      * using the given charset. If the input stream is empty or null, this method returns null.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * try (InputStream inputStream = getClass().getResourceAsStream("/example.txt")) {
      *     Charset charset = StandardCharsets.UTF_8;
@@ -421,7 +421,7 @@ public abstract class IOUtils implements Utils {
      * {@link StringBuilderWriter}, which is then converted to a String. If the reader is empty or null,
      * this method returns {@code null}.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * try (Reader reader = new FileReader("example.txt")) {
      *     String result = IOUtils.copyToString(reader);
@@ -452,7 +452,7 @@ public abstract class IOUtils implements Utils {
      *
      * <p>If either stream is {@code null}, an {@link IllegalArgumentException} will be thrown.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * try (InputStream inputStream = new FileInputStream("source.txt");
      *      OutputStream outputStream = new FileOutputStream("destination.txt")) {
@@ -493,7 +493,7 @@ public abstract class IOUtils implements Utils {
      *
      * <p>If either the reader or writer is {@code null}, an {@link IllegalArgumentException} will be thrown.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * try (Reader reader = new FileReader("input.txt");
      *      Writer writer = new FileWriter("output.txt")) {
@@ -531,7 +531,7 @@ public abstract class IOUtils implements Utils {
      * <p>If the provided {@code closeable} is {@code null}, this method does nothing.
      * Any I/O errors that occur during closing are logged at the TRACE level.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * InputStream inputStream = null;
      * try {

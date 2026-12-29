@@ -52,7 +52,7 @@ import static java.util.ServiceLoader.load;
  * implementation based on declaration order or priority, and return them as either a list or an array. It supports custom
  * class loaders and optional caching of loaded services.</p>
  *
- * <h3>Key Features</h3>
+ * <h2>Key Features</h2>
  * <ul>
  *     <li>Load services using the context class loader or a specified class loader.</li>
  *     <li>Supports caching of loaded services (configurable).</li>
@@ -147,7 +147,7 @@ public abstract class ServiceLoaderUtils implements Utils {
      * It loads the classes defined in these configuration files and verifies their assignability
      * to the service type. This method uses the default fail-fast behavior ({@code true}).</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Set<Class<MyService>> classes = ServiceLoaderUtils.getServiceClasses(MyService.class);
      * for (Class<MyService> clazz : classes) {
@@ -174,7 +174,7 @@ public abstract class ServiceLoaderUtils implements Utils {
      * It loads the classes defined in these configuration files and verifies their assignability
      * to the service type.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Fail fast if a class cannot be loaded or is not assignable
      * Set<Class<MyService>> classes = ServiceLoaderUtils.getServiceClasses(MyService.class, true);
@@ -207,7 +207,7 @@ public abstract class ServiceLoaderUtils implements Utils {
      * It loads the classes defined in these configuration files and verifies their assignability
      * to the service type. This method uses the default fail-fast behavior ({@code true}).</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
      * Set<Class<MyService>> classes = ServiceLoaderUtils.getServiceClasses(MyService.class, classLoader);
@@ -236,7 +236,7 @@ public abstract class ServiceLoaderUtils implements Utils {
      * It loads the classes defined in these configuration files and verifies their assignability
      * to the service type.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
      * // Fail fast if a class cannot be loaded or is not assignable
@@ -286,7 +286,7 @@ public abstract class ServiceLoaderUtils implements Utils {
      * {@code META-INF/services/<serviceType>} using the context class loader associated with the service type.
      * It reads the fully qualified class names defined in these configuration files.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Set<String> classNames = ServiceLoaderUtils.getServiceClassNames(MyService.class);
      * for (String className : classNames) {
@@ -310,7 +310,7 @@ public abstract class ServiceLoaderUtils implements Utils {
      * {@code META-INF/services/<serviceType>} using the provided {@link ClassLoader}.
      * It reads the fully qualified class names defined in these configuration files.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
      * Set<String> classNames = ServiceLoaderUtils.getServiceClassNames(MyService.class, classLoader);
@@ -336,7 +336,7 @@ public abstract class ServiceLoaderUtils implements Utils {
      * using the provided {@link ClassLoader}. It traverses the class loader hierarchy to find all
      * matching resources.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
      * Set<URL> resources = ServiceLoaderUtils.getServiceResources(MyService.class, classLoader);
@@ -364,7 +364,7 @@ public abstract class ServiceLoaderUtils implements Utils {
      * {@code /META-INF/services/<serviceType>}. The returned list contains all discovered implementations in the order they were found,
      * sorted by their priority if they implement the {@link io.microsphere.lang.Prioritized} interface.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * List<MyService> services = ServiceLoaderUtils.loadServicesList(MyService.class);
      * for (MyService service : services) {
@@ -390,7 +390,7 @@ public abstract class ServiceLoaderUtils implements Utils {
      * {@code /META-INF/services/<serviceType>}. The returned list contains all discovered implementations in the order they were found,
      * sorted by their priority if they implement the {@link io.microsphere.lang.Prioritized} interface.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
      * List<MyService> services = ServiceLoaderUtils.loadServicesList(MyService.class, classLoader);
@@ -419,7 +419,7 @@ public abstract class ServiceLoaderUtils implements Utils {
      * {@code /META-INF/services/<serviceType>}. The returned list contains all discovered implementations in the order they were found,
      * sorted by their priority if they implement the {@link io.microsphere.lang.Prioritized} interface.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * List<MyService> services = ServiceLoaderUtils.loadServicesList(MyService.class, true);
      * for (MyService service : services) {
@@ -447,7 +447,7 @@ public abstract class ServiceLoaderUtils implements Utils {
      * {@code /META-INF/services/<serviceType>}. The returned list contains all discovered implementations in the order they were found,
      * sorted by their priority if they implement the {@link io.microsphere.lang.Prioritized} interface.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
      * List<MyService> services = ServiceLoaderUtils.loadServicesList(MyService.class, classLoader, true);
@@ -476,7 +476,7 @@ public abstract class ServiceLoaderUtils implements Utils {
      * {@code /META-INF/services/<serviceType>}. The returned array contains all discovered implementations in the order they were found,
      * sorted by their priority if they implement the {@link io.microsphere.lang.Prioritized} interface.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * MyService[] services = ServiceLoaderUtils.loadServices(MyService.class);
      * for (MyService service : services) {
@@ -501,7 +501,7 @@ public abstract class ServiceLoaderUtils implements Utils {
      * {@code /META-INF/services/<serviceType>}. The returned array contains all discovered implementations in the order they were found,
      * sorted by their priority if they implement the {@link io.microsphere.lang.Prioritized} interface.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
      * MyService[] services = ServiceLoaderUtils.loadServices(MyService.class, classLoader);
@@ -529,7 +529,7 @@ public abstract class ServiceLoaderUtils implements Utils {
      * {@code /META-INF/services/<serviceType>}. The returned array contains all discovered implementations in the order they were found,
      * sorted by their priority if they implement the {@link io.microsphere.lang.Prioritized} interface.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * MyService[] services = ServiceLoaderUtils.loadServices(MyService.class, true);
      * for (MyService service : services) {
@@ -556,7 +556,7 @@ public abstract class ServiceLoaderUtils implements Utils {
      * {@code /META-INF/services/<serviceType>}. The returned array contains all discovered implementations in the order they were found,
      * sorted by their priority if they implement the {@link io.microsphere.lang.Prioritized} interface.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
      * MyService[] services = ServiceLoaderUtils.loadServices(MyService.class, classLoader, true);
@@ -585,7 +585,7 @@ public abstract class ServiceLoaderUtils implements Utils {
      * The order of service instances is determined by their declaration in the configuration files,
      * and services implementing the {@link io.microsphere.lang.Prioritized} interface are sorted by priority.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * MyService service = ServiceLoaderUtils.loadFirstService(MyService.class);
      * if (service != null) {
@@ -617,7 +617,7 @@ public abstract class ServiceLoaderUtils implements Utils {
      * Then, override the first implementation class of the configuration file under the class path of ClassLoader,
      * thereby providing a mechanism for overriding the implementation class.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * MyService service = ServiceLoaderUtils.loadFirstService(MyService.class, true);
      * if (service != null) {
@@ -644,7 +644,7 @@ public abstract class ServiceLoaderUtils implements Utils {
      * The order of service instances is determined by their declaration in the configuration files,
      * and services implementing the {@link io.microsphere.lang.Prioritized} interface are sorted by priority.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
      * MyService service = ServiceLoaderUtils.loadFirstService(MyService.class, classLoader);
@@ -673,7 +673,7 @@ public abstract class ServiceLoaderUtils implements Utils {
      * The order of service instances is determined by their declaration in the configuration files,
      * and services implementing the {@link io.microsphere.lang.Prioritized} interface are sorted by priority.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
      * MyService service = ServiceLoaderUtils.loadFirstService(MyService.class, classLoader, true);
@@ -702,7 +702,7 @@ public abstract class ServiceLoaderUtils implements Utils {
      * The order of service instances is determined by their declaration in the configuration files,
      * and services implementing the {@link io.microsphere.lang.Prioritized} interface are sorted by priority.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * MyService service = ServiceLoaderUtils.loadLastService(MyService.class);
      * if (service != null) {
@@ -729,7 +729,7 @@ public abstract class ServiceLoaderUtils implements Utils {
      * The order of service instances is determined by their declaration in the configuration files,
      * and services implementing the {@link io.microsphere.lang.Prioritized} interface are sorted by priority.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * MyService service = ServiceLoaderUtils.loadLastService(MyService.class, true);
      * if (service != null) {
@@ -756,7 +756,7 @@ public abstract class ServiceLoaderUtils implements Utils {
      * The order of service instances is determined by their declaration in the configuration files,
      * and services implementing the {@link io.microsphere.lang.Prioritized} interface are sorted by priority.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
      * MyService service = ServiceLoaderUtils.loadLastService(MyService.class, classLoader);
@@ -785,7 +785,7 @@ public abstract class ServiceLoaderUtils implements Utils {
      * The order of service instances is determined by their declaration in the configuration files,
      * and services implementing the {@link io.microsphere.lang.Prioritized} interface are sorted by priority.</p>
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
      * MyService service = ServiceLoaderUtils.loadLastService(MyService.class, classLoader, true);

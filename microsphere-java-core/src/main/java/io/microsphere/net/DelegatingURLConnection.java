@@ -33,7 +33,7 @@ import java.util.Map;
  * This class can be used as a base class for creating specialized URLConnection wrappers that need to intercept or modify
  * behavior of the underlying connection without changing its core functionality.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * URL url = new URL("http://example.com");
  * URLConnection connection = url.openConnection();
