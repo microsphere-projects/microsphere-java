@@ -1363,7 +1363,7 @@ public abstract class MethodUtils implements Utils {
 
     static boolean isFunctionalInterfaceMethod(Method method) {
         int modifiers = method.getModifiers();
-        return !matchesAny(modifiers, STATIC, BRIDGE, SYNTHETIC) && !method.isDefault() && !isOverridenObjectMethod(method);
+        return !matchesAny(modifiers, STATIC, BRIDGE, SYNTHETIC) && !method.isDefault() && !isOverriddenObjectMethod(method);
     }
 
     /**
@@ -1485,20 +1485,33 @@ public abstract class MethodUtils implements Utils {
      * <h4>Example Usage</h4>
      * <pre>{@code
      * Method toStringMethod = MyClass.class.getMethod("toString");
-     * boolean isOverridden = MethodUtils.isOverridenObjectMethod(toStringMethod);
+     * boolean isOverridden = MethodUtils.isOverriddenObjectMethod(toStringMethod);
      * System.out.println(isOverridden); // Output: true if MyClass overrides toString, false otherwise
      * }</pre>
      *
      * @param method the method to check, may be null
      * @return true if the method overrides a method from the {@link Object} class; false otherwise or if the method is null
      */
-    public static boolean isOverridenObjectMethod(@Nullable Method method) {
+    public static boolean isOverriddenObjectMethod(@Nullable Method method) {
         if (method != null && method.getDeclaringClass() != Object.class && !isPrivate(method)) {
             String methodName = method.getName();
             Class<?>[] parameterTypes = method.getParameterTypes();
             return findMethod(Object.class, methodName, parameterTypes) != null;
         }
         return false;
+    }
+
+    /**
+     * Checks whether the given method overrides a method declared in the {@link Object} class.
+     *
+     * @param method the method to check, may be null
+     * @return true if the method overrides a method from the {@link Object} class; false otherwise or if the method is null
+     * @deprecated The method name contains a typo: "Overriden" should be "Overridden".
+     * Use {@link #isOverriddenObjectMethod(Method)} instead.
+     */
+    @Deprecated
+    public static boolean isOverridenObjectMethod(@Nullable Method method) {
+        return isOverriddenObjectMethod(method);
     }
 
     /**

@@ -77,6 +77,7 @@ import static io.microsphere.reflect.MethodUtils.isCallerSensitiveMethod;
 import static io.microsphere.reflect.MethodUtils.isGetterMethod;
 import static io.microsphere.reflect.MethodUtils.isIsMethod;
 import static io.microsphere.reflect.MethodUtils.isObjectMethod;
+import static io.microsphere.reflect.MethodUtils.isOverriddenObjectMethod;
 import static io.microsphere.reflect.MethodUtils.isOverridenObjectMethod;
 import static io.microsphere.reflect.MethodUtils.isSetterMethod;
 import static io.microsphere.reflect.MethodUtils.matchesParameterCount;
@@ -687,12 +688,21 @@ class MethodUtilsTest extends LoggingTest {
     }
 
     @Test
-    void testIsOverridenObjectMethod() {
+    void testIsOverriddenObjectMethod() {
+        assertFalse(isOverriddenObjectMethod(null));
+        assertIsOverriddenObjectMethod(false, Object.class, "hashCode");
+        assertIsOverriddenObjectMethod(true, String.class, "hashCode");
+        assertIsOverriddenObjectMethod(true, Collection.class, "equals", Object.class);
+        assertIsOverriddenObjectMethod(false, MethodUtilsTest.class, "getMethod", String.class, Class[].class);
+    }
+
+    @Test
+    @SuppressWarnings("deprecation")
+    void testIsOverridenObjectMethodDeprecated() {
+        // The deprecated misspelled variant must delegate to isOverriddenObjectMethod
         assertFalse(isOverridenObjectMethod(null));
-        assertIsOverridenObjectMethod(false, Object.class, "hashCode");
-        assertIsOverridenObjectMethod(true, String.class, "hashCode");
-        assertIsOverridenObjectMethod(true, Collection.class, "equals", Object.class);
-        assertIsOverridenObjectMethod(false, MethodUtilsTest.class, "getMethod", String.class, Class[].class);
+        assertFalse(isOverridenObjectMethod(findMethod(Object.class, "hashCode")));
+        assertTrue(isOverridenObjectMethod(findMethod(String.class, "hashCode")));
     }
 
     @Test
@@ -838,9 +848,9 @@ class MethodUtilsTest extends LoggingTest {
         assertEquals(expected, isObjectMethod(method));
     }
 
-    private void assertIsOverridenObjectMethod(boolean expected, Class<?> declaredClass, String methodName, Class<?>... parameterTypes) {
+    private void assertIsOverriddenObjectMethod(boolean expected, Class<?> declaredClass, String methodName, Class<?>... parameterTypes) {
         Method method = findMethod(declaredClass, methodName, parameterTypes);
-        assertEquals(expected, isOverridenObjectMethod(method));
+        assertEquals(expected, isOverriddenObjectMethod(method));
     }
 
     private void assertMethodKey(Class<?> declaredClass, String methodName, Class<?>... parameterTypes) {
