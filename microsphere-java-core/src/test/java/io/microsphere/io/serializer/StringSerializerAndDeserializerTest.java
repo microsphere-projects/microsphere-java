@@ -20,12 +20,11 @@ import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-
 import static java.nio.charset.StandardCharsets.ISO_8859_1;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static java.nio.charset.StandardCharsets.UTF_16;
 
 /**
  * {@link StringSerializer} and {@link StringDeserializer} Test
@@ -67,7 +66,7 @@ class StringSerializerAndDeserializerTest {
 
     @Test
     void testRoundTripWithUTF16() throws IOException {
-        Charset charset = StandardCharsets.UTF_16;
+        Charset charset = UTF_16;
         StringSerializer utf16Serializer = new StringSerializer(charset);
         StringDeserializer utf16Deserializer = new StringDeserializer(charset);
         String value = "Hello UTF-16";

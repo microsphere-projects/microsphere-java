@@ -36,7 +36,6 @@ import javax.tools.SimpleJavaFileObject;
 import javax.tools.StandardJavaFileManager;
 import java.io.IOException;
 import java.io.Writer;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -54,6 +53,7 @@ import static javax.tools.StandardLocation.CLASS_OUTPUT;
 import static javax.tools.ToolProvider.getSystemJavaCompiler;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static java.nio.charset.StandardCharsets.UTF_8;
 
 /**
  * {@link ConfigurationPropertyAnnotationProcessor} Test
@@ -110,7 +110,7 @@ class ConfigurationPropertyAnnotationProcessorTest extends AbstractAnnotationPro
         }
 
         Path metadataResource = outputDirectory.resolve(CONFIGURATION_PROPERTY_METADATA_RESOURCE);
-        JSONArray jsonArray = new JSONArray(new String(readAllBytes(metadataResource), StandardCharsets.UTF_8));
+        JSONArray jsonArray = new JSONArray(new String(readAllBytes(metadataResource), UTF_8));
         List<String> propertyNames = new ArrayList<>();
         List<String> spiPropertyNames = new ArrayList<>();
 

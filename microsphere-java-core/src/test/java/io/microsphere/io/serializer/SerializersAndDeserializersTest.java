@@ -20,10 +20,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static java.nio.charset.StandardCharsets.UTF_8;
 
 /**
  * {@link Serializers} and {@link Deserializers} Test
@@ -50,7 +49,7 @@ class SerializersAndDeserializersTest {
         Serializer<String> serializer = serializers.getHighestPriority(String.class);
         String value = "Test";
         byte[] bytes = serializer.serialize(value);
-        assertArrayEquals(value.getBytes(StandardCharsets.UTF_8), bytes);
+        assertArrayEquals(value.getBytes(UTF_8), bytes);
         Deserializer<String> deserializer = deserializers.getHighestPriority(String.class);
         assertEquals(value, deserializer.deserialize(bytes));
     }

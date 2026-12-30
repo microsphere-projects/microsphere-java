@@ -16,6 +16,7 @@
  */
 package io.microsphere.io.serializer;
 
+import io.microsphere.annotation.ConfigurationProperty;
 import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayInputStream;
@@ -25,17 +26,20 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 
+import static io.microsphere.annotation.ConfigurationProperty.SYSTEM_PROPERTIES_SOURCE;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
+import static java.util.Arrays.asList;
+import static java.util.Objects.hash;
 
 /**
  * {@link ObjectInputFilterUtils} Test
@@ -89,7 +93,7 @@ class ObjectInputFilterUtilsTest {
         assertEquals(Integer.valueOf(1), deserializer.deserialize(serialize(1)));
         assertArrayEquals(new int[]{1, 2, 3}, (int[]) deserializer.deserialize(serialize(new int[]{1, 2, 3})));
 
-        List<String> list = new ArrayList<>(Arrays.asList("a", "b"));
+        List<String> list = new ArrayList<>(asList("a", "b"));
         assertEquals(list, deserializer.deserialize(serialize(list)));
 
         Payload payload = new Payload("name", 42);
@@ -147,6 +151,48 @@ class ObjectInputFilterUtilsTest {
         assertThrows(IOException.class, () -> deserialize(bytes, null));
     }
 
+    @Test
+    void testClampDepth() {
+        // In-range values pass through unchanged
+        assertEquals(512, ObjectInputFilterUtils.clampDepth(512L));
+        assertEquals(1, ObjectInputFilterUtils.clampDepth(1L));
+        assertEquals(Integer.MAX_VALUE, ObjectInputFilterUtils.clampDepth(Integer.MAX_VALUE));
+
+        // Non-positive values are normalized to 1 instead of rejecting every deserialization
+        assertEquals(1, ObjectInputFilterUtils.clampDepth(0L));
+        assertEquals(1, ObjectInputFilterUtils.clampDepth(-1L));
+        assertEquals(1, ObjectInputFilterUtils.clampDepth(Long.MIN_VALUE));
+
+        // Values above Integer.MAX_VALUE are clamped instead of silently overflowing
+        // (4294967296L would narrow to 0 with a plain (int) cast)
+        assertEquals(Integer.MAX_VALUE, ObjectInputFilterUtils.clampDepth(Integer.MAX_VALUE + 1L));
+        assertEquals(Integer.MAX_VALUE, ObjectInputFilterUtils.clampDepth(4294967296L));
+        assertEquals(Integer.MAX_VALUE, ObjectInputFilterUtils.clampDepth(Long.MAX_VALUE));
+    }
+
+    @Test
+    void testMaxDepthAlwaysInSaneRange() {
+        assertTrue(ObjectInputFilterUtils.MAX_DEPTH >= 1,
+                "MAX_DEPTH must stay positive regardless of the configured property value");
+    }
+
+    @Test
+    void testConfigurationPropertyAnnotations() throws NoSuchFieldException {
+        assertConfigurationProperty("MAX_DEPTH_PROPERTY_KEY", int.class, ObjectInputFilterUtils.DEFAULT_MAX_DEPTH_PROPERTY_VALUE);
+        assertConfigurationProperty("MAX_ARRAY_PROPERTY_KEY", long.class, ObjectInputFilterUtils.DEFAULT_MAX_ARRAY_PROPERTY_VALUE);
+        assertConfigurationProperty("MAX_REFERENCES_PROPERTY_KEY", long.class, ObjectInputFilterUtils.DEFAULT_MAX_REFERENCES_PROPERTY_VALUE);
+        assertConfigurationProperty("MAX_BYTES_PROPERTY_KEY", long.class, ObjectInputFilterUtils.DEFAULT_MAX_BYTES_PROPERTY_VALUE);
+    }
+
+    private static void assertConfigurationProperty(String fieldName, Class<?> type, String defaultValue) throws NoSuchFieldException {
+        ConfigurationProperty annotation = ObjectInputFilterUtils.class.getField(fieldName)
+                .getAnnotation(ConfigurationProperty.class);
+        assertNotNull(annotation, fieldName + " must be annotated with @ConfigurationProperty");
+        assertEquals(type, annotation.type());
+        assertEquals(defaultValue, annotation.defaultValue());
+        assertArrayEquals(new String[]{SYSTEM_PROPERTIES_SOURCE}, annotation.source());
+    }
+
     /**
      * A benign serializable payload used to verify legitimate round-trips are unaffected.
      */
@@ -172,7 +218,7 @@ class ObjectInputFilterUtilsTest {
 
         @Override
         public int hashCode() {
-            return Objects.hash(name, value);
+            return hash(name, value);
         }
     }
 }
