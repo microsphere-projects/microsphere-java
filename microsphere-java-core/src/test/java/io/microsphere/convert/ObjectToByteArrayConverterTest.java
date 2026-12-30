@@ -15,13 +15,11 @@
  * limitations under the License.
  */
 package io.microsphere.convert;
-
-import io.microsphere.io.serializer.DefaultSerializer;
-
 import org.junit.jupiter.api.Test;
 
 import static io.microsphere.convert.ObjectToByteArrayConverter.INSTANCE;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static io.microsphere.io.serializer.DefaultSerializer.DEFAULT_SERIALIZER;
 
 /**
  * {@link ObjectToByteArrayConverter} Test
@@ -44,7 +42,7 @@ class ObjectToByteArrayConverterTest extends BaseConverterTest<Object, byte[]> {
 
     @Override
     protected byte[] getTarget() throws Throwable {
-        return DefaultSerializer.DEFAULT_SERIALIZER.serialize(getSource());
+        return DEFAULT_SERIALIZER.serialize(getSource());
     }
 
     @Test

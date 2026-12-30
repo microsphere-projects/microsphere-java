@@ -26,7 +26,6 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 
@@ -39,6 +38,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
+import static java.util.Arrays.asList;
+import static java.util.Objects.hash;
 
 /**
  * {@link ObjectInputFilterUtils} Test
@@ -92,7 +93,7 @@ class ObjectInputFilterUtilsTest {
         assertEquals(Integer.valueOf(1), deserializer.deserialize(serialize(1)));
         assertArrayEquals(new int[]{1, 2, 3}, (int[]) deserializer.deserialize(serialize(new int[]{1, 2, 3})));
 
-        List<String> list = new ArrayList<>(Arrays.asList("a", "b"));
+        List<String> list = new ArrayList<>(asList("a", "b"));
         assertEquals(list, deserializer.deserialize(serialize(list)));
 
         Payload payload = new Payload("name", 42);
@@ -217,7 +218,7 @@ class ObjectInputFilterUtilsTest {
 
         @Override
         public int hashCode() {
-            return Objects.hash(name, value);
+            return hash(name, value);
         }
     }
 }
