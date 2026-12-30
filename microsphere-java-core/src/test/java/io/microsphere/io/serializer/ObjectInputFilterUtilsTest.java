@@ -30,6 +30,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 
+import static io.microsphere.annotation.ConfigurationProperty.SYSTEM_PROPERTIES_SOURCE;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -188,7 +189,7 @@ class ObjectInputFilterUtilsTest {
         assertNotNull(annotation, fieldName + " must be annotated with @ConfigurationProperty");
         assertEquals(type, annotation.type());
         assertEquals(defaultValue, annotation.defaultValue());
-        assertArrayEquals(new String[]{ConfigurationProperty.SYSTEM_PROPERTIES_SOURCE}, annotation.source());
+        assertArrayEquals(new String[]{SYSTEM_PROPERTIES_SOURCE}, annotation.source());
     }
 
     /**

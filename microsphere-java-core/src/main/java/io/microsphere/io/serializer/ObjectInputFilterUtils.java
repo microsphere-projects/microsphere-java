@@ -38,9 +38,12 @@ import static io.microsphere.reflect.MethodUtils.findMethod;
 import static io.microsphere.util.ArrayUtils.ofArray;
 import static io.microsphere.util.ClassLoaderUtils.getDefaultClassLoader;
 import static io.microsphere.util.ClassLoaderUtils.loadClass;
+import static java.lang.Enum.valueOf;
 import static java.lang.Integer.MAX_VALUE;
+import static java.lang.Long.parseLong;
 import static java.lang.Math.max;
 import static java.lang.Math.min;
+import static java.lang.System.getProperty;
 import static java.lang.System.identityHashCode;
 import static java.lang.reflect.Proxy.newProxyInstance;
 
@@ -165,22 +168,22 @@ public abstract class ObjectInputFilterUtils implements Utils {
      * value is clamped to the range {@code [1, Integer.MAX_VALUE]} so that an out-of-range setting can
      * neither overflow the {@code int} nor reject every deserialization.
      */
-    public static final int MAX_DEPTH = clampDepth(longProperty(MAX_DEPTH_PROPERTY_KEY, Long.parseLong(DEFAULT_MAX_DEPTH_PROPERTY_VALUE)));
+    public static final int MAX_DEPTH = clampDepth(longProperty(MAX_DEPTH_PROPERTY_KEY, parseLong(DEFAULT_MAX_DEPTH_PROPERTY_VALUE)));
 
     /**
      * The maximum array length (default {@value #DEFAULT_MAX_ARRAY_PROPERTY_VALUE}).
      */
-    public static final long MAX_ARRAY = longProperty(MAX_ARRAY_PROPERTY_KEY, Long.parseLong(DEFAULT_MAX_ARRAY_PROPERTY_VALUE));
+    public static final long MAX_ARRAY = longProperty(MAX_ARRAY_PROPERTY_KEY, parseLong(DEFAULT_MAX_ARRAY_PROPERTY_VALUE));
 
     /**
      * The maximum number of object references (default {@value #DEFAULT_MAX_REFERENCES_PROPERTY_VALUE}).
      */
-    public static final long MAX_REFERENCES = longProperty(MAX_REFERENCES_PROPERTY_KEY, Long.parseLong(DEFAULT_MAX_REFERENCES_PROPERTY_VALUE));
+    public static final long MAX_REFERENCES = longProperty(MAX_REFERENCES_PROPERTY_KEY, parseLong(DEFAULT_MAX_REFERENCES_PROPERTY_VALUE));
 
     /**
      * The maximum stream bytes (default {@value #DEFAULT_MAX_BYTES_PROPERTY_VALUE}).
      */
-    public static final long MAX_BYTES = longProperty(MAX_BYTES_PROPERTY_KEY, Long.parseLong(DEFAULT_MAX_BYTES_PROPERTY_VALUE));
+    public static final long MAX_BYTES = longProperty(MAX_BYTES_PROPERTY_KEY, parseLong(DEFAULT_MAX_BYTES_PROPERTY_VALUE));
 
     /**
      * Well-known gadget classes that are rejected by the default policy.
@@ -361,7 +364,7 @@ public abstract class ObjectInputFilterUtils implements Utils {
             return null;
         }
         try {
-            return Enum.valueOf((Class<Enum>) enumClass, name);
+            return valueOf((Class<Enum>) enumClass, name);
         } catch (IllegalArgumentException e) {
             return null;
         }
@@ -451,12 +454,12 @@ public abstract class ObjectInputFilterUtils implements Utils {
     }
 
     private static long longProperty(String key, long defaultValue) {
-        String value = System.getProperty(key);
+        String value = getProperty(key);
         if (value == null || value.trim().isEmpty()) {
             return defaultValue;
         }
         try {
-            return Long.parseLong(value.trim());
+            return parseLong(value.trim());
         } catch (NumberFormatException e) {
             return defaultValue;
         }
