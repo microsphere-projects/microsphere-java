@@ -65,14 +65,17 @@ public class FastByteArrayOutputStream extends ByteArrayOutputStream {
     static final int MAX_ARRAY_SIZE = MAX_VALUE - 8;
 
     /**
-     * {@inheritDoc}
+     * Creates a new byte array output stream with a default initial capacity of 32 bytes.
      */
     public FastByteArrayOutputStream() {
         this(32);
     }
 
     /**
-     * {@inheritDoc}
+     * Creates a new byte array output stream with the specified initial capacity.
+     *
+     * @param size the initial capacity in bytes
+     * @throws IllegalArgumentException if {@code size} is negative
      */
     public FastByteArrayOutputStream(int size) {
         if (size < 0) {

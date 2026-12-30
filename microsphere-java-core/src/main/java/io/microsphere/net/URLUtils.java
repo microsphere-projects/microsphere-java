@@ -1109,8 +1109,7 @@ public abstract class URLUtils implements Utils {
      * // Example 3: URL with multiple sub-protocols in the protocol segment
      * String urlWithMultipleProtocolSubProtocols = "custom:subproto1:subproto2:path/to/resource";
      * List<String> subProtocols = URLUtils.resolveSubProtocols(urlWithMultipleProtocolSubProtocols);
-     * System.out.println(subProtocols); // Output: [subproto1, s
-     * ```ubproto2]
+     * System.out.println(subProtocols); // Output: [subproto1, subproto2]
      * }</pre>
      *
      * <pre>{@code

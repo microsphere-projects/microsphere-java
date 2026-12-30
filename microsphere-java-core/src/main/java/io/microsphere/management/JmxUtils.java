@@ -569,7 +569,11 @@ public abstract class JmxUtils implements Utils {
     }
 
     /**
-     * @see MBeanOperationInfo#methodSignature(Method)
+     * Builds the {@link MBeanParameterInfo} signature for the parameters of the given method.
+     *
+     * @param method the method whose parameter signature is to be built
+     * @return the non-null array of {@link MBeanParameterInfo} describing the method's parameters
+     * @see #signature(Parameter[])
      */
     @Nonnull
     public static MBeanParameterInfo[] methodSignature(@Nonnull Method method) {
