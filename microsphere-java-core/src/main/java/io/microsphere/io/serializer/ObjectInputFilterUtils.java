@@ -112,9 +112,11 @@ public abstract class ObjectInputFilterUtils implements Utils {
     public static final String MAX_BYTES_PROPERTY_KEY = "microsphere.deserialization.max-bytes";
 
     /**
-     * The maximum nesting depth (default {@code 512}).
+     * The maximum nesting depth (default {@code 512}). The configured value is clamped to the range
+     * {@code [1, Integer.MAX_VALUE]} so that an out-of-range setting can neither overflow the
+     * {@code int} nor reject every deserialization.
      */
-    public static final int MAX_DEPTH = (int) longProperty(MAX_DEPTH_PROPERTY_KEY, 512L);
+    public static final int MAX_DEPTH = clampDepth(longProperty(MAX_DEPTH_PROPERTY_KEY, 512L));
 
     /**
      * The maximum array length (default {@code 1000000}).
@@ -417,5 +419,19 @@ public abstract class ObjectInputFilterUtils implements Utils {
         } catch (NumberFormatException e) {
             return defaultValue;
         }
+    }
+
+    /**
+     * Clamp the configured maximum depth to the sane {@code int} range {@code [1, Integer.MAX_VALUE]}.
+     *
+     * <p>A value above {@link Integer#MAX_VALUE} would otherwise silently overflow when narrowed to
+     * {@code int} (e.g. {@code 4294967296L} becomes {@code 0}), and a non-positive value would reject
+     * every deserialization. Both cases are normalized here instead.
+     *
+     * @param value the configured depth
+     * @return the depth clamped to {@code [1, Integer.MAX_VALUE]}
+     */
+    static int clampDepth(long value) {
+        return (int) Math.min(Integer.MAX_VALUE, Math.max(1L, value));
     }
 }

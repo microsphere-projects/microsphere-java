@@ -147,6 +147,31 @@ class ObjectInputFilterUtilsTest {
         assertThrows(IOException.class, () -> deserialize(bytes, null));
     }
 
+    @Test
+    void testClampDepth() {
+        // In-range values pass through unchanged
+        assertEquals(512, ObjectInputFilterUtils.clampDepth(512L));
+        assertEquals(1, ObjectInputFilterUtils.clampDepth(1L));
+        assertEquals(Integer.MAX_VALUE, ObjectInputFilterUtils.clampDepth(Integer.MAX_VALUE));
+
+        // Non-positive values are normalized to 1 instead of rejecting every deserialization
+        assertEquals(1, ObjectInputFilterUtils.clampDepth(0L));
+        assertEquals(1, ObjectInputFilterUtils.clampDepth(-1L));
+        assertEquals(1, ObjectInputFilterUtils.clampDepth(Long.MIN_VALUE));
+
+        // Values above Integer.MAX_VALUE are clamped instead of silently overflowing
+        // (4294967296L would narrow to 0 with a plain (int) cast)
+        assertEquals(Integer.MAX_VALUE, ObjectInputFilterUtils.clampDepth(Integer.MAX_VALUE + 1L));
+        assertEquals(Integer.MAX_VALUE, ObjectInputFilterUtils.clampDepth(4294967296L));
+        assertEquals(Integer.MAX_VALUE, ObjectInputFilterUtils.clampDepth(Long.MAX_VALUE));
+    }
+
+    @Test
+    void testMaxDepthAlwaysInSaneRange() {
+        assertTrue(ObjectInputFilterUtils.MAX_DEPTH >= 1,
+                "MAX_DEPTH must stay positive regardless of the configured property value");
+    }
+
     /**
      * A benign serializable payload used to verify legitimate round-trips are unaffected.
      */
