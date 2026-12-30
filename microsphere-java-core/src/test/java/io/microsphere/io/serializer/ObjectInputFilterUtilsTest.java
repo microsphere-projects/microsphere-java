@@ -16,6 +16,7 @@
  */
 package io.microsphere.io.serializer;
 
+import io.microsphere.annotation.ConfigurationProperty;
 import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayInputStream;
@@ -33,6 +34,7 @@ import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
@@ -170,6 +172,23 @@ class ObjectInputFilterUtilsTest {
     void testMaxDepthAlwaysInSaneRange() {
         assertTrue(ObjectInputFilterUtils.MAX_DEPTH >= 1,
                 "MAX_DEPTH must stay positive regardless of the configured property value");
+    }
+
+    @Test
+    void testConfigurationPropertyAnnotations() throws NoSuchFieldException {
+        assertConfigurationProperty("MAX_DEPTH_PROPERTY_KEY", int.class, ObjectInputFilterUtils.DEFAULT_MAX_DEPTH_PROPERTY_VALUE);
+        assertConfigurationProperty("MAX_ARRAY_PROPERTY_KEY", long.class, ObjectInputFilterUtils.DEFAULT_MAX_ARRAY_PROPERTY_VALUE);
+        assertConfigurationProperty("MAX_REFERENCES_PROPERTY_KEY", long.class, ObjectInputFilterUtils.DEFAULT_MAX_REFERENCES_PROPERTY_VALUE);
+        assertConfigurationProperty("MAX_BYTES_PROPERTY_KEY", long.class, ObjectInputFilterUtils.DEFAULT_MAX_BYTES_PROPERTY_VALUE);
+    }
+
+    private static void assertConfigurationProperty(String fieldName, Class<?> type, String defaultValue) throws NoSuchFieldException {
+        ConfigurationProperty annotation = ObjectInputFilterUtils.class.getField(fieldName)
+                .getAnnotation(ConfigurationProperty.class);
+        assertNotNull(annotation, fieldName + " must be annotated with @ConfigurationProperty");
+        assertEquals(type, annotation.type());
+        assertEquals(defaultValue, annotation.defaultValue());
+        assertArrayEquals(new String[]{ConfigurationProperty.SYSTEM_PROPERTIES_SOURCE}, annotation.source());
     }
 
     /**

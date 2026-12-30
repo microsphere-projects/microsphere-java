@@ -16,25 +16,33 @@
  */
 package io.microsphere.io.serializer;
 
+import io.microsphere.annotation.ConfigurationProperty;
 import io.microsphere.annotation.Nonnull;
 import io.microsphere.annotation.Nullable;
 import io.microsphere.logging.Logger;
-import io.microsphere.logging.LoggerFactory;
 import io.microsphere.util.Utils;
 
 import java.io.ObjectInputStream;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-import java.lang.reflect.Proxy;
-import java.util.Arrays;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.function.Predicate;
 
+import static io.microsphere.annotation.ConfigurationProperty.SYSTEM_PROPERTIES_SOURCE;
+import static io.microsphere.collection.Lists.ofList;
+import static io.microsphere.collection.Sets.ofSet;
+import static io.microsphere.logging.LoggerFactory.getLogger;
+import static io.microsphere.reflect.MethodUtils.findMethod;
+import static io.microsphere.util.ArrayUtils.ofArray;
 import static io.microsphere.util.ClassLoaderUtils.getDefaultClassLoader;
 import static io.microsphere.util.ClassLoaderUtils.loadClass;
+import static java.lang.Integer.MAX_VALUE;
+import static java.lang.Math.max;
+import static java.lang.Math.min;
+import static java.lang.System.identityHashCode;
+import static java.lang.reflect.Proxy.newProxyInstance;
 
 /**
  * Utility class that installs a JEP 290-style {@code ObjectInputFilter} on an {@link ObjectInputStream}
@@ -76,10 +84,7 @@ import static io.microsphere.util.ClassLoaderUtils.loadClass;
  */
 public abstract class ObjectInputFilterUtils implements Utils {
 
-    private static final Logger logger = LoggerFactory.getLogger(ObjectInputFilterUtils.class);
-
-    private ObjectInputFilterUtils() {
-    }
+    private static final Logger logger = getLogger(ObjectInputFilterUtils.class);
 
     /**
      * The standard filter interface available since Java 9 (JEP 290).
@@ -92,51 +97,95 @@ public abstract class ObjectInputFilterUtils implements Utils {
     static final String SUN_MISC_OBJECT_INPUT_FILTER_CLASS_NAME = "sun.misc.ObjectInputFilter";
 
     /**
+     * The default property value for the maximum nesting depth : "512"
+     */
+    public static final String DEFAULT_MAX_DEPTH_PROPERTY_VALUE = "512";
+
+    /**
+     * The default property value for the maximum array length : "1000000"
+     */
+    public static final String DEFAULT_MAX_ARRAY_PROPERTY_VALUE = "1000000";
+
+    /**
+     * The default property value for the maximum number of object references : "1000000"
+     */
+    public static final String DEFAULT_MAX_REFERENCES_PROPERTY_VALUE = "1000000";
+
+    /**
+     * The default property value for the maximum stream bytes : "16000000"
+     */
+    public static final String DEFAULT_MAX_BYTES_PROPERTY_VALUE = "16000000";
+
+    /**
      * System property key overriding the maximum nesting depth.
      */
+    @ConfigurationProperty(
+            type = int.class,
+            defaultValue = DEFAULT_MAX_DEPTH_PROPERTY_VALUE,
+            description = "The maximum nesting depth allowed during Java deserialization",
+            source = SYSTEM_PROPERTIES_SOURCE
+    )
     public static final String MAX_DEPTH_PROPERTY_KEY = "microsphere.deserialization.max-depth";
 
     /**
      * System property key overriding the maximum array length.
      */
+    @ConfigurationProperty(
+            type = long.class,
+            defaultValue = DEFAULT_MAX_ARRAY_PROPERTY_VALUE,
+            description = "The maximum array length allowed during Java deserialization",
+            source = SYSTEM_PROPERTIES_SOURCE
+    )
     public static final String MAX_ARRAY_PROPERTY_KEY = "microsphere.deserialization.max-array";
 
     /**
      * System property key overriding the maximum number of object references.
      */
+    @ConfigurationProperty(
+            type = long.class,
+            defaultValue = DEFAULT_MAX_REFERENCES_PROPERTY_VALUE,
+            description = "The maximum number of object references allowed during Java deserialization",
+            source = SYSTEM_PROPERTIES_SOURCE
+    )
     public static final String MAX_REFERENCES_PROPERTY_KEY = "microsphere.deserialization.max-references";
 
     /**
      * System property key overriding the maximum stream bytes.
      */
+    @ConfigurationProperty(
+            type = long.class,
+            defaultValue = DEFAULT_MAX_BYTES_PROPERTY_VALUE,
+            description = "The maximum stream bytes allowed during Java deserialization",
+            source = SYSTEM_PROPERTIES_SOURCE
+    )
     public static final String MAX_BYTES_PROPERTY_KEY = "microsphere.deserialization.max-bytes";
 
     /**
-     * The maximum nesting depth (default {@code 512}). The configured value is clamped to the range
-     * {@code [1, Integer.MAX_VALUE]} so that an out-of-range setting can neither overflow the
-     * {@code int} nor reject every deserialization.
+     * The maximum nesting depth (default {@value #DEFAULT_MAX_DEPTH_PROPERTY_VALUE}). The configured
+     * value is clamped to the range {@code [1, Integer.MAX_VALUE]} so that an out-of-range setting can
+     * neither overflow the {@code int} nor reject every deserialization.
      */
-    public static final int MAX_DEPTH = clampDepth(longProperty(MAX_DEPTH_PROPERTY_KEY, 512L));
+    public static final int MAX_DEPTH = clampDepth(longProperty(MAX_DEPTH_PROPERTY_KEY, Long.parseLong(DEFAULT_MAX_DEPTH_PROPERTY_VALUE)));
 
     /**
-     * The maximum array length (default {@code 1000000}).
+     * The maximum array length (default {@value #DEFAULT_MAX_ARRAY_PROPERTY_VALUE}).
      */
-    public static final long MAX_ARRAY = longProperty(MAX_ARRAY_PROPERTY_KEY, 1_000_000L);
+    public static final long MAX_ARRAY = longProperty(MAX_ARRAY_PROPERTY_KEY, Long.parseLong(DEFAULT_MAX_ARRAY_PROPERTY_VALUE));
 
     /**
-     * The maximum number of object references (default {@code 1000000}).
+     * The maximum number of object references (default {@value #DEFAULT_MAX_REFERENCES_PROPERTY_VALUE}).
      */
-    public static final long MAX_REFERENCES = longProperty(MAX_REFERENCES_PROPERTY_KEY, 1_000_000L);
+    public static final long MAX_REFERENCES = longProperty(MAX_REFERENCES_PROPERTY_KEY, Long.parseLong(DEFAULT_MAX_REFERENCES_PROPERTY_VALUE));
 
     /**
-     * The maximum stream bytes (default {@code 16000000}).
+     * The maximum stream bytes (default {@value #DEFAULT_MAX_BYTES_PROPERTY_VALUE}).
      */
-    public static final long MAX_BYTES = longProperty(MAX_BYTES_PROPERTY_KEY, 16_000_000L);
+    public static final long MAX_BYTES = longProperty(MAX_BYTES_PROPERTY_KEY, Long.parseLong(DEFAULT_MAX_BYTES_PROPERTY_VALUE));
 
     /**
      * Well-known gadget classes that are rejected by the default policy.
      */
-    static final Set<String> DENIED_CLASSES = new HashSet<>(Arrays.asList(
+    static final Set<String> DENIED_CLASSES = ofSet(
             "org.apache.commons.collections.functors.InvokerTransformer",
             "org.apache.commons.collections.functors.InstantiateTransformer",
             "org.apache.commons.collections.functors.CloneTransformer",
@@ -155,12 +204,12 @@ public abstract class ObjectInputFilterUtils implements Utils {
             "org.apache.myfaces.context.servlet.ServletExternalContextImpl",
             "com.mchange.v2.c3p0.JndiRefForwardingDataSource",
             "com.mchange.v2.c3p0.WrapperConnectionPoolDataSource"
-    ));
+    );
 
     /**
      * Package prefixes that are rejected by the default policy (classic gadget/RMI/JNDI/JMX surfaces).
      */
-    static final List<String> DENIED_PREFIXES = Arrays.asList(
+    static final List<String> DENIED_PREFIXES = ofList(
             "com.sun.jndi.",
             "java.rmi.",
             "sun.rmi.",
@@ -197,18 +246,18 @@ public abstract class ObjectInputFilterUtils implements Utils {
 
         Class<?> candidate = detectFilterClass();
         if (candidate != null) {
-            Method setter = publicMethod(ObjectInputStream.class, "setObjectInputFilter", candidate);
+            Method setter = findMethod(ObjectInputStream.class, "setObjectInputFilter", candidate);
             Class<?> statusClass = nestedType(candidate, "Status");
             Class<?> filterInfoClass = nestedType(candidate, "FilterInfo");
             if (setter != null && statusClass != null && filterInfoClass != null) {
                 Object a = enumConstant(statusClass, "ALLOWED");
                 Object r = enumConstant(statusClass, "REJECTED");
                 Object u = enumConstant(statusClass, "UNDECIDED");
-                Method sc = publicMethod(filterInfoClass, "serialClass");
-                Method al = publicMethod(filterInfoClass, "arrayLength");
-                Method dp = publicMethod(filterInfoClass, "depth");
-                Method rf = publicMethod(filterInfoClass, "references");
-                Method sb = publicMethod(filterInfoClass, "streamBytes");
+                Method sc = findMethod(filterInfoClass, "serialClass");
+                Method al = findMethod(filterInfoClass, "arrayLength");
+                Method dp = findMethod(filterInfoClass, "depth");
+                Method rf = findMethod(filterInfoClass, "references");
+                Method sb = findMethod(filterInfoClass, "streamBytes");
                 if (a != null && r != null && u != null && sc != null && al != null && dp != null && rf != null && sb != null) {
                     filterClass = candidate;
                     setFilterMethod = setter;
@@ -306,14 +355,6 @@ public abstract class ObjectInputFilterUtils implements Utils {
         return null;
     }
 
-    private static Method publicMethod(Class<?> owner, String name, Class<?>... parameterTypes) {
-        try {
-            return owner.getMethod(name, parameterTypes);
-        } catch (NoSuchMethodException e) {
-            return null;
-        }
-    }
-
     @SuppressWarnings({"unchecked", "rawtypes"})
     private static Object enumConstant(Class<?> enumClass, String name) {
         if (enumClass == null || !enumClass.isEnum()) {
@@ -335,7 +376,7 @@ public abstract class ObjectInputFilterUtils implements Utils {
             if (method.getDeclaringClass() == Object.class) {
                 switch (methodName) {
                     case "hashCode":
-                        return System.identityHashCode(proxy);
+                        return identityHashCode(proxy);
                     case "equals":
                         return proxy == args[0];
                     case "toString":
@@ -349,7 +390,7 @@ public abstract class ObjectInputFilterUtils implements Utils {
             // Bootstrap-loaded interface (java.io): define the proxy with a loader that can still see it.
             classLoader = ObjectInputFilterUtils.class.getClassLoader();
         }
-        return Proxy.newProxyInstance(classLoader, new Class<?>[]{FILTER_CLASS}, handler);
+        return newProxyInstance(classLoader, ofArray(FILTER_CLASS), handler);
     }
 
     private static Object checkInput(Object filterInfo, @Nullable Predicate<Class<?>> classFilter) {
@@ -432,6 +473,9 @@ public abstract class ObjectInputFilterUtils implements Utils {
      * @return the depth clamped to {@code [1, Integer.MAX_VALUE]}
      */
     static int clampDepth(long value) {
-        return (int) Math.min(Integer.MAX_VALUE, Math.max(1L, value));
+        return (int) min(MAX_VALUE, max(1L, value));
+    }
+
+    private ObjectInputFilterUtils() {
     }
 }
