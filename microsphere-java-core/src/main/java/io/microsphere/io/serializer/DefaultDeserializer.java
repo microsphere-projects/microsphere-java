@@ -42,7 +42,7 @@ import static io.microsphere.util.ArrayUtils.isEmpty;
  * <h2>Example Usage</h2>
  * <pre>{@code
  * byte[] serializedData = ...; // previously serialized data
- * DefaultDeserializer deserializer = DefaultDeserializer.INSTANCE;
+ * DefaultDeserializer deserializer = DefaultDeserializer.DEFAULT_DESERIALIZER;
  * try {
  *     Object deserialized = deserializer.deserialize(serializedData);
  * } catch (IOException e) {

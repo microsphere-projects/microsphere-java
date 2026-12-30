@@ -56,10 +56,9 @@ public abstract class SystemUtils implements Utils {
     public static final String USER_NAME_PROPERTY_KEY = "user.name";
 
     /**
-     * The System property key for the Path of extension directory or directories Deprecated.
-     * This property, and the mechanism which implements it, may be removed in a future release : "java.ext.dirs"
+     * The System property key for the path of extension directory or directories : "java.ext.dirs"
      *
-     * @deprecated
+     * @deprecated This property, and the mechanism which implements it, may be removed in a future release.
      */
     @Deprecated
     public static final String JAVA_EXT_DIRS_PROPERTY_KEY = "java.ext.dirs";
@@ -210,8 +209,11 @@ public abstract class SystemUtils implements Utils {
     public static final String USER_NAME = getSystemProperty(USER_NAME_PROPERTY_KEY);
 
     /**
-     * The System property for the Path of extension directory or directories Deprecated. This property, and the mechanism which implements it, may be removed in a future release..
+     * The System property for the path of extension directory or directories.
+     *
+     * @deprecated This property, and the mechanism which implements it, may be removed in a future release.
      */
+    @Deprecated
     public static final String JAVA_EXT_DIRS = getSystemProperty(JAVA_EXT_DIRS_PROPERTY_KEY);
 
     /**
@@ -523,7 +525,7 @@ public abstract class SystemUtils implements Utils {
     public static final boolean IS_LTS_JAVA_VERSION = IS_JAVA_8 || IS_JAVA_11 || IS_JAVA_17 || IS_JAVA_21;
 
     /**
-     * The copy of {@link System#getProperties() JDK System Properties, reduces
+     * The copy of {@link System#getProperties() JDK System Properties} reduces
      * the performance cost of {@link System#getProperty(String)}.
      * <p>
      * <strong>Snapshot semantics:</strong> once populated by {@link #copySystemProperties()}, this copy is
