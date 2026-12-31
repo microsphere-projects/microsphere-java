@@ -31,7 +31,6 @@ import static io.microsphere.reflect.MethodUtils.OBJECT_METHOD_PREDICATE;
 import static io.microsphere.reflect.MethodUtils.findAllDeclaredMethods;
 import static io.microsphere.util.ClassUtils.isArray;
 import static io.microsphere.util.ClassUtils.isPrimitive;
-import static java.lang.reflect.Modifier.isFinal;
 
 /**
  * The utilities class for {@link Proxy Proxy}
@@ -82,7 +81,7 @@ public abstract class ProxyUtils implements Utils {
             return false;
         }
 
-        if (isFinal(type.getModifiers())) {
+        if (Modifier.isFinal(type.getModifiers())) {
             return false;
         }
 

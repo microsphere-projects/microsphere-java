@@ -29,6 +29,7 @@ import static io.microsphere.collection.ListUtils.of;
 import static io.microsphere.collection.ListUtils.ofArrayList;
 import static io.microsphere.collection.ListUtils.ofLinkedList;
 import static io.microsphere.collection.ListUtils.ofList;
+import static io.microsphere.collection.SetUtils.newHashSet;
 import static io.microsphere.lang.MutableInteger.of;
 import static java.util.Arrays.asList;
 import static java.util.Collections.emptyEnumeration;
@@ -155,7 +156,7 @@ class ListUtilsTest implements Loggable {
 
     @Test
     void testNewArrayListWithSet() {
-        HashSet<String> source = new HashSet<>(asList("A", "B", "C"));
+        HashSet<String> source = newHashSet(asList("A", "B", "C"));
         ArrayList<String> list = newArrayList(source);
         assertEquals(3, list.size());
         assertTrue(list.contains("A"));
@@ -175,7 +176,7 @@ class ListUtilsTest implements Loggable {
 
     @Test
     void testNewLinkedListWithSet() {
-        HashSet<String> source = new HashSet<>(asList("A", "B", "C"));
+        HashSet<String> source = newHashSet(asList("A", "B", "C"));
         LinkedList<String> list = newLinkedList(source);
         assertEquals(3, list.size());
         assertTrue(list.contains("A"));

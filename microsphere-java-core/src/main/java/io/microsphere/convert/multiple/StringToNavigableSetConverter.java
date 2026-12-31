@@ -21,7 +21,8 @@ import io.microsphere.annotation.Nullable;
 
 import java.util.NavigableSet;
 import java.util.SortedSet;
-import java.util.TreeSet;
+
+import static io.microsphere.collection.SetUtils.newTreeSet;
 
 /**
  * The class to convert {@link String} to {@link SortedSet}-based value
@@ -33,6 +34,6 @@ public class StringToNavigableSetConverter extends StringToIterableConverter<Nav
     @Override
     @Nonnull
     protected NavigableSet createMultiValue(int size, @Nullable Class<?> multiValueType) {
-        return new TreeSet();
+        return newTreeSet();
     }
 }

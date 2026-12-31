@@ -38,11 +38,11 @@ import java.io.IOException;
 import java.io.Writer;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
 import static io.microsphere.annotation.ConfigurationProperty.SYSTEM_PROPERTIES_SOURCE;
+import static io.microsphere.collection.ListUtils.newArrayList;
 import static io.microsphere.constants.ResourceConstants.CONFIGURATION_PROPERTY_METADATA_RESOURCE;
 import static java.net.URI.create;
 import static java.nio.file.Files.readAllBytes;
@@ -111,8 +111,8 @@ class ConfigurationPropertyAnnotationProcessorTest extends AbstractAnnotationPro
 
         Path metadataResource = outputDirectory.resolve(CONFIGURATION_PROPERTY_METADATA_RESOURCE);
         JSONArray jsonArray = new JSONArray(new String(readAllBytes(metadataResource), UTF_8));
-        List<String> propertyNames = new ArrayList<>();
-        List<String> spiPropertyNames = new ArrayList<>();
+        List<String> propertyNames = newArrayList();
+        List<String> spiPropertyNames = newArrayList();
 
         for (int i = 0; i < jsonArray.length(); i++) {
             JSONObject property = jsonArray.getJSONObject(i);

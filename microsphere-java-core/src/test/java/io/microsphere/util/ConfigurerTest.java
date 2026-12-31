@@ -2,9 +2,9 @@ package io.microsphere.util;
 
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
 import java.util.List;
 
+import static io.microsphere.collection.ListUtils.newArrayList;
 import static io.microsphere.util.Configurer.configure;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -19,7 +19,7 @@ class ConfigurerTest {
 
     @Test
     void test() {
-        List<Object> appliedValues = new ArrayList<>();
+        List<Object> appliedValues = newArrayList();
 
         configure("test", 1)
                 .compare(() -> 2)

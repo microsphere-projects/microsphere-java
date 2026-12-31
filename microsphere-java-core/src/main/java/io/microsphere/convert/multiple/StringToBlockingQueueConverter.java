@@ -23,6 +23,8 @@ import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.BlockingDeque;
 import java.util.concurrent.BlockingQueue;
 
+import static io.microsphere.collection.QueueUtils.newArrayBlockingQueue;
+
 /**
  * The class to convert {@link String} to {@link BlockingDeque}-based value
  *
@@ -33,6 +35,6 @@ public class StringToBlockingQueueConverter extends StringToIterableConverter<Bl
     @Override
     @Nonnull
     protected BlockingQueue createMultiValue(int size, @Nullable Class<?> multiValueType) {
-        return new ArrayBlockingQueue(size);
+        return newArrayBlockingQueue(size);
     }
 }

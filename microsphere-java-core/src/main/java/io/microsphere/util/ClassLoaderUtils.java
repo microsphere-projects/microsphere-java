@@ -32,6 +32,8 @@ import java.util.concurrent.ConcurrentMap;
 import static io.microsphere.collection.CollectionUtils.addAll;
 import static io.microsphere.collection.CollectionUtils.isNotEmpty;
 import static io.microsphere.collection.CollectionUtils.size;
+import static io.microsphere.collection.MapUtils.newConcurrentHashMap;
+import static io.microsphere.collection.MapUtils.newLinkedHashMap;
 import static io.microsphere.collection.SetUtils.newLinkedHashSet;
 import static io.microsphere.collection.SetUtils.ofSet;
 import static io.microsphere.constants.FileConstants.CLASS_EXTENSION;
@@ -89,7 +91,7 @@ public abstract class ClassLoaderUtils implements Utils {
 
     protected static final ClassLoadingMXBean classLoadingMXBean = getClassLoadingMXBean();
 
-    private static final ConcurrentMap<String, Class<?>> loadedClassesCache = new ConcurrentHashMap<>(256);
+    private static final ConcurrentMap<String, Class<?>> loadedClassesCache = newConcurrentHashMap(256);
 
     private static final URLClassPathHandle urlClassPathHandle = new ServiceLoadingURLClassPathHandle();
 
@@ -1126,7 +1128,7 @@ public abstract class ClassLoaderUtils implements Utils {
     @Immutable
     public static Map<ClassLoader, Set<Class<?>>> getAllLoadedClassesMap(@Nullable ClassLoader classLoader) throws UnsupportedOperationException {
         ClassLoader actualClassLoader = nullSafeClassLoader(classLoader);
-        LinkedHashMap<ClassLoader, Set<Class<?>>> allLoadedClassesMap = new LinkedHashMap();
+        LinkedHashMap<ClassLoader, Set<Class<?>>> allLoadedClassesMap = newLinkedHashMap();
         Set<ClassLoader> classLoadersSet = doGetInheritableClassLoaders(actualClassLoader);
         for (ClassLoader loader : classLoadersSet) {
             allLoadedClassesMap.put(loader, getLoadedClasses(actualClassLoader));

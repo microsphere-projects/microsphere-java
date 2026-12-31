@@ -21,6 +21,7 @@ import org.junit.jupiter.api.Test;
 import java.util.Date;
 import java.util.Properties;
 
+import static io.microsphere.collection.PropertiesUtils.newProperties;
 import static io.microsphere.constants.SeparatorConstants.LINE_SEPARATOR;
 import static io.microsphere.convert.PropertiesToStringConverter.INSTANCE;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -36,7 +37,7 @@ class PropertiesToStringConverterTest extends BaseConverterTest<Properties, Stri
     @Test
     void test() {
         PropertiesToStringConverter converter = INSTANCE;
-        Properties properties = new Properties();
+        Properties properties = newProperties();
         properties.setProperty("A", "1");
         String content = converter.convert(properties);
         assertNotNull(content);
@@ -49,7 +50,7 @@ class PropertiesToStringConverterTest extends BaseConverterTest<Properties, Stri
 
     @Override
     protected Properties getSource() throws Throwable {
-        Properties properties = new Properties();
+        Properties properties = newProperties();
         properties.setProperty("A", "1");
         return properties;
     }

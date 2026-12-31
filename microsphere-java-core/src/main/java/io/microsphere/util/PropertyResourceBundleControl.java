@@ -21,6 +21,7 @@ import java.util.ResourceBundle;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 
+import static io.microsphere.collection.MapUtils.newConcurrentHashMap;
 import static io.microsphere.text.FormatUtils.format;
 import static io.microsphere.util.PropertyResourceBundleUtils.DEFAULT_ENCODING;
 import static java.nio.charset.Charset.forName;
@@ -59,7 +60,7 @@ public class PropertyResourceBundleControl extends ResourceBundle.Control {
      */
     public static final String SUFFIX = "properties";
 
-    private static final ConcurrentMap<String, ResourceBundle.Control> encodingControlMap = new ConcurrentHashMap<String, ResourceBundle.Control>();
+    private static final ConcurrentMap<String, ResourceBundle.Control> encodingControlMap = newConcurrentHashMap();
 
     /**
      * The singleton instance of {@link PropertyResourceBundleControl} as default

@@ -24,7 +24,6 @@ import java.util.AbstractList;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Deque;
-import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.NavigableSet;
@@ -38,6 +37,7 @@ import java.util.concurrent.ConcurrentSkipListSet;
 import java.util.concurrent.TransferQueue;
 
 import static io.microsphere.collection.Lists.ofList;
+import static io.microsphere.collection.SetUtils.newHashSet;
 import static java.lang.Integer.MAX_VALUE;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -88,7 +88,7 @@ class StringToSetConverterTest {
 
     @Test
     void testConvert() {
-        Set values = new HashSet(ofList(1.0, 2.0, 3.0));
+        Set values = newHashSet(ofList(1.0, 2.0, 3.0));
 
         Set result = (Set<Double>) converter.convert("1.0,2.0,3.0", Queue.class, Double.class);
 

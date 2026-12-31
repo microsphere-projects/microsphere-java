@@ -12,11 +12,11 @@ import io.microsphere.lang.ClassDataRepository;
 import java.io.File;
 import java.net.URL;
 import java.util.Collection;
-import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.function.Predicate;
 
+import static io.microsphere.collection.SetUtils.newHashSet;
 import static io.microsphere.collection.SetUtils.newLinkedHashSet;
 import static io.microsphere.filter.FilterUtils.filter;
 import static io.microsphere.lang.function.Streams.filterAll;
@@ -120,11 +120,11 @@ public class SimpleClassScanner {
     @Nonnull
     @Immutable
     public Set<Class<?>> scan(@Nullable ClassLoader classLoader, @Nonnull String packageName, final boolean recursive, boolean requiredLoad) throws IllegalArgumentException, IllegalStateException {
-        LinkedHashSet<Class<?>> classesSet = new LinkedHashSet();
+        LinkedHashSet<Class<?>> classesSet = newLinkedHashSet();
 
         final String packageResourceName = PACKAGE.resolve(packageName);
 
-        LinkedHashSet<String> classNames = new LinkedHashSet();
+        LinkedHashSet<String> classNames = newLinkedHashSet();
         // Find in class loader
         Set<URL> resourceURLs = execute(() -> getResources(classLoader, PACKAGE, packageName));
 
@@ -136,7 +136,7 @@ public class SimpleClassScanner {
             if (!classNamesInPackage.isEmpty()) {
                 String classPath = repository.findClassPath(classNamesInPackage.iterator().next());
                 URL resourceURL = execute(() -> new File(classPath).toURI().toURL());
-                resourceURLs = new HashSet();
+                resourceURLs = newHashSet();
                 resourceURLs.add(resourceURL);
             }
         }
@@ -181,7 +181,7 @@ public class SimpleClassScanner {
 
     private Set<String> filterClassNames(Set<String> classNames, String packageName, boolean recursive) {
         PackageNameClassNameFilter packageNameClassNameFilter = new PackageNameClassNameFilter(packageName, recursive);
-        return new LinkedHashSet(filter(classNames, packageNameClassNameFilter));
+        return newLinkedHashSet(filter(classNames, packageNameClassNameFilter));
     }
 
     private URL resolveClassPathURL(URL resourceURL, String packageResourceName) {

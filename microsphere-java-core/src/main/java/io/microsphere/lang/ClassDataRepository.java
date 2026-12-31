@@ -185,7 +185,7 @@ public class ClassDataRepository {
     @Nonnull
     @Immutable
     public Set<String> getAllClassNamesInClassPaths() {
-        LinkedHashSet<String> allClassNames = new LinkedHashSet();
+        LinkedHashSet<String> allClassNames = newLinkedHashSet();
         for (Set<String> classNames : classPathToClassNamesMap.values()) {
             allClassNames.addAll(classNames);
         }
@@ -225,11 +225,11 @@ public class ClassDataRepository {
     @Nonnull
     @Immutable
     private Map<String, Set<String>> initPackageNameToClassNamesMap() {
-        LinkedHashMap<String, Set<String>> packageNameToClassNamesMap = new LinkedHashMap();
+        LinkedHashMap<String, Set<String>> packageNameToClassNamesMap = newLinkedHashMap();
         for (Entry<String, String> entry : classNameToClassPathsMap.entrySet()) {
             String className = entry.getKey();
             String packageName = resolvePackageName(className);
-            Set<String> classNamesInPackage = packageNameToClassNamesMap.computeIfAbsent(packageName, k -> new LinkedHashSet<>());
+            Set<String> classNamesInPackage = packageNameToClassNamesMap.computeIfAbsent(packageName, k -> newLinkedHashSet());
             classNamesInPackage.add(className);
         }
 

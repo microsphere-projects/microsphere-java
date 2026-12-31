@@ -25,6 +25,7 @@ import java.net.URL;
 import java.util.Properties;
 
 import static io.microsphere.classloading.MavenArtifact.create;
+import static io.microsphere.collection.PropertiesUtils.newProperties;
 
 /**
  * A resolver implementation for Maven artifact metadata, extracting information from Maven POM properties files.
@@ -116,7 +117,7 @@ public class MavenArtifactResourceResolver extends StreamArtifactResourceResolve
     @Override
     protected Artifact resolve(@Nullable URL resourceURL, @Nonnull InputStream artifactMetadataData,
                                @Nullable ClassLoader classLoader) throws IOException {
-        Properties properties = new Properties();
+        Properties properties = newProperties();
         properties.load(artifactMetadataData);
         return resolveArtifactMetaInfoInMavenPomProperties(properties, resourceURL);
     }

@@ -24,6 +24,7 @@ import java.util.function.Consumer;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
 
+import static io.microsphere.collection.ListUtils.newLinkedList;
 import static java.lang.Integer.MAX_VALUE;
 
 /**
@@ -37,7 +38,7 @@ public class TestDeque<E> extends AbstractDeque<E> {
 
     private final int maxCapacity;
 
-    private final LinkedList<E> delegate = new LinkedList<>();
+    private final LinkedList<E> delegate = newLinkedList();
 
     public TestDeque() {
         this(MAX_VALUE);

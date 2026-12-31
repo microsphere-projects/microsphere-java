@@ -32,6 +32,8 @@ import static io.microsphere.AbstractTestCase.TEST_NULL_STRING_ARRAY;
 import static io.microsphere.collection.Lists.ofList;
 import static io.microsphere.collection.MapUtils.ofEntry;
 import static io.microsphere.collection.MapUtils.toFixedMap;
+import static io.microsphere.collection.SetUtils.newLinkedHashSet;
+import static io.microsphere.collection.SetUtils.newTreeSet;
 import static io.microsphere.constants.FileConstants.CLASS_EXTENSION;
 import static io.microsphere.constants.SymbolConstants.SPACE;
 import static io.microsphere.management.JmxUtils.getClassLoadingMXBean;
@@ -79,7 +81,7 @@ import static io.microsphere.util.VersionUtils.JAVA_VERSION_12;
 import static io.microsphere.util.VersionUtils.testCurrentJavaVersion;
 import static java.lang.ClassLoader.getSystemClassLoader;
 import static java.lang.Thread.currentThread;
-import static java.lang.reflect.Modifier.isStatic;
+import static io.microsphere.reflect.Modifier.isStatic;
 import static java.net.URLClassLoader.newInstance;
 import static java.util.Collections.emptyList;
 import static java.util.Collections.emptySet;
@@ -529,11 +531,11 @@ class ClassLoaderUtilsTest extends LoggingTest implements Loggable {
         Set<Class<?>> classesSet = getAllLoadedClasses(classLoader);
         assertNotNull(classesSet);
 
-        LinkedHashSet<Class<?>> remainingClasses = new LinkedHashSet<>(allLoadedClasses);
+        LinkedHashSet<Class<?>> remainingClasses = newLinkedHashSet(allLoadedClasses);
 
         remainingClasses.addAll(classesSet);
 
-        TreeSet<Class<?>> sortedClasses = new TreeSet(new ClassComparator());
+        TreeSet<Class<?>> sortedClasses = newTreeSet(new ClassComparator());
         sortedClasses.addAll(remainingClasses);
 
         log(sortedClasses);

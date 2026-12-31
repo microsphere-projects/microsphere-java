@@ -26,6 +26,7 @@ import java.lang.reflect.TypeVariable;
 import java.util.Objects;
 
 import static io.microsphere.constants.SymbolConstants.DOLLAR_CHAR;
+import static io.microsphere.reflect.TypeUtils.isParameterizedType;
 import static io.microsphere.util.ArrayUtils.arrayEquals;
 import static io.microsphere.util.ArrayUtils.isNotEmpty;
 import static java.util.Objects.hash;
@@ -191,7 +192,7 @@ public class ParameterizedTypeImpl implements ParameterizedType {
         if (this == o) {
             return true;
         }
-        if (o instanceof ParameterizedType) {
+        if (isParameterizedType(o)) {
             // Check that information is equivalent
             ParameterizedType that = (ParameterizedType) o;
 

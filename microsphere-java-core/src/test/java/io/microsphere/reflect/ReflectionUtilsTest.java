@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 
 import static io.microsphere.collection.Lists.ofList;
+import static io.microsphere.collection.MapUtils.newHashMap;
 import static io.microsphere.reflect.ReflectionUtils.INACCESSIBLE_OBJECT_EXCEPTION_CLASS;
 import static io.microsphere.reflect.ReflectionUtils.INACCESSIBLE_OBJECT_EXCEPTION_CLASS_NAME;
 import static io.microsphere.reflect.ReflectionUtils.STACK_WALKER_CLASS;
@@ -118,7 +119,7 @@ class ReflectionUtilsTest {
         map = readFieldsAsMap(asList(1, 2, 3, 4));
         assertFalse(map.isEmpty());
 
-        HashMap<String, String> value = new HashMap(3);
+        HashMap<String, String> value = newHashMap(3);
         value.put("a", "a");
         value.put("b", "b");
         value.put("c", "c");
@@ -174,7 +175,7 @@ class ReflectionUtilsTest {
     void testReadFieldsAsMapWithCollections() {
         Parent parent = new Parent();
         parent.children = asList(new Child());
-        parent.childMap = new HashMap<>();
+        parent.childMap = newHashMap();
         parent.childMap.put("c", new Child());
 
         Map<String, Object> map = readFieldsAsMap(parent);

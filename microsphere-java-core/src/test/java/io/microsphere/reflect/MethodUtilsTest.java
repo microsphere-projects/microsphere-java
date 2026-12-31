@@ -35,6 +35,7 @@ import java.util.Objects;
 import java.util.function.Predicate;
 
 import static io.microsphere.AbstractTestCase.JACOCO_AGENT_INSTRUCTED;
+import static io.microsphere.collection.ListUtils.newArrayList;
 import static io.microsphere.collection.Lists.ofList;
 import static io.microsphere.reflect.MemberUtils.PUBLIC_MEMBER_PREDICATE;
 import static io.microsphere.reflect.MethodUtils.BANNED_METHODS_PROPERTY_NAME;
@@ -908,7 +909,7 @@ class MethodUtilsTest extends LoggingTest {
         void method();
 
         default void useLambda() {
-            new ArrayList<>().stream().toArray(Object[]::new);
+            newArrayList().stream().toArray(Object[]::new);
         }
     }
 

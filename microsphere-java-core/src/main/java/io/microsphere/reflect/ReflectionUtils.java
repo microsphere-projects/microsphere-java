@@ -13,7 +13,6 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -23,6 +22,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import static io.microsphere.collection.ListUtils.newArrayList;
+import static io.microsphere.collection.MapUtils.newIdentityHashMap;
 import static io.microsphere.collection.MapUtils.newLinkedHashMap;
 import static io.microsphere.invoke.MethodHandlesLookupUtils.findPublicStatic;
 import static io.microsphere.logging.LoggerFactory.getLogger;
@@ -454,7 +454,7 @@ public abstract class ReflectionUtils implements Utils {
         }
         // Identity-based set : cycle detection must rely on reference equality,
         // so that distinct-but-equal objects are never mistaken for the same instance
-        Set<Object> visitedInstances = newSetFromMap(new IdentityHashMap<>());
+        Set<Object> visitedInstances = newSetFromMap(newIdentityHashMap());
         return readFieldsAsMap(object, visitedInstances);
     }
 

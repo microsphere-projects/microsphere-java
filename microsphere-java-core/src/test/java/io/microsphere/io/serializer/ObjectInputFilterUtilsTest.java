@@ -30,6 +30,7 @@ import java.util.List;
 import java.util.Objects;
 
 import static io.microsphere.annotation.ConfigurationProperty.SYSTEM_PROPERTIES_SOURCE;
+import static io.microsphere.collection.ListUtils.newArrayList;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -94,7 +95,7 @@ class ObjectInputFilterUtilsTest {
         assertEquals(Integer.valueOf(1), deserializer.deserialize(serialize(1)));
         assertArrayEquals(new int[]{1, 2, 3}, (int[]) deserializer.deserialize(serialize(new int[]{1, 2, 3})));
 
-        List<String> list = new ArrayList<>(asList("a", "b"));
+        List<String> list = newArrayList(asList("a", "b"));
         assertEquals(list, deserializer.deserialize(serialize(list)));
 
         Payload payload = new Payload("name", 42);

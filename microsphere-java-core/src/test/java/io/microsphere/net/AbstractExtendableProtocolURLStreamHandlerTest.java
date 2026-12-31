@@ -23,10 +23,10 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 import java.net.Proxy;
 import java.net.URL;
-import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 
+import static io.microsphere.collection.ListUtils.newArrayList;
 import static io.microsphere.collection.ListUtils.newLinkedList;
 import static io.microsphere.collection.SetUtils.ofSet;
 import static io.microsphere.constants.SymbolConstants.DOT;
@@ -99,7 +99,7 @@ public abstract class AbstractExtendableProtocolURLStreamHandlerTest {
     @Test
     final void testCustomizeSubProtocolURLConnectionFactories() {
         CompositeSubProtocolURLConnectionFactory factory = new CompositeSubProtocolURLConnectionFactory();
-        List<SubProtocolURLConnectionFactory> customizedFactories = new ArrayList<>();
+        List<SubProtocolURLConnectionFactory> customizedFactories = newArrayList();
         handler.customizeSubProtocolURLConnectionFactories(factories -> {
             factories.add(factory);
             customizedFactories.addAll(factories);
