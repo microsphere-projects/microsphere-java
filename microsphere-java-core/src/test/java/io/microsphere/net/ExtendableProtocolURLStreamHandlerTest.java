@@ -24,10 +24,10 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 import java.net.MalformedURLException;
 import java.net.URL;
-import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 
+import static io.microsphere.collection.ListUtils.newArrayList;
 import static io.microsphere.collection.ListUtils.newLinkedList;
 import static io.microsphere.collection.Lists.ofList;
 import static io.microsphere.collection.SetUtils.ofSet;
@@ -175,7 +175,7 @@ class ExtendableProtocolURLStreamHandlerTest {
     @Test
     void testCustomizeSubProtocolURLConnectionFactories() {
         CompositeSubProtocolURLConnectionFactory factory = new CompositeSubProtocolURLConnectionFactory();
-        List<SubProtocolURLConnectionFactory> customizedFactories = new ArrayList<>();
+        List<SubProtocolURLConnectionFactory> customizedFactories = newArrayList();
         handler.customizeSubProtocolURLConnectionFactories(factories -> {
             factories.add(factory);
             customizedFactories.addAll(factories);

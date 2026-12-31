@@ -34,6 +34,7 @@ import java.util.List;
 import java.util.function.Consumer;
 
 import static io.microsphere.collection.ListUtils.newLinkedList;
+import static io.microsphere.reflect.ConstructorUtils.findDeclaredConstructors;
 import static io.microsphere.reflect.MethodUtils.isIsMethod;
 import static io.microsphere.util.ClassUtils.getTypeName;
 import static java.util.Objects.nonNull;
@@ -188,8 +189,7 @@ public class MBeanInfoBuilder extends MBeanDescribableBuilder<MBeanInfoBuilder> 
             builder.operation(methodDescriptor);
         }
 
-        Constructor<?>[] constructors = beanClass.getDeclaredConstructors();
-        for (Constructor<?> constructor : constructors) {
+        for (Constructor<?> constructor : findDeclaredConstructors(beanClass)) {
             builder.constructor(constructor);
         }
 

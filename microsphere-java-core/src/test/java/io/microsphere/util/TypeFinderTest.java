@@ -20,6 +20,8 @@ import static io.microsphere.AbstractTestCase.assertValues;
 import static io.microsphere.collection.ListUtils.newArrayList;
 import static io.microsphere.collection.Lists.ofList;
 import static io.microsphere.reflect.TypeUtils.NON_OBJECT_TYPE_FILTER;
+import static io.microsphere.reflect.TypeUtils.isParameterizedType;
+import static io.microsphere.reflect.TypeUtils.isTypeVariable;
 import static io.microsphere.util.ArrayUtils.ofArray;
 import static io.microsphere.util.TypeFinder.Include.HIERARCHICAL;
 import static io.microsphere.util.TypeFinder.Include.INTERFACES;
@@ -251,7 +253,7 @@ class TypeFinderTest {
 
     private void assertStringIntegerF1(Type type) {
         assertNotNull(type);
-        assertTrue(type instanceof ParameterizedType);
+        assertTrue(isParameterizedType(type));
         ParameterizedType parameterizedType = (ParameterizedType) type;
         assertEquals(StringIntegerF1.class, parameterizedType.getRawType());
         assertEquals(Boolean.class, parameterizedType.getActualTypeArguments()[0]);
@@ -259,20 +261,20 @@ class TypeFinderTest {
 
     private void assertBF3(Type type) {
         assertNotNull(type);
-        assertTrue(type instanceof ParameterizedType);
+        assertTrue(isParameterizedType(type));
         ParameterizedType parameterizedType = (ParameterizedType) type;
         assertEquals(BF3.class, parameterizedType.getRawType());
         assertEquals(String.class, parameterizedType.getActualTypeArguments()[0]);
 
         Type type1 = parameterizedType.getActualTypeArguments()[1];
-        assertTrue(type1 instanceof TypeVariable);
+        assertTrue(isTypeVariable(type1));
         TypeVariable typeVariable1 = (TypeVariable) type1;
         assertEquals("U", typeVariable1.getName());
         assertEquals(1, typeVariable1.getBounds().length);
         assertEquals(Object.class, typeVariable1.getBounds()[0]);
 
         Type type2 = parameterizedType.getActualTypeArguments()[2];
-        assertTrue(type2 instanceof TypeVariable);
+        assertTrue(isTypeVariable(type2));
         TypeVariable typeVariable2 = (TypeVariable) type2;
         assertEquals("R", typeVariable2.getName());
         assertEquals(1, typeVariable2.getBounds().length);
@@ -281,12 +283,12 @@ class TypeFinderTest {
 
     private void assertStringBF2(Type type) {
         assertNotNull(type);
-        assertTrue(type instanceof ParameterizedType);
+        assertTrue(isParameterizedType(type));
         ParameterizedType parameterizedType = (ParameterizedType) type;
         assertEquals(StringBF2.class, parameterizedType.getRawType());
         assertEquals(Integer.class, parameterizedType.getActualTypeArguments()[0]);
         Type type1 = parameterizedType.getActualTypeArguments()[1];
-        assertTrue(type1 instanceof TypeVariable);
+        assertTrue(isTypeVariable(type1));
         TypeVariable typeVariable = (TypeVariable) type1;
         assertEquals("R", typeVariable.getName());
         assertEquals(Object.class, typeVariable.getBounds()[0]);
@@ -294,26 +296,26 @@ class TypeFinderTest {
 
     private void assertBiFunction(Type type) {
         assertNotNull(type);
-        assertTrue(type instanceof ParameterizedType);
+        assertTrue(isParameterizedType(type));
         ParameterizedType parameterizedType = (ParameterizedType) type;
         assertEquals(BiFunction.class, parameterizedType.getRawType());
 
         Type type1 = parameterizedType.getActualTypeArguments()[0];
-        assertTrue(type1 instanceof TypeVariable);
+        assertTrue(isTypeVariable(type1));
         TypeVariable typeVariable = (TypeVariable) type1;
         assertEquals("T", typeVariable.getName());
         assertEquals(1, typeVariable.getBounds().length);
         assertEquals(Object.class, typeVariable.getBounds()[0]);
 
         Type type2 = parameterizedType.getActualTypeArguments()[1];
-        assertTrue(type2 instanceof TypeVariable);
+        assertTrue(isTypeVariable(type2));
         TypeVariable typeVariable1 = (TypeVariable) type2;
         assertEquals("U", typeVariable1.getName());
         assertEquals(1, typeVariable1.getBounds().length);
         assertEquals(Object.class, typeVariable1.getBounds()[0]);
 
         Type type3 = parameterizedType.getActualTypeArguments()[2];
-        assertTrue(type3 instanceof TypeVariable);
+        assertTrue(isTypeVariable(type3));
         TypeVariable typeVariable2 = (TypeVariable) type3;
         assertEquals("R", typeVariable2.getName());
         assertEquals(1, typeVariable2.getBounds().length);

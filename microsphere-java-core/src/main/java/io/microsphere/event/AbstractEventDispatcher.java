@@ -40,6 +40,7 @@ import static io.microsphere.lang.function.ThrowableAction.execute;
 import static io.microsphere.logging.LoggerFactory.getLogger;
 import static io.microsphere.util.Assert.assertNotNull;
 import static io.microsphere.util.ClassLoaderUtils.getDefaultClassLoader;
+import static io.microsphere.util.ClassUtils.isAssignableFrom;
 import static io.microsphere.util.ServiceLoaderUtils.loadServicesList;
 import static java.util.Collections.sort;
 import static java.util.Collections.unmodifiableList;
@@ -166,7 +167,7 @@ public abstract class AbstractEventDispatcher implements EventDispatcher {
     public void dispatch(@Nonnull Event event) {
         // execute in sequential or parallel execution model
         getExecutor().execute(() -> {
-            sortedListeners(entry -> entry.getKey().isAssignableFrom(event.getClass()))
+            sortedListeners(entry -> isAssignableFrom(entry.getKey(), event.getClass()))
                     .forEach(listener -> {
                         if (listener instanceof ConditionalEventListener) {
                             ConditionalEventListener predicateEventListener = (ConditionalEventListener) listener;

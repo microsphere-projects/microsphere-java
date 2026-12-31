@@ -44,6 +44,7 @@ import static io.microsphere.collection.QueueUtils.singletonDeque;
 import static io.microsphere.collection.QueueUtils.singletonQueue;
 import static io.microsphere.collection.QueueUtils.unmodifiableDeque;
 import static io.microsphere.collection.QueueUtils.unmodifiableQueue;
+import static io.microsphere.collection.SetUtils.newHashSet;
 import static io.microsphere.util.ArrayUtils.EMPTY_STRING_ARRAY;
 import static java.util.Arrays.asList;
 import static java.util.Collections.emptyIterator;
@@ -276,7 +277,7 @@ class QueueUtilsTest {
 
     @Test
     void testNewArrayDequeWithSet() {
-        HashSet<String> source = new HashSet<>(asList("a", "b", "c"));
+        HashSet<String> source = newHashSet(asList("a", "b", "c"));
         ArrayDeque<String> deque = newArrayDeque(source);
         assertNotNull(deque);
         assertEquals(3, deque.size());

@@ -20,8 +20,8 @@ package io.microsphere.collection;
 import org.junit.jupiter.api.Test;
 
 import java.util.Deque;
-import java.util.LinkedList;
 
+import static io.microsphere.collection.ListUtils.newLinkedList;
 import static io.microsphere.collection.QueueUtils.emptyDeque;
 import static io.microsphere.collection.ReversedDeque.of;
 import static io.microsphere.util.ArrayUtils.ofArray;
@@ -39,7 +39,7 @@ class ReversedDequeTest extends MutableDequeTest<Deque<Object>> {
 
     @Override
     protected Deque<Object> newInstance() {
-        return of(of(new LinkedList<>()));
+        return of(of(newLinkedList()));
     }
 
     @Test

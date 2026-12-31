@@ -19,13 +19,13 @@ package io.microsphere.collection;
 import io.microsphere.Loggable;
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Objects;
 
 import static io.microsphere.AbstractTestCase.TEST_ELEMENT;
+import static io.microsphere.collection.ListUtils.newArrayList;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -65,7 +65,7 @@ public abstract class ReadOnlyIteratorTest implements Loggable {
 
     @Test
     void testForEachRemaining() {
-        List<Object> consumedValues = new ArrayList<>();
+        List<Object> consumedValues = newArrayList();
         instance.forEachRemaining(value -> {
             consumedValues.add(value);
             log("value : {}", value);

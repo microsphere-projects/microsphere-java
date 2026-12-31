@@ -28,7 +28,6 @@ import io.microsphere.logging.Logger;
 import io.microsphere.reflect.ConstructorUtils;
 
 import java.io.File;
-import java.lang.reflect.Modifier;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.net.URL;
@@ -49,6 +48,7 @@ import java.util.jar.JarFile;
 import static io.microsphere.collection.CollectionUtils.isEmpty;
 import static io.microsphere.collection.CollectionUtils.size;
 import static io.microsphere.collection.MapUtils.newFixedLinkedHashMap;
+import static io.microsphere.collection.MapUtils.newWeakHashMap;
 import static io.microsphere.collection.SetUtils.newFixedLinkedHashSet;
 import static io.microsphere.collection.SetUtils.newLinkedHashSet;
 import static io.microsphere.collection.SetUtils.ofSet;
@@ -70,8 +70,10 @@ import static io.microsphere.lang.function.Predicates.EMPTY_PREDICATE_ARRAY;
 import static io.microsphere.logging.LoggerFactory.getLogger;
 import static io.microsphere.net.URLUtils.resolveProtocol;
 import static io.microsphere.reflect.MethodUtils.findFunctionalInterfaceMethod;
+import static io.microsphere.reflect.Modifier.isAbstract;
 import static io.microsphere.reflect.Modifier.isAnnotation;
 import static io.microsphere.reflect.Modifier.isSynthetic;
+import static io.microsphere.util.AnnotationUtils.isAnnotationPresent;
 import static io.microsphere.util.ArrayUtils.EMPTY_CLASS_ARRAY;
 import static io.microsphere.util.ArrayUtils.isEmpty;
 import static io.microsphere.util.ArrayUtils.length;
@@ -86,7 +88,6 @@ import static io.microsphere.util.StringUtils.substringBetween;
 import static io.microsphere.util.TypeFinder.classFinder;
 import static java.lang.Boolean.FALSE;
 import static java.lang.Boolean.TRUE;
-import static java.lang.reflect.Modifier.isAbstract;
 import static java.util.Collections.addAll;
 import static java.util.Collections.emptyList;
 import static java.util.Collections.emptySet;
@@ -320,7 +321,7 @@ public abstract class ClassUtils implements Utils {
      * }</pre>
      *
      */
-    static final Map<Class<?>, Boolean> concreteClassCache = synchronizedMap(new WeakHashMap<>());
+    static final Map<Class<?>, Boolean> concreteClassCache = synchronizedMap(newWeakHashMap());
 
     private static final FileExtensionFilter JAR_FILE_EXTENSION_FILTER = of(JAR_EXTENSION);
 
@@ -710,7 +711,7 @@ public abstract class ClassUtils implements Utils {
             return false;
         }
         // Trusted by the Java compiler, if the interface is annotated with @FunctionalInterface, it is a functional interface.
-        if (type.isAnnotationPresent(FunctionalInterface.class)) {
+        if (isAnnotationPresent(type, FunctionalInterface.class)) {
             return true;
         }
         return findFunctionalInterfaceMethod(type) != null;
@@ -765,7 +766,7 @@ public abstract class ClassUtils implements Utils {
      * @see java.lang.reflect.Modifier#isFinal(int)
      */
     public static boolean isFinal(@Nullable Class<?> type) {
-        return type != null && Modifier.isFinal(type.getModifiers());
+        return type != null && io.microsphere.reflect.Modifier.isFinal(type.getModifiers());
     }
 
     /**

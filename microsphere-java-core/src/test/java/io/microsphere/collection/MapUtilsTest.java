@@ -357,11 +357,11 @@ class MapUtilsTest {
         cloneMap = shallowCloneMap(map);
         assertEquals(map, cloneMap);
 
-        map = new IdentityHashMap(map);
+        map = newIdentityHashMap(map);
         cloneMap = shallowCloneMap(map);
         assertEquals(map, cloneMap);
 
-        map = new ConcurrentSkipListMap<>(map);
+        map = newConcurrentSkipListMap(map);
         cloneMap = shallowCloneMap(map);
         assertEquals(map, cloneMap);
 

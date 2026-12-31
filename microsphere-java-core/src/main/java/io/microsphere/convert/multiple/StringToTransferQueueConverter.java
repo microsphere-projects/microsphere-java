@@ -22,6 +22,8 @@ import io.microsphere.annotation.Nullable;
 import java.util.concurrent.LinkedTransferQueue;
 import java.util.concurrent.TransferQueue;
 
+import static io.microsphere.collection.QueueUtils.newLinkedTransferQueue;
+
 /**
  * The class to convert {@link String} to {@link TransferQueue}-based value
  *
@@ -32,6 +34,6 @@ public class StringToTransferQueueConverter extends StringToIterableConverter<Tr
     @Override
     @Nonnull
     protected TransferQueue createMultiValue(int size, @Nullable Class<?> multiValueType) {
-        return new LinkedTransferQueue();
+        return newLinkedTransferQueue();
     }
 }

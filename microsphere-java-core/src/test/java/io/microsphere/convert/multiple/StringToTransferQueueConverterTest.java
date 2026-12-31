@@ -38,6 +38,7 @@ import java.util.concurrent.LinkedTransferQueue;
 import java.util.concurrent.TransferQueue;
 
 import static io.microsphere.collection.Lists.ofList;
+import static io.microsphere.collection.QueueUtils.newLinkedTransferQueue;
 import static java.lang.Integer.MAX_VALUE;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -89,7 +90,7 @@ class StringToTransferQueueConverterTest {
     @Test
     void testConvert() {
 
-        TransferQueue values = new LinkedTransferQueue(ofList(1, 2, 3));
+        TransferQueue values = newLinkedTransferQueue(ofList(1, 2, 3));
 
         TransferQueue result = (TransferQueue) converter.convert("1,2,3", List.class, Integer.class);
 

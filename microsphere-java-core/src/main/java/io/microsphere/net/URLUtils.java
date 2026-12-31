@@ -21,7 +21,6 @@ import java.net.URLEncoder;
 import java.net.URLStreamHandler;
 import java.net.URLStreamHandlerFactory;
 import java.util.LinkedHashMap;
-import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -30,6 +29,7 @@ import java.util.jar.JarFile;
 
 import static io.microsphere.collection.CollectionUtils.size;
 import static io.microsphere.collection.ListUtils.first;
+import static io.microsphere.collection.ListUtils.newLinkedList;
 import static io.microsphere.collection.Lists.ofList;
 import static io.microsphere.collection.MapUtils.isEmpty;
 import static io.microsphere.collection.MapUtils.newFixedLinkedHashMap;
@@ -1678,7 +1678,7 @@ public abstract class URLUtils implements Utils {
                 String value = len > 1 ? nameAndValue[1] : EMPTY;
                 List<String> paramValueList = parametersMap.get(name);
                 if (paramValueList == null) {
-                    paramValueList = new LinkedList();
+                    paramValueList = newLinkedList();
                     parametersMap.put(name, paramValueList);
                 }
                 paramValueList.add(value);

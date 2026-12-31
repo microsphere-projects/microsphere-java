@@ -19,12 +19,12 @@ package io.microsphere.io.serializer;
 import io.microsphere.annotation.Nonnull;
 import io.microsphere.annotation.Nullable;
 
-import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 
 import static io.microsphere.collection.ListUtils.first;
 import static io.microsphere.collection.ListUtils.last;
+import static io.microsphere.collection.ListUtils.newLinkedList;
 import static io.microsphere.collection.MapUtils.newHashMap;
 import static io.microsphere.reflect.TypeUtils.resolveTypeArgumentClasses;
 import static io.microsphere.util.ClassLoaderUtils.getDefaultClassLoader;
@@ -74,7 +74,7 @@ public class Deserializers {
         for (Deserializer deserializer : loadServicesList(Deserializer.class, classLoader)) {
             List<Class<?>> typeArguments = resolveTypeArgumentClasses(deserializer.getClass());
             Class<?> targetClass = first(typeArguments);
-            List<Deserializer> deserializers = typedDeserializers.computeIfAbsent(targetClass, k -> new LinkedList());
+            List<Deserializer> deserializers = typedDeserializers.computeIfAbsent(targetClass, k -> newLinkedList());
             deserializers.add(deserializer);
         }
     }

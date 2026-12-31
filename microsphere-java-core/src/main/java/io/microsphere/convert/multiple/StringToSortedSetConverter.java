@@ -20,7 +20,8 @@ import io.microsphere.annotation.Nonnull;
 import io.microsphere.annotation.Nullable;
 
 import java.util.SortedSet;
-import java.util.TreeSet;
+
+import static io.microsphere.collection.SetUtils.newTreeSet;
 
 /**
  * The class to convert {@link String} to {@link SortedSet}-based value
@@ -32,6 +33,6 @@ public class StringToSortedSetConverter extends StringToIterableConverter<Sorted
     @Override
     @Nonnull
     protected SortedSet createMultiValue(int size, @Nullable Class<?> multiValueType) {
-        return new TreeSet();
+        return newTreeSet();
     }
 }

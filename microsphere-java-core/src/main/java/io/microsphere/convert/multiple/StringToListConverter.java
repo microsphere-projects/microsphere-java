@@ -19,8 +19,9 @@ package io.microsphere.convert.multiple;
 import io.microsphere.annotation.Nonnull;
 import io.microsphere.annotation.Nullable;
 
-import java.util.ArrayList;
 import java.util.List;
+
+import static io.microsphere.collection.ListUtils.newArrayList;
 
 /**
  * The class to convert {@link String} to {@link List}-based value
@@ -32,6 +33,6 @@ public class StringToListConverter extends StringToIterableConverter<List> {
     @Override
     @Nonnull
     protected List createMultiValue(int size, @Nullable Class<?> multiValueType) {
-        return new ArrayList(size);
+        return newArrayList(size);
     }
 }

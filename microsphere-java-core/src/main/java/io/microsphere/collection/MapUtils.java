@@ -944,17 +944,17 @@ public abstract class MapUtils implements Utils {
     @Nonnull
     public static <K, V> Map<K, V> shallowCloneMap(@Nonnull Map<K, V> source) {
         if (source instanceof LinkedHashMap) {
-            return new LinkedHashMap(source);
+            return newLinkedHashMap(source);
         } else if (source instanceof ConcurrentNavigableMap) {
-            return new ConcurrentSkipListMap(source);
+            return newConcurrentSkipListMap(source);
         } else if (source instanceof SortedMap) {
-            return new TreeMap(source);
+            return newTreeMap(source);
         } else if (source instanceof ConcurrentMap) {
-            return new ConcurrentHashMap<>(source);
+            return newConcurrentHashMap(source);
         } else if (source instanceof IdentityHashMap) {
-            return new IdentityHashMap(source);
+            return newIdentityHashMap(source);
         } else {
-            return new HashMap(source);
+            return newHashMap(source);
         }
     }
 
