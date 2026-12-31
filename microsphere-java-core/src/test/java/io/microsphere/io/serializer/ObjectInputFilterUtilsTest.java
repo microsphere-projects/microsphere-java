@@ -38,6 +38,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
+import static io.microsphere.reflect.FieldUtils.findField;
 import static java.util.Arrays.asList;
 import static java.util.Objects.hash;
 
@@ -177,15 +178,15 @@ class ObjectInputFilterUtilsTest {
     }
 
     @Test
-    void testConfigurationPropertyAnnotations() throws NoSuchFieldException {
+    void testConfigurationPropertyAnnotations() {
         assertConfigurationProperty("MAX_DEPTH_PROPERTY_KEY", int.class, ObjectInputFilterUtils.DEFAULT_MAX_DEPTH_PROPERTY_VALUE);
         assertConfigurationProperty("MAX_ARRAY_PROPERTY_KEY", long.class, ObjectInputFilterUtils.DEFAULT_MAX_ARRAY_PROPERTY_VALUE);
         assertConfigurationProperty("MAX_REFERENCES_PROPERTY_KEY", long.class, ObjectInputFilterUtils.DEFAULT_MAX_REFERENCES_PROPERTY_VALUE);
         assertConfigurationProperty("MAX_BYTES_PROPERTY_KEY", long.class, ObjectInputFilterUtils.DEFAULT_MAX_BYTES_PROPERTY_VALUE);
     }
 
-    private static void assertConfigurationProperty(String fieldName, Class<?> type, String defaultValue) throws NoSuchFieldException {
-        ConfigurationProperty annotation = ObjectInputFilterUtils.class.getField(fieldName)
+    private static void assertConfigurationProperty(String fieldName, Class<?> type, String defaultValue) {
+        ConfigurationProperty annotation = findField(ObjectInputFilterUtils.class, fieldName)
                 .getAnnotation(ConfigurationProperty.class);
         assertNotNull(annotation, fieldName + " must be annotated with @ConfigurationProperty");
         assertEquals(type, annotation.type());

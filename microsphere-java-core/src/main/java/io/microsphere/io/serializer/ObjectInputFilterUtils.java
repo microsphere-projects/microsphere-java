@@ -24,7 +24,6 @@ import io.microsphere.util.Utils;
 
 import java.io.ObjectInputStream;
 import java.lang.reflect.InvocationHandler;
-import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.List;
 import java.util.Set;
@@ -35,6 +34,7 @@ import static io.microsphere.collection.Lists.ofList;
 import static io.microsphere.collection.Sets.ofSet;
 import static io.microsphere.logging.LoggerFactory.getLogger;
 import static io.microsphere.reflect.MethodUtils.findMethod;
+import static io.microsphere.reflect.MethodUtils.invokeMethod;
 import static io.microsphere.util.ArrayUtils.ofArray;
 import static io.microsphere.util.ClassLoaderUtils.getDefaultClassLoader;
 import static io.microsphere.util.ClassLoaderUtils.loadClass;
@@ -332,8 +332,8 @@ public abstract class ObjectInputFilterUtils implements Utils {
         }
         Object filter = createFilterProxy(classFilter);
         try {
-            SET_FILTER_METHOD.invoke(objectInputStream, filter);
-        } catch (IllegalAccessException | InvocationTargetException e) {
+            invokeMethod(objectInputStream, SET_FILTER_METHOD, filter);
+        } catch (RuntimeException e) {
             // Installing the filter should not fail in practice; if it does, degrade to unfiltered
             // deserialization rather than breaking the caller.
             logger.warn("Failed to install ObjectInputFilter on ObjectInputStream; falling back to unfiltered deserialization", e);
@@ -397,30 +397,35 @@ public abstract class ObjectInputFilterUtils implements Utils {
     }
 
     private static Object checkInput(Object filterInfo, @Nullable Predicate<Class<?>> classFilter) {
+        int depth;
+        long arrayLength;
+        long references;
+        long streamBytes;
+        Class<?> serialClass;
         try {
-            int depth = ((Number) DEPTH_METHOD.invoke(filterInfo)).intValue();
-            long arrayLength = ((Number) ARRAY_LENGTH_METHOD.invoke(filterInfo)).longValue();
-            long references = ((Number) REFERENCES_METHOD.invoke(filterInfo)).longValue();
-            long streamBytes = ((Number) STREAM_BYTES_METHOD.invoke(filterInfo)).longValue();
-            if (depth > MAX_DEPTH || arrayLength > MAX_ARRAY || references > MAX_REFERENCES || streamBytes > MAX_BYTES) {
-                return STATUS_REJECTED;
-            }
-            Class<?> serialClass = (Class<?>) SERIAL_CLASS_METHOD.invoke(filterInfo);
-            Class<?> type = resolveComponentType(serialClass);
-            if (type != null && !type.isPrimitive()) {
-                if (classFilter != null) {
-                    return classFilter.test(type) ? STATUS_ALLOWED : STATUS_REJECTED;
-                }
-                if (isDenied(type)) {
-                    return STATUS_REJECTED;
-                }
-            }
-            return STATUS_UNDECIDED;
-        } catch (IllegalAccessException | InvocationTargetException e) {
+            depth = ((Number) invokeMethod(filterInfo, DEPTH_METHOD)).intValue();
+            arrayLength = ((Number) invokeMethod(filterInfo, ARRAY_LENGTH_METHOD)).longValue();
+            references = ((Number) invokeMethod(filterInfo, REFERENCES_METHOD)).longValue();
+            streamBytes = ((Number) invokeMethod(filterInfo, STREAM_BYTES_METHOD)).longValue();
+            serialClass = (Class<?>) invokeMethod(filterInfo, SERIAL_CLASS_METHOD);
+        } catch (RuntimeException e) {
             // The FilterInfo accessors are stable JDK API; if inspection ever fails, leave the decision
             // to the platform rather than breaking legitimate deserialization.
             return STATUS_UNDECIDED;
         }
+        if (depth > MAX_DEPTH || arrayLength > MAX_ARRAY || references > MAX_REFERENCES || streamBytes > MAX_BYTES) {
+            return STATUS_REJECTED;
+        }
+        Class<?> type = resolveComponentType(serialClass);
+        if (type != null && !type.isPrimitive()) {
+            if (classFilter != null) {
+                return classFilter.test(type) ? STATUS_ALLOWED : STATUS_REJECTED;
+            }
+            if (isDenied(type)) {
+                return STATUS_REJECTED;
+            }
+        }
+        return STATUS_UNDECIDED;
     }
 
     /**

@@ -18,7 +18,6 @@ package io.microsphere.event;
 
 import io.microsphere.annotation.Nonnull;
 import io.microsphere.lang.Prioritized;
-import io.microsphere.lang.function.ThrowableFunction;
 
 import java.lang.reflect.Method;
 import java.util.HashMap;
@@ -27,7 +26,8 @@ import java.util.Set;
 
 import static io.microsphere.collection.MapUtils.newHashMap;
 import static io.microsphere.collection.SetUtils.newLinkedHashSet;
-import static io.microsphere.lang.function.ThrowableConsumer.execute;
+import static io.microsphere.reflect.MethodUtils.findMethod;
+import static io.microsphere.reflect.MethodUtils.invokeMethod;
 import static java.util.Collections.emptySet;
 import static java.util.stream.Stream.of;
 
@@ -90,7 +90,7 @@ public abstract class GenericEventListener implements EventListener<Event> {
     }
 
     private Method findOnEventMethod() {
-        return ThrowableFunction.execute(getClass(), listenerClass -> listenerClass.getMethod("onEvent", Event.class));
+        return findMethod(getClass(), "onEvent", Event.class);
     }
 
     private Map<Class<?>, Set<Method>> findHandleEventMethods() {
@@ -106,11 +106,7 @@ public abstract class GenericEventListener implements EventListener<Event> {
 
     public final void onEvent(@Nonnull Event event) {
         Class<?> eventClass = event.getClass();
-        handleEventMethods.getOrDefault(eventClass, emptySet()).forEach(method -> {
-            execute(method, m -> {
-                m.invoke(this, event);
-            });
-        });
+        handleEventMethods.getOrDefault(eventClass, emptySet()).forEach(method -> invokeMethod(true, this, method, event));
     }
 
     /**

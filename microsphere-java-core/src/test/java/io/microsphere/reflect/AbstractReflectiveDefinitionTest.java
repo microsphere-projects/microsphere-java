@@ -13,6 +13,7 @@ import static io.microsphere.collection.Lists.ofList;
 import static io.microsphere.lang.DeprecationTest.DEPRECATION;
 import static io.microsphere.lang.DeprecationTest.SINCE;
 import static io.microsphere.reflect.ConstructorUtils.findConstructor;
+import static io.microsphere.reflect.ConstructorUtils.newInstance;
 import static io.microsphere.util.ArrayUtils.ofArray;
 import static io.microsphere.util.Version.ofVersion;
 import static java.lang.Boolean.valueOf;
@@ -66,7 +67,7 @@ public abstract class AbstractReflectiveDefinitionTest<D extends ReflectiveDefin
                 index++;
             }
             Constructor constructor = findConstructor(defintionClass, parameterTypes);
-            definitions.add((D) constructor.newInstance(arguments));
+            definitions.add((D) newInstance(constructor, arguments));
         }
     }
 

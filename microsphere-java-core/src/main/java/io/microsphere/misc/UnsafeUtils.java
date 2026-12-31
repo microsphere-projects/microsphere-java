@@ -565,9 +565,11 @@ public abstract class UnsafeUtils implements Utils {
      */
     static Object getUnsafe() {
         final PrivilegedExceptionAction<Object> action = () -> {
-            Field theUnsafe = UNSAFE_CLASS.getDeclaredField("theUnsafe");
-            theUnsafe.setAccessible(true);
-            return theUnsafe.get(null);
+            Object unsafe = getStaticFieldValue(true, UNSAFE_CLASS, "theUnsafe");
+            if (unsafe == null) {
+                throw new UnsupportedOperationException("Current JVM does not support sun.misc.Unsafe");
+            }
+            return unsafe;
         };
         return execute(() -> doPrivileged(action), e -> {
             throw new UnsupportedOperationException("Current JVM does not support sun.misc.Unsafe", e);
