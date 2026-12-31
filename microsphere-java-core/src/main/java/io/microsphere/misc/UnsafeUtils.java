@@ -11,6 +11,7 @@ import java.security.PrivilegedExceptionAction;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 
+import static io.microsphere.collection.MapUtils.newConcurrentHashMap;
 import static io.microsphere.lang.function.ThrowableSupplier.execute;
 import static io.microsphere.reflect.FieldUtils.findField;
 import static io.microsphere.reflect.FieldUtils.getFieldValue;
@@ -558,7 +559,7 @@ public abstract class UnsafeUtils implements Utils {
     /**
      * Offset Cache,
      */
-    private static final ConcurrentMap<String, Long> offsetCache = new ConcurrentHashMap<>();
+    private static final ConcurrentMap<String, Long> offsetCache = newConcurrentHashMap();
 
     /**
      * @return the {@link sun.misc.Unsafe} instance

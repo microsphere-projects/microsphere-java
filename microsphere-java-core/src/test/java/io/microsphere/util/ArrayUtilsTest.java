@@ -23,13 +23,13 @@ import java.io.File;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Parameter;
 import java.net.URL;
-import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Enumeration;
 import java.util.List;
 
 import static io.microsphere.AbstractTestCase.TEST_NULL_OBJECT_ARRAY;
 import static io.microsphere.collection.EnumerationUtils.ofEnumeration;
+import static io.microsphere.collection.ListUtils.newArrayList;
 import static io.microsphere.collection.Lists.ofList;
 import static io.microsphere.util.ArrayUtils.EMPTY_ANNOTATION_ARRAY;
 import static io.microsphere.util.ArrayUtils.EMPTY_BOOLEAN_ARRAY;
@@ -914,7 +914,7 @@ class ArrayUtilsTest implements Loggable {
     @Test
     void testForEachWithConsumerOnBooleanArray() {
         boolean[] values = ofBooleans(true);
-        List<Boolean> visitedValues = new ArrayList<>();
+        List<Boolean> visitedValues = newArrayList();
         forEach(values, value -> {
             visitedValues.add(value);
             log("forEach(value : {})", value);
@@ -925,7 +925,7 @@ class ArrayUtilsTest implements Loggable {
     @Test
     void testForEachWithConsumerOnByteArray() {
         byte[] values = ofBytes((byte) 1);
-        List<Byte> visitedValues = new ArrayList<>();
+        List<Byte> visitedValues = newArrayList();
         forEach(values, value -> {
             visitedValues.add(value);
             log("forEach(value : {})", value);
@@ -936,7 +936,7 @@ class ArrayUtilsTest implements Loggable {
     @Test
     void testForEachWithConsumerOnCharArray() {
         char[] values = ofChars('A');
-        List<Character> visitedValues = new ArrayList<>();
+        List<Character> visitedValues = newArrayList();
         forEach(values, value -> {
             visitedValues.add(value);
             log("forEach(value : {})", value);
@@ -947,7 +947,7 @@ class ArrayUtilsTest implements Loggable {
     @Test
     void testForEachWithConsumerOnShortArray() {
         short[] values = ofShorts((short) 1);
-        List<Short> visitedValues = new ArrayList<>();
+        List<Short> visitedValues = newArrayList();
         forEach(values, value -> {
             visitedValues.add(value);
             log("forEach(value : {})", value);
@@ -958,7 +958,7 @@ class ArrayUtilsTest implements Loggable {
     @Test
     void testForEachWithConsumerOnIntArray() {
         int[] values = ofInts(1);
-        List<Integer> visitedValues = new ArrayList<>();
+        List<Integer> visitedValues = newArrayList();
         forEach(values, value -> {
             visitedValues.add(value);
             log("forEach(value : {})", value);
@@ -969,7 +969,7 @@ class ArrayUtilsTest implements Loggable {
     @Test
     void testForEachWithConsumerOnLongArray() {
         long[] values = ofLongs(1L);
-        List<Long> visitedValues = new ArrayList<>();
+        List<Long> visitedValues = newArrayList();
         forEach(values, value -> {
             visitedValues.add(value);
             log("forEach(value : {})", value);
@@ -980,7 +980,7 @@ class ArrayUtilsTest implements Loggable {
     @Test
     void testForEachWithConsumerOnFloatArray() {
         float[] values = ofFloats(1F);
-        List<Float> visitedValues = new ArrayList<>();
+        List<Float> visitedValues = newArrayList();
         forEach(values, value -> {
             visitedValues.add(value);
             log("forEach(value : {})", value);
@@ -991,7 +991,7 @@ class ArrayUtilsTest implements Loggable {
     @Test
     void testForEachWithConsumerOnDoubleArray() {
         double[] values = ofDoubles(1D);
-        List<Double> visitedValues = new ArrayList<>();
+        List<Double> visitedValues = newArrayList();
         forEach(values, value -> {
             visitedValues.add(value);
             log("forEach(value : {})", value);
@@ -1002,7 +1002,7 @@ class ArrayUtilsTest implements Loggable {
     @Test
     void testForEachWithConsumerOnObjectArray() {
         Object[] values = of("A");
-        List<Object> visitedValues = new ArrayList<>();
+        List<Object> visitedValues = newArrayList();
         forEach(values, value -> {
             visitedValues.add(value);
             log("forEach(value : {})", value);
@@ -1013,8 +1013,8 @@ class ArrayUtilsTest implements Loggable {
     @Test
     void testForEachWithBiConsumerOnBooleanArray() {
         boolean[] values = ofBooleans(true);
-        List<Integer> visitedIndices = new ArrayList<>();
-        List<Boolean> visitedValues = new ArrayList<>();
+        List<Integer> visitedIndices = newArrayList();
+        List<Boolean> visitedValues = newArrayList();
         forEach(values, (index, value) -> {
             visitedIndices.add(index);
             visitedValues.add(value);
@@ -1027,8 +1027,8 @@ class ArrayUtilsTest implements Loggable {
     @Test
     void testForEachWithBiConsumerOnByteArray() {
         byte[] values = ofBytes((byte) 1);
-        List<Integer> visitedIndices = new ArrayList<>();
-        List<Byte> visitedValues = new ArrayList<>();
+        List<Integer> visitedIndices = newArrayList();
+        List<Byte> visitedValues = newArrayList();
         forEach(values, (index, value) -> {
             visitedIndices.add(index);
             visitedValues.add(value);
@@ -1041,8 +1041,8 @@ class ArrayUtilsTest implements Loggable {
     @Test
     void testForEachWithBiConsumerOnCharArray() {
         char[] values = ofChars('A');
-        List<Integer> visitedIndices = new ArrayList<>();
-        List<Character> visitedValues = new ArrayList<>();
+        List<Integer> visitedIndices = newArrayList();
+        List<Character> visitedValues = newArrayList();
         forEach(values, (index, value) -> {
             visitedIndices.add(index);
             visitedValues.add(value);
@@ -1055,8 +1055,8 @@ class ArrayUtilsTest implements Loggable {
     @Test
     void testForEachWithBiConsumerOnShortArray() {
         short[] values = ofShorts((short) 1);
-        List<Integer> visitedIndices = new ArrayList<>();
-        List<Short> visitedValues = new ArrayList<>();
+        List<Integer> visitedIndices = newArrayList();
+        List<Short> visitedValues = newArrayList();
         forEach(values, (index, value) -> {
             visitedIndices.add(index);
             visitedValues.add(value);
@@ -1069,8 +1069,8 @@ class ArrayUtilsTest implements Loggable {
     @Test
     void testForEachWithBiConsumerOnIntArray() {
         int[] values = ofInts(1);
-        List<Integer> visitedIndices = new ArrayList<>();
-        List<Integer> visitedValues = new ArrayList<>();
+        List<Integer> visitedIndices = newArrayList();
+        List<Integer> visitedValues = newArrayList();
         forEach(values, (index, value) -> {
             visitedIndices.add(index);
             visitedValues.add(value);
@@ -1083,8 +1083,8 @@ class ArrayUtilsTest implements Loggable {
     @Test
     void testForEachWithBiConsumerOnLongArray() {
         long[] values = ofLongs(1L);
-        List<Integer> visitedIndices = new ArrayList<>();
-        List<Long> visitedValues = new ArrayList<>();
+        List<Integer> visitedIndices = newArrayList();
+        List<Long> visitedValues = newArrayList();
         forEach(values, (index, value) -> {
             visitedIndices.add(index);
             visitedValues.add(value);
@@ -1097,8 +1097,8 @@ class ArrayUtilsTest implements Loggable {
     @Test
     void testForEachWithBiConsumerOnFloatArray() {
         float[] values = ofFloats(1F);
-        List<Integer> visitedIndices = new ArrayList<>();
-        List<Float> visitedValues = new ArrayList<>();
+        List<Integer> visitedIndices = newArrayList();
+        List<Float> visitedValues = newArrayList();
         forEach(values, (index, value) -> {
             visitedIndices.add(index);
             visitedValues.add(value);
@@ -1111,8 +1111,8 @@ class ArrayUtilsTest implements Loggable {
     @Test
     void testForEachWithBiConsumerOnDoubleArray() {
         double[] values = ofDoubles(1D);
-        List<Integer> visitedIndices = new ArrayList<>();
-        List<Double> visitedValues = new ArrayList<>();
+        List<Integer> visitedIndices = newArrayList();
+        List<Double> visitedValues = newArrayList();
         forEach(values, (index, value) -> {
             visitedIndices.add(index);
             visitedValues.add(value);
@@ -1125,8 +1125,8 @@ class ArrayUtilsTest implements Loggable {
     @Test
     void testForEachWithBiConsumerOnObjectArray() {
         Object[] values = of("A");
-        List<Integer> visitedIndices = new ArrayList<>();
-        List<Object> visitedValues = new ArrayList<>();
+        List<Integer> visitedIndices = newArrayList();
+        List<Object> visitedValues = newArrayList();
         forEach(values, (index, value) -> {
             visitedIndices.add(index);
             visitedValues.add(value);

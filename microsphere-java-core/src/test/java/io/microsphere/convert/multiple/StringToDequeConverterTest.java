@@ -21,7 +21,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.AbstractList;
-import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Deque;
@@ -38,6 +37,7 @@ import java.util.concurrent.ConcurrentSkipListSet;
 import java.util.concurrent.TransferQueue;
 
 import static io.microsphere.collection.Lists.ofList;
+import static io.microsphere.collection.QueueUtils.newArrayDeque;
 import static java.lang.Integer.MAX_VALUE;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -89,13 +89,13 @@ class StringToDequeConverterTest {
     @Test
     void testConvert() {
 
-        Deque values = new ArrayDeque(ofList(1, 2, 3));
+        Deque values = newArrayDeque(ofList(1, 2, 3));
 
         Deque result = (Deque) converter.convert("1,2,3", Deque.class, Integer.class);
 
         assertTrue(CollectionUtils.equals(values, result));
 
-        values = new ArrayDeque(ofList("123"));
+        values = newArrayDeque(ofList("123"));
 
         result = (Deque) converter.convert("123", Deque.class, String.class);
 

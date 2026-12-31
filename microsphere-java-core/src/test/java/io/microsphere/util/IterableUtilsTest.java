@@ -19,13 +19,13 @@ package io.microsphere.util;
 
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Deque;
 import java.util.List;
 import java.util.Queue;
 import java.util.Set;
 
+import static io.microsphere.collection.ListUtils.newArrayList;
 import static io.microsphere.collection.Lists.ofList;
 import static io.microsphere.collection.QueueUtils.emptyDeque;
 import static io.microsphere.collection.QueueUtils.emptyQueue;
@@ -73,7 +73,7 @@ class IterableUtilsTest {
 
     @Test
     void testIterate() {
-        List<Object> visited = new ArrayList<>();
+        List<Object> visited = newArrayList();
         iterate(ofList(1, 2, 3), i -> {
             visited.add(i);
         });
@@ -82,7 +82,7 @@ class IterableUtilsTest {
 
     @Test
     void testIterateWithNullElements() {
-        List<Object> visited = new ArrayList<>();
+        List<Object> visited = newArrayList();
         iterate(null, i -> {
             visited.add(i);
         });
@@ -91,7 +91,7 @@ class IterableUtilsTest {
 
     @Test
     void testForEach() {
-        List<Object> visited = new ArrayList<>();
+        List<Object> visited = newArrayList();
         forEach(ofList(1, 2, 3), i -> {
             visited.add(i);
         });
@@ -100,7 +100,7 @@ class IterableUtilsTest {
 
     @Test
     void testForEachWithNullElements() {
-        List<Object> visited = new ArrayList<>();
+        List<Object> visited = newArrayList();
         forEach(null, i -> {
             visited.add(i);
         });

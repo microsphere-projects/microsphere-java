@@ -37,6 +37,7 @@ import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.ConcurrentSkipListSet;
 import java.util.concurrent.TransferQueue;
 
+import static io.microsphere.collection.QueueUtils.newArrayBlockingQueue;
 import static java.lang.Integer.MAX_VALUE;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -89,7 +90,7 @@ class StringToBlockingQueueConverterTest {
     @Test
     void testConvert() {
 
-        BlockingQueue values = new ArrayBlockingQueue(3);
+        BlockingQueue values = newArrayBlockingQueue(3);
         values.offer(1);
         values.offer(2);
         values.offer(3);

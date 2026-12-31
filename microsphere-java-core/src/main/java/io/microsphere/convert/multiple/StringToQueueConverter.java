@@ -19,9 +19,10 @@ package io.microsphere.convert.multiple;
 import io.microsphere.annotation.Nonnull;
 import io.microsphere.annotation.Nullable;
 
-import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.Queue;
+
+import static io.microsphere.collection.QueueUtils.newArrayDeque;
 
 /**
  * The class to convert {@link String} to {@link Deque}-based value
@@ -33,6 +34,6 @@ public class StringToQueueConverter extends StringToIterableConverter<Queue> {
     @Override
     @Nonnull
     protected Queue createMultiValue(int size, @Nullable Class<?> multiValueType) {
-        return new ArrayDeque(size);
+        return newArrayDeque(size);
     }
 }

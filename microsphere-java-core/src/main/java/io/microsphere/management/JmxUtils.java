@@ -61,6 +61,7 @@ import java.util.Optional;
 import static io.microsphere.collection.MapUtils.newFixedHashMap;
 import static io.microsphere.collection.MapUtils.newHashMap;
 import static io.microsphere.logging.LoggerFactory.getLogger;
+import static io.microsphere.reflect.MethodUtils.getAllMethods;
 import static io.microsphere.reflect.MethodUtils.invokeMethod;
 import static io.microsphere.util.ArrayUtils.arrayToString;
 import static io.microsphere.util.ArrayUtils.length;
@@ -606,7 +607,7 @@ public abstract class JmxUtils implements Utils {
             for (int i = 0; i < length; i++) {
                 Annotation annotation = annotations[i];
                 Class<? extends Annotation> annotationType = annotation.annotationType();
-                Method[] methods = annotationType.getMethods();
+                List<Method> methods = getAllMethods(annotationType);
                 for (Method method : methods) {
                     DescriptorKey key = method.getAnnotation(DescriptorKey.class);
                     if (key != null) {

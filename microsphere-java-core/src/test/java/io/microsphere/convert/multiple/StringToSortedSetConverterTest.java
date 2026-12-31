@@ -37,6 +37,7 @@ import java.util.concurrent.ConcurrentSkipListSet;
 import java.util.concurrent.TransferQueue;
 
 import static io.microsphere.collection.Lists.ofList;
+import static io.microsphere.collection.SetUtils.newTreeSet;
 import static java.lang.Integer.MAX_VALUE;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -88,13 +89,13 @@ class StringToSortedSetConverterTest {
     @Test
     void testConvert() {
 
-        Set values = new TreeSet(ofList(1, 2, 3));
+        Set values = newTreeSet(ofList(1, 2, 3));
 
         SortedSet result = (SortedSet) converter.convert("1,2,3", List.class, Integer.class);
 
         assertTrue(CollectionUtils.equals(values, result));
 
-        values = new TreeSet(ofList("123"));
+        values = newTreeSet(ofList("123"));
 
         result = (SortedSet) converter.convert("123", NavigableSet.class, String.class);
 

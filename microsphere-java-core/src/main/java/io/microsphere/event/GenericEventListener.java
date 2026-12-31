@@ -27,9 +27,10 @@ import java.util.Set;
 import static io.microsphere.collection.MapUtils.newHashMap;
 import static io.microsphere.collection.SetUtils.newLinkedHashSet;
 import static io.microsphere.reflect.MethodUtils.findMethod;
+import static io.microsphere.reflect.MethodUtils.getAllMethods;
 import static io.microsphere.reflect.MethodUtils.invokeMethod;
+import static io.microsphere.util.ClassUtils.isAssignableFrom;
 import static java.util.Collections.emptySet;
-import static java.util.stream.Stream.of;
 
 /**
  * A generic implementation of the {@link EventListener} interface that supports multiple event handling methods.
@@ -96,7 +97,7 @@ public abstract class GenericEventListener implements EventListener<Event> {
     private Map<Class<?>, Set<Method>> findHandleEventMethods() {
         // Event class for key, the eventMethods' Set as value
         HashMap<Class<?>, Set<Method>> eventMethods = newHashMap();
-        of(getClass().getMethods()).filter(this::isHandleEventMethod).forEach(method -> {
+        getAllMethods(getClass()).stream().filter(this::isHandleEventMethod).forEach(method -> {
             Class<?> paramType = method.getParameterTypes()[0];
             Set<Method> methods = eventMethods.computeIfAbsent(paramType, key -> newLinkedHashSet());
             methods.add(method);
@@ -144,6 +145,6 @@ public abstract class GenericEventListener implements EventListener<Event> {
         }
 
         // not Event type argument
-        return Event.class.isAssignableFrom(paramTypes[0]);
+        return isAssignableFrom(Event.class, paramTypes[0]);
     }
 }

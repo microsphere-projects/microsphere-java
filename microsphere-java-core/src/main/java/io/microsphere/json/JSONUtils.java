@@ -470,15 +470,15 @@ public abstract class JSONUtils implements Utils {
         Class<?> valueClass = value.getClass();
         if (valueClass.isArray()) {
             appendArray(jsonBuilder, value);
-        } else if (Map.class.isAssignableFrom(valueClass)) {
+        } else if (isAssignableFrom(Map.class, valueClass)) {
             appendMap(jsonBuilder, (Map<String, Object>) value);
-        } else if (Iterable.class.isAssignableFrom(valueClass)) {
+        } else if (isAssignableFrom(Iterable.class, valueClass)) {
             appendIterable(jsonBuilder, (Iterable<?>) value);
         } else if (Character.class == valueClass
-                || CharSequence.class.isAssignableFrom(valueClass)
-                || Enum.class.isAssignableFrom(valueClass)) {
+                || isAssignableFrom(CharSequence.class, valueClass)
+                || isAssignableFrom(Enum.class, valueClass)) {
             appendString(jsonBuilder, value);
-        } else if (Type.class.isAssignableFrom(valueClass)) {
+        } else if (isAssignableFrom(Type.class, valueClass)) {
             appendType(jsonBuilder, (Type) value);
         } else {
             jsonBuilder.append(value);
@@ -1309,9 +1309,9 @@ public abstract class JSONUtils implements Utils {
             if (i == 0) {
                 targetClass = elementClass;
             } else {
-                if (elementClass == targetClass || targetClass.isAssignableFrom(elementClass)) {
+                if (elementClass == targetClass || isAssignableFrom(targetClass, elementClass)) {
                     // Current target class already accommodates this element; nothing to do
-                } else if (elementClass.isAssignableFrom(targetClass)) {
+                } else if (isAssignableFrom(elementClass, targetClass)) {
                     targetClass = elementClass;
                 } else {
                     targetClass = Object.class;

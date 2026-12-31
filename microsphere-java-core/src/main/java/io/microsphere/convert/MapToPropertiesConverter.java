@@ -21,6 +21,8 @@ import io.microsphere.annotation.Nonnull;
 import java.util.Map;
 import java.util.Properties;
 
+import static io.microsphere.collection.PropertiesUtils.newProperties;
+
 /**
  * The {@link Map} To {@link Properties} {@link Converter}
  *
@@ -34,7 +36,7 @@ public class MapToPropertiesConverter extends AbstractConverter<Map, Properties>
     @Override
     @Nonnull
     public Properties doConvert(@Nonnull Map source) {
-        Properties properties = new Properties();
+        Properties properties = newProperties();
         properties.putAll(source);
         return properties;
     }

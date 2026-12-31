@@ -21,13 +21,15 @@ import org.junit.jupiter.api.extension.BeforeAllCallback;
 import org.junit.jupiter.api.extension.ExtensionContext;
 
 import java.lang.reflect.Constructor;
+import java.util.List;
 
+import static io.microsphere.reflect.ConstructorUtils.findDeclaredConstructors;
 import static io.microsphere.reflect.MemberUtils.isPrivate;
+import static io.microsphere.reflect.Modifier.isPublic;
 import static io.microsphere.util.ClassLoaderUtils.resolveClass;
 import static io.microsphere.util.ClassUtils.isAbstractClass;
 import static io.microsphere.util.ClassUtils.isAssignableFrom;
 import static io.microsphere.util.StringUtils.substringBefore;
-import static java.lang.reflect.Modifier.isPublic;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -61,11 +63,11 @@ public class UtilsTestBeforeAllExtension implements BeforeAllCallback {
     }
 
     void assertUtilitiesClassConstructor(Class<?> utilsClass) {
-        Constructor<?>[] constructors = utilsClass.getDeclaredConstructors();
-        assertEquals(1, constructors.length,
+        List<Constructor<?>> constructors = findDeclaredConstructors(utilsClass);
+        assertEquals(1, constructors.size(),
                 "The utilities class must contain only one the constructor!");
 
-        Constructor constructor = constructors[0];
+        Constructor<?> constructor = constructors.get(0);
         assertTrue(isPrivate(constructor), "The constructor of the utilities class must be private!");
         assertEquals(0, constructor.getParameterCount(),
                 "The constructor of the utilities class must not contain any parameter!");

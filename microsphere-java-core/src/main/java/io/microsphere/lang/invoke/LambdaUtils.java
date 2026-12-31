@@ -37,6 +37,7 @@ import static io.microsphere.reflect.MethodUtils.findFunctionalInterfaceMethod;
 import static io.microsphere.util.ArrayUtils.EMPTY_CLASS_ARRAY;
 import static io.microsphere.util.ClassUtils.findAllInterfaces;
 import static io.microsphere.util.ClassUtils.getType;
+import static io.microsphere.util.ClassUtils.isAssignableFrom;
 import static io.microsphere.util.ClassUtils.isLambdaClass;
 import static io.microsphere.util.ClassUtils.resolvePrimitiveType;
 import static io.microsphere.util.ClassUtils.tryResolveWrapperType;
@@ -110,7 +111,7 @@ public abstract class LambdaUtils implements Utils {
             return emptyList();
         }
 
-        if (!functionalInterface.isAssignableFrom(type)) {
+        if (!isAssignableFrom(functionalInterface, type)) {
             return emptyList();
         }
 
@@ -161,7 +162,7 @@ public abstract class LambdaUtils implements Utils {
                     }
                 } else {
                     actualParameterType = tryResolveWrapperType(actualParameterType);
-                    if (!declaredParameterType.isAssignableFrom(actualParameterType)) {
+                    if (!isAssignableFrom(declaredParameterType, actualParameterType)) {
                         return EMPTY_CLASS_ARRAY;
                     }
                 }

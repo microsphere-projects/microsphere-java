@@ -27,8 +27,10 @@ import java.util.LinkedHashSet;
 import java.util.LinkedList;
 import java.util.ServiceLoader;
 
+import static io.microsphere.collection.ListUtils.newLinkedList;
 import static io.microsphere.collection.SetUtils.newLinkedHashSet;
 import static io.microsphere.util.ArrayUtils.EMPTY_CLASS_ARRAY;
+import static io.microsphere.util.ArrayUtils.asArray;
 import static java.util.ServiceLoader.load;
 
 /**
@@ -54,12 +56,12 @@ class CompilerInvocationInterceptor implements InvocationInterceptor {
         Compiler compiler = new Compiler();
         compiler.sourcePaths(compiledClasses);
 
-        LinkedList<Processor> processors = new LinkedList<>();
+        LinkedList<Processor> processors = newLinkedList();
         processors.add(new AnnotationProcessingTestProcessor(test, invocation, invocationContext, extensionContext));
         // Loads the SPI instances of Processor
         ServiceLoader<Processor> loadedProcessors = load(Processor.class, classLoader);
         loadedProcessors.forEach(processors::add);
-        compiler.processors(processors.toArray(new Processor[0]));
+        compiler.processors(asArray(processors, Processor.class));
         compiler.compile(compiledClasses);
     }
 }

@@ -19,8 +19,9 @@ package io.microsphere.convert.multiple;
 import io.microsphere.annotation.Nonnull;
 import io.microsphere.annotation.Nullable;
 
-import java.util.HashSet;
 import java.util.Set;
+
+import static io.microsphere.collection.SetUtils.newHashSet;
 
 /**
  * The class to convert {@link String} to {@link Set}-based value
@@ -32,6 +33,6 @@ public class StringToSetConverter extends StringToIterableConverter<Set> {
     @Override
     @Nonnull
     protected Set createMultiValue(int size, @Nullable Class<?> multiValueType) {
-        return new HashSet(size);
+        return newHashSet(size);
     }
 }

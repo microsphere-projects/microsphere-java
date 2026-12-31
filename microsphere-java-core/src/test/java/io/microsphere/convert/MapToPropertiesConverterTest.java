@@ -21,6 +21,7 @@ import org.junit.jupiter.api.Test;
 import java.util.Map;
 import java.util.Properties;
 
+import static io.microsphere.collection.PropertiesUtils.newProperties;
 import static io.microsphere.convert.MapToPropertiesConverter.INSTANCE;
 import static java.util.Collections.singletonMap;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -45,7 +46,7 @@ class MapToPropertiesConverterTest extends BaseConverterTest<Map, Properties> {
 
     @Override
     protected Properties getTarget() {
-        Properties properties = new Properties();
+        Properties properties = newProperties();
         properties.putAll(getSource());
         return properties;
     }
