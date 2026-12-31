@@ -24,6 +24,8 @@ import javax.annotation.Nonnull;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Constructor;
 
+import static io.microsphere.reflect.ConstructorUtils.getConstructor;
+import static io.microsphere.reflect.ConstructorUtils.newInstance;
 import static io.microsphere.reflect.JavaType.from;
 import static io.microsphere.util.ClassLoaderUtils.getDefaultClassLoader;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -54,22 +56,22 @@ abstract class AbstractArtifactResourceResolverTest<A extends AbstractArtifactRe
     }
 
     protected A createResolver() throws Throwable {
-        return (A) from(this.getClass())
+        Class<?> resolverClass = from(this.getClass())
                 .as(AbstractArtifactResourceResolverTest.class)
                 .getGenericType(0)
-                .toClass()
-                .newInstance();
+                .toClass();
+        return (A) newInstance(resolverClass);
     }
 
     @Test
     void testNonDefaultConstructor() throws Throwable {
         Class<?> resolveClass = resolver.getClass();
 
-        Constructor constructor = resolveClass.getConstructor(int.class);
-        assertNotNull(constructor.newInstance(0));
+        Constructor constructor = getConstructor(resolveClass, int.class);
+        assertNotNull(newInstance(constructor, 0));
 
-        constructor = resolveClass.getConstructor(ClassLoader.class, int.class);
-        assertNotNull(constructor.newInstance(getDefaultClassLoader(), 0));
+        constructor = getConstructor(resolveClass, ClassLoader.class, int.class);
+        assertNotNull(newInstance(constructor, getDefaultClassLoader(), 0));
     }
 
     @Test

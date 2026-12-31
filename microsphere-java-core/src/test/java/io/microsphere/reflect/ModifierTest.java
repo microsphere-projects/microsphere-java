@@ -23,7 +23,9 @@ import java.util.AbstractList;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.AbstractQueuedSynchronizer;
 
+import static io.microsphere.reflect.FieldUtils.findField;
 import static io.microsphere.reflect.FieldUtils.getStaticFieldValue;
+import static io.microsphere.reflect.MethodUtils.findMethod;
 import static io.microsphere.reflect.Modifier.FINAL;
 import static io.microsphere.reflect.Modifier.MANDATED;
 import static io.microsphere.reflect.Modifier.PUBLIC;
@@ -98,20 +100,20 @@ class ModifierTest {
     }
 
     @Test
-    void testIsPrivate() throws NoSuchFieldException {
-        assertTrue(isPrivate(Integer.class.getDeclaredField("value").getModifiers()));
+    void testIsPrivate() {
+        assertTrue(isPrivate(findField(Integer.class, "value").getModifiers()));
         assertFalse(isPrivate(String.class.getModifiers()));
     }
 
     @Test
-    void testIsProtected() throws NoSuchFieldException {
-        assertTrue(isProtected(Proxy.class.getDeclaredField("h").getModifiers()));
+    void testIsProtected() {
+        assertTrue(isProtected(findField(Proxy.class, "h").getModifiers()));
         assertFalse(isProtected(String.class.getModifiers()));
     }
 
     @Test
-    void testIsStatic() throws NoSuchFieldException {
-        assertTrue(isStatic(Integer.class.getDeclaredField("TYPE").getModifiers()));
+    void testIsStatic() {
+        assertTrue(isStatic(findField(Integer.class, "TYPE").getModifiers()));
         assertFalse(isStatic(String.class.getModifiers()));
     }
 
@@ -122,26 +124,26 @@ class ModifierTest {
     }
 
     @Test
-    void testIsSynchronized() throws NoSuchMethodException {
-        assertTrue(isSynchronized(StringBuffer.class.getMethod("length").getModifiers()));
+    void testIsSynchronized() {
+        assertTrue(isSynchronized(findMethod(StringBuffer.class, "length").getModifiers()));
         assertFalse(isSynchronized(String.class.getModifiers()));
     }
 
     @Test
-    void testIsVolatile() throws NoSuchFieldException {
-        assertTrue(isVolatile(AbstractQueuedSynchronizer.class.getDeclaredField("state").getModifiers()));
+    void testIsVolatile() {
+        assertTrue(isVolatile(findField(AbstractQueuedSynchronizer.class, "state").getModifiers()));
         assertFalse(isVolatile(String.class.getModifiers()));
     }
 
     @Test
-    void testIsTransient() throws NoSuchFieldException {
-        assertTrue(isTransient(AbstractQueuedSynchronizer.class.getDeclaredField("head").getModifiers()));
+    void testIsTransient() {
+        assertTrue(isTransient(findField(AbstractQueuedSynchronizer.class, "head").getModifiers()));
         assertFalse(isTransient(String.class.getModifiers()));
     }
 
     @Test
-    void testIsNative() throws NoSuchMethodException {
-        assertTrue(isNative(Object.class.getDeclaredMethod("notify").getModifiers()));
+    void testIsNative() {
+        assertTrue(isNative(findMethod(Object.class, "notify").getModifiers()));
         assertFalse(isNative(String.class.getModifiers()));
     }
 
@@ -158,8 +160,8 @@ class ModifierTest {
     }
 
     @Test
-    void testIsStrict() throws NoSuchMethodException {
-        assertTrue(isStrict(A.class.getDeclaredMethod("a").getModifiers()));
+    void testIsStrict() {
+        assertTrue(isStrict(findMethod(A.class, "a").getModifiers()));
         assertFalse(isStrict(Object.class.getModifiers()));
     }
 
