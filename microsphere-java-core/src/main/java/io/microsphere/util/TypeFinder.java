@@ -27,6 +27,7 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.UnaryOperator;
 
+import static io.microsphere.collection.CollectionUtils.isEmpty;
 import static io.microsphere.collection.ListUtils.addIfAbsent;
 import static io.microsphere.collection.ListUtils.newArrayList;
 import static io.microsphere.collection.ListUtils.newLinkedList;
@@ -190,7 +191,7 @@ public class TypeFinder<T> {
     @Immutable
     public List<T> findTypes(Predicate<? super T>... typeFilters) {
         List<T> types = doFindTypes(typeFilters);
-        return types.isEmpty() ? emptyList() : unmodifiableList(types);
+        return isEmpty(types) ? emptyList() : unmodifiableList(types);
     }
 
     /**

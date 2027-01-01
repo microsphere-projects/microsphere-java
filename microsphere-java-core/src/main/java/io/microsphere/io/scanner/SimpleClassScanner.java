@@ -16,6 +16,8 @@ import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.function.Predicate;
 
+import static io.microsphere.collection.CollectionUtils.isEmpty;
+import static io.microsphere.collection.CollectionUtils.isNotEmpty;
 import static io.microsphere.collection.SetUtils.newHashSet;
 import static io.microsphere.collection.SetUtils.newLinkedHashSet;
 import static io.microsphere.filter.FilterUtils.filter;
@@ -128,12 +130,12 @@ public class SimpleClassScanner {
         // Find in class loader
         Set<URL> resourceURLs = execute(() -> getResources(classLoader, PACKAGE, packageName));
 
-        if (resourceURLs.isEmpty()) {
+        if (isEmpty(resourceURLs)) {
             //Find in class path
             ClassDataRepository repository = ClassDataRepository.INSTANCE;
             Collection<String> classNamesInPackage = repository.getClassNamesInPackage(packageName);
 
-            if (!classNamesInPackage.isEmpty()) {
+            if (isNotEmpty(classNamesInPackage)) {
                 String classPath = repository.findClassPath(classNamesInPackage.iterator().next());
                 URL resourceURL = execute(() -> new File(classPath).toURI().toURL());
                 resourceURLs = newHashSet();
