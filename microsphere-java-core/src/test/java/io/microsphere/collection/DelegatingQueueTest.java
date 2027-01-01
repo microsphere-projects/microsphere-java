@@ -24,6 +24,7 @@ import java.util.Queue;
 
 import static io.microsphere.collection.ListUtils.newLinkedList;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -37,6 +38,11 @@ class DelegatingQueueTest extends MutableQueueTest<Queue<Object>> {
     @Override
     protected Queue<Object> newInstance() {
         return new DelegatingQueue(newLinkedList());
+    }
+
+    @Test
+    void testConstructorOnNull() {
+        assertThrows(IllegalArgumentException.class, () -> new DelegatingQueue(null));
     }
 
     @Test

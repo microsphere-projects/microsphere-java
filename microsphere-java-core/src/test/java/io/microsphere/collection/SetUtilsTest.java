@@ -136,6 +136,7 @@ class SetUtilsTest {
         HashSet<String> elements = newHashSet(iterable);
         assertEquals(iterable, newHashSet(iterable));
         assertEquals(iterable, newHashSet(elements));
+        assertTrue(newHashSet(new String[0]).isEmpty());
         assertSet((Set<String>) iterable);
     }
 
@@ -149,6 +150,7 @@ class SetUtilsTest {
         elements = newLinkedHashSet(iterable);
         assertEquals(iterable, newLinkedHashSet(iterable));
         assertEquals(iterable, newLinkedHashSet(elements));
+        assertTrue(newLinkedHashSet(new String[0]).isEmpty());
         assertSet((Set<String>) iterable);
     }
 

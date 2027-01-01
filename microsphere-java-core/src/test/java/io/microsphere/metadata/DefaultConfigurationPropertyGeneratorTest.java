@@ -31,6 +31,7 @@ import static io.microsphere.lang.Prioritized.MIN_PRIORITY;
 import static io.microsphere.util.ArrayUtils.ofArray;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -47,6 +48,11 @@ class DefaultConfigurationPropertyGeneratorTest {
     @BeforeEach
     void setUp() {
         this.generator = new DefaultConfigurationPropertyGenerator();
+    }
+
+    @Test
+    void testGenerateOnNull() {
+        assertThrows(IllegalArgumentException.class, () -> generator.generate((ConfigurationProperty) null));
     }
 
     @Test

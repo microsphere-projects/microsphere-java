@@ -26,6 +26,7 @@ import static io.microsphere.JSONTestUtils.assertConfigurationPropertyJSON;
 import static io.microsphere.JSONTestUtils.newConfigurationProperty;
 import static io.microsphere.lang.Prioritized.NORMAL_PRIORITY;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
  * {@link ReflectiveConfigurationPropertyGenerator} Test
@@ -41,6 +42,11 @@ class ReflectiveConfigurationPropertyGeneratorTest {
     @BeforeEach
     void setUp() {
         this.generator = new ReflectiveConfigurationPropertyGenerator();
+    }
+
+    @Test
+    void testGenerateOnNull() {
+        assertThrows(IllegalArgumentException.class, () -> generator.generate(null));
     }
 
     @Test

@@ -20,11 +20,14 @@ import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.nio.charset.Charset;
+
 import static java.nio.charset.StandardCharsets.ISO_8859_1;
+import static java.nio.charset.StandardCharsets.UTF_16;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static java.nio.charset.StandardCharsets.UTF_16;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
  * {@link StringSerializer} and {@link StringDeserializer} Test
@@ -75,7 +78,9 @@ class StringSerializerAndDeserializerTest {
 
     @Test
     void testNull() throws IOException {
-        assertEquals(null, serializer.serialize(null));
-        assertEquals(null, deserializer.deserialize(null));
+        assertNull(serializer.serialize(null));
+        assertNull(deserializer.deserialize(null));
+        assertThrows(NullPointerException.class, () -> new StringSerializer(null));
+        assertThrows(NullPointerException.class, () -> new StringDeserializer(null));
     }
 }

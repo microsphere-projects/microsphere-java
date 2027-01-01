@@ -85,9 +85,11 @@ class ReflectionUtilsTest {
         String callerClassName = getCallerClassName();
         assertEquals(CALLER_CLASS_NAME, callerClassName);
 
+        String callerClassNameInSunJVM = getCallerClassNameInSunReflectReflection();
         if (isSupportedSunReflectReflection()) {
-            String callerClassNameInSunJVM = getCallerClassNameInSunReflectReflection();
             assertEquals(callerClassNameInSunJVM, callerClassName);
+        } else {
+            assertNull(callerClassNameInSunJVM);
         }
 
         String callerClassNameInGeneralJVM = getCallerClassNameInStackTrace();

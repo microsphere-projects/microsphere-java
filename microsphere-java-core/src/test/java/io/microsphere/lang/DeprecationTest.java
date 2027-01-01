@@ -30,6 +30,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -52,6 +53,11 @@ public class DeprecationTest {
     public static Level LEVEL = REMOVAL;
 
     public static Deprecation DEPRECATION = of(SINCE, REPLACEMENT, REASON, LINK, LEVEL);
+
+    @Test
+    void testConstructorOnNullLevel() {
+        assertThrows(IllegalArgumentException.class, () -> new Deprecation(null, null, null, null, null));
+    }
 
     @Test
     void testWithAllArguments() {

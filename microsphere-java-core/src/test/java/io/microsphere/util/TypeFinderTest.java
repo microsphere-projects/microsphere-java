@@ -59,6 +59,14 @@ class TypeFinderTest {
     }
 
     @Test
+    void testConstructorOnNullFunctions() {
+        assertThrows(IllegalArgumentException.class, () -> new TypeFinder<Class<?>>(String.class, null,
+                t -> new Class[0], true, true, true, true));
+        assertThrows(IllegalArgumentException.class, () -> new TypeFinder<Class<?>>(String.class,
+                t -> t.getSuperclass(), null, true, true, true, true));
+    }
+
+    @Test
     void testConstructorOnNullIncludes() {
         assertThrows(IllegalArgumentException.class, () -> classFinder(StringIntegerToBoolean.class, null));
         assertThrows(IllegalArgumentException.class, () -> genericTypeFinder(StringIntegerToBoolean.class, null));

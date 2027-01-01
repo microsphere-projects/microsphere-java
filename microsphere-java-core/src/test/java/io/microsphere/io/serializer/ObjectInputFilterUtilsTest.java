@@ -27,12 +27,19 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
+import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
 import static io.microsphere.annotation.ConfigurationProperty.SYSTEM_PROPERTIES_SOURCE;
 import static io.microsphere.collection.ListUtils.newArrayList;
+import static io.microsphere.reflect.FieldUtils.findField;
+import static io.microsphere.reflect.MethodUtils.findMethod;
+import static io.microsphere.reflect.MethodUtils.invokeMethod;
+import static java.lang.System.identityHashCode;
+import static java.util.Arrays.asList;
+import static java.util.Objects.hash;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -41,9 +48,6 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
-import static io.microsphere.reflect.FieldUtils.findField;
-import static java.util.Arrays.asList;
-import static java.util.Objects.hash;
 
 /**
  * {@link ObjectInputFilterUtils} Test
@@ -90,6 +94,24 @@ class ObjectInputFilterUtilsTest {
     }
 
     @Test
+    void testInstalledFilterObjectMethods() throws Exception {
+        assumeTrue(ObjectInputFilterUtils.isSupported(), "ObjectInputFilter not supported on this runtime");
+        Method getFilterMethod = findMethod(ObjectInputStream.class, "getObjectInputFilter");
+        assumeTrue(getFilterMethod != null, "ObjectInputStream filter getter is unavailable");
+
+        try (ObjectInputStream ois = new ObjectInputStream(new FastByteArrayInputStream(serialize("Test")))) {
+            ObjectInputFilterUtils.setFilter(ois);
+            Object filter = invokeMethod(ois, getFilterMethod);
+            assertNotNull(filter);
+            assertEquals(identityHashCode(filter), filter.hashCode());
+            assertTrue(filter.equals(filter));
+            assertFalse(filter.equals(new Object()));
+            assertEquals("MicrosphereObjectInputFilter[" + ObjectInputFilterUtils.getFilterClassName() + "]",
+                    filter.toString());
+        }
+    }
+
+    @Test
     void testLegitimatePayloadsRoundTripWithDefaultFilter() throws Exception {
         DefaultDeserializer deserializer = new DefaultDeserializer();
 
@@ -121,6 +143,7 @@ class ObjectInputFilterUtilsTest {
         assumeTrue(ObjectInputFilterUtils.isSupported(), "ObjectInputFilter not supported on this runtime");
 
         assertTrue(ObjectInputFilterUtils.isDenied(bsh.SerializableGadgetStub.class));
+        assertTrue(ObjectInputFilterUtils.isDenied(Class.forName("com.sun.rowset.JdbcRowSetImpl")));
         byte[] bytes = serialize(new bsh.SerializableGadgetStub());
         assertThrows(IOException.class, () -> deserialize(bytes, null));
     }
