@@ -1507,11 +1507,11 @@ public abstract class MethodUtils implements Utils {
      *
      * @param method the method to check, may be null
      * @return true if the method overrides a method from the {@link Object} class; false otherwise or if the method is null
-     * @deprecated The method name contains a typo: "Overridden" should be "Overridden".
+     * @deprecated The method name contains a typo: "Overriden" should be "Overridden".
      * Use {@link #isOverriddenObjectMethod(Method)} instead.
      */
     @Deprecated
-    public static boolean isOverriddenObjectMethod(@Nullable Method method) {
+    public static boolean isOverridenObjectMethod(@Nullable Method method) {
         return isOverriddenObjectMethod(method);
     }
 
