@@ -30,7 +30,9 @@ import static io.microsphere.util.ClassLoaderUtils.findLoadedClass;
 import static io.microsphere.util.ClassLoaderUtils.getResources;
 import static io.microsphere.util.ClassLoaderUtils.loadClass;
 import static io.microsphere.util.ClassUtils.findClassNamesInClassPath;
+import static io.microsphere.util.ObjectUtils.defaultIfNull;
 import static io.microsphere.util.StringUtils.substringBefore;
+import static java.util.Collections.emptySet;
 import static java.util.Collections.unmodifiableSet;
 
 /**
@@ -128,7 +130,7 @@ public class SimpleClassScanner {
 
         LinkedHashSet<String> classNames = newLinkedHashSet();
         // Find in class loader
-        Set<URL> resourceURLs = execute(() -> getResources(classLoader, PACKAGE, packageName));
+        Set<URL> resourceURLs = defaultIfNull(execute(() -> getResources(classLoader, PACKAGE, packageName)), emptySet());
 
         if (isEmpty(resourceURLs)) {
             //Find in class path
