@@ -777,6 +777,16 @@ class JSONUtilsTest {
     }
 
     @Test
+    void testEscapeWithNonAsciiString() {
+        assertEquals("你好é", escape("你好é"));
+    }
+
+    @Test
+    void testEscapeAtFirstCharacter() {
+        assertEquals("\\n", escape("\n"));
+    }
+
+    @Test
     void testEscapeWithNewline() {
         String result = escape("hello\nworld");
         assertEquals("hello\\nworld", result);

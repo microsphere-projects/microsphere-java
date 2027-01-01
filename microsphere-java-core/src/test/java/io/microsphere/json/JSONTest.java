@@ -104,14 +104,22 @@ class JSONTest {
 
     @Test
     void testTypeMismatch() {
-        assertThrows(JSONException.class, () -> typeMismatch("1", 1, "String"));
-        assertThrows(JSONException.class, () -> typeMismatch(1, "String"));
+        assertThrows(JSONException.class, () -> {
+            throw typeMismatch("1", 1, "String");
+        });
+        assertThrows(JSONException.class, () -> {
+            throw typeMismatch(1, "String");
+        });
     }
 
     @Test
     void testTypeMismatchOnActualNull() {
-        assertThrows(JSONException.class, () -> typeMismatch(null, null, "String"));
-        assertThrows(JSONException.class, () -> typeMismatch(null, "String"));
+        assertThrows(JSONException.class, () -> {
+            throw typeMismatch(null, null, "String");
+        });
+        assertThrows(JSONException.class, () -> {
+            throw typeMismatch(null, "String");
+        });
     }
 
 }
