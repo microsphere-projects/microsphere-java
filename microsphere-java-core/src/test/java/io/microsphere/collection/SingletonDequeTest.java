@@ -24,8 +24,11 @@ import java.util.Iterator;
 
 import static io.microsphere.AbstractTestCase.TEST_ELEMENT;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * {@link SingletonDeque} Test
@@ -123,5 +126,23 @@ class SingletonDequeTest {
     void testHashCode() {
         assertEquals(singletonDeque.hashCode(), singletonDeque.hashCode());
         assertEquals(TEST_ELEMENT.hashCode(), singletonDeque.hashCode());
+    }
+
+    @Test
+    void testNullElementIterationConsistency() {
+        SingletonDeque<String> deque = new SingletonDeque<>(null);
+        assertEquals(1, deque.size());
+        assertNull(deque.getFirst());
+        assertNull(deque.peekFirst());
+        assertNull(deque.peekLast());
+        // The iterator must yield exactly one null element to stay consistent with size() == 1
+        Iterator<String> iterator = deque.iterator();
+        assertTrue(iterator.hasNext());
+        assertNull(iterator.next());
+        assertFalse(iterator.hasNext());
+        Iterator<String> descendingIterator = deque.descendingIterator();
+        assertTrue(descendingIterator.hasNext());
+        assertNull(descendingIterator.next());
+        assertFalse(descendingIterator.hasNext());
     }
 }

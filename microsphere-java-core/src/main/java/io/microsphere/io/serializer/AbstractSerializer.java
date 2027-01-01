@@ -2,7 +2,6 @@ package io.microsphere.io.serializer;
 
 import io.microsphere.annotation.Nonnull;
 import io.microsphere.annotation.Nullable;
-import io.microsphere.io.IOUtils;
 import io.microsphere.reflect.JavaType;
 
 import java.io.IOException;
