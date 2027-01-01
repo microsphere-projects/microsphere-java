@@ -20,6 +20,7 @@ package io.microsphere.convert;
 import io.microsphere.annotation.Nonnull;
 import io.microsphere.annotation.Nullable;
 
+import static io.microsphere.util.ClassUtils.isCharSequence;
 import static java.lang.Boolean.valueOf;
 
 /**
@@ -42,7 +43,7 @@ public class ObjectToBooleanConverter extends AbstractConverter<Object, Boolean>
         if (source instanceof Boolean) {
             return (Boolean) source;
         }
-        if (source instanceof CharSequence) {
+        if (isCharSequence(source)) {
             String value = source.toString().trim();
             return value.isEmpty() ? null : valueOf(value);
         }

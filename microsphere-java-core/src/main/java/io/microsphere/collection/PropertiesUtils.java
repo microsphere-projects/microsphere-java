@@ -26,6 +26,7 @@ import java.util.Map;
 import java.util.Properties;
 
 import static io.microsphere.collection.MapUtils.isEmpty;
+import static io.microsphere.collection.MapUtils.isMap;
 import static io.microsphere.collection.MapUtils.newLinkedHashMap;
 import static io.microsphere.constants.SeparatorConstants.LINE_SEPARATOR;
 import static io.microsphere.constants.SymbolConstants.DOT;
@@ -96,7 +97,7 @@ public abstract class PropertiesUtils implements Utils {
             Object propertyValue = entry.getValue();
             if (propertyValue instanceof String) {
                 flattenProperties.put(propertyName, propertyValue);
-            } else if (propertyValue instanceof Map) {
+            } else if (isMap(propertyValue)) {
                 Map subProperties = (Map) propertyValue;
                 flatProperties(subProperties, propertyName, flattenProperties);
             }

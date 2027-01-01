@@ -21,6 +21,8 @@ package io.microsphere.convert;
 import io.microsphere.annotation.Nonnull;
 import io.microsphere.annotation.Nullable;
 
+import static io.microsphere.util.ClassUtils.isCharSequence;
+import static io.microsphere.util.ClassUtils.isNumber;
 import static java.lang.Short.valueOf;
 
 /**
@@ -40,10 +42,10 @@ public class ObjectToShortConverter extends AbstractConverter<Object, Short> {
     @Override
     @Nullable
     protected Short doConvert(@Nonnull Object source) {
-        if (source instanceof Number) {
+        if (isNumber(source)) {
             return ((Number) source).shortValue();
         }
-        if (source instanceof CharSequence) {
+        if (isCharSequence(source)) {
             return valueOf(source.toString().trim());
         }
         return null;

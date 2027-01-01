@@ -26,7 +26,11 @@ import static io.microsphere.json.JSONStringer.Scope.EMPTY_ARRAY;
 import static io.microsphere.json.JSONStringer.Scope.EMPTY_OBJECT;
 import static io.microsphere.json.JSONStringer.Scope.NONEMPTY_ARRAY;
 import static io.microsphere.json.JSONStringer.Scope.NONEMPTY_OBJECT;
+import static io.microsphere.json.JSONUtils.isJSONArray;
+import static io.microsphere.json.JSONUtils.isJSONObject;
 import static io.microsphere.util.ClassUtils.getTypeName;
+import static io.microsphere.util.ClassUtils.isClass;
+import static io.microsphere.util.ClassUtils.isNumber;
 import static java.lang.String.format;
 import static java.util.Arrays.fill;
 
@@ -263,10 +267,10 @@ public class JSONStringer {
             throw new JSONException("Nesting problem");
         }
 
-        if (value instanceof JSONArray) {
+        if (isJSONArray(value)) {
             ((JSONArray) value).writeTo(this);
             return this;
-        } else if (value instanceof JSONObject) {
+        } else if (isJSONObject(value)) {
             ((JSONObject) value).writeTo(this);
             return this;
         }
@@ -275,9 +279,9 @@ public class JSONStringer {
 
         if (value == null || value instanceof Boolean || value == NULL) {
             this.out.append(value);
-        } else if (value instanceof Number) {
+        } else if (isNumber(value)) {
             this.out.append(numberToString((Number) value));
-        } else if (value instanceof Class) {
+        } else if (isClass(value)) {
             string(getTypeName(((Class) value)));
         } else {
             string(value.toString());

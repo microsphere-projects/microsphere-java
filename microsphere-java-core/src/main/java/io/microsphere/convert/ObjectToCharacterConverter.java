@@ -21,6 +21,8 @@ package io.microsphere.convert;
 import io.microsphere.annotation.Nonnull;
 import io.microsphere.annotation.Nullable;
 
+import static io.microsphere.util.ClassUtils.isCharSequence;
+import static io.microsphere.util.ClassUtils.isNumber;
 import static java.lang.Character.valueOf;
 
 /**
@@ -43,10 +45,10 @@ public class ObjectToCharacterConverter extends AbstractConverter<Object, Charac
         if (source instanceof Character) {
             return (Character) source;
         }
-        if (source instanceof Number) {
+        if (isNumber(source)) {
             return valueOf((char) ((Number) source).intValue());
         }
-        if (source instanceof CharSequence) {
+        if (isCharSequence(source)) {
             String value = source.toString();
             int length = value.length();
             if (length == 0) {
