@@ -2,6 +2,7 @@ package io.microsphere.process;
 
 import io.microsphere.Loggable;
 import io.microsphere.LoggingTest;
+import io.microsphere.io.FastByteArrayInputStream;
 import io.microsphere.io.FastByteArrayOutputStream;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -228,7 +229,7 @@ class ProcessExecutorTest extends LoggingTest implements Loggable {
         TrackingProcess process = new TrackingProcess(true, false) {
             @Override
             public InputStream getInputStream() {
-                return new ByteArrayInputStream(content);
+                return new FastByteArrayInputStream(content);
             }
         };
         ProcessExecutor processExecutor = new ProcessExecutor("any-command") {
@@ -256,7 +257,7 @@ class ProcessExecutorTest extends LoggingTest implements Loggable {
         TrackingProcess process = new TrackingProcess(true, false) {
             @Override
             public InputStream getInputStream() {
-                return new ByteArrayInputStream(content);
+                return new FastByteArrayInputStream(content);
             }
         };
         ProcessExecutor processExecutor = new ProcessExecutor("any-command") {
@@ -317,7 +318,7 @@ class ProcessExecutorTest extends LoggingTest implements Loggable {
 
         @Override
         public OutputStream getOutputStream() {
-            return new ByteArrayOutputStream();
+            return new FastByteArrayOutputStream();
         }
 
         @Override

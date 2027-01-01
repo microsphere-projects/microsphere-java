@@ -10,6 +10,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.Set;
 
+import static io.microsphere.constants.SymbolConstants.DOT_CHAR;
 import static io.microsphere.jdk.tools.compiler.Compiler.defaultRootDirectory;
 import static io.microsphere.jdk.tools.compiler.Compiler.defaultSourceDirectory;
 import static io.microsphere.jdk.tools.compiler.Compiler.defaultTargetDirectory;
@@ -95,7 +96,7 @@ class CompilerTest {
     @Test
     void testResolveJavaSourceFileRelativePath() {
         String expectedPath = Compiler.class.getName()
-                .replace('.', separatorChar)
+                .replace(DOT_CHAR, separatorChar)
                 .concat(".java");
         String actualPath = resolveJavaSourceFileRelativePath(Compiler.class);
 
