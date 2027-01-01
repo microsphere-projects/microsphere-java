@@ -1,10 +1,9 @@
 package io.microsphere.reflect;
 
 import io.microsphere.LoggingTest;
+import org.junit.jupiter.api.Test;
 
 import java.lang.reflect.Constructor;
-
-import org.junit.jupiter.api.Test;
 
 import static io.microsphere.reflect.ConstructorUtils.findConstructor;
 import static io.microsphere.reflect.ConstructorUtils.findConstructors;

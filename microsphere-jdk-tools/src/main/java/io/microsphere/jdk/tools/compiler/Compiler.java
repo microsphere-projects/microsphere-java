@@ -106,8 +106,7 @@ public class Compiler {
         options(DEFAULT_OPTIONS);
         this.sourcePaths = newLinkedHashSet(defaultSourceDirectory);
         this.targetDirectory = targetDirectory;
-        this.javaCompiler = getSystemJavaCompiler();
-        assertNotNull(this.javaCompiler, () -> "No Java compiler available. Ensure this process is running on a JDK (not just a JRE).");
+        this.javaCompiler = requireSystemJavaCompiler(getSystemJavaCompiler());
     }
 
     @Nonnull
@@ -174,6 +173,11 @@ public class Compiler {
         } finally {
             logger.trace("The output of the Java compiler:\n{}", writer);
         }
+    }
+
+    static JavaCompiler requireSystemJavaCompiler(@Nullable JavaCompiler javaCompiler) {
+        assertNotNull(javaCompiler, () -> "No Java compiler available. Ensure this process is running on a JDK (not just a JRE).");
+        return javaCompiler;
     }
 
     @Nonnull

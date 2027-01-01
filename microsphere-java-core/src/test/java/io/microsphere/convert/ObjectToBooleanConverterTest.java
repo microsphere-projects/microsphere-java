@@ -20,8 +20,11 @@ package io.microsphere.convert;
 import org.junit.jupiter.api.Test;
 
 import static io.microsphere.convert.ObjectToBooleanConverter.INSTANCE;
+import static io.microsphere.convert.ObjectToBooleanConverter.convertText;
+import static java.lang.Boolean.FALSE;
 import static java.lang.Boolean.TRUE;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 /**
  * {@link ObjectToBooleanConverter} Test
@@ -50,5 +53,12 @@ class ObjectToBooleanConverterTest extends BaseConverterTest<Object, Boolean> {
     @Test
     void testCovertMore() {
         assertEquals(getTarget(), this.converter.convert("true"));
+    }
+
+    @Test
+    void testConvertText() {
+        assertEquals(TRUE, convertText(" true "));
+        assertEquals(FALSE, convertText("not-a-boolean"));
+        assertNull(convertText("  "));
     }
 }

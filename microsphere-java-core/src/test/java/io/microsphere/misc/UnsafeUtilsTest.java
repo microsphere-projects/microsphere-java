@@ -122,6 +122,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -664,6 +665,15 @@ class UnsafeUtilsTest {
     @Test
     void testThrowException() {
         assertThrows(RuntimeException.class, () -> throwException(new RuntimeException()));
+    }
+
+    @Test
+    void testHandleGetUnsafeFailure() {
+        Throwable cause = new IOException("testing");
+        UnsupportedOperationException exception = assertThrows(UnsupportedOperationException.class,
+                () -> UnsafeUtils.handleGetUnsafeFailure(cause));
+        assertSame(cause, exception.getCause());
+        assertEquals("Current JVM does not support sun.misc.Unsafe", exception.getMessage());
     }
 
     @Test

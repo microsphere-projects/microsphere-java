@@ -571,9 +571,11 @@ public abstract class UnsafeUtils implements Utils {
             }
             return unsafe;
         };
-        return execute(() -> doPrivileged(action), e -> {
-            throw new UnsupportedOperationException("Current JVM does not support sun.misc.Unsafe", e);
-        });
+        return execute(() -> doPrivileged(action), UnsafeUtils::handleGetUnsafeFailure);
+    }
+
+    static Object handleGetUnsafeFailure(Throwable e) {
+        throw new UnsupportedOperationException("Current JVM does not support sun.misc.Unsafe", e);
     }
 
     /**

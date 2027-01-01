@@ -20,7 +20,6 @@ package io.microsphere.util;
 
 import org.junit.jupiter.api.Test;
 
-
 import static io.microsphere.util.SizeUtils.BOOLEAN_BYTES_SIZE;
 import static io.microsphere.util.SizeUtils.BYTE_BYTES_SIZE;
 import static io.microsphere.util.SizeUtils.CHAR_BYTES_SIZE;

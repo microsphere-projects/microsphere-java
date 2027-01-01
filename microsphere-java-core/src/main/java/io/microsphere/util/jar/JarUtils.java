@@ -475,10 +475,7 @@ public abstract class JarUtils implements Utils {
         for (JarEntry jarEntry : jarEntries) {
             String jarEntryName = jarEntry.getName();
             File targetFile = new File(targetDirectory, jarEntryName);
-            // Zip Slip protection: ensure the output file stays within the target directory
-            if (!targetFile.getCanonicalPath().startsWith(targetCanonicalPath)) {
-                throw new IOException("JAR entry '" + jarEntryName + "' would be extracted outside of the target directory");
-            }
+            assertTargetFileWithinDirectory(targetFile, targetCanonicalPath, jarEntryName);
             if (jarEntry.isDirectory()) {
                 targetFile.mkdirs();
             } else {
@@ -494,6 +491,13 @@ public abstract class JarUtils implements Utils {
                     }
                 }
             }
+        }
+    }
+
+    static void assertTargetFileWithinDirectory(File targetFile, String targetCanonicalPath, String jarEntryName) throws IOException {
+        // Zip Slip protection: ensure the output file stays within the target directory
+        if (!targetFile.getCanonicalPath().startsWith(targetCanonicalPath)) {
+            throw new IOException("JAR entry '" + jarEntryName + "' would be extracted outside of the target directory");
         }
     }
 
