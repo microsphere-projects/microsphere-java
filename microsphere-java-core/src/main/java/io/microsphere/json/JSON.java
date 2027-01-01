@@ -19,6 +19,7 @@ package io.microsphere.json;
 
 import io.microsphere.annotation.Nullable;
 
+import static io.microsphere.util.ClassUtils.isNumber;
 import static java.lang.Double.isInfinite;
 import static java.lang.Double.isNaN;
 import static java.lang.Double.parseDouble;
@@ -54,7 +55,7 @@ class JSON {
         if (value instanceof Double) {
             return (Double) value;
         }
-        if (value instanceof Number) {
+        if (isNumber(value)) {
             return ((Number) value).doubleValue();
         }
         if (value instanceof String) {
@@ -71,7 +72,7 @@ class JSON {
         if (value instanceof Integer) {
             return (Integer) value;
         }
-        if (value instanceof Number) {
+        if (isNumber(value)) {
             return ((Number) value).intValue();
         }
         if (value instanceof String) {
@@ -88,7 +89,7 @@ class JSON {
         if (value instanceof Long) {
             return (Long) value;
         }
-        if (value instanceof Number) {
+        if (isNumber(value)) {
             return ((Number) value).longValue();
         }
         if (value instanceof String) {

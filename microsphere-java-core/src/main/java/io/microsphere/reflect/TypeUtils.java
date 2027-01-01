@@ -1251,7 +1251,7 @@ public abstract class TypeUtils implements Utils {
         if (isObjectType(type)) {
             return emptyList();
         }
-        if (type instanceof ParameterizedType) {
+        if (isParameterizedType(type)) {
             ParameterizedType pType = (ParameterizedType) type;
             return ofList(pType.getActualTypeArguments());
         }
@@ -1372,7 +1372,7 @@ public abstract class TypeUtils implements Utils {
      */
     @Nullable
     public static GenericArrayType asGenericArrayType(@Nullable Type type) {
-        if (type instanceof GenericArrayType) {
+        if (isGenericArrayType(type)) {
             return (GenericArrayType) type;
         }
         return null;

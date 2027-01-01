@@ -26,6 +26,7 @@ import java.lang.reflect.TypeVariable;
 import java.util.Objects;
 
 import static io.microsphere.constants.SymbolConstants.DOLLAR_CHAR;
+import static io.microsphere.reflect.TypeUtils.isClass;
 import static io.microsphere.reflect.TypeUtils.isParameterizedType;
 import static io.microsphere.util.ArrayUtils.arrayEquals;
 import static io.microsphere.util.ArrayUtils.isNotEmpty;
@@ -218,7 +219,7 @@ public class ParameterizedTypeImpl implements ParameterizedType {
         StringBuilder sb = new StringBuilder();
 
         if (this.ownerType != null) {
-            if (this.ownerType instanceof Class)
+            if (isClass(this.ownerType))
                 sb.append(((Class) this.ownerType).getName());
             else
                 sb.append(this.ownerType);

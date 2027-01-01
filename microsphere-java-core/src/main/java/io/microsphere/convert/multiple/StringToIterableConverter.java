@@ -23,6 +23,7 @@ import io.microsphere.convert.StringConverter;
 import java.util.Collection;
 import java.util.Optional;
 
+import static io.microsphere.collection.CollectionUtils.isCollection;
 import static io.microsphere.convert.Converter.getConverter;
 import static io.microsphere.reflect.TypeUtils.resolveActualTypeArgumentClass;
 import static io.microsphere.util.ClassUtils.findAllInterfaces;
@@ -50,7 +51,7 @@ public abstract class StringToIterableConverter<T extends Iterable> implements S
 
             T convertedObject = createMultiValue(size, multiValueType);
 
-            if (convertedObject instanceof Collection) {
+            if (isCollection(convertedObject)) {
                 Collection collection = (Collection) convertedObject;
                 for (int i = 0; i < size; i++) {
                     String segment = segments[i];

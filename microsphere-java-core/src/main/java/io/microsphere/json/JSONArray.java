@@ -31,8 +31,11 @@ import static io.microsphere.json.JSON.toLong;
 import static io.microsphere.json.JSON.typeMismatch;
 import static io.microsphere.json.JSONObject.NULL;
 import static io.microsphere.json.JSONObject.wrap;
+import static io.microsphere.json.JSONUtils.isJSONArray;
+import static io.microsphere.json.JSONUtils.isJSONObject;
 import static io.microsphere.lang.function.ThrowableAction.execute;
 import static io.microsphere.util.ClassUtils.isArray;
+import static io.microsphere.util.ClassUtils.isNumber;
 import static java.lang.Double.NaN;
 import static java.lang.Math.min;
 import static java.lang.reflect.Array.getLength;
@@ -123,7 +126,7 @@ public class JSONArray {
          * temporary JSONArray and then steal the data from that.
          */
         Object object = readFrom.nextValue();
-        if (object instanceof JSONArray) {
+        if (isJSONArray(object)) {
             this.values = ((JSONArray) object).values;
         } else {
             throw typeMismatch(object, "JSONArray");
@@ -297,7 +300,7 @@ public class JSONArray {
      * @throws JSONException if processing of json failed
      */
     public JSONArray put(int index, Object value) throws JSONException {
-        if (value instanceof Number) {
+        if (isNumber(value)) {
             // deviate from the original by checking all Numbers, not just floats &
             // doubles
             checkDouble(((Number) value).doubleValue());
@@ -594,7 +597,7 @@ public class JSONArray {
      */
     public JSONArray getJSONArray(int index) throws JSONException {
         Object object = get(index);
-        if (object instanceof JSONArray) {
+        if (isJSONArray(object)) {
             return (JSONArray) object;
         } else {
             throw typeMismatch(index, object, "JSONArray");
@@ -610,7 +613,7 @@ public class JSONArray {
      */
     public JSONArray optJSONArray(int index) {
         Object object = opt(index);
-        return object instanceof JSONArray ? (JSONArray) object : null;
+        return isJSONArray(object) ? (JSONArray) object : null;
     }
 
     /**
@@ -624,7 +627,7 @@ public class JSONArray {
      */
     public JSONObject getJSONObject(int index) throws JSONException {
         Object object = get(index);
-        if (object instanceof JSONObject) {
+        if (isJSONObject(object)) {
             return (JSONObject) object;
         } else {
             throw typeMismatch(index, object, "JSONObject");
@@ -640,7 +643,7 @@ public class JSONArray {
      */
     public JSONObject optJSONObject(int index) {
         Object object = opt(index);
-        return object instanceof JSONObject ? (JSONObject) object : null;
+        return isJSONObject(object) ? (JSONObject) object : null;
     }
 
     /**
