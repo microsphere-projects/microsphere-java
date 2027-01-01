@@ -1197,7 +1197,7 @@ public abstract class MapUtils implements Utils {
                     nestedMap.put(actualPropertyName, actualPropertyValue);
                 }
 
-                if (actualPropertyValue instanceof Map) {
+                if (isMap(actualPropertyValue)) {
                     Map<String, Object> nestedProperties = (Map<String, Object>) actualPropertyValue;
                     Map<String, Object> subProperties = extraProperties(nestedProperties);
                     subProperties.put(subPropertyName, propertyValue);
@@ -1241,7 +1241,7 @@ public abstract class MapUtils implements Utils {
             for (Map.Entry<String, Object> entry : map.entrySet()) {
                 String key = entry.getKey();
                 Object value = entry.getValue();
-                if (value instanceof Map) {
+                if (isMap(value)) {
                     Map<String, String> subProperties = extraProperties((Map) value);
                     for (Map.Entry<String, String> e : subProperties.entrySet()) {
                         String subKey = e.getKey();

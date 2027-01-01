@@ -33,6 +33,7 @@ import java.util.TreeSet;
 import java.util.concurrent.ConcurrentSkipListSet;
 import java.util.concurrent.CopyOnWriteArraySet;
 
+import static io.microsphere.collection.CollectionUtils.isCollection;
 import static io.microsphere.collection.CollectionUtils.size;
 import static io.microsphere.collection.MapUtils.FIXED_LOAD_FACTOR;
 import static io.microsphere.util.ArrayUtils.length;
@@ -233,7 +234,7 @@ public abstract class SetUtils implements Utils {
         if (elements == null) {
             return emptySet();
         }
-        if (elements instanceof Collection) {
+        if (isCollection(elements)) {
             return ofSet((Collection) elements);
         }
         return unmodifiableSet(newLinkedHashSet(elements));

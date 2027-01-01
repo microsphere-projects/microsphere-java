@@ -44,6 +44,7 @@ import static io.microsphere.util.ClassUtils.isClass;
 import static io.microsphere.util.ClassUtils.isEnum;
 import static io.microsphere.util.ClassUtils.isNumber;
 import static io.microsphere.util.ClassUtils.isWrapperType;
+import static io.microsphere.util.IterableUtils.isIterable;
 
 /**
  * A modifiable set of name/value mappings. Names are unique, non-null strings. Values may
@@ -162,7 +163,7 @@ public class JSONObject {
          * temporary JSONObject and then steal the data from that.
          */
         Object object = readFrom.nextValue();
-        if (object instanceof JSONObject) {
+        if (isJSONObject(object)) {
             this.nameValuePairs = ((JSONObject) object).nameValuePairs;
         } else {
             throw typeMismatch(object, "JSONObject");
@@ -277,7 +278,7 @@ public class JSONObject {
             this.nameValuePairs.remove(name);
             return this;
         }
-        if (value instanceof Number) {
+        if (isNumber(value)) {
             // deviate from the original by checking all Numbers, not just floats &
             // doubles
             checkDouble(((Number) value).doubleValue());
@@ -322,11 +323,11 @@ public class JSONObject {
         }
 
         // check in accumulate, since array.put(Object) doesn't do any checking
-        if (value instanceof Number) {
+        if (isNumber(value)) {
             checkDouble(((Number) value).doubleValue());
         }
 
-        if (current instanceof JSONArray) {
+        if (isJSONArray(current)) {
             JSONArray array = (JSONArray) current;
             array.put(value);
         } else {
@@ -636,7 +637,7 @@ public class JSONObject {
      */
     public JSONArray getJSONArray(String name) throws JSONException {
         Object object = get(name);
-        if (object instanceof JSONArray) {
+        if (isJSONArray(object)) {
             return (JSONArray) object;
         } else {
             throw typeMismatch(name, object, "JSONArray");
@@ -652,7 +653,7 @@ public class JSONObject {
      */
     public JSONArray optJSONArray(String name) {
         Object object = opt(name);
-        return object instanceof JSONArray ? (JSONArray) object : null;
+        return isJSONArray(object) ? (JSONArray) object : null;
     }
 
     /**
@@ -666,7 +667,7 @@ public class JSONObject {
      */
     public JSONObject getJSONObject(String name) throws JSONException {
         Object object = get(name);
-        if (object instanceof JSONObject) {
+        if (isJSONObject(object)) {
             return (JSONObject) object;
         } else {
             throw typeMismatch(name, object, "JSONObject");
@@ -682,7 +683,7 @@ public class JSONObject {
      */
     public JSONObject optJSONObject(String name) {
         Object object = opt(name);
-        return object instanceof JSONObject ? (JSONObject) object : null;
+        return isJSONObject(object) ? (JSONObject) object : null;
     }
 
     /**
@@ -866,7 +867,7 @@ public class JSONObject {
             return o;
         }
         try {
-            if (o instanceof Iterable) {
+            if (isIterable(o)) {
                 return new JSONArray((Iterable) o);
             } else if (isArray(o)) {
                 return new JSONArray(o);

@@ -24,6 +24,7 @@ import java.util.Spliterator;
 import java.util.Spliterators;
 import java.util.function.Consumer;
 
+import static io.microsphere.collection.CollectionUtils.isCollection;
 import static io.microsphere.util.ArrayUtils.reverse;
 import static io.microsphere.util.ArrayUtils.toArrayReversed;
 import static java.util.Objects.requireNonNull;
@@ -169,7 +170,7 @@ public class ReversedDeque<E> extends DelegatingDeque<E> {
 
     @Override
     public boolean equals(Object o) {
-        if (!(o instanceof Collection)) {
+        if (!isCollection(o)) {
             return false;
         }
 

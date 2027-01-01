@@ -57,6 +57,7 @@ import static io.microsphere.util.ArrayUtils.isEmpty;
 import static io.microsphere.util.ArrayUtils.length;
 import static io.microsphere.util.ClassLoaderUtils.resolveClass;
 import static io.microsphere.util.ClassUtils.findAllInheritedClasses;
+import static io.microsphere.util.ClassUtils.isClass;
 import static java.util.Collections.emptyList;
 import static java.util.Collections.emptyMap;
 import static java.util.Collections.unmodifiableList;
@@ -136,7 +137,7 @@ public abstract class AnnotationUtils implements Utils {
      * @see ElementType#TYPE
      */
     public static boolean isType(@Nullable AnnotatedElement annotatedElement) {
-        return annotatedElement instanceof Class;
+        return isClass(annotatedElement);
     }
 
     /**
