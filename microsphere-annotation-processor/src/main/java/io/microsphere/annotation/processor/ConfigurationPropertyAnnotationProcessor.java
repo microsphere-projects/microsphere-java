@@ -35,6 +35,7 @@ import java.util.List;
 import java.util.Set;
 
 import static io.microsphere.annotation.processor.ConfigurationPropertyJSONElementVisitor.CONFIGURATION_PROPERTY_ANNOTATION_CLASS_NAME;
+import static io.microsphere.collection.CollectionUtils.isEmpty;
 import static io.microsphere.constants.ResourceConstants.CONFIGURATION_PROPERTY_METADATA_RESOURCE;
 import static io.microsphere.constants.SymbolConstants.COMMA_CHAR;
 import static io.microsphere.constants.SymbolConstants.LEFT_SQUARE_BRACKET_CHAR;
@@ -124,7 +125,7 @@ public class ConfigurationPropertyAnnotationProcessor extends AbstractProcessor 
      * @param elements the root elements of the current round
      */
     void resolveMetadata(Set<? extends Element> elements) {
-        if (elements.isEmpty()) {
+        if (isEmpty(elements)) {
             return;
         }
         for (Element element : elements) {

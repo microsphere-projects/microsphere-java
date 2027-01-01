@@ -25,6 +25,7 @@ import org.junit.jupiter.api.Test;
 import static io.microsphere.convert.Converter.convertIfPossible;
 import static io.microsphere.convert.Converter.getConverter;
 import static io.microsphere.reflect.TypeUtils.resolveActualTypeArgumentClass;
+import static io.microsphere.util.ClassUtils.isArray;
 import static java.util.Objects.deepEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -60,7 +61,7 @@ abstract class BaseConverterTest<S, T> implements Loggable {
     @Test
     void testConvert() throws Throwable {
         Class<?> targetClass = getTarget().getClass();
-        if (targetClass.isArray()) {
+        if (isArray(targetClass)) {
             assertTrue(deepEquals(getTarget(), this.converter.convert(getSource())));
         } else {
             assertEquals(getTarget(), this.converter.convert(getSource()));

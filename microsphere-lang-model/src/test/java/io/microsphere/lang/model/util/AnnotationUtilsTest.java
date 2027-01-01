@@ -79,6 +79,7 @@ import static io.microsphere.lang.model.util.MethodUtils.findMethod;
 import static io.microsphere.lang.model.util.MethodUtils.getAllDeclaredMethods;
 import static io.microsphere.util.ArrayUtils.EMPTY_STRING_ARRAY;
 import static io.microsphere.util.ArrayUtils.ofArray;
+import static io.microsphere.util.ClassUtils.isArray;
 import static io.microsphere.util.StringUtils.EMPTY_STRING;
 import static java.lang.annotation.ElementType.METHOD;
 import static java.lang.annotation.ElementType.TYPE;
@@ -754,7 +755,7 @@ class AnnotationUtilsTest extends UtilTest {
 
         Object value = getAttribute(attributeEntry);
         Class<?> attributeValueClass = value.getClass();
-        if (attributeValueClass.isArray()) {
+        if (isArray(attributeValueClass)) {
             Class<?> componentType = attributeValueClass.getComponentType();
             if (String.class.equals(componentType)) {
                 assertArrayEquals((String[]) expectedAttributeValue, (String[]) value);
