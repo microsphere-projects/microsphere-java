@@ -22,6 +22,7 @@ import org.junit.jupiter.api.Test;
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodHandles.Lookup;
+import java.lang.reflect.Method;
 
 import static io.microsphere.invoke.MethodHandleUtils.LookupKey.buildKey;
 import static io.microsphere.invoke.MethodHandleUtils.LookupMode.PROTECTED;
@@ -30,14 +31,19 @@ import static io.microsphere.invoke.MethodHandleUtils.LookupMode.getModes;
 import static io.microsphere.invoke.MethodHandleUtils.findStatic;
 import static io.microsphere.invoke.MethodHandleUtils.findVirtual;
 import static io.microsphere.invoke.MethodHandleUtils.handleInvokeExactFailure;
+import static io.microsphere.invoke.MethodHandleUtils.invokePrivateLookupIn;
 import static io.microsphere.invoke.MethodHandleUtils.lookup;
+import static io.microsphere.invoke.MethodHandleUtils.newLookupFailure;
 import static io.microsphere.invoke.MethodHandlesLookupUtils.NOT_FOUND_METHOD_HANDLE;
 import static java.lang.invoke.MethodHandles.Lookup.PRIVATE;
 import static java.lang.invoke.MethodType.methodType;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * {@link MethodHandleUtils} Test
@@ -46,6 +52,8 @@ import static org.junit.jupiter.api.Assertions.assertSame;
  * @since 1.0.0
  */
 public class MethodHandleUtilsTest {
+
+    private static final IllegalArgumentException PRIVATE_LOOKUP_FAILURE = new IllegalArgumentException("testing");
 
     @Test
     void testLookup() {
@@ -199,6 +207,66 @@ public class MethodHandleUtilsTest {
 
     private static String privateStaticMethod() {
         return "privateStaticMethod";
+    }
+
+    @Test
+    void testInvokePrivateLookupInWithoutMethod() {
+        assertNull(invokePrivateLookupIn(null, String.class));
+    }
+
+    @Test
+    void testInvokePrivateLookupIn() throws Exception {
+        Method method = getClass().getDeclaredMethod("availablePrivateLookupIn", Class.class, Lookup.class);
+        Lookup lookup = invokePrivateLookupIn(method, TestPojo.class);
+        assertSame(MethodHandleUtils.class, lookup.lookupClass());
+    }
+
+    @Test
+    void testInvokePrivateLookupInOnIllegalAccessExceptionCause() throws Exception {
+        Method method = getClass().getDeclaredMethod("closedPrivateLookupIn", Class.class, Lookup.class);
+        assertNull(invokePrivateLookupIn(method, String.class));
+    }
+
+    @Test
+    void testInvokePrivateLookupInOnTargetFailure() throws Exception {
+        Method method = getClass().getDeclaredMethod("failingPrivateLookupIn", Class.class, Lookup.class);
+        IllegalStateException exception = assertThrows(IllegalStateException.class,
+                () -> invokePrivateLookupIn(method, String.class));
+        assertSame(PRIVATE_LOOKUP_FAILURE, exception.getCause());
+        assertTrue(exception.getMessage().contains(String.class.getName()));
+    }
+
+    @Test
+    void testInvokePrivateLookupInOnInaccessibleMethod() throws Exception {
+        Method method = getClass().getDeclaredMethod("inaccessiblePrivateLookupIn", Class.class, Lookup.class);
+        IllegalStateException exception = assertThrows(IllegalStateException.class,
+                () -> invokePrivateLookupIn(method, String.class));
+        assertTrue(exception.getCause() instanceof IllegalAccessException);
+    }
+
+    @Test
+    void testNewLookupFailure() {
+        IllegalArgumentException cause = new IllegalArgumentException("testing");
+        IllegalStateException exception = newLookupFailure(cause, String.class);
+        assertSame(cause, exception.getCause());
+        assertTrue(exception.getMessage().contains(String.class.getName()));
+        assertTrue(exception.getMessage().contains("--add-opens java.base/java.lang.invoke=ALL-UNNAMED"));
+    }
+
+    public static Lookup availablePrivateLookupIn(Class<?> requestedClass, Lookup lookup) {
+        return lookup;
+    }
+
+    public static Lookup closedPrivateLookupIn(Class<?> requestedClass, Lookup lookup) throws IllegalAccessException {
+        throw new IllegalAccessException("testing");
+    }
+
+    public static Lookup failingPrivateLookupIn(Class<?> requestedClass, Lookup lookup) {
+        throw PRIVATE_LOOKUP_FAILURE;
+    }
+
+    private static Lookup inaccessiblePrivateLookupIn(Class<?> requestedClass, Lookup lookup) {
+        return lookup;
     }
 
     static class TestPojo {

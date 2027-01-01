@@ -7,8 +7,11 @@ import java.io.IOException;
 import java.util.function.Supplier;
 
 import static io.microsphere.reflect.JavaType.from;
+import static io.microsphere.util.SizeUtils.UNBOUND_BYTES_SIZE;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Abstract {@link Serializer} Test
@@ -28,6 +31,13 @@ abstract class AbstractSerializerTest<T> {
     @Test
     void testNull() throws IOException {
         test(this::getNullValue);
+    }
+
+    @Test
+    void testIsCompatibleBytesLength() {
+        assertTrue(AbstractSerializer.isCompatibleBytesLength(UNBOUND_BYTES_SIZE, 0));
+        assertTrue(AbstractSerializer.isCompatibleBytesLength(4, 4));
+        assertFalse(AbstractSerializer.isCompatibleBytesLength(4, 3));
     }
 
     void test(Supplier<T> valueSupplier) throws IOException {
