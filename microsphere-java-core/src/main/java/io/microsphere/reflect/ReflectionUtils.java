@@ -21,7 +21,9 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import static io.microsphere.collection.CollectionUtils.isCollection;
 import static io.microsphere.collection.ListUtils.newArrayList;
+import static io.microsphere.collection.MapUtils.isMap;
 import static io.microsphere.collection.MapUtils.newIdentityHashMap;
 import static io.microsphere.collection.MapUtils.newLinkedHashMap;
 import static io.microsphere.invoke.MethodHandlesLookupUtils.findPublicStatic;
@@ -34,6 +36,9 @@ import static io.microsphere.reflect.MethodUtils.invokeStaticMethod;
 import static io.microsphere.reflect.TypeUtils.getTypeName;
 import static io.microsphere.util.ClassLoaderUtils.resolveClass;
 import static io.microsphere.util.ClassUtils.getType;
+import static io.microsphere.util.ClassUtils.isArray;
+import static io.microsphere.util.ClassUtils.isClass;
+import static io.microsphere.util.ClassUtils.isEnum;
 import static io.microsphere.util.ClassUtils.isPrimitive;
 import static io.microsphere.util.ClassUtils.isSimpleType;
 import static io.microsphere.util.StackTraceUtils.getCallerClassNameInStackTrace;
@@ -502,16 +507,16 @@ public abstract class ReflectionUtils implements Utils {
             return null;
         }
         Class<?> valueType = value.getClass();
-        if (isSimpleType(valueType) || valueType.isEnum() || value instanceof Class) {
+        if (isSimpleType(valueType) || isEnum(valueType) || isClass(valueType)) {
             return value;
         }
-        if (value instanceof Collection) {
+        if (isCollection(valueType)) {
             return readCollectionAsList((Collection<?>) value, visitedInstances);
         }
-        if (value instanceof Map) {
+        if (isMap(valueType)) {
             return readMapAsMap((Map<?, ?>) value, visitedInstances);
         }
-        if (valueType.isArray()) {
+        if (isArray(valueType)) {
             return readArrayAsList(value, visitedInstances);
         }
         return readFieldsAsMap(value, visitedInstances);
