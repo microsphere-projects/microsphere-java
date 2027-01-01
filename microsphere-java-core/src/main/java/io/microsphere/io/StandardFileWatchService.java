@@ -234,7 +234,7 @@ public class StandardFileWatchService implements FileWatchService, AutoCloseable
         }
     }
 
-    private void processWatchKey(WatchKey watchKey) {
+    void processWatchKey(WatchKey watchKey) {
         if (!watchKey.isValid()) {
             return;
         }
@@ -243,7 +243,7 @@ public class StandardFileWatchService implements FileWatchService, AutoCloseable
         }
     }
 
-    private void processWatchEvent(WatchKey watchKey, WatchEvent event) {
+    void processWatchEvent(WatchKey watchKey, WatchEvent event) {
         Watchable watchable = watchKey.watchable();
         Path dirPath = (Path) watchable;
         Path fileRelativePath = (Path) event.context();

@@ -116,6 +116,7 @@ class JSONTokenerTest {
         assertThrows(JSONException.class, () -> new JSONTokener("{ \"name\" : \"Mercy\" }").readObject());
         assertThrows(JSONException.class, () -> new JSONTokener("\"name\"").readObject());
         assertThrows(JSONException.class, () -> new JSONTokener("\"name\" : \"Mercy\"").readObject());
+        assertThrows(JSONException.class, () -> new JSONTokener("\"name\" =").readObject());
     }
 
     @Test
