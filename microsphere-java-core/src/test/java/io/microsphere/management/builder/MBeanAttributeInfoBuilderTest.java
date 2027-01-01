@@ -25,6 +25,7 @@ import javax.management.modelmbean.DescriptorSupport;
 import static io.microsphere.management.builder.MBeanAttributeInfoBuilder.attribute;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -39,6 +40,11 @@ class MBeanAttributeInfoBuilderTest extends AbstractMBeanFeatureInfoBuilderTest<
     @Override
     protected MBeanAttributeInfoBuilder builder() {
         return attribute(Boolean.class);
+    }
+
+    @Test
+    void testAttributeOnNull() {
+        assertThrows(IllegalArgumentException.class, () -> attribute((String) null));
     }
 
     @Test

@@ -18,6 +18,8 @@ package io.microsphere.lang.function;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.function.BiConsumer;
+
 import static io.microsphere.lang.function.ThrowableConsumer.execute;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -74,6 +76,14 @@ class ThrowableConsumerTest {
             throw new Exception(m);
         }, (t, e) -> {
             throw new RuntimeException(t, e);
+        }));
+    }
+
+    @Test
+    void testExecuteOnNullArguments() {
+        assertThrows(IllegalArgumentException.class,
+                () -> consumer.execute("Hello,World", (BiConsumer<String, Throwable>) null));
+        assertThrows(IllegalArgumentException.class, () -> execute("Hello,World", null, (t, e) -> {
         }));
     }
 }

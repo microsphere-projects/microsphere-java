@@ -135,6 +135,7 @@ class VersionTest {
     @Test
     void testOfVersionOnIllegalArgumentException() {
         assertThrows(IllegalArgumentException.class, () -> ofVersion(Version.class));
+        assertThrows(IllegalArgumentException.class, () -> ofVersion((Class<?>) null));
     }
 
     @Test

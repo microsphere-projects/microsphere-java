@@ -23,6 +23,7 @@ import javax.lang.model.element.ExecutableElement;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -33,6 +34,19 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * @since 1.0.0
  */
 class AnnotatedElementJSONElementVisitorTest extends UtilTest {
+
+    @Test
+    void testConstructorOnNullArguments() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new AnnotatedElementJSONElementVisitor(null, Test.class.getName()) {
+                });
+        assertThrows(IllegalArgumentException.class,
+                () -> new AnnotatedElementJSONElementVisitor(processingEnv, null) {
+                });
+        assertThrows(IllegalArgumentException.class,
+                () -> new AnnotatedElementJSONElementVisitor(processingEnv, "missing.Annotation") {
+                });
+    }
 
     @Test
     void test() {

@@ -22,8 +22,11 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 
 import static io.microsphere.io.serializer.BooleanSerializer.BOOLEAN_SERIALIZER;
-import static org.junit.jupiter.api.Assertions.assertNull;
 import static java.lang.Boolean.FALSE;
+import static java.lang.Boolean.TRUE;
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * {@link BooleanSerializer} Test
@@ -42,6 +45,13 @@ class BooleanSerializerTest extends AbstractSerializerTest<Boolean> {
     @Override
     protected Boolean getValue() {
         return FALSE;
+    }
+
+    @Test
+    void testTrueValue() throws IOException {
+        byte[] bytes = BOOLEAN_SERIALIZER.serialize(TRUE);
+        assertArrayEquals(new byte[]{1}, bytes);
+        assertTrue(BOOLEAN_SERIALIZER.deserialize(bytes));
     }
 
     @Test
