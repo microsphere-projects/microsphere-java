@@ -21,9 +21,11 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 import static io.microsphere.collection.Lists.ofList;
+import static io.microsphere.lang.DeprecationTest.SINCE;
 import static io.microsphere.util.ArrayUtils.ofArray;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
  * {@link MethodDefinition} Test
@@ -37,6 +39,14 @@ class MethodDefinitionTest extends AbstractExecutableDefinitionTest<MethodDefini
     @Override
     protected List<Object> getTailConstructorArguments() {
         return ofList("log", ofArray("java.lang.String"));
+    }
+
+    @Test
+    void testConstructorOnInvalidParameterClassNames() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new MethodDefinition(SINCE, getClassName(), "log", (String[]) null));
+        assertThrows(IllegalArgumentException.class,
+                () -> new MethodDefinition(SINCE, getClassName(), "log", new String[]{null}));
     }
 
     @Test

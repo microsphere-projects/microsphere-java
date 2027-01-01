@@ -62,4 +62,10 @@ class ThrowableBiFunctionTest {
             throw new IllegalStateException(e);
         }));
     }
+
+    @Test
+    void testExecuteOnNullArguments() {
+        assertThrows(IllegalArgumentException.class, () -> execute("1", "2", null));
+        assertThrows(IllegalArgumentException.class, () -> execute("1", "2", stringHashCode, null));
+    }
 }

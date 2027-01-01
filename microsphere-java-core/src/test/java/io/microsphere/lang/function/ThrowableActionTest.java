@@ -20,7 +20,10 @@ import io.microsphere.Loggable;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.function.Consumer;
+
 import static io.microsphere.lang.function.ThrowableAction.execute;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
@@ -69,5 +72,14 @@ class ThrowableActionTest implements Loggable {
     void testExecuteWithThrowableActionAndConsumerOnNull() {
         assertThrows(IllegalArgumentException.class, () -> execute(null, e -> {
         }));
+        assertThrows(IllegalArgumentException.class, () -> execute(action, null));
+        assertThrows(IllegalArgumentException.class, () -> action.execute((Consumer<Throwable>) null));
+    }
+
+    @Test
+    void testExecuteWithConsumerHandlesException() {
+        StringBuilder message = new StringBuilder();
+        exceptionalAction.execute(e -> message.append(e.getMessage()));
+        assertEquals("Test", message.toString());
     }
 }

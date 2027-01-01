@@ -53,6 +53,7 @@ class ObjectUtilsTest {
     void testNonNull() {
         String value = "test";
         assertEquals(value, requireNonNull(value, () -> "default"));
+        assertEquals(value, requireNonNull(value, () -> "{} cannot be null", "Something"));
         assertThrows(NullPointerException.class, () -> requireNonNull(null, () -> "{} cannot be null", "Something"));
     }
 }

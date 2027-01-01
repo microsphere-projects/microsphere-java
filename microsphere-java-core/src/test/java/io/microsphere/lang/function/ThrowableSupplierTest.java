@@ -18,7 +18,10 @@ package io.microsphere.lang.function;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.function.Function;
+
 import static io.microsphere.lang.function.ThrowableSupplier.execute;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
@@ -28,10 +31,30 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
  */
 class ThrowableSupplierTest {
 
+    private static final ThrowableSupplier<String> supplier = () -> "Hello,World";
+
+    private static final ThrowableSupplier<String> exceptionalSupplier = () -> {
+        throw new Exception("Hello,World");
+    };
+
     @Test
     void testExecute() {
-        assertThrows(RuntimeException.class, () -> execute(() -> {
-            throw new Exception("Hello,World");
-        }), "Hello,World");
+        assertEquals("Hello,World", supplier.execute());
+        assertThrows(RuntimeException.class, exceptionalSupplier::execute);
+        assertThrows(RuntimeException.class, () -> execute(exceptionalSupplier), "Hello,World");
+    }
+
+    @Test
+    void testExecuteWithExceptionHandler() {
+        assertEquals("Hello,World", execute(supplier, e -> "default"));
+        assertEquals("default", exceptionalSupplier.execute(e -> "default"));
+        assertEquals("default", execute(exceptionalSupplier, e -> "default"));
+    }
+
+    @Test
+    void testExecuteOnNullArguments() {
+        assertThrows(IllegalArgumentException.class, () -> supplier.execute((Function<Throwable, String>) null));
+        assertThrows(IllegalArgumentException.class, () -> execute(null, e -> "default"));
+        assertThrows(IllegalArgumentException.class, () -> execute(supplier, null));
     }
 }

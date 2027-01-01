@@ -27,11 +27,15 @@ import io.microsphere.test.annotation.processing.AbstractAnnotationProcessingTes
 import io.microsphere.util.ServiceLoaderUtils;
 import org.junit.jupiter.api.Test;
 
+import javax.annotation.processing.ProcessingEnvironment;
+import javax.lang.model.util.Elements;
 import java.util.Set;
 
 import static io.microsphere.annotation.processor.ConfigurationPropertyJSONElementVisitor.CONFIGURATION_PROPERTY_ANNOTATION_CLASS_NAME;
+import static java.lang.reflect.Proxy.newProxyInstance;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -57,6 +61,30 @@ class ConfigurationPropertyJSONElementVisitorTest extends AbstractAnnotationProc
     @Test
     void testConstants() {
         assertEquals("io.microsphere.annotation.ConfigurationProperty", CONFIGURATION_PROPERTY_ANNOTATION_CLASS_NAME);
+    }
+
+    @Test
+    void testConstructorOnNullProcessingEnvironment() {
+        assertThrows(IllegalArgumentException.class, () -> new ConfigurationPropertyJSONElementVisitor(null));
+    }
+
+    @Test
+    void testConstructorOnMissingAnnotation() {
+        ClassLoader classLoader = getClass().getClassLoader();
+        Elements elements = (Elements) newProxyInstance(classLoader, new Class[]{Elements.class},
+                (proxy, method, args) -> {
+                    if ("getTypeElement".equals(method.getName())
+                            && CONFIGURATION_PROPERTY_ANNOTATION_CLASS_NAME.equals(args[0])) {
+                        return null;
+                    }
+                    return method.invoke(processingEnv.getElementUtils(), args);
+                });
+        ProcessingEnvironment missingAnnotationEnv = (ProcessingEnvironment) newProxyInstance(classLoader,
+                new Class[]{ProcessingEnvironment.class}, (proxy, method, args) ->
+                        "getElementUtils".equals(method.getName()) ? elements : method.invoke(processingEnv, args));
+
+        assertThrows(IllegalArgumentException.class,
+                () -> new ConfigurationPropertyJSONElementVisitor(missingAnnotationEnv));
     }
 
     @Test

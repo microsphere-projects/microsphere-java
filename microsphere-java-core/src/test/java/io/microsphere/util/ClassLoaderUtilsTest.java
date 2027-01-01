@@ -607,12 +607,16 @@ class ClassLoaderUtilsTest extends LoggingTest implements Loggable {
     }
 
     @Test
-    void testNewURLClassLoaderWithURLIterableOnEmpty() {
+    void testNewURLClassLoaderWithURLIterableOnEmpty() throws IOException {
         URLClassLoader urlClassLoader = newURLClassLoader(emptyList(), classLoader);
         assertArrayEquals(EMPTY_URL_ARRAY, urlClassLoader.getURLs());
 
         urlClassLoader = newURLClassLoader(emptyList(), null);
         assertArrayEquals(EMPTY_URL_ARRAY, urlClassLoader.getURLs());
+
+        try (URLClassLoader defaultParentClassLoader = newURLClassLoader(emptyList())) {
+            assertArrayEquals(EMPTY_URL_ARRAY, defaultParentClassLoader.getURLs());
+        }
     }
 
     @Test

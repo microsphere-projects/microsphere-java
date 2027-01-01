@@ -60,7 +60,9 @@ class ConfigurationPropertyTest {
     @Test
     void testNull() {
         assertThrows(IllegalArgumentException.class, () -> new ConfigurationProperty(null));
+        assertThrows(IllegalArgumentException.class, () -> new ConfigurationProperty("test").setType((Class<?>) null));
         assertThrows(IllegalArgumentException.class, () -> new ConfigurationProperty("test").setType((String) null));
+        assertThrows(IllegalArgumentException.class, () -> new ConfigurationProperty("test").setType(""));
     }
 
     @Test

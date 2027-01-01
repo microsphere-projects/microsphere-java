@@ -263,6 +263,7 @@ class QueueUtilsTest {
         assertNotNull(deque);
         assertEquals(3, deque.size());
         assertTrue(deque.containsAll(asList("a", "b", "c")));
+        assertTrue(newArrayDeque(new String[0]).isEmpty());
     }
 
     @Test
