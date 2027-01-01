@@ -508,4 +508,22 @@ class JSONArrayTest {
         assertEquals("default", jsonArray.optString(1, "default"));
         assertEquals("default", jsonArray.optString(-1, "default"));
     }
+
+    @Test
+    void testGetWithTypeMismatch() {
+        jsonArray.put("value");
+        assertThrows(JSONException.class, () -> jsonArray.getBoolean(0));
+        assertThrows(JSONException.class, () -> jsonArray.getDouble(0));
+        assertThrows(JSONException.class, () -> jsonArray.getInt(0));
+        assertThrows(JSONException.class, () -> jsonArray.getLong(0));
+        assertThrows(JSONException.class, () -> jsonArray.getJSONArray(0));
+        assertThrows(JSONException.class, () -> jsonArray.getJSONObject(0));
+        assertThrows(JSONException.class, () -> jsonArray.getString(99));
+    }
+
+    @Test
+    void testConstructorWithNonJSONArray() {
+        assertThrows(JSONException.class, () -> new JSONArray(new JSONTokener("{\"a\":1}")));
+    }
+
 }

@@ -234,6 +234,12 @@ class MapsTest {
     }
 
     @Test
+    void testOfMap0WithIncompatibleMethodHandle() {
+        MethodHandle incompatibleMethodHandle = findPublicStatic(Integer.class, "parseInt", String.class);
+        assertEquals(emptyMap(), ofMap0(incompatibleMethodHandle));
+    }
+
+    @Test
     void testOfMap1WithNull() {
         assertEquals(singletonMap("A", 1), ofMap1(null, "A", 1));
     }

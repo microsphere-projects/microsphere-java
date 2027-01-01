@@ -22,6 +22,8 @@ import org.junit.jupiter.api.Test;
 import static io.microsphere.convert.ObjectToCharacterConverter.INSTANCE;
 import static java.lang.Character.valueOf;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
  * {@link ObjectToCharacterConverter} Test
@@ -50,5 +52,33 @@ class ObjectToCharacterConverterTest extends BaseConverterTest<Object, Character
     @Test
     void testCovertMore() {
         assertEquals(getTarget(), this.converter.convert(1));
+    }
+
+    @Test
+    void testConvertEmptyCharSequence() {
+        assertNull(this.converter.convert(""));
+        assertNull(this.converter.convert(new StringBuilder()));
+    }
+
+    @Test
+    void testConvertSingleCharacterCharSequence() {
+        assertEquals(valueOf('a'), this.converter.convert("a"));
+        assertEquals(valueOf('z'), this.converter.convert(new StringBuilder("z")));
+    }
+
+    @Test
+    void testConvertMultiCharacterCharSequence() {
+        assertThrows(IllegalArgumentException.class, () -> this.converter.convert("ab"));
+        assertThrows(IllegalArgumentException.class, () -> this.converter.convert(new StringBuilder("ab")));
+    }
+
+    @Test
+    void testConvertUnsupportedType() {
+        assertNull(this.converter.convert(new Object()));
+    }
+
+    @Test
+    void testConvertNull() {
+        assertNull(this.converter.convert(null));
     }
 }
