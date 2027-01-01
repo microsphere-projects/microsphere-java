@@ -21,6 +21,9 @@ import io.microsphere.annotation.Immutable;
 import java.util.Iterator;
 import java.util.function.Consumer;
 
+import static io.microsphere.collection.EmptyIterator.INSTANCE;
+import static io.microsphere.util.ObjectUtils.defaultIfNull;
+
 /**
  * An {@link Iterator} that is unmodifiable, meaning the elements cannot be removed.
  * This class extends the {@link ReadOnlyIterator}, which throws an exception when the
@@ -53,7 +56,7 @@ public class UnmodifiableIterator<E> extends ReadOnlyIterator<E> {
     private final Iterator<E> delegate;
 
     public UnmodifiableIterator(Iterator<E> delegate) {
-        this.delegate = delegate;
+        this.delegate = defaultIfNull(delegate, INSTANCE);
     }
 
     @Override

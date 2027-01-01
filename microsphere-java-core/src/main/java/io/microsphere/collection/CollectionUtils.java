@@ -32,7 +32,9 @@ import java.util.Queue;
 import static io.microsphere.collection.EmptyIterable.INSTANCE;
 import static io.microsphere.collection.ListUtils.isList;
 import static io.microsphere.util.ArrayUtils.length;
+import static io.microsphere.util.ClassUtils.isAssignableFrom;
 import static io.microsphere.util.ObjectUtils.defaultIfNull;
+import static java.util.Collections.emptyEnumeration;
 
 /**
  * The utilities class for Java Collection
@@ -215,7 +217,7 @@ public abstract class CollectionUtils implements Utils {
     @Nonnull
     @Immutable
     public static <E> Iterator<E> singletonIterator(@Nullable E element) {
-        return new SingletonIterator<>(element);
+        return element == null ? emptyIterator() : new SingletonIterator<>(element);
     }
 
     /**
@@ -242,13 +244,13 @@ public abstract class CollectionUtils implements Utils {
     @Nonnull
     @Immutable
     public static <E> Enumeration<E> singletonEnumeration(@Nullable E element) {
-        return new SingletonEnumeration<>(element);
+        return element == null ? emptyEnumeration() : new SingletonEnumeration<>(element);
     }
 
     /**
      * Returns an unmodifiable (read-only) view of the given iterator.
      * Attempts to modify the underlying data structure via the returned iterator will result in
-     * an {@link UnsupportedOperationException}.
+     * an {@link IllegalStateException}.
      *
      * <p>
      * If the provided iterator is null, this method returns an empty unmodifiable iterator.
@@ -267,7 +269,7 @@ public abstract class CollectionUtils implements Utils {
      * // Attempting to remove will throw an exception
      * if (unmodifiable.hasNext()) {
      *     unmodifiable.next();
-     *     unmodifiable.remove();  // throws UnsupportedOperationException
+     *     unmodifiable.remove();  // throws IllegalStateException
      * }
      *
      * // Passing null returns an empty unmodifiable iterator
@@ -375,7 +377,7 @@ public abstract class CollectionUtils implements Utils {
         if (iterable == null) {
             return 0;
         }
-        if (iterable instanceof Collection) {
+        if (isCollection(iterable)) {
             return size((Collection) iterable);
         }
         Iterator<?> iterator = iterable.iterator();
@@ -679,6 +681,50 @@ public abstract class CollectionUtils implements Utils {
     @Immutable
     public static <T> Deque<T> emptyDeque() {
         return QueueUtils.emptyDeque();
+    }
+
+    /**
+     * Checks if the specified object is an instance of {@link Collection}.
+     * <p>
+     * This method returns {@code true} if the given object is an instance of {@link Collection},
+     * and {@code false} otherwise. It also returns {@code false} if the object is {@code null}.
+     * </p>
+     *
+     * <h4>Example Usage</h4>
+     * <pre>{@code
+     * boolean result1 = ClassUtils.isCollection(new ArrayList<>()); // returns true
+     * boolean result2 = ClassUtils.isCollection(new HashSet<>());   // returns true
+     * boolean result3 = ClassUtils.isCollection("Hello");           // returns false
+     * boolean result4 = ClassUtils.isCollection(null);              // returns false
+     * }</pre>
+     *
+     * @param object the object to check, may be {@code null}
+     * @return {@code true} if the specified object is an instance of {@link Collection}, {@code false} otherwise
+     */
+    public static boolean isCollection(@Nullable Object object) {
+        return object instanceof Collection;
+    }
+
+    /**
+     * Checks if the specified class is assignable from {@link Collection}.
+     * <p>
+     * This method returns {@code true} if the given class is assignable from {@link Collection},
+     * and {@code false} otherwise. It also returns {@code false} if the class is {@code null}.
+     * </p>
+     *
+     * <h4>Example Usage</h4>
+     * <pre>{@code
+     * boolean result1 = ClassUtils.isCollection(ArrayList.class); // returns true
+     * boolean result2 = ClassUtils.isCollection(HashSet.class);   // returns true
+     * boolean result3 = ClassUtils.isCollection(String.class);    // returns false
+     * boolean result4 = ClassUtils.isCollection(null);            // returns false
+     * }</pre>
+     *
+     * @param object the class to check, may be {@code null}
+     * @return {@code true} if the specified class is assignable from {@link Collection}, {@code false} otherwise
+     */
+    public static boolean isCollection(@Nullable Class<?> object) {
+        return isAssignableFrom(Collection.class, object);
     }
 
     private CollectionUtils() {

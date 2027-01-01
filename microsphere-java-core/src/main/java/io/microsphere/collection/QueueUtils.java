@@ -216,7 +216,7 @@ public abstract class QueueUtils implements Utils {
      * Queue<String> singleton = singletonQueue("Hello");
      * boolean isEmpty = singleton.isEmpty(); // returns false
      * int size = singleton.size(); // returns 1
-     * String value = singleton.poll(); // returns "Hello"
+     * String value = singleton.peek(); // returns "Hello"
      * }</pre>
      *
      * @param <E>     the type of the queue's element
@@ -242,7 +242,7 @@ public abstract class QueueUtils implements Utils {
      * Deque<String> singleton = singletonDeque("Hello");
      * boolean isEmpty = singleton.isEmpty(); // returns false
      * int size = singleton.size(); // returns 1
-     * String value = singleton.pollFirst(); // returns "Hello"
+     * String value = singleton.peekFirst(); // returns "Hello"
      * }</pre>
      *
      * @param <E>     the type of the deque's element

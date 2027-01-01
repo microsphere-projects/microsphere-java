@@ -19,7 +19,6 @@ package io.microsphere.convert.multiple;
 import io.microsphere.annotation.Nonnull;
 import io.microsphere.annotation.Nullable;
 
-import java.util.concurrent.LinkedTransferQueue;
 import java.util.concurrent.TransferQueue;
 
 import static io.microsphere.collection.QueueUtils.newLinkedTransferQueue;
