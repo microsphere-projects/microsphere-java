@@ -631,7 +631,7 @@ public interface ElementUtils extends Utils {
             Predicate predicate = and(elementPredicates);
             elements = (List) elements.stream().filter(predicate).collect(toList());
         }
-        return elements.isEmpty() ? emptyList() : unmodifiableList(elements);
+        return isEmpty(elements) ? emptyList() : unmodifiableList(elements);
     }
 
     /**

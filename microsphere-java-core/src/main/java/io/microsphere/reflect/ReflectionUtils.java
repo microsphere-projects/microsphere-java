@@ -402,7 +402,7 @@ public abstract class ReflectionUtils implements Utils {
     static Object toObject(Object object) {
         if (object != null) {
             Class<?> type = object.getClass();
-            if (type.isArray()) {
+            if (isArray(type)) {
                 return toList(object);
             }
         }

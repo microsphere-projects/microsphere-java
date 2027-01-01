@@ -364,8 +364,10 @@ class CollectionUtilsTest implements Loggable {
     @Test
     void testSingletonIterableWithNullElement() {
         Iterable<String> iterable = singletonIterable(null);
-        assertEquals(0, size(iterable));
-        assertFalse(iterable.iterator().hasNext());
+        Iterator<String> iterator = iterable.iterator();
+        assertTrue(iterator.hasNext());
+        assertNull(iterator.next());
+        assertFalse(iterator.hasNext());
     }
 
     @Test
@@ -381,7 +383,8 @@ class CollectionUtilsTest implements Loggable {
     @Test
     void testSingletonIteratorWithNullElement() {
         Iterator<String> iterator = singletonIterator(null);
-        assertFalse(iterator.hasNext());
+        assertTrue(iterator.hasNext());
+        assertNull(iterator.next());
         assertThrows(NoSuchElementException.class, iterator::next);
     }
 
@@ -408,6 +411,8 @@ class CollectionUtilsTest implements Loggable {
     @Test
     void testSingletonEnumerationWithNullElement() {
         Enumeration<String> enumeration = singletonEnumeration(null);
+        assertTrue(enumeration.hasMoreElements());
+        assertNull(enumeration.nextElement());
         assertFalse(enumeration.hasMoreElements());
         assertThrows(NoSuchElementException.class, enumeration::nextElement);
     }
@@ -467,7 +472,7 @@ class CollectionUtilsTest implements Loggable {
         Iterable<String> iterable = toIterable(ofList("a", "b", "c").iterator());
         assertEquals(3, size(iterable));
         assertEquals(0, size(TEST_NULL_ITERABLE));
-        assertEquals(0, size(singletonIterable(null)));
+        assertEquals(1, size(singletonIterable(null)));
     }
 
     @Test
