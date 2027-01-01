@@ -45,6 +45,7 @@ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
@@ -176,6 +177,44 @@ class ObjectInputFilterUtilsTest {
         int[] oversized = new int[(int) ObjectInputFilterUtils.MAX_ARRAY + 1];
         byte[] bytes = serialize(oversized);
         assertThrows(IOException.class, () -> deserialize(bytes, null));
+    }
+
+    @Test
+    void testExceedsResourceLimits() {
+        assertFalse(ObjectInputFilterUtils.exceedsResourceLimits(
+                ObjectInputFilterUtils.MAX_DEPTH, ObjectInputFilterUtils.MAX_ARRAY,
+                ObjectInputFilterUtils.MAX_REFERENCES, ObjectInputFilterUtils.MAX_BYTES));
+        assertTrue(ObjectInputFilterUtils.exceedsResourceLimits(
+                ObjectInputFilterUtils.MAX_DEPTH + 1, 0, 0, 0));
+        assertTrue(ObjectInputFilterUtils.exceedsResourceLimits(
+                0, ObjectInputFilterUtils.MAX_ARRAY + 1, 0, 0));
+        assertTrue(ObjectInputFilterUtils.exceedsResourceLimits(
+                0, 0, ObjectInputFilterUtils.MAX_REFERENCES + 1, 0));
+        assertTrue(ObjectInputFilterUtils.exceedsResourceLimits(
+                0, 0, 0, ObjectInputFilterUtils.MAX_BYTES + 1));
+    }
+
+    @Test
+    void testCheckClass() {
+        assertSame(ObjectInputFilterUtils.STATUS_UNDECIDED, ObjectInputFilterUtils.checkClass(null, null));
+        assertSame(ObjectInputFilterUtils.STATUS_UNDECIDED, ObjectInputFilterUtils.checkClass(int.class, null));
+        assertSame(ObjectInputFilterUtils.STATUS_UNDECIDED, ObjectInputFilterUtils.checkClass(int[][].class, null));
+        assertSame(ObjectInputFilterUtils.STATUS_UNDECIDED, ObjectInputFilterUtils.checkClass(String[][].class, null));
+        assertSame(ObjectInputFilterUtils.STATUS_REJECTED,
+                ObjectInputFilterUtils.checkClass(bsh.SerializableGadgetStub[].class, null));
+        assertSame(ObjectInputFilterUtils.STATUS_ALLOWED,
+                ObjectInputFilterUtils.checkClass(String[][].class, type -> type == String.class));
+        assertSame(ObjectInputFilterUtils.STATUS_REJECTED,
+                ObjectInputFilterUtils.checkClass(String.class, type -> false));
+    }
+
+    @Test
+    void testParseLongProperty() {
+        assertEquals(7L, ObjectInputFilterUtils.parseLongProperty(null, 7L));
+        assertEquals(7L, ObjectInputFilterUtils.parseLongProperty("", 7L));
+        assertEquals(7L, ObjectInputFilterUtils.parseLongProperty("  ", 7L));
+        assertEquals(42L, ObjectInputFilterUtils.parseLongProperty(" 42 ", 7L));
+        assertEquals(7L, ObjectInputFilterUtils.parseLongProperty("not-a-number", 7L));
     }
 
     @Test

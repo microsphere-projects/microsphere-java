@@ -163,15 +163,20 @@ public class ArtifactDetector {
     }
 
     private void removeJdkClassPathURLs(Set<URL> classPathURLs) {
-        // Remove the URLs of Bootstrap Class-Path
-        Set<String> bootstrapClassPaths = getBootstrapClassPaths();
+        removeJdkClassPathURLs(classPathURLs, getBootstrapClassPaths());
+    }
+
+    static void removeJdkClassPathURLs(Set<URL> classPathURLs, Set<String> bootstrapClassPaths) {
         Iterator<URL> iterator = classPathURLs.iterator();
         while (iterator.hasNext()) {
             URL url = iterator.next();
-            String path = url.getPath();
-            if (bootstrapClassPaths.contains(path) || path.contains(JAVA_HOME_PATH)) {
+            if (isJdkClassPath(url.getPath(), bootstrapClassPaths)) {
                 iterator.remove();
             }
         }
+    }
+
+    static boolean isJdkClassPath(String path, Set<String> bootstrapClassPaths) {
+        return bootstrapClassPaths.contains(path) || path.contains(JAVA_HOME_PATH);
     }
 }

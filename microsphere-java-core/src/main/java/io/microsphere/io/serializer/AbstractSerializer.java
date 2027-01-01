@@ -86,11 +86,15 @@ public abstract class AbstractSerializer<T> implements Serializer<T>, Deserializ
         }
 
         // Compatible byte array fixed case
-        if (bytesLength != UNBOUND_BYTES_SIZE && bytesLength != bytes.length) {
+        if (!isCompatibleBytesLength(bytesLength, bytes.length)) {
             return null;
         }
 
         return doDeserialize(bytes);
+    }
+
+    static boolean isCompatibleBytesLength(int expectedBytesLength, int actualBytesLength) {
+        return expectedBytesLength == UNBOUND_BYTES_SIZE || expectedBytesLength == actualBytesLength;
     }
 
     /**

@@ -453,7 +453,11 @@ public abstract class MethodHandleUtils implements Utils {
 
     @Nullable
     private static Lookup tryPrivateLookupIn(@Nonnull Class<?> requestedClass) {
-        Method method = privateLookupInMethod;
+        return invokePrivateLookupIn(privateLookupInMethod, requestedClass);
+    }
+
+    @Nullable
+    static Lookup invokePrivateLookupIn(@Nullable Method method, @Nonnull Class<?> requestedClass) {
         if (method == null) { // JDK 8 : MethodHandles.privateLookupIn is not available
             return null;
         }
@@ -481,7 +485,7 @@ public abstract class MethodHandleUtils implements Utils {
         return (allowedModes & FULL_PRIVILEGE_ACCESS_MODES) == FULL_PRIVILEGE_ACCESS_MODES;
     }
 
-    private static IllegalStateException newLookupFailure(RuntimeException cause, Class<?> requestedClass) {
+    static IllegalStateException newLookupFailure(RuntimeException cause, Class<?> requestedClass) {
         // JDK 16+ : JEP 396 Strongly Encapsulate JDK Internals by Default - https://openjdk.org/jeps/396
         return new IllegalStateException("It's failed to create the privileged Lookup for the class '"
                 + requestedClass + "' : on JDK 16+ (JEP 396), it requires the JVM option"

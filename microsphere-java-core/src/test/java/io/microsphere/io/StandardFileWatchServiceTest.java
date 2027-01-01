@@ -31,19 +31,27 @@ import org.junit.jupiter.api.Test;
 import java.io.File;
 import java.net.URL;
 import java.nio.file.Path;
+import java.util.List;
+import java.util.concurrent.AbstractExecutorService;
+import java.util.concurrent.Callable;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Future;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.RunnableFuture;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 
 import static io.microsphere.AbstractTestCase.TEST_CLASS_LOADER;
 import static io.microsphere.AbstractTestCase.createRandomFile;
 import static io.microsphere.AbstractTestCase.createRandomTempDirectory;
 import static io.microsphere.collection.Lists.ofList;
+import static io.microsphere.collection.Sets.ofSet;
 import static io.microsphere.concurrent.ExecutorUtils.shutdown;
 import static io.microsphere.io.FileUtils.deleteDirectory;
 import static io.microsphere.io.FileUtils.forceDelete;
 import static io.microsphere.io.StandardFileWatchService.ALL_WATCH_EVENT_KINDS;
+import static io.microsphere.io.StandardFileWatchService.shouldDispatchFileChangedEvent;
 import static io.microsphere.io.StandardFileWatchService.toKind;
 import static io.microsphere.io.StandardFileWatchService.toWatchEventKinds;
 import static io.microsphere.io.event.FileChangedEvent.Kind.CREATED;
@@ -61,6 +69,8 @@ import static java.nio.file.StandardWatchEventKinds.ENTRY_CREATE;
 import static java.nio.file.StandardWatchEventKinds.ENTRY_DELETE;
 import static java.nio.file.StandardWatchEventKinds.ENTRY_MODIFY;
 import static java.nio.file.StandardWatchEventKinds.OVERFLOW;
+import static java.util.Collections.emptyList;
+import static java.util.Collections.emptySet;
 import static java.util.concurrent.Executors.newSingleThreadExecutor;
 import static java.util.concurrent.ForkJoinPool.commonPool;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
@@ -68,6 +78,8 @@ import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -338,6 +350,76 @@ class StandardFileWatchServiceTest extends LoggingTest implements Loggable {
             fileWatchService.stop();
 
             assertFalse(fileWatchService.isStarted());
+        }
+    }
+
+    @Test
+    void testShouldDispatchFileChangedEvent() throws Exception {
+        Path directoryPath = this.testDir.toPath();
+        Path filePath = createRandomFile(this.testDir).toPath();
+
+        assertTrue(shouldDispatchFileChangedEvent(directoryPath, filePath, emptySet()));
+        assertTrue(shouldDispatchFileChangedEvent(filePath, filePath, ofSet(filePath)));
+        assertFalse(shouldDispatchFileChangedEvent(filePath, filePath, emptySet()));
+    }
+
+    @Test
+    void testEventLoopTaskAfterStop() throws Exception {
+        AtomicReference<Runnable> taskReference = new AtomicReference<>();
+        ExecutorService eventLoopExecutor = new AbstractExecutorService() {
+
+            private boolean terminated;
+
+            @Override
+            public void shutdown() {
+                this.terminated = true;
+            }
+
+            @Override
+            public List<Runnable> shutdownNow() {
+                shutdown();
+                return emptyList();
+            }
+
+            @Override
+            public boolean isShutdown() {
+                return this.terminated;
+            }
+
+            @Override
+            public boolean isTerminated() {
+                return this.terminated;
+            }
+
+            @Override
+            public boolean awaitTermination(long timeout, TimeUnit unit) {
+                return isTerminated();
+            }
+
+            @Override
+            public void execute(Runnable command) {
+                taskReference.set(command);
+            }
+
+            @Override
+            protected <T> RunnableFuture<T> newTaskFor(Callable<T> callable) {
+                return new FutureTask<T>(callable) {
+                    @Override
+                    public boolean cancel(boolean mayInterruptIfRunning) {
+                        return false;
+                    }
+                };
+            }
+        };
+
+        try (StandardFileWatchService fileWatchService = new StandardFileWatchService(Runnable::run, eventLoopExecutor)) {
+            fileWatchService.start();
+            fileWatchService.stop();
+
+            Runnable task = taskReference.get();
+            assertNotNull(task);
+            task.run();
+            assertNull(((Future<?>) task).get());
         }
     }
 
