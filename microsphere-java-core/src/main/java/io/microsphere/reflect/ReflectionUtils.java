@@ -507,7 +507,7 @@ public abstract class ReflectionUtils implements Utils {
             return null;
         }
         Class<?> valueType = value.getClass();
-        if (isSimpleType(valueType) || isEnum(valueType) || isClass(valueType)) {
+        if (isSimpleType(valueType) || isEnum(valueType) || isClass(value)) {
             return value;
         }
         if (isCollection(valueType)) {

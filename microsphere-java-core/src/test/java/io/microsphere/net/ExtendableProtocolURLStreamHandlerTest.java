@@ -31,6 +31,7 @@ import static io.microsphere.collection.ListUtils.newArrayList;
 import static io.microsphere.collection.ListUtils.newLinkedList;
 import static io.microsphere.collection.Lists.ofList;
 import static io.microsphere.collection.SetUtils.ofSet;
+import static io.microsphere.constants.SymbolConstants.DOT_CHAR;
 import static io.microsphere.net.ExtendableProtocolURLStreamHandler.appendHandlePackage;
 import static io.microsphere.net.ExtendableProtocolURLStreamHandler.assertClassName;
 import static io.microsphere.net.ExtendableProtocolURLStreamHandler.assertClassTopLevel;
@@ -141,7 +142,7 @@ class ExtendableProtocolURLStreamHandlerTest {
     @Test
     void testInit() {
         String packageName = handler.getClass().getPackage().getName();
-        String handlePackage = packageName.substring(0, packageName.lastIndexOf('.'));
+        String handlePackage = packageName.substring(0, packageName.lastIndexOf(DOT_CHAR));
         handler.init();
         assertTrue(getHandlePackages().contains(handlePackage));
     }
