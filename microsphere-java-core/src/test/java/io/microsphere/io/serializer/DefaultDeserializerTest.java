@@ -54,6 +54,7 @@ class DefaultDeserializerTest {
 
         DefaultDeserializer allowStringOnly = new DefaultDeserializer(c -> c == String.class);
         assertEquals("ok", allowStringOnly.deserialize(serialize("ok")));
-        assertThrows(IOException.class, () -> allowStringOnly.deserialize(serialize(123)));
+        byte[] serializedBytes = serialize(123);
+        assertThrows(IOException.class, () -> allowStringOnly.deserialize(serializedBytes));
     }
 }
