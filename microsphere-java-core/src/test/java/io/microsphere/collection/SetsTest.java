@@ -115,6 +115,12 @@ class SetsTest {
     }
 
     @Test
+    void testOfSet0WithIncompatibleMethodHandle() {
+        MethodHandle incompatibleMethodHandle = findPublicStatic(Integer.class, "parseInt", String.class);
+        assertEquals(emptySet(), ofSet0(incompatibleMethodHandle));
+    }
+
+    @Test
     void testOfSet1WithNull() {
         assertEquals(singleton(1), ofSet1(null, 1));
     }

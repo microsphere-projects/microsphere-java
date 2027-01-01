@@ -338,4 +338,11 @@ class FieldUtilsTest extends LoggingTest {
         private String stringField;
 
     }
+
+    @Test
+    void testGetFieldValueWithField() {
+        java.lang.reflect.Field field = findField(test, "publicField");
+        assertNotNull(getFieldValue(test, field));
+    }
+
 }

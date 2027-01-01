@@ -62,4 +62,10 @@ class ConverterTest {
         assertNull(convertIfPossible(source, Boolean.class));
         assertNull(convertIfPossible(source, Character.class));
     }
+
+    @Test
+    void testConvertIfPossibleWithNullSource() {
+        assertNull(convertIfPossible(null, String.class));
+    }
+
 }

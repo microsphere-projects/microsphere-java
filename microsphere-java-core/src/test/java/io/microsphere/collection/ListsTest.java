@@ -115,6 +115,12 @@ class ListsTest {
     }
 
     @Test
+    void testOfList0WithIncompatibleMethodHandle() {
+        MethodHandle incompatibleMethodHandle = findPublicStatic(Integer.class, "parseInt", String.class);
+        assertEquals(emptyList(), ofList0(incompatibleMethodHandle));
+    }
+
+    @Test
     void testOfList1WithNull() {
         assertEquals(singletonList(1), ofList1(null, 1));
     }

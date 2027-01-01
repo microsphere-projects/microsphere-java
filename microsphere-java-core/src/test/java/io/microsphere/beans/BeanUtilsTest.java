@@ -288,4 +288,17 @@ class BeanUtilsTest extends LoggingTest {
             return object;
         }
     }
+
+    @Test
+    void testResolvePropertyWithoutReadMethod() throws Exception {
+        PropertyDescriptor descriptor = new PropertyDescriptor("value", WriteOnlyBean.class, null, "setValue");
+        assertNull(resolveProperty(new WriteOnlyBean(), descriptor, of(0), 1));
+    }
+
+    static class WriteOnlyBean {
+
+        public void setValue(String value) {
+        }
+    }
+
 }

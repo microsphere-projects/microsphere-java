@@ -35,7 +35,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * @see AbstractConverter
  * @since 1.0.0
  */
-class AbstractConverterTest extends BaseConverterTest<String, String> {
+class ConverterBaseTest extends BaseConverterTest<String, String> {
 
     @Override
     protected AbstractConverter<String, String> createConverter() {

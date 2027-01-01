@@ -2,6 +2,8 @@ package io.microsphere.reflect;
 
 import io.microsphere.LoggingTest;
 
+import java.lang.reflect.Constructor;
+
 import org.junit.jupiter.api.Test;
 
 import static io.microsphere.reflect.ConstructorUtils.findConstructor;
@@ -147,4 +149,20 @@ class ConstructorUtilsTest extends LoggingTest {
         private PrivateConstructorClass() {
         }
     }
+
+    @Test
+    void testNewInstanceWithThrowingConstructor() {
+        Constructor<ThrowingConstructorClass> constructor = getDeclaredConstructor(ThrowingConstructorClass.class);
+        RuntimeException exception = assertThrows(RuntimeException.class, () -> newInstance(true, constructor));
+        assertTrue(exception.getCause() instanceof IllegalStateException);
+        assertEquals("constructor failure", exception.getCause().getMessage());
+    }
+
+    static class ThrowingConstructorClass {
+
+        ThrowingConstructorClass() {
+            throw new IllegalStateException("constructor failure");
+        }
+    }
+
 }
