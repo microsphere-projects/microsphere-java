@@ -15,11 +15,12 @@
  * limitations under the License.
  */
 package io.microsphere.convert;
+
 import org.junit.jupiter.api.Test;
 
 import static io.microsphere.convert.ObjectToByteArrayConverter.INSTANCE;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import static io.microsphere.io.serializer.DefaultSerializer.DEFAULT_SERIALIZER;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
  * {@link ObjectToByteArrayConverter} Test

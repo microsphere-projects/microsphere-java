@@ -26,6 +26,7 @@ import static io.microsphere.util.ClassLoaderUtils.getResource;
 import static io.microsphere.util.StringUtils.substringBeforeLast;
 import static io.microsphere.util.jar.JarUtils.MANIFEST_RESOURCE_PATH;
 import static io.microsphere.util.jar.JarUtils.assertJarURLProtocol;
+import static io.microsphere.util.jar.JarUtils.assertTargetFileWithinDirectory;
 import static io.microsphere.util.jar.JarUtils.doExtract;
 import static io.microsphere.util.jar.JarUtils.extract;
 import static io.microsphere.util.jar.JarUtils.filter;
@@ -34,6 +35,7 @@ import static io.microsphere.util.jar.JarUtils.isDirectoryEntry;
 import static io.microsphere.util.jar.JarUtils.resolveJarAbsolutePath;
 import static io.microsphere.util.jar.JarUtils.resolveRelativePath;
 import static io.microsphere.util.jar.JarUtils.toJarFile;
+import static java.io.File.separator;
 import static java.util.Collections.emptyList;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -182,6 +184,19 @@ class JarUtilsTest extends LoggingTest {
         JarFile jarFile = toJarFile(resourceURL);
         List<JarEntry> jarEntries = filter(jarFile, null);
         assertDoesNotThrow(() -> doExtract(toJarFile(this.resourceURL), jarEntries, this.targetDirectory));
+    }
+
+    @Test
+    void testAssertTargetFileWithinDirectory() throws IOException {
+        String targetCanonicalPath = this.targetDirectory.getCanonicalPath() + separator;
+        File targetFile = new File(this.targetDirectory, "nested/entry.txt");
+        assertDoesNotThrow(() -> assertTargetFileWithinDirectory(targetFile, targetCanonicalPath, "nested/entry.txt"));
+
+        String maliciousEntryName = "../outside.txt";
+        File outsideFile = new File(this.targetDirectory, maliciousEntryName);
+        IOException exception = assertThrows(IOException.class,
+                () -> assertTargetFileWithinDirectory(outsideFile, targetCanonicalPath, maliciousEntryName));
+        assertTrue(exception.getMessage().contains(maliciousEntryName));
     }
 
     @Test

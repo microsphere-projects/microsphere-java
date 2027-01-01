@@ -44,9 +44,14 @@ public class ObjectToBooleanConverter extends AbstractConverter<Object, Boolean>
             return (Boolean) source;
         }
         if (isCharSequence(source)) {
-            String value = source.toString().trim();
-            return value.isEmpty() ? null : valueOf(value);
+            return convertText((CharSequence) source);
         }
         return null;
+    }
+
+    @Nullable
+    static Boolean convertText(@Nonnull CharSequence source) {
+        String value = source.toString().trim();
+        return value.isEmpty() ? null : valueOf(value);
     }
 }

@@ -218,6 +218,10 @@ public abstract class AbstractEventDispatcher implements EventDispatcher {
         execute(() -> loadServicesList(EventListener.class, getDefaultClassLoader(), true)
                 .stream()
                 .sorted()
-                .forEach(this::addEventListener), e -> logger.trace(e.getMessage()));
+                .forEach(this::addEventListener), this::handleEventListenerLoadFailure);
+    }
+
+    void handleEventListenerLoadFailure(Throwable e) {
+        logger.trace(e.getMessage());
     }
 }
