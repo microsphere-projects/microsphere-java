@@ -67,7 +67,7 @@ public interface Predicates {
     }
 
     /**
-     * Returns a {@link Predicate} that always evaluates to <code>true</code>.
+     * Returns a {@link Predicate} that always evaluates to {@code true}.
      *
      * <p>
      * This method is useful when you need a no-op predicate that accepts all inputs.
@@ -80,7 +80,7 @@ public interface Predicates {
      * }</pre>
      *
      * @param <T> the type of the input object to be tested (ignored in the implementation)
-     * @return a {@link Predicate} that always returns <code>true</code>
+     * @return a {@link Predicate} that always returns {@code true}
      */
     @Nonnull
     @Immutable
@@ -89,7 +89,7 @@ public interface Predicates {
     }
 
     /**
-     * Returns a {@link Predicate} that always evaluates to <code>false</code>.
+     * Returns a {@link Predicate} that always evaluates to {@code false}.
      *
      * <p>
      * This method is useful when you need a predicate that rejects all inputs.
@@ -102,7 +102,7 @@ public interface Predicates {
      * }</pre>
      *
      * @param <T> the type of the input object to be tested (ignored in the implementation)
-     * @return a {@link Predicate} that always returns <code>false</code>
+     * @return a {@link Predicate} that always returns {@code false}
      */
     @Nonnull
     @Immutable
@@ -115,7 +115,7 @@ public interface Predicates {
      *
      * <p>
      * This method applies the logical AND operation to the provided array of predicates. The resulting predicate will test its input against all the given predicates,
-     * returning <code>true</code> only if all predicates return <code>true</code>. It uses short-circuit evaluation, meaning it stops testing as soon as one predicate returns <code>false</code>.
+     * returning {@code true} only if all predicates return {@code true}. It uses short-circuit evaluation, meaning it stops testing as soon as one predicate returns {@code false}.
      * </p>
      *
      * <h4>Example Usage</h4>
@@ -132,7 +132,7 @@ public interface Predicates {
      *
      * @param predicates an array of predicates to be logically ANDed together
      * @param <T>        the type of the input object to be tested
-     * @return a composed predicate that evaluates to <code>true</code> only if all given predicates evaluate to <code>true</code>
+     * @return a composed predicate that evaluates to {@code true} only if all given predicates evaluate to {@code true}
      */
     @Nonnull
     static <T> Predicate<? super T> and(Predicate<? super T>... predicates) {
@@ -155,7 +155,7 @@ public interface Predicates {
      *
      * <p>
      * This method applies the logical OR operation to the provided array of predicates. The resulting predicate will test its input against each predicate in sequence,
-     * returning <code>true</code> if any predicate returns <code>true</code>. It uses short-circuit evaluation, meaning it stops testing as soon as one predicate returns <code>true</code>.
+     * returning {@code true} if any predicate returns {@code true}. It uses short-circuit evaluation, meaning it stops testing as soon as one predicate returns {@code true}.
      * </p>
      *
      * <h4>Example Usage</h4>
@@ -173,7 +173,7 @@ public interface Predicates {
      *
      * @param predicates an array of predicates to be logically ORed together
      * @param <T>        the type of the input object to be tested
-     * @return a composed predicate that evaluates to <code>true</code> if any of the given predicates evaluate to <code>true</code>
+     * @return a composed predicate that evaluates to {@code true} if any of the given predicates evaluate to {@code true}
      */
     @Nonnull
     static <T> Predicate<? super T> or(Predicate<? super T>... predicates) {

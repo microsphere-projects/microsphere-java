@@ -133,7 +133,7 @@ public abstract class ExecutableDefinition<E extends Executable> extends MemberD
     /**
      * the class names of parameters
      *
-     * @return the element of array may contain <code>null</code> if it can't be resolved
+     * @return the element of array may contain {@code null} if it can't be resolved
      */
     @Nonnull
     public final Class<?>[] getParameterTypes() {

@@ -218,7 +218,7 @@ public abstract class FieldUtils implements Utils {
      *                                  underlying field is inaccessible.
      * @throws IllegalArgumentException if the specified object is not an
      *                                  instance of the class or interface declaring the underlying field (or a subclass
-     *                                  or implementor thereof).
+     *                                  or implementer thereof).
      */
     @Nullable
     public static <T> T getStaticFieldValue(@Nullable Class<?> klass, @Nonnull String fieldName) throws
@@ -251,7 +251,7 @@ public abstract class FieldUtils implements Utils {
      *                                  underlying field is inaccessible.
      * @throws IllegalArgumentException if the specified object is not an
      *                                  instance of the class or interface declaring the underlying field (or a subclass
-     *                                  or implementor thereof).
+     *                                  or implementer thereof).
      */
     @Nullable
     public static <T> T getStaticFieldValue(boolean forceAccess, @Nullable Class<?> klass, @Nonnull String fieldName)
@@ -284,7 +284,7 @@ public abstract class FieldUtils implements Utils {
      *                                  underlying field is inaccessible.
      * @throws IllegalArgumentException if the specified object is not an
      *                                  instance of the class or interface declaring the underlying field (or a subclass
-     *                                  or implementor thereof).
+     *                                  or implementer thereof).
      */
     @Nullable
     public static <T> T getStaticFieldValue(@Nullable Field field) throws IllegalStateException, IllegalArgumentException {
@@ -315,7 +315,7 @@ public abstract class FieldUtils implements Utils {
      * @throws IllegalStateException    if this Field object is enforcing Java language access control and the underlying
      *                                  field is inaccessible
      * @throws IllegalArgumentException if the specified object is not an instance of the class or interface declaring
-     *                                  the underlying field (or a subclass or implementor thereof)
+     *                                  the underlying field (or a subclass or implementer thereof)
      */
     @Nullable
     public static <T> T getStaticFieldValue(boolean forceAccess, @Nullable Field field) throws IllegalStateException, IllegalArgumentException {
@@ -521,7 +521,7 @@ public abstract class FieldUtils implements Utils {
      * @throws IllegalStateException    if this {@code Field} object is enforcing Java language access control and the
      *                                  underlying field is inaccessible
      * @throws IllegalArgumentException if the specified object is not an instance of the class or interface declaring
-     *                                  the underlying field (or a subclass or implementor thereof)
+     *                                  the underlying field (or a subclass or implementer thereof)
      */
     @Nullable
     public static <V> V getFieldValue(@Nonnull Object instance, @Nonnull String fieldName) throws IllegalStateException, IllegalArgumentException {
@@ -553,7 +553,7 @@ public abstract class FieldUtils implements Utils {
      * @throws IllegalStateException    if this Field object is enforcing Java language access control and the underlying
      *                                  field is inaccessible
      * @throws IllegalArgumentException if the specified object is not an instance of the class or interface declaring
-     *                                  the underlying field (or a subclass or implementor thereof)
+     *                                  the underlying field (or a subclass or implementer thereof)
      */
     @Nullable
     public static <V> V getFieldValue(boolean forceAccess, @Nonnull Object instance, @Nonnull String fieldName) throws
@@ -598,7 +598,7 @@ public abstract class FieldUtils implements Utils {
      * @throws IllegalStateException    if this {@code Field} object is enforcing Java language access control and the
      *                                  underlying field is inaccessible
      * @throws IllegalArgumentException if the specified object is not an instance of the class or interface declaring
-     *                                  the underlying field (or a subclass or implementor thereof)
+     *                                  the underlying field (or a subclass or implementer thereof)
      */
     @Nullable
     public static <V> V getFieldValue(@Nonnull Object instance, @Nonnull String fieldName, @Nullable V defaultValue)
@@ -645,7 +645,7 @@ public abstract class FieldUtils implements Utils {
      * @throws IllegalStateException    if this {@code Field} object is enforcing Java language access control and the
      *                                  underlying field is inaccessible
      * @throws IllegalArgumentException if the specified object is not an instance of the class or interface declaring
-     *                                  the underlying field (or a subclass or implementor thereof)
+     *                                  the underlying field (or a subclass or implementer thereof)
      */
     @Nullable
     public static <V> V getFieldValue(boolean forceAccess, @Nonnull Object instance, @Nonnull String fieldName, @Nullable V defaultValue)
@@ -692,7 +692,7 @@ public abstract class FieldUtils implements Utils {
      * @throws IllegalStateException    if this {@code Field} object is enforcing Java language access control and the
      *                                  underlying field is inaccessible
      * @throws IllegalArgumentException if the specified object is not an instance of the class or interface declaring
-     *                                  the underlying field (or a subclass or implementor thereof)
+     *                                  the underlying field (or a subclass or implementer thereof)
      */
     @Nullable
     public static <V> V getFieldValue(@Nonnull Object instance, @Nonnull String fieldName, @Nonnull Class<V> fieldType)
@@ -727,7 +727,7 @@ public abstract class FieldUtils implements Utils {
      * @throws IllegalStateException    if this {@code Field} object is enforcing Java language access control and the
      *                                  underlying field is inaccessible
      * @throws IllegalArgumentException if the specified object is not an instance of the class or interface declaring
-     *                                  the underlying field (or a subclass or implementor thereof)
+     *                                  the underlying field (or a subclass or implementer thereof)
      */
     @Nullable
     public static <V> V getFieldValue(boolean forceAccess, @Nonnull Object instance, @Nonnull String fieldName, @Nonnull Class<V> fieldType)
@@ -770,7 +770,7 @@ public abstract class FieldUtils implements Utils {
      * @throws IllegalStateException    if this {@code Field} object is enforcing Java language access control and the
      *                                  underlying field is inaccessible
      * @throws IllegalArgumentException if the specified object is not an instance of the class or interface declaring
-     *                                  the underlying field (or a subclass or implementor thereof)
+     *                                  the underlying field (or a subclass or implementer thereof)
      */
     @Nullable
     public static <V> V getFieldValue(@Nullable Object instance, @Nullable Field field) throws IllegalStateException,
@@ -806,7 +806,7 @@ public abstract class FieldUtils implements Utils {
      *                                  underlying field is inaccessible.
      * @throws IllegalArgumentException if the specified object is not an
      *                                  instance of the class or interface declaring the underlying field (or a subclass
-     *                                  or implementor thereof).
+     *                                  or implementer thereof).
      */
     @Nullable
     public static <V> V getFieldValue(boolean forceAccess, @Nullable Object instance, @Nullable Field field) throws
@@ -873,7 +873,7 @@ public abstract class FieldUtils implements Utils {
      *                                  underlying field is inaccessible or final; or if this {@code Field} object has
      *                                  no write access.
      * @throws IllegalArgumentException if the specified object is not an instance of the class or interface declaring
-     *                                  the underlying field (or a subclass or implementor thereof), or if an unwrapping
+     *                                  the underlying field (or a subclass or implementer thereof), or if an unwrapping
      *                                  conversion fails.
      */
     @Nullable
@@ -910,7 +910,7 @@ public abstract class FieldUtils implements Utils {
      *                                  underlying field is inaccessible or final; or if this {@code Field} object has
      *                                  no write access.
      * @throws IllegalArgumentException if the specified object is not an instance of the class or interface declaring
-     *                                  the underlying field (or a subclass or implementor thereof), or if an unwrapping
+     *                                  the underlying field (or a subclass or implementer thereof), or if an unwrapping
      *                                  conversion fails.
      */
     @Nullable
@@ -958,7 +958,7 @@ public abstract class FieldUtils implements Utils {
      * @param value    The new value to assign to the field
      * @return The previous value of the field before modification, or {@code null} if the field was not found or inaccessible
      * @throws IllegalArgumentException if the specified object is not an instance of the class or interface declaring
-     *                                  the underlying field (or a subclass or implementor thereof), or if an unwrapping
+     *                                  the underlying field (or a subclass or implementer thereof), or if an unwrapping
      *                                  conversion fails.
      */
     @Nullable
@@ -995,7 +995,7 @@ public abstract class FieldUtils implements Utils {
      *                                  underlying field is inaccessible or final; or if this {@code Field} object has
      *                                  no write access
      * @throws IllegalArgumentException if the specified object is not an instance of the class or interface declaring
-     *                                  the underlying field (or a subclass or implementor thereof), or if an unwrapping
+     *                                  the underlying field (or a subclass or implementer thereof), or if an unwrapping
      *                                  conversion fails
      */
     @Nullable

@@ -78,7 +78,7 @@ public interface SubProtocolURLConnectionFactory {
      *
      * @param url          the URL that this connects to
      * @param subProtocols the list of sub-protocols
-     * @return <code>true</code> if supports,otherwise <code>false</code>
+     * @return {@code true} if supports,otherwise {@code false}
      */
     boolean supports(@Nonnull URL url, @Nonnull List<String> subProtocols);
 

@@ -39,7 +39,7 @@ import static java.util.Collections.emptyList;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
 /**
- * The utilies class for testing
+ * The utilities class for testing
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see AbstractAnnotationProcessingTest

@@ -113,7 +113,7 @@ public abstract class LoggerFactory implements Prioritized {
     /**
      * Current {@link LoggerFactory} is available or not
      *
-     * @return <code>true</code> if available
+     * @return {@code true} if available
      */
     protected boolean isAvailable() {
         return nonNull(getDelegateLoggerClass());
@@ -122,7 +122,7 @@ public abstract class LoggerFactory implements Prioritized {
     /**
      * The class of delegate Logger
      *
-     * @return <code>null</code> if not found
+     * @return {@code null} if not found
      */
     @Nullable
     private Class<?> getDelegateLoggerClass() {

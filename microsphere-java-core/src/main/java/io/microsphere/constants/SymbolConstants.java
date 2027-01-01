@@ -283,7 +283,7 @@ public interface SymbolConstants {
     String QUESTION_MARK = "?";
 
     /**
-     * Tne query string symbol : "?"
+     * The query string symbol : "?"
      */
     String QUERY_STRING = QUESTION_MARK;
 

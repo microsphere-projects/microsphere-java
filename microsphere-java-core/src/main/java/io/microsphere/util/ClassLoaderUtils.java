@@ -157,7 +157,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * }
      * }</pre>
      *
-     * @return <code>true</code> if the JVM is running with verbose class loading output enabled; <code>false</code> otherwise.
+     * @return {@code true} if the JVM is running with verbose class loading output enabled; {@code false} otherwise.
      */
     public static boolean isVerbose() {
         return classLoadingMXBean.isVerbose();
@@ -181,7 +181,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * ClassLoaderUtils.setVerbose(false);
      * }</pre>
      *
-     * @param value <code>true</code> to enable verbose output; <code>false</code> to disable it.
+     * @param value {@code true} to enable verbose output; {@code false} to disable it.
      * @throws SecurityException if a security manager exists and the caller does not have the required {@link java.lang.management.ManagementPermission} with "control" action.
      */
     public static void setVerbose(boolean value) {
@@ -1464,7 +1464,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * This method attempts to load and return the {@link Class} object for the specified class name.
      * If the class cannot be found or loaded, it returns {@code null}. The actual loading is delegated to
      * the {@link #loadClass(ClassLoader, String, boolean)} method, with caching behavior controlled by the
-     * <code>cached</code> parameter.
+     * {@code cached} parameter.
      * </p>
      *
      * <h4>Example Usage</h4>
@@ -1697,7 +1697,7 @@ public abstract class ClassLoaderUtils implements Utils {
      *
      * @param urls the urls
      * @return non-null {@link URLClassLoader}
-     * @throws IllegalArgumentException if the <code>urls</code> is null or contains null element
+     * @throws IllegalArgumentException if the {@code urls} is null or contains null element
      */
     @Nonnull
     public static URLClassLoader newURLClassLoader(@Nonnull URL[] urls) {
@@ -1710,7 +1710,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * @param urls               the urls
      * @param initializedLoaders the loaders of URLClassPath will be initialized or not
      * @return non-null {@link URLClassLoader}
-     * @throws IllegalArgumentException if the <code>urls</code> is null or contains null element
+     * @throws IllegalArgumentException if the {@code urls} is null or contains null element
      */
     @Nonnull
     public static URLClassLoader newURLClassLoader(@Nonnull URL[] urls, boolean initializedLoaders) {
@@ -1765,7 +1765,7 @@ public abstract class ClassLoaderUtils implements Utils {
      * @param parent             the {@link ClassLoader} as parent
      * @param initializedLoaders the loaders of URLClassPath will be initialized or not
      * @return non-null {@link URLClassLoader}
-     * @throws IllegalArgumentException if the <code>urls</code> is null or contains null element
+     * @throws IllegalArgumentException if the {@code urls} is null or contains null element
      */
     @Nonnull
     public static URLClassLoader newURLClassLoader(@Nonnull URL[] urls, @Nullable ClassLoader parent, boolean initializedLoaders) throws IllegalArgumentException {
@@ -1834,7 +1834,7 @@ public abstract class ClassLoaderUtils implements Utils {
      *
      * @param classLoader {@link ClassLoader}
      * @param className   the class name
-     * @return <code>null</code> if not loaded or can't be loaded
+     * @return {@code null} if not loaded or can't be loaded
      */
     static Class<?> invokeFindLoadedClassMethod(ClassLoader classLoader, String className) {
         Class<?> loadedClass = null;

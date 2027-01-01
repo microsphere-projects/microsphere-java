@@ -25,7 +25,7 @@ import java.io.Serializable;
 import static io.microsphere.io.serializer.DefaultDeserializer.DEFAULT_DESERIALIZER;
 
 /**
- * The class coverts the {@code byte array} object to be a {@link Object} instance .
+ * The class converts the {@code byte array} object to be a {@link Object} instance .
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Serializable

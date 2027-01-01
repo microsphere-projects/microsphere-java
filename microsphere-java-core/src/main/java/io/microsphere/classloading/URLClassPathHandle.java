@@ -73,7 +73,7 @@ public interface URLClassPathHandle extends Prioritized {
     /**
      * Supports or not
      *
-     * @return if supports, return <code>true</code>, otherwise <code>false</code>
+     * @return if supports, return {@code true}, otherwise {@code false}
      */
     boolean supports();
 
@@ -96,7 +96,7 @@ public interface URLClassPathHandle extends Prioritized {
      * Initialize the loaders of URL Class-Path from {@link URLClassLoader}
      *
      * @param classLoader {@link ClassLoader}
-     * @return <code>true</code> if initialized, otherwise <code>false</code>
+     * @return {@code true} if initialized, otherwise {@code false}
      */
     default boolean initializeLoaders(@Nullable ClassLoader classLoader) {
         URLClassLoader urlClassLoader = findURLClassLoader(classLoader);
@@ -112,7 +112,7 @@ public interface URLClassPathHandle extends Prioritized {
      *
      * @param classLoader the specified {@link ClassLoader}
      * @param url         the Class-Path {@link URL}
-     * @return if removed, return <code>true</code>, otherwise <code>false</code>
+     * @return if removed, return {@code true}, otherwise {@code false}
      */
     boolean removeURL(@Nullable ClassLoader classLoader, @Nullable URL url);
 

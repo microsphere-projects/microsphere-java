@@ -111,7 +111,7 @@ public abstract class ClassPathUtils implements Utils {
     /**
      * Returns the set of bootstrap class paths.
      *
-     * <p>If {@link RuntimeMXBean#isBootClassPathSupported()} returns <code>false</code>,
+     * <p>If {@link RuntimeMXBean#isBootClassPathSupported()} returns {@code false},
      * this method will return an empty set.</p>
      *
      * <h4>Example Usage</h4>
@@ -158,7 +158,7 @@ public abstract class ClassPathUtils implements Utils {
      *
      * <p>If the class associated with the provided {@code className} is loaded by the default class loader
      * (see {@link ClassLoaderUtils#getDefaultClassLoader()}), this method returns the location URL of that class.
-     * Otherwise, it returns <code>null</code>.</p>
+     * Otherwise, it returns {@code null}.</p>
      *
      * <h4>Example Usage</h4>
      * <pre>{@code
@@ -173,7 +173,7 @@ public abstract class ClassPathUtils implements Utils {
      *
      * @param className the fully qualified name of the class to find the location for
      * @return the URL representing the location of the class if it is loaded by the default class loader;
-     * otherwise, <code>null</code>
+     * otherwise, {@code null}
      * @see #getRuntimeClassLocation(Class)
      */
     @Nullable
@@ -190,7 +190,7 @@ public abstract class ClassPathUtils implements Utils {
      *
      * <p>This method determines the location (URL) from which the provided class was loaded. If the class is a
      * primitive type, array type, or synthetic type, or if a security manager prevents access to the protection domain,
-     * this method returns <code>null</code>.</p>
+     * this method returns {@code null}.</p>
      *
      * <h4>Example Usage</h4>
      * <pre>{@code
@@ -204,7 +204,7 @@ public abstract class ClassPathUtils implements Utils {
      * }</pre>
      *
      * @param type The class for which to find the location.
-     * @return The URL representing the location of the class if it can be determined; otherwise, <code>null</code>.
+     * @return The URL representing the location of the class if it can be determined; otherwise, {@code null}.
      */
     @Nullable
     public static URL getRuntimeClassLocation(@Nonnull Class<?> type) {

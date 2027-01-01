@@ -24,7 +24,7 @@ import java.util.Iterator;
 import java.util.Objects;
 
 /**
- * The utilties class for {@link Iterator}
+ * The utilities class for {@link Iterator}
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Iterator
@@ -37,7 +37,7 @@ public abstract class Iterators implements Utils {
      *
      * @param one     {@link Iterator}
      * @param another {@link Iterator}
-     * @return <code>true</code> if equals
+     * @return {@code true} if equals
      */
     public static boolean equals(@Nullable Iterator<?> one, @Nullable Iterator<?> another) {
         if (one == another) {

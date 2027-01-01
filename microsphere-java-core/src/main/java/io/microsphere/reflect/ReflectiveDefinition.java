@@ -175,7 +175,7 @@ public abstract class ReflectiveDefinition implements Serializable {
     /**
      * Get the resolved class
      *
-     * @return <code>null</code> if can't be resolved
+     * @return {@code null} if can't be resolved
      */
     @Nullable
     public final Class<?> getResolvedClass() {
@@ -196,7 +196,7 @@ public abstract class ReflectiveDefinition implements Serializable {
     /**
      * Whether the member is present
      *
-     * @return <code>true</code> if present
+     * @return {@code true} if present
      */
     public abstract boolean isPresent();
 

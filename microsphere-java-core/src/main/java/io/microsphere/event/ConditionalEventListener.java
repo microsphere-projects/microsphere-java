@@ -23,7 +23,7 @@ import io.microsphere.annotation.Nonnull;
  *
  * <p>{@link ConditionalEventListener} provides an additional method, {@link #accept(Event)}, which is invoked
  * before the actual event handling ({@link EventListener#onEvent(Event)}) takes place. If the method returns
- * <code>true</code>, the event will be processed by this listener; otherwise, it will be skipped.
+ * {@code true}, the event will be processed by this listener; otherwise, it will be skipped.
  *
  * <h2>Example Usage</h2>
  * <pre>{@code
@@ -52,7 +52,7 @@ public interface ConditionalEventListener<E extends Event> extends EventListener
      * Accept the event is handled or not by current listener
      *
      * @param event {@link Event event}
-     * @return if handled, return <code>true</code>, or <code>false</code>
+     * @return if handled, return {@code true}, or {@code false}
      */
     boolean accept(@Nonnull E event);
 }

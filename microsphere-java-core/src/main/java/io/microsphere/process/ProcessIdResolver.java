@@ -61,14 +61,14 @@ public interface ProcessIdResolver extends Prioritized {
     /**
      * Whether supports to resolve the process id or not?
      *
-     * @return <code>true</code> if supports, otherwise <code>false</code>
+     * @return {@code true} if supports, otherwise {@code false}
      */
     boolean supports();
 
     /**
      * Resolve the current process id
      *
-     * @return <code>>null</code> if can't be resolved
+     * @return {@code >null} if can't be resolved
      */
     @Nullable
     Long current();

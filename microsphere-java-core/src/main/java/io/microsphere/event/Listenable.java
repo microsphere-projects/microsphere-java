@@ -85,8 +85,8 @@ public interface Listenable<E extends EventListener<?>> {
      * Add a {@link EventListener event listener}
      *
      * @param listener a {@link EventListener event listener}
-     *                 If current {@link EventListener} is existed, return <code>false</code>
-     * @throws IllegalArgumentException if <code>listener</code> argument is not concrete instance
+     *                 If current {@link EventListener} is existed, return {@code false}
+     * @throws IllegalArgumentException if {@code listener} argument is not concrete instance
      */
     void addEventListener(@Nonnull E listener) throws IllegalArgumentException;
 
@@ -108,7 +108,7 @@ public interface Listenable<E extends EventListener<?>> {
      * Add multiple {@link EventListener event listeners}
      *
      * @param listeners the {@link EventListener event listeners}
-     * @throws IllegalArgumentException if any element of <code>listeners</code> is not concrete instance
+     * @throws IllegalArgumentException if any element of {@code listeners} is not concrete instance
      */
     default void addEventListeners(@Nonnull Iterable<E> listeners) throws IllegalArgumentException {
         stream(listeners.spliterator(), false).forEach(this::addEventListener);
@@ -125,7 +125,7 @@ public interface Listenable<E extends EventListener<?>> {
      * Remove a {@link EventListener event listener}
      *
      * @param listeners the {@link EventListener event listeners}
-     * @throws IllegalArgumentException if any element of <code>listeners</code> is not concrete instance
+     * @throws IllegalArgumentException if any element of {@code listeners} is not concrete instance
      */
     default void removeEventListeners(@Nonnull Iterable<E> listeners) throws IllegalArgumentException {
         stream(listeners.spliterator(), false).forEach(this::removeEventListener);

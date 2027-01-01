@@ -56,12 +56,12 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
 public @interface Since {
 
     /**
-     * @return The module name, e.g. <code>microsphere-core</code>
+     * @return The module name, e.g. {@code microsphere-core}
      */
     String module() default "";
 
     /**
-     * @return The version value of the API, e.g. <code>1.0.0</code>
+     * @return The version value of the API, e.g. {@code 1.0.0}
      */
     String value();
 

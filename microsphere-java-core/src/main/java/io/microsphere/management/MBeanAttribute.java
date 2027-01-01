@@ -131,7 +131,7 @@ public class MBeanAttribute {
     }
 
     /**
-     * @return Get the attribute value of MBean, may be <code>null</code>
+     * @return Get the attribute value of MBean, may be {@code null}
      */
     @Nullable
     public Object getValue() {

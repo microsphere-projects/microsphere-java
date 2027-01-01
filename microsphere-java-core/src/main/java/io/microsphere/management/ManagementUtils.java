@@ -51,7 +51,7 @@ public abstract class ManagementUtils implements Utils {
      * If no resolver can determine the process ID, it defaults to {@link io.microsphere.process.ProcessIdResolver#UNKNOWN_PROCESS_ID}.
      * </p>
      *
-     * @return If can't get the process ID , return <code>-1</code>
+     * @return If can't get the process ID , return {@code -1}
      */
     public static long getCurrentProcessId() {
         return CURRENT_PROCESS_ID;

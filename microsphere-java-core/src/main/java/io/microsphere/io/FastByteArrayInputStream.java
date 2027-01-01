@@ -68,14 +68,14 @@ import static java.util.Objects.requireNonNull;
 public class FastByteArrayInputStream extends ByteArrayInputStream {
 
     /**
-     * Creates a <code>FastByteArrayInputStream</code>
-     * so that it  uses <code>buf</code> as its
+     * Creates a {@code FastByteArrayInputStream}
+     * so that it  uses {@code buf} as its
      * buffer array.
      * The buffer array is not copied.
-     * The initial value of <code>pos</code>
-     * is <code>0</code> and the initial value
-     * of  <code>count</code> is the length of
-     * <code>buf</code>.
+     * The initial value of {@code pos}
+     * is {@code 0} and the initial value
+     * of  {@code count} is the length of
+     * {@code buf}.
      *
      * @param buf the input buffer.
      */
@@ -84,12 +84,12 @@ public class FastByteArrayInputStream extends ByteArrayInputStream {
     }
 
     /**
-     * Creates <code>FastByteArrayInputStream</code>
-     * that uses <code>buf</code> as its
-     * buffer array. The initial value of <code>pos</code>
-     * is <code>offset</code> and the initial value
-     * of <code>count</code> is the minimum of <code>offset+length</code>
-     * and <code>buf.length</code>.
+     * Creates {@code FastByteArrayInputStream}
+     * that uses {@code buf} as its
+     * buffer array. The initial value of {@code pos}
+     * is {@code offset} and the initial value
+     * of {@code count} is the minimum of {@code offset+length}
+     * and {@code buf.length}.
      * The buffer array is not copied. The buffer's mark is
      * set to the specified offset.
      *

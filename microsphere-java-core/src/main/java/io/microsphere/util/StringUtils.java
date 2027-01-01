@@ -117,7 +117,7 @@ public abstract class StringUtils implements Utils {
     /**
      * <p>Splits the provided String into an array of Strings using the specified char delimiter.</p>
      *
-     * <p>A <code>null</code> or empty input String returns an empty array.
+     * <p>A {@code null} or empty input String returns an empty array.
      * If the delimiter is not found, an array containing just the input String is returned.</p>
      *
      * <h4>Example Usage</h4>
@@ -141,7 +141,7 @@ public abstract class StringUtils implements Utils {
     /**
      * <p>Splits the provided String into an array of Strings using the specified String delimiter.</p>
      *
-     * <p>A <code>null</code> or empty input String returns an empty array.
+     * <p>A {@code null} or empty input String returns an empty array.
      * If the delimiter is not found, an array containing just the input String is returned.</p>
      *
      * <h4>Example Usage</h4>
@@ -200,7 +200,7 @@ public abstract class StringUtils implements Utils {
      * <p>Checks if a CharSequence contains another CharSequence.</p>
      *
      * <p>This method is case-sensitive and uses the {@link String#contains(CharSequence)} method.
-     * A <code>null</code> CharSequence returns <code>false</code>.</p>
+     * A {@code null} CharSequence returns {@code false}.</p>
      *
      * <h4>Example Usage</h4>
      * <pre>{@code
@@ -229,7 +229,7 @@ public abstract class StringUtils implements Utils {
      * <p>Checks if a String starts with another String.</p>
      *
      * <p>This method is case-sensitive and uses the {@link String#startsWith(String)} method.
-     * A <code>null</code> reference for either parameter returns <code>false</code>.</p>
+     * A {@code null} reference for either parameter returns {@code false}.</p>
      *
      * <h4>Example Usage</h4>
      * <pre>{@code
@@ -259,7 +259,7 @@ public abstract class StringUtils implements Utils {
      * <p>Checks if a String ends with another String.</p>
      *
      * <p>This method is case-sensitive and uses the {@link String#endsWith(String)} method.
-     * A <code>null</code> reference for either parameter returns <code>false</code>.</p>
+     * A {@code null} reference for either parameter returns {@code false}.</p>
      *
      * <h4>Example Usage</h4>
      * <pre>{@code
@@ -296,7 +296,7 @@ public abstract class StringUtils implements Utils {
     /**
      * <p>Replaces all occurrences of a String within another String.</p>
      *
-     * <p>A <code>null</code> reference passed to this method is a no-op.</p>
+     * <p>A {@code null} reference passed to this method is a no-op.</p>
      *
      * <h4>Example Usage</h4>
      * <pre>{@code
@@ -314,7 +314,7 @@ public abstract class StringUtils implements Utils {
      * @param searchString the String to search for, may be null
      * @param replacement  the String to replace it with, may be null
      * @return the text with any replacements processed,
-     * <code>null</code> if null String input
+     * {@code null} if null String input
      * @see #replace(String text, String searchString, String replacement, int max)
      */
     @Nullable
@@ -324,9 +324,9 @@ public abstract class StringUtils implements Utils {
 
     /**
      * <p>Replaces a String with another String inside a larger String,
-     * for the first <code>max</code> values of the search String.</p>
+     * for the first {@code max} values of the search String.</p>
      *
-     * <p>A <code>null</code> reference passed to this method is a no-op.</p>
+     * <p>A {@code null} reference passed to this method is a no-op.</p>
      *
      * <h4>Example Usage</h4>
      * <pre>{@code
@@ -347,9 +347,9 @@ public abstract class StringUtils implements Utils {
      * @param text         text to search and replace in, may be null
      * @param searchString the String to search for, may be null
      * @param replacement  the String to replace it with, may be null
-     * @param max          maximum number of values to replace, or <code>-1</code> if no maximum
+     * @param max          maximum number of values to replace, or {@code -1} if no maximum
      * @return the text with any replacements processed,
-     * <code>null</code> if null String input
+     * {@code null} if null String input
      */
     @Nullable
     public static String replace(@Nullable String text, @Nullable String searchString, @Nullable String replacement, int max) {
@@ -388,8 +388,8 @@ public abstract class StringUtils implements Utils {
      * <p>Gets the String that is nested in between two instances of the
      * same String.</p>
      *
-     * <p>A <code>null</code> input String returns <code>null</code>.
-     * A <code>null</code> tag returns <code>null</code>.</p>
+     * <p>A {@code null} input String returns {@code null}.
+     * A {@code null} tag returns {@code null}.</p>
      *
      * <h4>Example Usage</h4>
      * <pre>{@code
@@ -403,7 +403,7 @@ public abstract class StringUtils implements Utils {
      *
      * @param str the String containing the substring, may be null
      * @param tag the String before and after the substring, may be null
-     * @return the substring, <code>null</code> if no match
+     * @return the substring, {@code null} if no match
      */
     @Nullable
     public static String substringBetween(@Nullable String str, @Nullable String tag) {
@@ -414,8 +414,8 @@ public abstract class StringUtils implements Utils {
      * <p>Gets the String that is nested in between two Strings.
      * Only the first match is returned.</p>
      *
-     * <p>A <code>null</code> input String returns <code>null</code>.
-     * A <code>null</code> open/close returns <code>null</code> (no match).
+     * <p>A {@code null} input String returns {@code null}.
+     * A {@code null} open/close returns {@code null} (no match).
      * An empty ("") open and close returns an empty string.</p>
      *
      * <h4>Example Usage</h4>
@@ -435,7 +435,7 @@ public abstract class StringUtils implements Utils {
      * @param str   the String containing the substring, may be null
      * @param open  the String before the substring, may be null
      * @param close the String after the substring, may be null
-     * @return the substring, <code>null</code> if no match
+     * @return the substring, {@code null} if no match
      */
     @Nullable
     public static String substringBetween(@Nullable String str, @Nullable String open, @Nullable String close) {
@@ -456,9 +456,9 @@ public abstract class StringUtils implements Utils {
      * <p>Gets the substring before the first occurrence of a separator.
      * The separator is not returned.</p>
      *
-     * <p>A <code>null</code> string input will return <code>null</code>.
+     * <p>A {@code null} string input will return {@code null}.
      * An empty ("") string input will return the empty string.
-     * A <code>null</code> separator will return the input string.</p>
+     * A {@code null} separator will return the input string.</p>
      *
      * <p>If nothing is found, the string input is returned.</p>
      *
@@ -477,7 +477,7 @@ public abstract class StringUtils implements Utils {
      * @param str       the String to get a substring from, may be null
      * @param separator the String to search for, may be null
      * @return the substring before the first occurrence of the separator,
-     * <code>null</code> if null String input
+     * {@code null} if null String input
      */
     @Nullable
     public static String substringBefore(@Nullable String str, @Nullable String separator) {
@@ -498,10 +498,10 @@ public abstract class StringUtils implements Utils {
      * <p>Gets the substring after the first occurrence of a separator.
      * The separator is not returned.</p>
      *
-     * <p>A <code>null</code> string input will return <code>null</code>.
+     * <p>A {@code null} string input will return {@code null}.
      * An empty ("") string input will return the empty string.
-     * A <code>null</code> separator will return the empty string if the
-     * input string is not <code>null</code>.</p>
+     * A {@code null} separator will return the empty string if the
+     * input string is not {@code null}.</p>
      *
      * <p>If nothing is found, the empty string is returned.</p>
      *
@@ -520,7 +520,7 @@ public abstract class StringUtils implements Utils {
      * @param str       the String to get a substring from, may be null
      * @param separator the String to search for, may be null
      * @return the substring after the first occurrence of the separator,
-     * <code>null</code> if null String input
+     * {@code null} if null String input
      */
     @Nullable
     public static String substringAfter(@Nullable String str, @Nullable String separator) {
@@ -541,9 +541,9 @@ public abstract class StringUtils implements Utils {
      * <p>Gets the substring before the last occurrence of a separator.
      * The separator is not returned.</p>
      *
-     * <p>A <code>null</code> string input will return <code>null</code>.
+     * <p>A {@code null} string input will return {@code null}.
      * An empty ("") string input will return the empty string.
-     * An empty or <code>null</code> separator will return the input string.</p>
+     * An empty or {@code null} separator will return the input string.</p>
      *
      * <p>If nothing is found, the string input is returned.</p>
      *
@@ -562,7 +562,7 @@ public abstract class StringUtils implements Utils {
      * @param str       the String to get a substring from, may be null
      * @param separator the String to search for, may be null
      * @return the substring before the last occurrence of the separator,
-     * <code>null</code> if null String input
+     * {@code null} if null String input
      */
     @Nullable
     public static String substringBeforeLast(@Nullable String str, @Nullable String separator) {
@@ -580,10 +580,10 @@ public abstract class StringUtils implements Utils {
      * <p>Gets the substring after the last occurrence of a separator.
      * The separator is not returned.</p>
      *
-     * <p>A <code>null</code> string input will return <code>null</code>.
+     * <p>A {@code null} string input will return {@code null}.
      * An empty ("") string input will return the empty string.
-     * An empty or <code>null</code> separator will return the empty string if
-     * the input string is not <code>null</code>.</p>
+     * An empty or {@code null} separator will return the empty string if
+     * the input string is not {@code null}.</p>
      *
      * <p>If nothing is found, the empty string is returned.</p>
      *
@@ -603,7 +603,7 @@ public abstract class StringUtils implements Utils {
      * @param str       the String to get a substring from, may be null
      * @param separator the String to search for, may be null
      * @return the substring after the last occurrence of the separator,
-     * <code>null</code> if null String input
+     * {@code null} if null String input
      */
     @Nullable
     public static String substringAfterLast(@Nullable String str, @Nullable String separator) {
@@ -624,8 +624,8 @@ public abstract class StringUtils implements Utils {
      * <p>Checks if the String contains only unicode digits.
      * A decimal point is not a unicode digit and returns false.</p>
      *
-     * <p><code>null</code> will return <code>false</code>.
-     * An empty String (length()=0) will return <code>true</code>.</p>
+     * <p>{@code null} will return {@code false}.
+     * An empty String (length()=0) will return {@code true}.</p>
      *
      * <h4>Example Usage</h4>
      * <pre>{@code
@@ -640,7 +640,7 @@ public abstract class StringUtils implements Utils {
      * }</pre>
      *
      * @param str the String to check, may be null
-     * @return <code>true</code> if only contains digits, and is non-null
+     * @return {@code true} if only contains digits, and is non-null
      */
     public static boolean isNumeric(@Nullable String str) {
         int sz = length(str);

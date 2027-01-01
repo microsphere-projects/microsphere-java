@@ -94,7 +94,7 @@ public class PropertyResourceBundleControl extends ResourceBundle.Control {
 
     /**
      * @param encoding the encoding
-     * @throws UnsupportedCharsetException If <code>encoding</code> is not supported
+     * @throws UnsupportedCharsetException If {@code encoding} is not supported
      */
     protected PropertyResourceBundleControl(@Nonnull final String encoding) throws UnsupportedCharsetException {
         // check encoding
@@ -195,7 +195,7 @@ public class PropertyResourceBundleControl extends ResourceBundle.Control {
      *
      * @param encoding Encoding
      * @return Control
-     * @throws UnsupportedCharsetException If <code>encoding</code> is not supported
+     * @throws UnsupportedCharsetException If {@code encoding} is not supported
      */
     @Nonnull
     public static ResourceBundle.Control newControl(@Nonnull final String encoding) throws UnsupportedCharsetException {

@@ -41,8 +41,8 @@ import static java.util.Collections.emptySet;
  *
  * <ul>
  *   <li>The method must not be the same as the {@link #onEvent(Event)} method.</li>
- *   <li>It must be declared as <code>public</code>.</li>
- *   <li>It must return <code>void</code>.</li>
+ *   <li>It must be declared as {@code public}.</li>
+ *   <li>It must return {@code void}.</li>
  *   <li>It must not declare any exceptions.</li>
  *   <li>It must accept exactly one parameter, which must be a subclass of {@link Event} or an instance of it.</li>
  * </ul>
@@ -68,8 +68,8 @@ import static java.util.Collections.emptySet;
  * When an event is received via the final {@link #onEvent(Event)} method, it will automatically invoke all matching
  * handler methods defined in the subclass. This allows for a dynamic dispatch mechanism based on the runtime type of the event.
  *
- * <p>For example, if the above listener receives a {@code MyEvent}, it will call the <code>onMyEvent()</code> method.
- * Similarly, for an instance of {@code AnotherEvent}, it will call the <code>onAnotherEvent()</code> method.
+ * <p>For example, if the above listener receives a {@code MyEvent}, it will call the {@code onMyEvent()} method.
+ * Similarly, for an instance of {@code AnotherEvent}, it will call the {@code onAnotherEvent()} method.
  *
  * <p>This class also supports priority-based ordering through its implementation of the {@link Prioritized} interface,
  * allowing instances to be sorted based on their priority values.
@@ -114,8 +114,8 @@ public abstract class GenericEventListener implements EventListener<Event> {
      * The {@link Event event} handle methods must meet following conditions:
      * <ul>
      * <li>not {@link #onEvent(Event)} method</li>
-     * <li><code>public</code> accessibility</li>
-     * <li><code>void</code> return type</li>
+     * <li>{@code public} accessibility</li>
+     * <li>{@code void} return type</li>
      * <li>no {@link Exception exception} declaration</li>
      * <li>only one {@link Event} type argument</li>
      * </ul>

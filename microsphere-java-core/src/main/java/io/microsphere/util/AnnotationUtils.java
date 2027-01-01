@@ -110,7 +110,7 @@ public abstract class AnnotationUtils implements Utils {
     public static final String CALLER_SENSITIVE_ANNOTATION_CLASS_NAME = "jdk.internal.reflect.CallerSensitive";
 
     /**
-     * The annotation {@link Class} of {@code jdk.internal.reflect.CallerSensitive} that may be <code>null</code>
+     * The annotation {@link Class} of {@code jdk.internal.reflect.CallerSensitive} that may be {@code null}
      */
     public static final Class<? extends Annotation> CALLER_SENSITIVE_ANNOTATION_CLASS = (Class<? extends Annotation>) resolveClass(CALLER_SENSITIVE_ANNOTATION_CLASS_NAME);
 

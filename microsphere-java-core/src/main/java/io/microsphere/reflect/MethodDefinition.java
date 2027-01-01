@@ -115,7 +115,7 @@ public final class MethodDefinition extends ExecutableDefinition<Method> {
     /**
      * The resolved method
      *
-     * @return <code>null</code> if not resolved
+     * @return {@code null} if not resolved
      */
     @Nullable
     public Method getMethod() {
@@ -147,7 +147,7 @@ public final class MethodDefinition extends ExecutableDefinition<Method> {
      *                                  instance method and the specified object argument
      *                                  is not an instance of the class or interface
      *                                  declaring the underlying method (or of a subclass
-     *                                  or implementor thereof); if the number of actual
+     *                                  or implementer thereof); if the number of actual
      *                                  and formal parameters differ; if an unwrapping
      *                                  conversion for primitive arguments fails; or if,
      *                                  after possible unwrapping, a parameter value

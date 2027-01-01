@@ -91,8 +91,8 @@ public abstract class ExecutorUtils implements Utils {
      * }</pre>
      *
      * @param executor the {@link Executor} instance to check and potentially shut down; may be {@code null}
-     * @return <code>true</code> if the executor was an {@link ExecutorService} and has been successfully shut down;
-     * <code>false</code> otherwise
+     * @return {@code true} if the executor was an {@link ExecutorService} and has been successfully shut down;
+     * {@code false} otherwise
      */
     public static boolean shutdown(@Nullable Executor executor) {
         if (executor instanceof ExecutorService) {
@@ -126,8 +126,8 @@ public abstract class ExecutorUtils implements Utils {
      * }</pre>
      *
      * @param executorService the {@link ExecutorService} instance to shut down; may be {@code null}
-     * @return <code>true</code> if the executor was actively running and has been successfully shut down;
-     * <code>false</code> if it was already shutdown or null
+     * @return {@code true} if the executor was actively running and has been successfully shut down;
+     * {@code false} if it was already shutdown or null
      */
     public static boolean shutdown(@Nullable ExecutorService executorService) {
         if (executorService == null) {
