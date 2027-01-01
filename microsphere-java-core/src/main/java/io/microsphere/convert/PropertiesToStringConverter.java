@@ -17,8 +17,8 @@
 package io.microsphere.convert;
 
 import io.microsphere.annotation.Nonnull;
-
 import io.microsphere.io.StringBuilderWriter;
+
 import java.util.Properties;
 
 /**

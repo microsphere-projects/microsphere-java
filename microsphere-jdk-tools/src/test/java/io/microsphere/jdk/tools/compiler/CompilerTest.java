@@ -6,6 +6,7 @@ import javax.annotation.processing.AbstractProcessor;
 import javax.annotation.processing.Processor;
 import javax.annotation.processing.RoundEnvironment;
 import javax.lang.model.element.TypeElement;
+import javax.tools.JavaCompiler;
 import java.io.File;
 import java.io.IOException;
 import java.util.Set;
@@ -17,10 +18,12 @@ import static io.microsphere.jdk.tools.compiler.Compiler.defaultTargetDirectory;
 import static io.microsphere.jdk.tools.compiler.Compiler.detectClassPath;
 import static io.microsphere.jdk.tools.compiler.Compiler.detectRootDirectory;
 import static io.microsphere.jdk.tools.compiler.Compiler.detectSourcePath;
+import static io.microsphere.jdk.tools.compiler.Compiler.requireSystemJavaCompiler;
 import static io.microsphere.jdk.tools.compiler.Compiler.resolveJavaSourceFileRelativePath;
 import static java.io.File.separatorChar;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.util.Locale.getDefault;
+import static javax.tools.ToolProvider.getSystemJavaCompiler;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -42,6 +45,18 @@ class CompilerTest {
 
         assertNotNull(compiler, "Compiler should be instantiated successfully");
         assertNotNull(compiler.getJavaCompiler(), "JavaCompiler should be initialized");
+    }
+
+    @Test
+    void testRequireSystemJavaCompiler() {
+        JavaCompiler javaCompiler = getSystemJavaCompiler();
+        assertNotNull(javaCompiler);
+        assertSame(javaCompiler, requireSystemJavaCompiler(javaCompiler));
+
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+                () -> requireSystemJavaCompiler(null));
+        assertEquals("No Java compiler available. Ensure this process is running on a JDK (not just a JRE).",
+                exception.getMessage());
     }
 
     @Test

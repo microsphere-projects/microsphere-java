@@ -59,6 +59,11 @@ class BaseEventDispatcherTest {
     }
 
     @Test
+    void testHandleEventListenerLoadFailure() {
+        assertDoesNotThrow(() -> this.eventDispatcher.handleEventListenerLoadFailure(new IOException("testing")));
+    }
+
+    @Test
     void testGetExecutor() {
         assertSame(executor, this.eventDispatcher.getExecutor());
     }
