@@ -36,7 +36,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * @see AbstractDeque
  * @since 1.0.0
  */
-class AbstractDequeTest {
+class BaseDequeTest {
 
     private static final String TEST_VALUE = "1";
 

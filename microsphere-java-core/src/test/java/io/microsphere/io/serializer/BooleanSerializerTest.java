@@ -17,8 +17,12 @@
 
 package io.microsphere.io.serializer;
 
+import org.junit.jupiter.api.Test;
+
+import java.io.IOException;
 
 import static io.microsphere.io.serializer.BooleanSerializer.BOOLEAN_SERIALIZER;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static java.lang.Boolean.FALSE;
 
 /**
@@ -39,4 +43,10 @@ class BooleanSerializerTest extends AbstractSerializerTest<Boolean> {
     protected Boolean getValue() {
         return FALSE;
     }
+
+    @Test
+    void testDeserializeWithMismatchedBytesLength() throws IOException {
+        assertNull(BOOLEAN_SERIALIZER.deserialize(new byte[2]));
+    }
+
 }

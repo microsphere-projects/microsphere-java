@@ -24,7 +24,15 @@ import static io.microsphere.reflect.ReflectionUtils.getCallerClassNameInSunRefl
 import static io.microsphere.reflect.ReflectionUtils.getCallerClassNamesInStackWalker;
 import static io.microsphere.reflect.ReflectionUtils.isInaccessibleObjectException;
 import static io.microsphere.reflect.ReflectionUtils.isSupportedSunReflectReflection;
+import java.util.ArrayList;
+import java.util.IdentityHashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
 import static io.microsphere.reflect.ReflectionUtils.readFieldsAsMap;
+import static io.microsphere.reflect.ReflectionUtils.readNestedValue;
 import static io.microsphere.reflect.ReflectionUtils.toList;
 import static io.microsphere.reflect.ReflectionUtils.toObject;
 import static io.microsphere.util.ArrayUtils.ofArray;
@@ -33,6 +41,9 @@ import static io.microsphere.util.StackTraceUtils.getCallerClassNameInStackTrace
 import static io.microsphere.util.VersionUtils.JAVA_VERSION_9;
 import static io.microsphere.util.VersionUtils.testCurrentJavaVersion;
 import static java.util.Arrays.asList;
+import static java.util.Collections.emptyList;
+import static java.util.Collections.emptyMap;
+import static java.util.Collections.newSetFromMap;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -260,4 +271,26 @@ class ReflectionUtilsTest {
 
         private T other;
     }
+
+    @Test
+    void testReadNestedValueWithCircularReferences() {
+        Set<Object> visitedInstances = newSetFromMap(new IdentityHashMap<>());
+
+        List<Object> list = new ArrayList<>();
+        list.add(list);
+        List<Object> listResult = (List<Object>) readNestedValue(list, visitedInstances);
+        assertEquals(1, listResult.size());
+        assertEquals(emptyList(), listResult.get(0));
+
+        Map<Object, Object> map = new LinkedHashMap<>();
+        map.put("self", map);
+        Map<Object, Object> mapResult = (Map<Object, Object>) readNestedValue(map, visitedInstances);
+        assertEquals(emptyMap(), mapResult.get("self"));
+
+        Object[] array = new Object[1];
+        array[0] = array;
+        List<Object> arrayResult = (List<Object>) readNestedValue(array, visitedInstances);
+        assertEquals(emptyList(), arrayResult.get(0));
+    }
+
 }

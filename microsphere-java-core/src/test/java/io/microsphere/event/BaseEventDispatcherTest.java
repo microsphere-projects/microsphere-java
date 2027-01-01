@@ -22,7 +22,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
  * @see AbstractEventDispatcher
  * @since 1.0.0
  */
-class AbstractEventDispatcherTest {
+class BaseEventDispatcherTest {
 
     private static final Executor executor = Runnable::run;
 

@@ -594,4 +594,21 @@ class JSONObjectTest {
     void assertWrap(Object object) {
         assertEquals(object, wrap(object));
     }
+
+    @Test
+    void testGetWithTypeMismatch() throws JSONException {
+        jsonObject.put("name", "value");
+        assertThrows(JSONException.class, () -> jsonObject.getBoolean("name"));
+        assertThrows(JSONException.class, () -> jsonObject.getDouble("name"));
+        assertThrows(JSONException.class, () -> jsonObject.getInt("name"));
+        assertThrows(JSONException.class, () -> jsonObject.getLong("name"));
+        assertThrows(JSONException.class, () -> jsonObject.getJSONArray("name"));
+        assertThrows(JSONException.class, () -> jsonObject.getJSONObject("name"));
+    }
+
+    @Test
+    void testConstructorWithNonJSONObject() {
+        assertThrows(JSONException.class, () -> new JSONObject(new JSONTokener("[1,2]")));
+    }
+
 }
