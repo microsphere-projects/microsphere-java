@@ -213,7 +213,7 @@ public class Version implements Comparable<Version>, Serializable {
      * Current {@link Version} is greater than that
      *
      * @param that the version to be compared
-     * @return <code>true</code> if greater than, or <code>false</code>
+     * @return {@code true} if greater than, or {@code false}
      * @see #isGreaterThan(Version)
      */
     public boolean gt(@Nullable Version that) {
@@ -224,7 +224,7 @@ public class Version implements Comparable<Version>, Serializable {
      * Current {@link Version} is greater than that
      *
      * @param that the version to be compared
-     * @return <code>true</code> if greater than, or <code>false</code>
+     * @return {@code true} if greater than, or {@code false}
      * @see #gt(Version)
      */
     public boolean isGreaterThan(@Nullable Version that) {
@@ -235,7 +235,7 @@ public class Version implements Comparable<Version>, Serializable {
      * Current {@link Version} is greater than or equal to that
      *
      * @param that the version to be compared
-     * @return <code>true</code> if greater than, or <code>false</code>
+     * @return {@code true} if greater than, or {@code false}
      * @see #isGreaterOrEqual(Version)
      */
     public boolean ge(@Nullable Version that) {
@@ -246,7 +246,7 @@ public class Version implements Comparable<Version>, Serializable {
      * Current {@link Version} is greater than or equal to that
      *
      * @param that the version to be compared
-     * @return <code>true</code> if greater than, or <code>false</code>
+     * @return {@code true} if greater than, or {@code false}
      * @see #ge(Version)
      */
     public boolean isGreaterOrEqual(@Nullable Version that) {
@@ -257,7 +257,7 @@ public class Version implements Comparable<Version>, Serializable {
      * Current {@link Version} is less than that
      *
      * @param that the version to be compared
-     * @return <code>true</code> if less than, or <code>false</code>
+     * @return {@code true} if less than, or {@code false}
      */
     public boolean lt(@Nullable Version that) {
         return isLessThan(that);
@@ -267,7 +267,7 @@ public class Version implements Comparable<Version>, Serializable {
      * Current {@link Version} is less than that
      *
      * @param that the version to be compared
-     * @return <code>true</code> if less than, or <code>false</code>
+     * @return {@code true} if less than, or {@code false}
      */
     public boolean isLessThan(@Nullable Version that) {
         return LT.test(this, that);
@@ -277,7 +277,7 @@ public class Version implements Comparable<Version>, Serializable {
      * Current {@link Version} is less than or equal to that
      *
      * @param that the version to be compared
-     * @return <code>true</code> if less than, or <code>false</code>
+     * @return {@code true} if less than, or {@code false}
      * @see #isLessOrEqual(Version)
      */
     public boolean le(@Nullable Version that) {
@@ -288,7 +288,7 @@ public class Version implements Comparable<Version>, Serializable {
      * Current {@link Version} is less than or equal to that
      *
      * @param that the version to be compared
-     * @return <code>true</code> if less than, or <code>false</code>
+     * @return {@code true} if less than, or {@code false}
      * @see #le(Version)
      */
     public boolean isLessOrEqual(@Nullable Version that) {
@@ -299,7 +299,7 @@ public class Version implements Comparable<Version>, Serializable {
      * Current {@link Version} is equal to that
      *
      * @param that the version to be compared
-     * @return <code>true</code> if equals, or <code>false</code>
+     * @return {@code true} if equals, or {@code false}
      */
     public boolean eq(@Nullable Version that) {
         return this.equals(that);
@@ -309,7 +309,7 @@ public class Version implements Comparable<Version>, Serializable {
      * Current {@link Version} is equal to that
      *
      * @param that the version to be compared
-     * @return <code>true</code> if equals, or <code>false</code>
+     * @return {@code true} if equals, or {@code false}
      */
     public boolean equals(@Nullable Version that) {
         return EQ.test(this, that);
@@ -319,7 +319,7 @@ public class Version implements Comparable<Version>, Serializable {
      * Current {@link Version} is equal to that
      *
      * @param o the version to be compared
-     * @return <code>true</code> if equals, or <code>false</code>
+     * @return {@code true} if equals, or {@code false}
      */
     @Override
     public boolean equals(@Nullable Object o) {
@@ -770,7 +770,7 @@ public class Version implements Comparable<Version>, Serializable {
          * Find the symbol to an {@link Operator} member if possible
          *
          * @param symbol the operators' symbol
-         * @return <code>null</code> if can't be found
+         * @return {@code null} if can't be found
          * @throws IllegalArgumentException if the symbol is not supported, only supports "=", ">=", "&lt;=", "&lt;", ">"
          */
         @Nonnull

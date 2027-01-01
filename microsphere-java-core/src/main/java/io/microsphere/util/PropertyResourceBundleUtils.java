@@ -83,9 +83,9 @@ public abstract class PropertyResourceBundleUtils implements Utils {
      *
      * @param baseName the base name of the resource bundle, a fully qualified class name
      * @return the resource bundle
-     * @throws NullPointerException     if <code>baseName</code> is <code>null</code>
+     * @throws NullPointerException     if {@code baseName} is {@code null}
      * @throws MissingResourceException if no resource bundle for the specified base name can be found
-     * @throws IllegalArgumentException if the given control doesn't perform properly (e.g., <code>control.getCandidateLocales</code>
+     * @throws IllegalArgumentException if the given control doesn't perform properly (e.g., {@code control.getCandidateLocales}
      *                                  returns null)
      */
     @Nonnull

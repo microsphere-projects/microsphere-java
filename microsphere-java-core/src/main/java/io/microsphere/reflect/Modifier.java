@@ -162,7 +162,7 @@ public enum Modifier {
      * matches the specified modifier
      *
      * @param mod the bit of modifier
-     * @return <code>true</code> if matches, otherwise <code>false</code>
+     * @return {@code true} if matches, otherwise {@code false}
      */
     public boolean matches(int mod) {
         return (mod & value) != 0;
@@ -172,7 +172,7 @@ public enum Modifier {
      * matches the specified modifiers
      *
      * @param modifiers the modifier
-     * @return <code>true</code> if matches, otherwise <code>false</code>
+     * @return {@code true} if matches, otherwise {@code false}
      */
     public static boolean isPublic(int modifiers) {
         return PUBLIC.matches(modifiers);

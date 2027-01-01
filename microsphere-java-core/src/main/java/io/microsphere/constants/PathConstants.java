@@ -23,17 +23,17 @@ public interface PathConstants {
     char BACK_SLASH_CHAR = '\\';
 
     /**
-     * Slash : <code>"/"</code>
+     * Slash : {@code "/"}
      */
     String SLASH = "/";
 
     /**
-     * Double Slash : <code>"//"</code>
+     * Double Slash : {@code "//"}
      */
     String DOUBLE_SLASH = SLASH + SLASH;
 
     /**
-     * Back Slash : <code>"\"</code>
+     * Back Slash : {@code "\"}
      */
     String BACK_SLASH = "\\";
 

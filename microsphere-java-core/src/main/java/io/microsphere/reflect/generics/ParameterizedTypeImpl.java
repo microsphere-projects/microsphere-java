@@ -78,7 +78,7 @@ public class ParameterizedTypeImpl implements ParameterizedType {
      * <p> This method throws a MalformedParameterizedTypeException
      * under the following circumstances:
      * If the number of actual type arguments (i.e., the size of the
-     * array <code>typeArgs</code>) does not correspond to the number of
+     * array {@code typeArgs}) does not correspond to the number of
      * formal type arguments.
      * If any of the actual type arguments is not an instance of the
      * bounds on the corresponding formal.
@@ -87,7 +87,7 @@ public class ParameterizedTypeImpl implements ParameterizedType {
      *                            instantiated
      * @param actualTypeArguments - a (possibly empty) array of types
      *                            representing the actual type arguments to the parameterized type
-     * @return An instance of <code>ParameterizedType</code>
+     * @return An instance of {@code ParameterizedType}
      * @throws MalformedParameterizedTypeException - if the instantiation
      *                                             is invalid
      */
@@ -107,7 +107,7 @@ public class ParameterizedTypeImpl implements ParameterizedType {
      * <p> This method throws a MalformedParameterizedTypeException
      * under the following circumstances:
      * If the number of actual type arguments (i.e., the size of the
-     * array <code>typeArgs</code>) does not correspond to the number of
+     * array {@code typeArgs}) does not correspond to the number of
      * formal type arguments.
      * If any of the actual type arguments is not an instance of the
      * bounds on the corresponding formal.
@@ -117,7 +117,7 @@ public class ParameterizedTypeImpl implements ParameterizedType {
      * @param actualTypeArguments - a (possibly empty) array of types
      *                            representing the actual type arguments to the parameterized type
      * @param ownerType           - the enclosing type, if known.
-     * @return An instance of <code>ParameterizedType</code>
+     * @return An instance of {@code ParameterizedType}
      * @throws MalformedParameterizedTypeException - if the instantiation
      *                                             is invalid
      */
@@ -127,14 +127,14 @@ public class ParameterizedTypeImpl implements ParameterizedType {
     }
 
     /**
-     * Returns an array of <code>Type</code> objects representing the actual type
+     * Returns an array of {@code Type} objects representing the actual type
      * arguments to this type.
      *
      * <p>Note that in some cases, the returned array be empty. This can occur
      * if this type represents a non-parameterized type nested within
      * a parameterized type.
      *
-     * @return an array of <code>Type</code> objects representing the actual type
+     * @return an array of {@code Type} objects representing the actual type
      * arguments to this type
      * @throws TypeNotPresentException             if any of the
      *                                                      actual type arguments refers to a non-existent type declaration
@@ -149,10 +149,10 @@ public class ParameterizedTypeImpl implements ParameterizedType {
     }
 
     /**
-     * Returns the <code>Type</code> object representing the class or interface
+     * Returns the {@code Type} object representing the class or interface
      * that declared this type.
      *
-     * @return the <code>Type</code> object representing the class or interface
+     * @return the {@code Type} object representing the class or interface
      * that declared this type
      */
     @Nonnull
@@ -161,15 +161,15 @@ public class ParameterizedTypeImpl implements ParameterizedType {
     }
 
     /**
-     * Returns a <code>Type</code> object representing the type that this type
+     * Returns a {@code Type} object representing the type that this type
      * is a member of.  For example, if this type is {@code O<T>.I<S>},
      * return a representation of {@code O<T>}.
      *
-     * <p>If this type is a top-level type, <code>null</code> is returned.
+     * <p>If this type is a top-level type, {@code null} is returned.
      *
-     * @return a <code>Type</code> object representing the type that
+     * @return a {@code Type} object representing the type that
      * this type is a member of. If this type is a top-level type,
-     * <code>null</code> is returned
+     * {@code null} is returned
      * @throws TypeNotPresentException             if the owner type
      *                                                      refers to a non-existent type declaration
      * @throws MalformedParameterizedTypeException if the owner type

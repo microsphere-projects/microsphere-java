@@ -59,13 +59,13 @@ public abstract class AccessibleObjectUtils implements Utils {
 
     /**
      * The {@link MethodHandle} of {@link AccessibleObject#canAccess(Object)} since JDK 9
-     * if <code>canAccessMethodHandle == null</code>, it indicates the version of JDK is less than 9
+     * if {@code canAccessMethodHandle == null}, it indicates the version of JDK is less than 9
      */
     private static final MethodHandle canAccessMethodHandle = findVirtual(AccessibleObject.class, canAccessMethodName, Object.class);
 
     /**
      * The {@link MethodHandle} of {@link AccessibleObject#trySetAccessible()} since JDK 9
-     * if <code>canAccessMethodHandle == null</code>, it indicates the version of JDK is less than 9
+     * if {@code canAccessMethodHandle == null}, it indicates the version of JDK is less than 9
      */
     private static final MethodHandle trySetAccessibleMethodHandle = findVirtual(AccessibleObject.class, trySetAccessibleMethodName);
 

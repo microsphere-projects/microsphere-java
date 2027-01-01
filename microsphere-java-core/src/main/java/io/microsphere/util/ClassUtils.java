@@ -487,7 +487,7 @@ public abstract class ClassUtils implements Utils {
     /**
      * Is the specified type a general class or not?
      * <p>
-     * If <code>isAbstract</code> == <code>null</code>,  it will not check <code>type</code> is abstract or not.
+     * If {@code isAbstract} == {@code null},  it will not check {@code type} is abstract or not.
      *
      * @param type       the type
      * @param isAbstract optional abstract flag

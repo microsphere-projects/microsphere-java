@@ -99,7 +99,7 @@ public abstract class JarUtils implements Utils {
     }
 
     /**
-     * Assert <code>jarURL</code> argument is valid , only supported protocols : {@link ProtocolConstants#JAR_PROTOCOL jar} and
+     * Assert {@code jarURL} argument is valid , only supported protocols : {@link ProtocolConstants#JAR_PROTOCOL jar} and
      * {@link ProtocolConstants#FILE_PROTOCOL file}
      *
      * @param jarURL {@link URL} of {@link JarFile} or {@link JarEntry}

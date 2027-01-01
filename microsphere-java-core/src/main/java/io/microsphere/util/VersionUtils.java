@@ -165,8 +165,8 @@ public abstract class VersionUtils implements Utils {
      *
      * @param versionOperator the {@link Version.Operator}
      * @param comparedVersion the {@link Version} to be compared
-     * @return <code>true</code> if {@link Version.Operator} {@link Version.Operator#test(Object, Object) matches}
-     * {@link #CURRENT_JAVA_VERSION current Java version} and <code>comparedVersion</code>
+     * @return {@code true} if {@link Version.Operator} {@link Version.Operator#test(Object, Object) matches}
+     * {@link #CURRENT_JAVA_VERSION current Java version} and {@code comparedVersion}
      */
     public static boolean testCurrentJavaVersion(@Nullable Version.Operator versionOperator, @Nullable Version comparedVersion) {
         return testVersion(CURRENT_JAVA_VERSION, versionOperator, comparedVersion);
@@ -213,7 +213,7 @@ public abstract class VersionUtils implements Utils {
      * @param baseVersion     the {@link Version} to be tested
      * @param versionOperator the {@link Version.Operator}
      * @param comparedVersion the {@link Version} to be compared
-     * @return <code>true</code> if {@link Version.Operator} {@link Version.Operator#test(Object, Object) matches}
+     * @return {@code true} if {@link Version.Operator} {@link Version.Operator#test(Object, Object) matches}
      */
     /**
      * Determines whether the specified base version matches the compared version based on the given operator.

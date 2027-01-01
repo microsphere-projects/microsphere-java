@@ -1029,11 +1029,11 @@ public abstract class MethodUtils implements Utils {
      * @return the result of dispatching the method represented by
      * this object on {@code instance} with parameters
      * {@code arguments}
-     * @throws IllegalArgumentException if the method is <code>null</code> or is an
+     * @throws IllegalArgumentException if the method is {@code null} or is an
      *                                  instance method and the specified object argument
      *                                  is not an instance of the class or interface
      *                                  declaring the underlying method (or of a subclass
-     *                                  or implementor thereof); if the number of actual
+     *                                  or implementer thereof); if the number of actual
      *                                  and formal parameters differ; if an unwrapping
      *                                  conversion for primitive arguments fails; or if,
      *                                  after possible unwrapping, a parameter value
@@ -1507,11 +1507,11 @@ public abstract class MethodUtils implements Utils {
      *
      * @param method the method to check, may be null
      * @return true if the method overrides a method from the {@link Object} class; false otherwise or if the method is null
-     * @deprecated The method name contains a typo: "Overriden" should be "Overridden".
+     * @deprecated The method name contains a typo: "Overridden" should be "Overridden".
      * Use {@link #isOverriddenObjectMethod(Method)} instead.
      */
     @Deprecated
-    public static boolean isOverridenObjectMethod(@Nullable Method method) {
+    public static boolean isOverriddenObjectMethod(@Nullable Method method) {
         return isOverriddenObjectMethod(method);
     }
 
@@ -1529,7 +1529,7 @@ public abstract class MethodUtils implements Utils {
      * }</pre>
      *
      * @param method the method to check, may be null
-     * @return <code>true</code> if the method is non-null and annotated with {@code jdk.internal.reflect.CallerSensitive}; false otherwise
+     * @return {@code true} if the method is non-null and annotated with {@code jdk.internal.reflect.CallerSensitive}; false otherwise
      */
     public static boolean isCallerSensitiveMethod(@Nullable Method method) {
         return isAnnotationPresent(method, CALLER_SENSITIVE_ANNOTATION_CLASS);

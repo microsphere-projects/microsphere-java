@@ -60,7 +60,7 @@ public interface ConfigurationPropertyLoader extends Prioritized {
      * }
      * }</pre>
      *
-     * @return a list of loaded {@link ConfigurationProperty} instances, or an empty list or <code>null</code> if no properties are loaded
+     * @return a list of loaded {@link ConfigurationProperty} instances, or an empty list or {@code null} if no properties are loaded
      * @throws Throwable if any error occurs during generation
      * @see ConfigurationProperty
      */

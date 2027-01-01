@@ -227,7 +227,7 @@ public class ProcessExecutor implements AutoCloseable {
      * @param outputStream          output stream for process normal or error input stream.
      * @param timeoutInMilliseconds milliseconds timeout
      * @throws IOException      if process execution is failed.
-     * @throws TimeoutException if the execution is timeout over specified <code>timeoutInMilliseconds</code>
+     * @throws TimeoutException if the execution is timeout over specified {@code timeoutInMilliseconds}
      */
     public void execute(@Nonnull OutputStream outputStream, long timeoutInMilliseconds) throws IOException, TimeoutException {
         execute(outputStream, timeoutInMilliseconds, MILLISECONDS);
@@ -245,7 +245,7 @@ public class ProcessExecutor implements AutoCloseable {
      * @param timeout      the timeout value
      * @param timeUnit     {@link TimeUnit}
      * @throws IOException      if process execution is failed, or the process output exceeds {@link #MAX_OUTPUT_SIZE}
-     * @throws TimeoutException if the execution is timeout over specified <code>timeout</code> and <code>timeUnit</code>
+     * @throws TimeoutException if the execution is timeout over specified {@code timeout} and {@code timeUnit}
      * @throws IllegalStateException    if this executor has been {@link #close() closed}
      */
     public void execute(@Nonnull OutputStream outputStream, long timeout, @Nonnull TimeUnit timeUnit) throws IOException, TimeoutException {
@@ -266,7 +266,7 @@ public class ProcessExecutor implements AutoCloseable {
      * @param timeUnit      {@link TimeUnit}
      * @param maxOutputSize the maximum number of output bytes to buffer, must be positive
      * @throws IOException              if process execution is failed, or the process output exceeds {@code maxOutputSize}
-     * @throws TimeoutException         if the execution is timeout over specified <code>timeout</code> and <code>timeUnit</code>
+     * @throws TimeoutException         if the execution is timeout over specified {@code timeout} and {@code timeUnit}
      * @throws IllegalStateException    if this executor has been {@link #close() closed}
      * @throws IllegalArgumentException if {@code maxOutputSize} is not positive
      */

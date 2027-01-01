@@ -86,7 +86,7 @@ public interface EventDispatcher extends Listenable<EventListener<?>> {
     /**
      * Create an instance of {@link EventDispatcher} with the specified {@link Executor}
      *
-     * @param executor {@link Executor}, can be <code>null</code>
+     * @param executor {@link Executor}, can be {@code null}
      * @return an instance of {@link EventDispatcher}
      */
     @Nonnull
@@ -105,7 +105,7 @@ public interface EventDispatcher extends Listenable<EventListener<?>> {
      * The {@link Executor} to dispatch a {@link Event event}
      *
      * @return default implementation directly invoke {@link Runnable#run()} method, rather than multiple-threaded
-     * {@link Executor}. If the return value is <code>null</code>, the behavior is same as default.
+     * {@link Executor}. If the return value is {@code null}, the behavior is same as default.
      * @see #DIRECT_EXECUTOR
      */
     @Nonnull

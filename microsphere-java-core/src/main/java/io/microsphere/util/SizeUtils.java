@@ -38,42 +38,42 @@ public abstract class SizeUtils implements Utils {
     public static final int UNBOUND_BYTES_SIZE = -1;
 
     /**
-     * The size in bytes of <code>boolean</code> type.
+     * The size in bytes of {@code boolean} type.
      */
     public static final int BOOLEAN_BYTES_SIZE = 1;
 
     /**
-     * The size in bytes of <code>byte</code> type.
+     * The size in bytes of {@code byte} type.
      */
     public static final int BYTE_BYTES_SIZE = Byte.BYTES;
 
     /**
-     * The size in bytes of <code>short</code> type.
+     * The size in bytes of {@code short} type.
      */
     public static final int SHORT_BYTES_SIZE = Short.BYTES;
 
     /**
-     * The size in bytes of <code>char</code> type.
+     * The size in bytes of {@code char} type.
      */
     public static final int CHAR_BYTES_SIZE = Character.BYTES;
 
     /**
-     * The size in bytes of <code>int</code> type.
+     * The size in bytes of {@code int} type.
      */
     public static final int INTEGER_BYTES_SIZE = Integer.BYTES;
 
     /**
-     * The size in bytes of <code>float</code> type.
+     * The size in bytes of {@code float} type.
      */
     public static final int FLOAT_BYTES_SIZE = Float.BYTES;
 
     /**
-     * The size in bytes of <code>long</code> type.
+     * The size in bytes of {@code long} type.
      */
     public static final int LONG_BYTES_SIZE = Long.BYTES;
 
     /**
-     * The size in bytes of <code>double</code> type.
+     * The size in bytes of {@code double} type.
      */
     public static final int DOUBLE_BYTES_SIZE = Double.BYTES;
 

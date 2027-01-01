@@ -83,7 +83,7 @@ public class Serializers {
      * Get the most compatible instance of {@link Serializer} by the specified deserialized type
      *
      * @param serializedType the type to be serialized
-     * @return <code>null</code> if not found
+     * @return {@code null} if not found
      */
     @Nullable
     public Serializer<?> getMostCompatible(@Nullable Class<?> serializedType) {
@@ -99,7 +99,7 @@ public class Serializers {
      *
      * @param serializedType the type to be serialized
      * @param <S>            the type to be serialized
-     * @return <code>null</code> if not found
+     * @return {@code null} if not found
      */
     @Nullable
     public <S> Serializer<S> getHighestPriority(@Nullable Class<S> serializedType) {
@@ -112,7 +112,7 @@ public class Serializers {
      *
      * @param serializedType the type to be serialized
      * @param <S>            the type to be serialized
-     * @return <code>null</code> if not found
+     * @return {@code null} if not found
      */
     @Nullable
     public <S> Serializer<S> getLowestPriority(@Nullable Class<S> serializedType) {
