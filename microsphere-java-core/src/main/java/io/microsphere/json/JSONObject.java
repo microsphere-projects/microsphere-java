@@ -25,6 +25,7 @@ import java.util.Map;
 import static io.microsphere.beans.BeanUtils.resolvePropertiesAsMap;
 import static io.microsphere.collection.EnumerationUtils.isEnumeration;
 import static io.microsphere.collection.ListUtils.newArrayList;
+import static io.microsphere.collection.MapUtils.isEmpty;
 import static io.microsphere.collection.MapUtils.isMap;
 import static io.microsphere.collection.MapUtils.newLinkedHashMap;
 import static io.microsphere.json.JSON.checkDouble;
@@ -730,7 +731,7 @@ public class JSONObject {
      * @return the array
      */
     public JSONArray names() {
-        return this.nameValuePairs.isEmpty() ? null : new JSONArray(newArrayList(this.nameValuePairs.keySet()));
+        return isEmpty(this.nameValuePairs) ? null : new JSONArray(newArrayList(this.nameValuePairs.keySet()));
     }
 
     /**

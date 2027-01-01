@@ -22,6 +22,7 @@ import java.sql.SQLException;
 
 import static io.microsphere.text.FormatUtils.format;
 import static io.microsphere.util.ArrayUtils.ofArray;
+import static io.microsphere.util.ClassUtils.isAssignableFrom;
 import static io.microsphere.util.ExceptionUtils.create;
 import static io.microsphere.util.ExceptionUtils.getStackTrace;
 import static io.microsphere.util.ExceptionUtils.resolveArguments;
@@ -124,7 +125,7 @@ class ExceptionUtilsTest {
 
     private <T extends Throwable, TT extends Throwable> void assertWrap(T source, Class<TT> thrownType, Class<? extends Throwable> causeType) {
         TT throwable = wrap(source, thrownType);
-        assertTrue(thrownType.isAssignableFrom(throwable.getClass()));
+        assertTrue(isAssignableFrom(thrownType, throwable.getClass()));
         if (source.getMessage() != null) {
             assertEquals(source.getMessage(), throwable.getMessage());
         }

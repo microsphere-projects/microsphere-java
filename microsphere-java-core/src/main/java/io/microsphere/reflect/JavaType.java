@@ -30,6 +30,7 @@ import java.lang.reflect.WildcardType;
 import java.util.List;
 import java.util.Objects;
 
+import static io.microsphere.collection.CollectionUtils.isEmpty;
 import static io.microsphere.reflect.FieldUtils.findField;
 import static io.microsphere.reflect.JavaType.Kind.CLASS;
 import static io.microsphere.reflect.JavaType.Kind.GENERIC_ARRAY_TYPE;
@@ -1229,7 +1230,7 @@ public class JavaType implements Serializable {
                 Type baseType = javaType.type;
                 final Type[] genericTypes;
                 List<Type> genericTypesList = resolveActualTypeArguments(type, baseType);
-                if (genericTypesList.isEmpty()) {
+                if (isEmpty(genericTypesList)) {
                     genericTypes = as(baseType).getActualTypeArguments();
                     toActualTypes(genericTypes);
                 } else {

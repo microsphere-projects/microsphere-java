@@ -537,7 +537,7 @@ class TypeUtilsTest {
         Iterator<Type> iterator = types.iterator();
         while (iterator.hasNext()) {
             Type type = iterator.next();
-            if (type instanceof ParameterizedType) {
+            if (isParameterizedType(type)) {
                 ParameterizedType parameterizedType = (ParameterizedType) type;
                 assertEquals(C.class, parameterizedType.getRawType());
                 assertEquals(String.class, parameterizedType.getActualTypeArguments()[0]);

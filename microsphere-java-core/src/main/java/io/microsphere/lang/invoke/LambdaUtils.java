@@ -39,6 +39,7 @@ import static io.microsphere.util.ClassUtils.findAllInterfaces;
 import static io.microsphere.util.ClassUtils.getType;
 import static io.microsphere.util.ClassUtils.isAssignableFrom;
 import static io.microsphere.util.ClassUtils.isLambdaClass;
+import static io.microsphere.util.ClassUtils.isPrimitive;
 import static io.microsphere.util.ClassUtils.resolvePrimitiveType;
 import static io.microsphere.util.ClassUtils.tryResolveWrapperType;
 import static java.util.Collections.emptyList;
@@ -155,7 +156,7 @@ public abstract class LambdaUtils implements Utils {
                 int index = length - 1 - i;
                 Class<?> declaredParameterType = declaredParameterTypes[index];
                 Class<?> actualParameterType = actualParameterTypes[actualLength - 1 - i];
-                if (declaredParameterType.isPrimitive()) {
+                if (isPrimitive(declaredParameterType)) {
                     actualParameterType = resolvePrimitiveType(actualParameterType);
                     if (declaredParameterType != actualParameterType) {
                         return EMPTY_CLASS_ARRAY;
