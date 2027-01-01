@@ -31,6 +31,7 @@ import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.concurrent.TimeUnit;
 
 import static io.microsphere.annotation.ConfigurationProperty.SYSTEM_PROPERTIES_SOURCE;
 import static io.microsphere.collection.ListUtils.newArrayList;
@@ -38,6 +39,7 @@ import static io.microsphere.reflect.FieldUtils.findField;
 import static io.microsphere.reflect.MethodUtils.findMethod;
 import static io.microsphere.reflect.MethodUtils.invokeMethod;
 import static java.lang.System.identityHashCode;
+import static java.lang.reflect.Proxy.newProxyInstance;
 import static java.util.Arrays.asList;
 import static java.util.Objects.hash;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
@@ -45,6 +47,7 @@ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -89,6 +92,61 @@ class ObjectInputFilterUtilsTest {
     }
 
     @Test
+    void testNestedType() {
+        assertSame(Payload.class, ObjectInputFilterUtils.nestedType(getClass(), "Payload"));
+        assertNull(ObjectInputFilterUtils.nestedType(getClass(), "Missing"));
+    }
+
+    @Test
+    void testEnumConstant() {
+        assertSame(TimeUnit.DAYS, ObjectInputFilterUtils.enumConstant(TimeUnit.class, "DAYS"));
+        assertNull(ObjectInputFilterUtils.enumConstant(TimeUnit.class, "MISSING"));
+        assertNull(ObjectInputFilterUtils.enumConstant(String.class, "DAYS"));
+        assertNull(ObjectInputFilterUtils.enumConstant(null, "DAYS"));
+    }
+
+    @Test
+    void testFilterProxyClassLoader() {
+        assertSame(ObjectInputFilterUtils.class.getClassLoader(), ObjectInputFilterUtils.filterProxyClassLoader(Object.class));
+        assertSame(getClass().getClassLoader(), ObjectInputFilterUtils.filterProxyClassLoader(getClass()));
+    }
+
+    @Test
+    void testInvokeFilterMethod() throws Exception {
+        assumeTrue(ObjectInputFilterUtils.isSupported(), "ObjectInputFilter not supported on this runtime");
+        Object proxy = new Object();
+
+        assertEquals(identityHashCode(proxy), ObjectInputFilterUtils.invokeFilterMethod(
+                proxy, Object.class.getMethod("hashCode"), null, null));
+        assertTrue((Boolean) ObjectInputFilterUtils.invokeFilterMethod(
+                proxy, Object.class.getMethod("equals", Object.class), new Object[]{proxy}, null));
+        assertFalse((Boolean) ObjectInputFilterUtils.invokeFilterMethod(
+                proxy, Object.class.getMethod("equals", Object.class), new Object[]{this}, null));
+        assertEquals("MicrosphereObjectInputFilter[" + ObjectInputFilterUtils.getFilterClassName() + "]",
+                ObjectInputFilterUtils.invokeFilterMethod(proxy, Object.class.getMethod("toString"), null, null));
+        assertNull(ObjectInputFilterUtils.invokeFilterMethod(
+                proxy, Object.class.getDeclaredMethod("wait"), null, null));
+
+        Method noArgsCheckInput = FilterOperations.class.getDeclaredMethod("checkInput");
+        assertNull(ObjectInputFilterUtils.invokeFilterMethod(proxy, noArgsCheckInput, null, null));
+        Method oneArgCheckInput = FilterOperations.class.getDeclaredMethod("checkInput", Object.class);
+        assertNull(ObjectInputFilterUtils.invokeFilterMethod(proxy, oneArgCheckInput, new Object[0], null));
+        assertNull(ObjectInputFilterUtils.invokeFilterMethod(
+                proxy, FilterOperations.class.getDeclaredMethod("other"), null, null));
+    }
+
+    @Test
+    void testCheckInputWithFilterInfo() {
+        assumeTrue(ObjectInputFilterUtils.isSupported(), "ObjectInputFilter not supported on this runtime");
+        Class<?> filterInfoClass = ObjectInputFilterUtils.nestedType(ObjectInputFilterUtils.FILTER_CLASS, "FilterInfo");
+        Object filterInfo = newFilterInfo(filterInfoClass, false);
+        assertSame(ObjectInputFilterUtils.STATUS_UNDECIDED, ObjectInputFilterUtils.checkInput(filterInfo, null));
+
+        Object brokenFilterInfo = newFilterInfo(filterInfoClass, true);
+        assertSame(ObjectInputFilterUtils.STATUS_UNDECIDED, ObjectInputFilterUtils.checkInput(brokenFilterInfo, null));
+    }
+
+    @Test
     void testSetFilterOnNullStreamIsNoOp() {
         assertDoesNotThrow(() -> ObjectInputFilterUtils.setFilter(null));
         assertDoesNotThrow(() -> ObjectInputFilterUtils.setFilter(null, c -> true));
@@ -109,6 +167,15 @@ class ObjectInputFilterUtilsTest {
             assertFalse(filter.equals(new Object()));
             assertEquals("MicrosphereObjectInputFilter[" + ObjectInputFilterUtils.getFilterClassName() + "]",
                     filter.toString());
+        }
+    }
+
+    @Test
+    void testSetFilterOnAlreadyFilteredStream() throws Exception {
+        assumeTrue(ObjectInputFilterUtils.isSupported(), "ObjectInputFilter not supported on this runtime");
+        try (ObjectInputStream ois = new ObjectInputStream(new FastByteArrayInputStream(serialize("Test")))) {
+            ObjectInputFilterUtils.setFilter(ois);
+            assertDoesNotThrow(() -> ObjectInputFilterUtils.setFilter(ois));
         }
     }
 
@@ -257,6 +324,27 @@ class ObjectInputFilterUtilsTest {
         assertEquals(type, annotation.type());
         assertEquals(defaultValue, annotation.defaultValue());
         assertArrayEquals(new String[]{SYSTEM_PROPERTIES_SOURCE}, annotation.source());
+    }
+
+    private Object newFilterInfo(Class<?> filterInfoClass, boolean failing) {
+        return newProxyInstance(getClass().getClassLoader(), new Class[]{filterInfoClass}, (proxy, method, args) -> {
+            if (failing) {
+                throw new IllegalStateException("testing");
+            }
+            if ("serialClass".equals(method.getName())) {
+                return null;
+            }
+            return 0L;
+        });
+    }
+
+    interface FilterOperations {
+
+        Object checkInput();
+
+        Object checkInput(Object filterInfo);
+
+        Object other();
     }
 
     /**
