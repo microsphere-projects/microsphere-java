@@ -20,6 +20,9 @@ import static io.microsphere.util.ClassLoaderUtils.getDefaultClassLoader;
 import static io.microsphere.util.ClassLoaderUtils.isLoadedClass;
 import static io.microsphere.util.ClassLoaderUtils.resolveClass;
 import static io.microsphere.util.ClassUtils.getCodeSourceLocation;
+import static io.microsphere.util.ClassUtils.isArray;
+import static io.microsphere.util.ClassUtils.isPrimitive;
+import static io.microsphere.util.ClassUtils.isSyntheticClass;
 import static io.microsphere.util.StringUtils.split;
 import static java.lang.ClassLoader.getSystemClassLoader;
 import static java.util.Collections.emptySet;
@@ -209,7 +212,7 @@ public abstract class ClassPathUtils implements Utils {
         URL location = null;
         if (classLoader != null) { // Non-Bootstrap
             location = getCodeSourceLocation(type);
-        } else if (!type.isPrimitive() && !type.isArray() && !type.isSynthetic()) { // Bootstrap ClassLoader
+        } else if (!isPrimitive(type) && !isArray(type) && !isSyntheticClass(type)) { // Bootstrap ClassLoader
             // Class was loaded by Bootstrap ClassLoader
             location = getClassResource(getSystemClassLoader(), type.getName());
         }

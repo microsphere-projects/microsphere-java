@@ -62,9 +62,12 @@ import static io.microsphere.logging.LoggerFactory.getLogger;
 import static io.microsphere.reflect.AccessibleObjectUtils.trySetAccessible;
 import static io.microsphere.reflect.MethodUtils.invokeMethod;
 import static io.microsphere.util.ClassUtils.getTypeName;
+import static io.microsphere.util.ClassUtils.isArray;
 import static io.microsphere.util.ClassUtils.isCharSequence;
 import static io.microsphere.util.ClassUtils.isClass;
+import static io.microsphere.util.ClassUtils.isEnum;
 import static io.microsphere.util.ClassUtils.isNumber;
+import static io.microsphere.util.ClassUtils.isPrimitive;
 import static io.microsphere.util.ClassUtils.isSimpleType;
 import static io.microsphere.util.ObjectUtils.nullSafe;
 import static java.lang.Integer.getInteger;
@@ -512,16 +515,16 @@ public abstract class BeanUtils implements Utils {
             return null;
         }
 
-        if (valueType.isPrimitive()
+        if (isPrimitive(valueType)
                 || isSimpleType(valueType)
                 || isCharSequence(valueType)
                 || isNumber(valueType)
-                || valueType.isEnum()
+                || isEnum(valueType)
                 || isClass(value)
         ) {
             // do nothing, just return the propertyValue
             return value;
-        } else if (valueType.isArray()) {
+        } else if (isArray(valueType)) {
             return toArray(value, valueType, resolvedDepth, maxResolvedDepth);
         } else if (isList(valueType)) {
             return toList(value, resolvedDepth, maxResolvedDepth);

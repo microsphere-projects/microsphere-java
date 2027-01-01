@@ -72,6 +72,7 @@ import static io.microsphere.util.ClassLoaderUtils.resolveClass;
 import static io.microsphere.util.ClassUtils.getAllInheritedTypes;
 import static io.microsphere.util.ClassUtils.getTypeName;
 import static io.microsphere.util.ClassUtils.isArray;
+import static io.microsphere.util.ClassUtils.isAssignableFrom;
 import static io.microsphere.util.ClassUtils.isInterface;
 import static io.microsphere.util.ExceptionUtils.wrap;
 import static io.microsphere.util.StringUtils.split;
@@ -663,7 +664,7 @@ public abstract class MethodUtils implements Utils {
         Method method = doFindDeclaredMethod(targetClass, methodName, parameterTypes);
         // Second, to find the declared method in the super class
         if (method == null) {
-            Class<?> superClass = targetClass.isInterface() ? Object.class : targetClass.getSuperclass();
+            Class<?> superClass = isInterface(targetClass) ? Object.class : targetClass.getSuperclass();
             method = findDeclaredMethod(superClass, methodName, parameterTypes);
         }
         // Third, to find the declared method in the interfaces
@@ -1191,7 +1192,7 @@ public abstract class MethodUtils implements Utils {
         }
 
         // Inheritance comparison: the target class of overrider must be inherit from the overridden's
-        if (!overriddenDeclaringClass.isAssignableFrom(overriderDeclaringClass)) {
+        if (!isAssignableFrom(overriddenDeclaringClass, overriderDeclaringClass)) {
             return false;
         }
 
@@ -1211,7 +1212,7 @@ public abstract class MethodUtils implements Utils {
 
         // Method comparison: The return type of overrider must be inherit from the overridden's.
         // Actually, the different return types of overrider and overridden are not allowed by compiler after above tests.
-        return overridden.getReturnType().isAssignableFrom(overrider.getReturnType());
+        return isAssignableFrom(overridden.getReturnType(), overrider.getReturnType());
 
         // Throwable comparison: "throws" Throwable list will be ignored, trust the compiler verify
     }

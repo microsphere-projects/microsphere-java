@@ -468,7 +468,7 @@ public abstract class JSONUtils implements Utils {
 
     public static void appendValue(StringBuilder jsonBuilder, Object value) {
         Class<?> valueClass = value.getClass();
-        if (valueClass.isArray()) {
+        if (isArray(valueClass)) {
             appendArray(jsonBuilder, value);
         } else if (isAssignableFrom(Map.class, valueClass)) {
             appendMap(jsonBuilder, (Map<String, Object>) value);

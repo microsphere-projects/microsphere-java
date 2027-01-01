@@ -40,6 +40,7 @@ import static io.microsphere.text.FormatUtils.format;
 import static io.microsphere.util.Assert.assertNotNull;
 import static io.microsphere.util.ClassUtils.getAllInheritedTypes;
 import static io.microsphere.util.ClassUtils.getType;
+import static io.microsphere.util.ClassUtils.isAssignableFrom;
 import static io.microsphere.util.ExceptionUtils.wrap;
 import static io.microsphere.util.ObjectUtils.defaultIfNull;
 import static java.util.Collections.unmodifiableSet;
@@ -1069,7 +1070,7 @@ public abstract class FieldUtils implements Utils {
         Field field = findField(type, fieldName);
         assertNotNull(field, () -> format("The field['{}'] in {} is not found", fieldName, type));
         Class<?> fieldType = field.getType();
-        if (!expectedType.isAssignableFrom(fieldType)) {
+        if (!isAssignableFrom(expectedType, fieldType)) {
             String message = format("The type['{}'] of field['{}'] in Class['{}'] can't match expected type['{}']", fieldType.getName(), fieldName, type.getName(), expectedType.getName());
             throw new IllegalArgumentException(message);
         }
