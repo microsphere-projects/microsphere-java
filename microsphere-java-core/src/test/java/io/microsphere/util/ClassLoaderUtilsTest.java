@@ -75,6 +75,7 @@ import static io.microsphere.util.ClassLoaderUtils.logOnFindLoadedClassInvocatio
 import static io.microsphere.util.ClassLoaderUtils.newURLClassLoader;
 import static io.microsphere.util.ClassLoaderUtils.nullSafeClassLoader;
 import static io.microsphere.util.ClassLoaderUtils.removeClassPathURL;
+import static io.microsphere.util.ClassLoaderUtils.resolveClass;
 import static io.microsphere.util.ClassLoaderUtils.resolveURLClassLoader;
 import static io.microsphere.util.ClassLoaderUtils.setVerbose;
 import static io.microsphere.util.ClassPathUtils.getClassPaths;
@@ -336,6 +337,12 @@ class ClassLoaderUtilsTest extends LoggingTest implements Loggable {
     }
 
     @Test
+    void testFindLoadedClassFromParent() {
+        ClassLoader childClassLoader = new TestClassLoader(this.classLoader);
+        assertSame(currentClass, findLoadedClass(childClassLoader, currentClass.getName()));
+    }
+
+    @Test
     void testLoadClass() {
         assertLoadClass(classLoader);
     }
@@ -409,6 +416,7 @@ class ClassLoaderUtilsTest extends LoggingTest implements Loggable {
     void testGetResourcesOnNullClassLoader() throws IOException {
         assertGetResources(null);
     }
+
 
     private void assertGetResources(ClassLoader classLoader) throws IOException {
         for (String testResource : testResources) {
@@ -675,6 +683,17 @@ class ClassLoaderUtilsTest extends LoggingTest implements Loggable {
     }
 
     @Test
+    void testResolveClassOnFailure() {
+        ClassLoader failingClassLoader = new TestClassLoader() {
+            @Override
+            public Class<?> loadClass(String name) {
+                throw new AssertionError("For testing");
+            }
+        };
+        assertNull(resolveClass(currentClass.getName(), failingClassLoader, false));
+    }
+
+    @Test
     void testResolveURLClassLoader() {
         URLClassLoader urlClassLoader = resolveURLClassLoader(this.classLoader);
         assertNotNull(urlClassLoader.getURLs());
@@ -759,6 +778,13 @@ class ClassLoaderUtilsTest extends LoggingTest implements Loggable {
     }
 
     private static class TestClassLoader extends ClassLoader {
+
+        TestClassLoader() {
+        }
+
+        TestClassLoader(ClassLoader parent) {
+            super(parent);
+        }
     }
 
     private static class ClassComparator implements Comparator<Class<?>> {

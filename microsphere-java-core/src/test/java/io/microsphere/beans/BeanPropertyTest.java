@@ -21,6 +21,7 @@ import org.junit.jupiter.api.Test;
 
 import static io.microsphere.beans.BeanProperty.of;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
@@ -88,10 +89,10 @@ class BeanPropertyTest {
         assertEquals(this.beanProperty, of(this, "value"));
 
         // test "null"
-        assertNotNull(this.beanProperty);
+        assertFalse(this.beanProperty.equals(null));
 
         // test different type
-        assertNotEquals("test", this.beanProperty);
+        assertFalse(this.beanProperty.equals("test"));
 
         // test different property name
         assertNotEquals(of(this, "beanProperty"), this.beanProperty);

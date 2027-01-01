@@ -31,6 +31,9 @@ import org.junit.jupiter.api.Test;
 import java.io.File;
 import java.net.URL;
 import java.nio.file.Path;
+import java.nio.file.WatchEvent;
+import java.nio.file.WatchKey;
+import java.nio.file.Watchable;
 import java.util.List;
 import java.util.concurrent.AbstractExecutorService;
 import java.util.concurrent.Callable;
@@ -361,6 +364,59 @@ class StandardFileWatchServiceTest extends LoggingTest implements Loggable {
         assertTrue(shouldDispatchFileChangedEvent(directoryPath, filePath, emptySet()));
         assertTrue(shouldDispatchFileChangedEvent(filePath, filePath, ofSet(filePath)));
         assertFalse(shouldDispatchFileChangedEvent(filePath, filePath, emptySet()));
+    }
+
+    @Test
+    void testProcessWatchKeyAndEventOnMissingMetadata() throws Exception {
+        try (StandardFileWatchService fileWatchService = new StandardFileWatchService()) {
+            fileWatchService.processWatchKey(newWatchKey(false));
+
+            WatchEvent<Path> event = new WatchEvent<Path>() {
+                @Override
+                public Kind<Path> kind() {
+                    return ENTRY_CREATE;
+                }
+
+                @Override
+                public int count() {
+                    return 1;
+                }
+
+                @Override
+                public Path context() {
+                    return testDir.toPath().resolve("missing.txt");
+                }
+            };
+            fileWatchService.processWatchEvent(newWatchKey(true), event);
+        }
+    }
+
+    private WatchKey newWatchKey(boolean valid) {
+        return new WatchKey() {
+            @Override
+            public boolean isValid() {
+                return valid;
+            }
+
+            @Override
+            public List<WatchEvent<?>> pollEvents() {
+                return emptyList();
+            }
+
+            @Override
+            public boolean reset() {
+                return valid;
+            }
+
+            @Override
+            public void cancel() {
+            }
+
+            @Override
+            public Watchable watchable() {
+                return testDir.toPath();
+            }
+        };
     }
 
     @Test
