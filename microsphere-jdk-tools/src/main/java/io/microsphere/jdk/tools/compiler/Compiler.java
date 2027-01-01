@@ -56,7 +56,6 @@ import static io.microsphere.util.StringUtils.substringBefore;
 import static java.io.File.separatorChar;
 import static java.util.Collections.emptyList;
 import static java.util.Collections.emptySet;
-import static java.util.Collections.singleton;
 import static java.util.Collections.unmodifiableList;
 import static java.util.Collections.unmodifiableSet;
 import static java.util.Objects.requireNonNull;
@@ -186,8 +185,8 @@ public class Compiler {
     public StandardJavaFileManager getJavaFileManager() throws IOException {
         StandardJavaFileManager javaFileManager = getJavaCompiler().getStandardFileManager(getDiagnosticListener(), getLocale(), getCharset());
         javaFileManager.setLocation(SOURCE_PATH, this.sourcePaths);
-        javaFileManager.setLocation(CLASS_OUTPUT, singleton(this.targetDirectory));
-        javaFileManager.setLocation(SOURCE_OUTPUT, singleton(this.targetDirectory));
+        javaFileManager.setLocation(CLASS_OUTPUT, ofSet(this.targetDirectory));
+        javaFileManager.setLocation(SOURCE_OUTPUT, ofSet(this.targetDirectory));
         return javaFileManager;
     }
 

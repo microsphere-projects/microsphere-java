@@ -17,6 +17,8 @@
 package io.microsphere.io.serializer;
 
 import io.microsphere.annotation.ConfigurationProperty;
+import io.microsphere.io.FastByteArrayInputStream;
+import io.microsphere.io.FastByteArrayOutputStream;
 import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayInputStream;
@@ -53,7 +55,7 @@ import static java.util.Objects.hash;
 class ObjectInputFilterUtilsTest {
 
     private static byte[] serialize(Object value) throws IOException {
-        try (ByteArrayOutputStream bos = new ByteArrayOutputStream();
+        try (ByteArrayOutputStream bos = new FastByteArrayOutputStream();
              ObjectOutputStream oos = new ObjectOutputStream(bos)) {
             oos.writeObject(value);
             oos.flush();
@@ -62,7 +64,7 @@ class ObjectInputFilterUtilsTest {
     }
 
     private static Object deserialize(byte[] bytes, java.util.function.Predicate<Class<?>> classFilter) throws IOException {
-        try (ByteArrayInputStream bis = new ByteArrayInputStream(bytes);
+        try (ByteArrayInputStream bis = new FastByteArrayInputStream(bytes);
              ObjectInputStream ois = new ObjectInputStream(bis)) {
             ObjectInputFilterUtils.setFilter(ois, classFilter);
             return ois.readObject();

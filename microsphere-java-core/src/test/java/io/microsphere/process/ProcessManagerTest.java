@@ -1,6 +1,7 @@
 package io.microsphere.process;
 
 import io.microsphere.Loggable;
+import io.microsphere.io.FastByteArrayOutputStream;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -35,7 +36,7 @@ class ProcessManagerTest implements Loggable {
         ProcessManager processManager = INSTANCE;
         ProcessExecutor processExecutor = new ProcessExecutor("java", "-version");
         ExecutorService executorService = newFixedThreadPool(1);
-        ByteArrayOutputStream outputStream = new ByteArrayOutputStream(8 * 1024);
+        ByteArrayOutputStream outputStream = new FastByteArrayOutputStream(8 * 1024);
         TimeUnit timeUnit = SECONDS;
         long timeout = timeUnit.toMillis(2);
         Future<Boolean> future = executorService.submit(() -> {

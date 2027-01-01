@@ -1,5 +1,6 @@
 package io.microsphere.io.serializer;
 
+import io.microsphere.io.FastByteArrayOutputStream;
 import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayOutputStream;
@@ -23,7 +24,7 @@ class DefaultDeserializerTest {
     private DefaultDeserializer deserializer = DefaultDeserializer.DEFAULT_DESERIALIZER;
 
     private static byte[] serialize(Object value) throws IOException {
-        try (ByteArrayOutputStream bos = new ByteArrayOutputStream();
+        try (ByteArrayOutputStream bos = new FastByteArrayOutputStream();
              ObjectOutputStream oos = new ObjectOutputStream(bos)) {
             oos.writeObject(value);
             oos.flush();

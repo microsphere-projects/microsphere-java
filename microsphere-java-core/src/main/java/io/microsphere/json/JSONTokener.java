@@ -17,6 +17,7 @@
 package io.microsphere.json;
 
 
+import static io.microsphere.constants.SymbolConstants.DOT_CHAR;
 import static io.microsphere.json.JSONObject.NULL;
 import static java.lang.Boolean.FALSE;
 import static java.lang.Boolean.TRUE;
@@ -346,7 +347,7 @@ public class JSONTokener {
     }
 
     private Object parseIntegralLiteral(String literal) {
-        if (literal.indexOf('.') != -1) {
+        if (literal.indexOf(DOT_CHAR) != -1) {
             return null;
         }
         int base = 10;
