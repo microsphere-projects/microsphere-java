@@ -352,7 +352,7 @@ public abstract class ObjectInputFilterUtils implements Utils {
         return filterClass;
     }
 
-    private static Class<?> nestedType(Class<?> owner, String simpleName) {
+    static Class<?> nestedType(Class<?> owner, String simpleName) {
         for (Class<?> nested : owner.getDeclaredClasses()) {
             if (simpleName.equals(nested.getSimpleName())) {
                 return nested;
@@ -362,7 +362,7 @@ public abstract class ObjectInputFilterUtils implements Utils {
     }
 
     @SuppressWarnings({"unchecked", "rawtypes"})
-    private static Object enumConstant(Class<?> enumClass, String name) {
+    static Object enumConstant(Class<?> enumClass, String name) {
         if (enumClass == null || !isEnum(enumClass)) {
             return null;
         }
@@ -374,32 +374,40 @@ public abstract class ObjectInputFilterUtils implements Utils {
     }
 
     private static Object createFilterProxy(@Nullable Predicate<Class<?>> classFilter) {
-        InvocationHandler handler = (proxy, method, args) -> {
-            String methodName = method.getName();
-            if ("checkInput".equals(methodName) && args != null && args.length == 1) {
-                return checkInput(args[0], classFilter);
-            }
-            if (method.getDeclaringClass() == Object.class) {
-                switch (methodName) {
-                    case "hashCode":
-                        return identityHashCode(proxy);
-                    case "equals":
-                        return proxy == args[0];
-                    case "toString":
-                        return "MicrosphereObjectInputFilter[" + FILTER_CLASS.getName() + "]";
-                }
-            }
-            return null;
-        };
-        ClassLoader classLoader = FILTER_CLASS.getClassLoader();
+        InvocationHandler handler = (proxy, method, args) -> invokeFilterMethod(proxy, method, args, classFilter);
+        ClassLoader classLoader = filterProxyClassLoader(FILTER_CLASS);
+        return newProxyInstance(classLoader, ofArray(FILTER_CLASS), handler);
+    }
+
+    static ClassLoader filterProxyClassLoader(Class<?> filterClass) {
+        ClassLoader classLoader = filterClass.getClassLoader();
         if (classLoader == null) {
             // Bootstrap-loaded interface (java.io): define the proxy with a loader that can still see it.
             classLoader = ObjectInputFilterUtils.class.getClassLoader();
         }
-        return newProxyInstance(classLoader, ofArray(FILTER_CLASS), handler);
+        return classLoader;
     }
 
-    private static Object checkInput(Object filterInfo, @Nullable Predicate<Class<?>> classFilter) {
+    static Object invokeFilterMethod(Object proxy, Method method, Object[] args,
+                                     @Nullable Predicate<Class<?>> classFilter) {
+        String methodName = method.getName();
+        if ("checkInput".equals(methodName) && args != null && args.length == 1) {
+            return checkInput(args[0], classFilter);
+        }
+        if (method.getDeclaringClass() == Object.class) {
+            switch (methodName) {
+                case "hashCode":
+                    return identityHashCode(proxy);
+                case "equals":
+                    return proxy == args[0];
+                case "toString":
+                    return "MicrosphereObjectInputFilter[" + FILTER_CLASS.getName() + "]";
+            }
+        }
+        return null;
+    }
+
+    static Object checkInput(Object filterInfo, @Nullable Predicate<Class<?>> classFilter) {
         int depth;
         long arrayLength;
         long references;
