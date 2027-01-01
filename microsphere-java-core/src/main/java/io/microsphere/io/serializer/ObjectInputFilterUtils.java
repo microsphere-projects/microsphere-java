@@ -416,9 +416,17 @@ public abstract class ObjectInputFilterUtils implements Utils {
             // to the platform rather than breaking legitimate deserialization.
             return STATUS_UNDECIDED;
         }
-        if (depth > MAX_DEPTH || arrayLength > MAX_ARRAY || references > MAX_REFERENCES || streamBytes > MAX_BYTES) {
+        if (exceedsResourceLimits(depth, arrayLength, references, streamBytes)) {
             return STATUS_REJECTED;
         }
+        return checkClass(serialClass, classFilter);
+    }
+
+    static boolean exceedsResourceLimits(int depth, long arrayLength, long references, long streamBytes) {
+        return depth > MAX_DEPTH || arrayLength > MAX_ARRAY || references > MAX_REFERENCES || streamBytes > MAX_BYTES;
+    }
+
+    static Object checkClass(@Nullable Class<?> serialClass, @Nullable Predicate<Class<?>> classFilter) {
         Class<?> type = resolveComponentType(serialClass);
         if (type != null && !isPrimitive(type)) {
             if (classFilter != null) {
@@ -462,7 +470,10 @@ public abstract class ObjectInputFilterUtils implements Utils {
     }
 
     private static long longProperty(String key, long defaultValue) {
-        String value = getProperty(key);
+        return parseLongProperty(getProperty(key), defaultValue);
+    }
+
+    static long parseLongProperty(@Nullable String value, long defaultValue) {
         if (value == null || value.trim().isEmpty()) {
             return defaultValue;
         }

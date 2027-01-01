@@ -254,11 +254,15 @@ public class StandardFileWatchService implements FileWatchService, AutoCloseable
         }
 
         Path filePath = dirPath.resolve(fileRelativePath);
-        if (isDirectory(dirPath, NOFOLLOW_LINKS) || metadata.filePaths.contains(filePath)) {
+        if (shouldDispatchFileChangedEvent(dirPath, filePath, metadata.filePaths)) {
             EventDispatcher eventDispatcher = metadata.eventDispatcher;
             WatchEvent.Kind watchEventKind = event.kind();
             dispatchFileChangedEvent(filePath, watchEventKind, eventDispatcher);
         }
+    }
+
+    static boolean shouldDispatchFileChangedEvent(Path dirPath, Path filePath, Set<Path> watchedFilePaths) {
+        return isDirectory(dirPath, NOFOLLOW_LINKS) || watchedFilePaths.contains(filePath);
     }
 
     private void dispatchFileChangedEvent(Path filePath, WatchEvent.Kind watchEventKind, EventDispatcher eventDispatcher) {

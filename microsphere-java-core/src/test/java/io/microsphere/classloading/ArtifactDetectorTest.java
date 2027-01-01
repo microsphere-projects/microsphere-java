@@ -22,13 +22,17 @@ import org.junit.jupiter.api.Test;
 import javax.annotation.Nonnull;
 import java.net.URL;
 import java.util.List;
+import java.util.Set;
 
 import static io.microsphere.AbstractTestCase.TEST_NULL_SET;
+import static io.microsphere.collection.SetUtils.newLinkedHashSet;
 import static io.microsphere.collection.Sets.ofSet;
 import static io.microsphere.net.URLUtils.ofURL;
 import static io.microsphere.util.ClassLoaderUtils.getDefaultClassLoader;
+import static io.microsphere.util.SystemUtils.JAVA_HOME;
 import static java.util.Collections.emptySet;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -98,5 +102,29 @@ class ArtifactDetectorTest extends LoggingTest {
         ArtifactDetector instance = new ArtifactDetector();
         List<Artifact> artifacts = instance.detect(false);
         assertNotNull(artifacts);
+    }
+
+    @Test
+    void testIsJdkClassPath() {
+        URL bootstrapURL = ofURL("file:///bootstrap/rt.jar");
+        URL jdkURL = ofURL("file:" + JAVA_HOME + "/lib/rt.jar");
+        URL applicationURL = ofURL("file:///application/app.jar");
+        Set<String> bootstrapClassPaths = ofSet(bootstrapURL.getPath());
+
+        assertTrue(ArtifactDetector.isJdkClassPath(bootstrapURL.getPath(), bootstrapClassPaths));
+        assertTrue(ArtifactDetector.isJdkClassPath(jdkURL.getPath(), bootstrapClassPaths));
+        assertFalse(ArtifactDetector.isJdkClassPath(applicationURL.getPath(), bootstrapClassPaths));
+    }
+
+    @Test
+    void testRemoveJdkClassPathURLs() {
+        URL bootstrapURL = ofURL("file:///bootstrap/rt.jar");
+        URL jdkURL = ofURL("file:" + JAVA_HOME + "/lib/rt.jar");
+        URL applicationURL = ofURL("file:///application/app.jar");
+        Set<URL> classPathURLs = newLinkedHashSet(ofSet(bootstrapURL, jdkURL, applicationURL));
+
+        ArtifactDetector.removeJdkClassPathURLs(classPathURLs, ofSet(bootstrapURL.getPath()));
+
+        assertEquals(ofSet(applicationURL), classPathURLs);
     }
 }

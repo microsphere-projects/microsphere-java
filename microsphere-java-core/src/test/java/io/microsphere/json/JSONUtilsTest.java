@@ -50,7 +50,6 @@ import static io.microsphere.json.JSONUtils.appendName;
 import static io.microsphere.json.JSONUtils.convertValue;
 import static io.microsphere.json.JSONUtils.determineElementClass;
 import static io.microsphere.json.JSONUtils.escape;
-import static io.microsphere.json.JSONUtils.escape;
 import static io.microsphere.json.JSONUtils.isEmpty;
 import static io.microsphere.json.JSONUtils.isNotEmpty;
 import static io.microsphere.json.JSONUtils.isNotNull;
