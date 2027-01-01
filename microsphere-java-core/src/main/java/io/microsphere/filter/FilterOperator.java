@@ -99,7 +99,7 @@ public enum FilterOperator {
      * @param <T>            Filtered object type
      * @param filteredObject Filtered object
      * @param filters        multiple {@link Filter}
-     * @return If accepted return <code>true</code>
+     * @return If accepted return {@code true}
      */
     public abstract <T> boolean accept(@Nullable T filteredObject, Filter<T>... filters);
 

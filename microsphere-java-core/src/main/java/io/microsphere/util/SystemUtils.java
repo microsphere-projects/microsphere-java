@@ -520,7 +520,7 @@ public abstract class SystemUtils implements Utils {
     public static final boolean IS_JAVA_24 = matchesJavaVersion("24");
 
     /**
-     * Is <code>true</code> if current Java version is Long Term Supported(LTS)
+     * Is {@code true} if current Java version is Long Term Supported(LTS)
      */
     public static final boolean IS_LTS_JAVA_VERSION = IS_JAVA_8 || IS_JAVA_11 || IS_JAVA_17 || IS_JAVA_21;
 
@@ -656,7 +656,7 @@ public abstract class SystemUtils implements Utils {
     }
 
     /**
-     * Reset the {@link #systemPropertiesCopy} to be <code>null</code>,
+     * Reset the {@link #systemPropertiesCopy} to be {@code null},
      * mainly used for testing.
      * <p>
      * After this method returns, {@link #getSystemProperty(String)} resumes reading the live JDK system

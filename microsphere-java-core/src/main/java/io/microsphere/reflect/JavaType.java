@@ -1293,7 +1293,7 @@ public class JavaType implements Serializable {
          * Get the raw type from the specified {@link Type type}
          *
          * @param type the specified {@link Type type}
-         * @return <code>null</code> as default
+         * @return {@code null} as default
          */
         @Nullable
         public Type getRawType(@Nullable Type type) {
@@ -1304,7 +1304,7 @@ public class JavaType implements Serializable {
          * Get the super type from the specified {@link Type type}
          *
          * @param type the specified {@link Type type}
-         * @return <code>null</code> as default
+         * @return {@code null} as default
          */
         @Nullable
         public Type getSuperType(@Nullable Type type) {

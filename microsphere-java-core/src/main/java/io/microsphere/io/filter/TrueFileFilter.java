@@ -22,7 +22,7 @@ import io.microsphere.annotation.Nullable;
 import java.io.File;
 
 /**
- * {@link IOFileFilter} implementation always returns <code>true</code>
+ * {@link IOFileFilter} implementation always returns {@code true}
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see IOFileFilter

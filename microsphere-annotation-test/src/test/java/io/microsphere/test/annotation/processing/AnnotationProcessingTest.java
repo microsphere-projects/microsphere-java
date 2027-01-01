@@ -94,7 +94,7 @@ public class AnnotationProcessingTest extends AbstractAnnotationProcessingTest i
         if (throwable != null) {
             Method method = context.getTestMethod().get();
             if ("testOnFailure".equals(method.getName())) {
-                // ingnore
+                // ignore
             }
         }
     }

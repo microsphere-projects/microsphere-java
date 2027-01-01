@@ -459,7 +459,7 @@ public abstract class URLUtils implements Utils {
     }
 
     /**
-     * Translates a string into <code>application/x-www-form-urlencoded</code> format using a specific encoding scheme.
+     * Translates a string into {@code application/x-www-form-urlencoded} format using a specific encoding scheme.
      * This method uses the supplied encoding to encode unsafe characters as hexadecimal values.
      *
      * <p>If the provided value is empty or blank, this method returns it unchanged.</p>
@@ -506,7 +506,7 @@ public abstract class URLUtils implements Utils {
     }
 
     /**
-     * Decodes a <code>application/x-www-form-urlencoded</code> string using the default encoding.
+     * Decodes a {@code application/x-www-form-urlencoded} string using the default encoding.
      *
      * <p>This method delegates to {@link #decode(String, String)} with the default encoding set for the environment,
      * typically "UTF-8". It is useful for scenarios where uniform decoding behavior is desired without explicitly specifying it.</p>
@@ -545,9 +545,9 @@ public abstract class URLUtils implements Utils {
     }
 
     /**
-     * Decodes a <code>application/x-www-form-urlencoded</code> string using a specific encoding scheme. The supplied
+     * Decodes a {@code application/x-www-form-urlencoded} string using a specific encoding scheme. The supplied
      * encoding is used to determine what characters are represented by any consecutive sequences of the form
-     * "<code>%<i>xy</i></code>".
+     * "{@code %<i>xy</i>}".
      *
      * <h4>Example Usage</h4>
      * <pre>{@code
@@ -573,9 +573,9 @@ public abstract class URLUtils implements Utils {
      * }
      * }</pre>
      *
-     * @param value    the <code>String</code> to decode
+     * @param value    the {@code String} to decode
      * @param encoding The name of a supported character encoding (e.g., "UTF-8", "ISO-8859-1")
-     * @return the newly decoded <code>String</code>
+     * @return the newly decoded {@code String}
      * @throws IllegalArgumentException If character encoding needs to be consulted, but named character encoding is not supported
      */
     @Nonnull

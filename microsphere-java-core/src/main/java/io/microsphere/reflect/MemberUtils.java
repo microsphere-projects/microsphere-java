@@ -87,7 +87,7 @@ public abstract class MemberUtils implements Utils {
      * }</pre>
      *
      * @param member the {@link Member} instance to check, such as a {@link Constructor}, {@link Method}, or {@link Field}
-     * @return <code>true</code> if the member is static; <code>false</code> otherwise
+     * @return {@code true} if the member is static; {@code false} otherwise
      */
     public static boolean isStatic(@Nullable Member member) {
         return member != null && Modifier.isStatic(member.getModifiers());
@@ -120,7 +120,7 @@ public abstract class MemberUtils implements Utils {
      * }</pre>
      *
      * @param member the {@link Member} instance to check, such as a {@link Method} or {@link Class}
-     * @return <code>true</code> if the member is abstract; <code>false</code> otherwise
+     * @return {@code true} if the member is abstract; {@code false} otherwise
      */
     public static boolean isAbstract(@Nullable Member member) {
         return member != null && Modifier.isAbstract(member.getModifiers());
@@ -153,7 +153,7 @@ public abstract class MemberUtils implements Utils {
      * }</pre>
      *
      * @param member the {@link Member} instance to check, such as a {@link Constructor}, {@link Method}, or {@link Field}
-     * @return <code>true</code> if the member is non-static; <code>false</code> otherwise
+     * @return {@code true} if the member is non-static; {@code false} otherwise
      */
     public static boolean isNonStatic(@Nullable Member member) {
         return member != null && !Modifier.isStatic(member.getModifiers());
@@ -186,7 +186,7 @@ public abstract class MemberUtils implements Utils {
      * }</pre>
      *
      * @param member the {@link Member} instance to check, such as a {@link Constructor}, {@link Method}, or {@link Field}
-     * @return <code>true</code> if the member is final; <code>false</code> otherwise
+     * @return {@code true} if the member is final; {@code false} otherwise
      */
     public static boolean isFinal(@Nullable Member member) {
         return member != null && Modifier.isFinal(member.getModifiers());
@@ -219,7 +219,7 @@ public abstract class MemberUtils implements Utils {
      * }</pre>
      *
      * @param member the {@link Member} instance to check, such as a {@link Constructor}, {@link Method}, or {@link Field}
-     * @return <code>true</code> if the member is private; <code>false</code> otherwise
+     * @return {@code true} if the member is private; {@code false} otherwise
      */
     public static boolean isPrivate(@Nullable Member member) {
         return member != null && Modifier.isPrivate(member.getModifiers());
@@ -248,7 +248,7 @@ public abstract class MemberUtils implements Utils {
      * }</pre>
      *
      * @param member the {@link Member} instance to check, such as a {@link Constructor}, {@link Method}, or {@link Field}
-     * @return <code>true</code> if the member is public; <code>false</code> otherwise
+     * @return {@code true} if the member is public; {@code false} otherwise
      */
     public static boolean isPublic(@Nullable Member member) {
         return member != null && Modifier.isPublic(member.getModifiers());
@@ -258,7 +258,7 @@ public abstract class MemberUtils implements Utils {
      * check the specified {@link Member member} is non-private or not ?
      *
      * @param member {@link Member} instance, e.g, {@link Constructor}, {@link Method} or {@link Field}
-     * @return Iff <code>member</code> is non-private one, return <code>true</code>, or <code>false</code>
+     * @return Iff {@code member} is non-private one, return {@code true}, or {@code false}
      */
     /**
      * Checks whether the specified {@link Member} is declared as non-private.
@@ -303,7 +303,7 @@ public abstract class MemberUtils implements Utils {
      * }</pre>
      *
      * @param member the {@link Member} instance to check, such as a {@link Constructor}, {@link Method}, or {@link Field}
-     * @return <code>true</code> if the member is non-private; <code>false</code> otherwise
+     * @return {@code true} if the member is non-private; {@code false} otherwise
      */
     public static boolean isNonPrivate(@Nullable Member member) {
         return member != null && !Modifier.isPrivate(member.getModifiers());
@@ -344,7 +344,7 @@ public abstract class MemberUtils implements Utils {
      * Checks whether the specified declaring class is invalid, which means it is either {@code null} or a primitive type.
      *
      * @param declaredClass the declaring class to check
-     * @return <code>true</code> if the declaring class is invalid; <code>false</code> otherwise
+     * @return {@code true} if the declaring class is invalid; {@code false} otherwise
      */
     public static boolean isInvalidDeclaringClass(@Nullable Class<?> declaredClass) {
         return declaredClass == null || isPrimitive(declaredClass);

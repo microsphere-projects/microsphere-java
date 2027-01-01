@@ -116,11 +116,11 @@ public final class FieldDefinition extends MemberDefinition<Field> {
      *
      * @param instance the instance
      * @param <T>      the field type
-     * @return <code>null</code>
+     * @return {@code null}
      * @throws IllegalStateException    if this Field object is enforcing Java language access control and the underlying
      *                                  field is inaccessible.
      * @throws IllegalArgumentException if the specified object is not an instance of the class or interface declaring
-     *                                  the underlying field (or a subclass or implementor thereof).
+     *                                  the underlying field (or a subclass or implementer thereof).
      */
     @Nullable
     public <T> T get(@Nullable Object instance) throws IllegalStateException, IllegalArgumentException {
@@ -137,7 +137,7 @@ public final class FieldDefinition extends MemberDefinition<Field> {
      * @throws IllegalStateException    if this Field object is enforcing Java language access control and the underlying
      *                                  field is inaccessible.
      * @throws IllegalArgumentException if the specified object is not an instance of the class or interface declaring
-     *                                  the underlying field (or a subclass or implementor thereof).
+     *                                  the underlying field (or a subclass or implementer thereof).
      */
     @Nullable
     public <T> T set(@Nullable Object instance, @Nullable T fieldValue) {

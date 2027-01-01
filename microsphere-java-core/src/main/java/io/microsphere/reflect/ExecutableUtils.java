@@ -88,7 +88,7 @@ public abstract class ExecutableUtils implements Utils {
      *                                  instance executable member and the specified object argument
      *                                  is not an instance of the class or interface
      *                                  declaring the underlying executable member (or of a subclass
-     *                                  or implementor thereof); if the number of actual
+     *                                  or implementer thereof); if the number of actual
      *                                  and formal parameters differ; if an unwrapping
      *                                  conversion for primitive arguments fails; or if,
      *                                  after possible unwrapping, a parameter value
@@ -144,7 +144,7 @@ public abstract class ExecutableUtils implements Utils {
      *                                  instance executable member and the specified object argument
      *                                  is not an instance of the class or interface
      *                                  declaring the underlying executable member (or of a subclass
-     *                                  or implementor thereof); if the number of actual
+     *                                  or implementer thereof); if the number of actual
      *                                  and formal parameters differ; if an unwrapping
      *                                  conversion for primitive arguments fails; or if,
      *                                  after possible unwrapping, a parameter value
@@ -202,7 +202,7 @@ public abstract class ExecutableUtils implements Utils {
      *                                  instance executable member and the specified object argument
      *                                  is not an instance of the class or interface
      *                                  declaring the underlying executable member (or of a subclass
-     *                                  or implementor thereof); if the number of actual
+     *                                  or implementer thereof); if the number of actual
      *                                  and formal parameters differ; if an unwrapping
      *                                  conversion for primitive arguments fails; or if,
      *                                  after possible unwrapping, a parameter value
@@ -244,7 +244,7 @@ public abstract class ExecutableUtils implements Utils {
      *
      * @param executable The executable member whose parameter types are to be matched.
      * @param args       The arguments to be matched against the parameter types of the executable.
-     * @return <code>true</code> if the parameter types of the executable match the provided arguments; <code>false</code> otherwise.
+     * @return {@code true} if the parameter types of the executable match the provided arguments; {@code false} otherwise.
      */
     public static boolean matchParameterTypes(@Nonnull Executable executable, @Nonnull Object... args) {
         Class<?>[] parameterTypes = executable.getParameterTypes();

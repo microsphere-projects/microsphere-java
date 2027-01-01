@@ -106,7 +106,7 @@ public abstract class AbstractEventDispatcher implements EventDispatcher {
      * Constructor with an instance of {@link Executor}
      *
      * @param executor {@link Executor}
-     * @throws IllegalArgumentException <code>executor</code> is <code>null</code>
+     * @throws IllegalArgumentException {@code executor} is {@code null}
      */
     protected AbstractEventDispatcher(@Nonnull Executor executor) {
         assertNotNull(executor, () -> "The 'executor' must not be null");

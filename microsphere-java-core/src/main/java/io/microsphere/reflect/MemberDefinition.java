@@ -124,7 +124,7 @@ public abstract class MemberDefinition<M extends Member> extends ReflectiveDefin
     /**
      * Resolve the {@link M member} instance
      *
-     * @return <code>null</code> if can't be resolved
+     * @return {@code null} if can't be resolved
      */
     @Nullable
     protected abstract M resolveMember();
@@ -162,7 +162,7 @@ public abstract class MemberDefinition<M extends Member> extends ReflectiveDefin
     /**
      * Get the member instance
      *
-     * @return <code>null</code> if can't be resolved
+     * @return {@code null} if can't be resolved
      */
     @Nullable
     public final M getMember() {

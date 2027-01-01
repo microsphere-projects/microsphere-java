@@ -102,7 +102,7 @@ public final class ConstructorDefinition extends ExecutableDefinition<Constructo
     /**
      * Get the {@link Constructor}
      *
-     * @return <code>null</code> if the {@link Constructor} can't be resolved.
+     * @return {@code null} if the {@link Constructor} can't be resolved.
      */
     @Nullable
     public Constructor<?> getConstructor() {

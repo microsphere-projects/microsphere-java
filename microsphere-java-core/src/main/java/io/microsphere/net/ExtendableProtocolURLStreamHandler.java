@@ -167,7 +167,7 @@ public abstract class ExtendableProtocolURLStreamHandler extends URLStreamHandle
     /**
      * Get the {@link System} property value of the packages of {@link URLStreamHandler URLStreamHandlers}.
      *
-     * @return <code>null</code> if absent
+     * @return {@code null} if absent
      */
     @Nullable
     public static String getHandlePackagesPropertyValue() {
@@ -296,7 +296,7 @@ public abstract class ExtendableProtocolURLStreamHandler extends URLStreamHandle
      *
      * @param url   the URL that this connects to
      * @param proxy {@link Proxy} the proxy through which the connection will be made. If direct connection is desired, Proxy.NO_PROXY should be specified.
-     * @return <code>null</code> as default
+     * @return {@code null} as default
      * @throws IOException
      */
     @Nullable
@@ -367,7 +367,7 @@ public abstract class ExtendableProtocolURLStreamHandler extends URLStreamHandle
      *              just past the '{@code :}' (if there is one) that
      *              specifies the determination of the protocol name.
      * @param end   the index of the string "://" present in the URL from the
-     *              <code>start</code> index, its' value is greater or equal 0.
+     *              {@code start} index, its' value is greater or equal 0.
      * @param limit the character position to stop parsing at. This is the
      *              end of the string or the position of the
      *              "{@code #}" character, if present. All information

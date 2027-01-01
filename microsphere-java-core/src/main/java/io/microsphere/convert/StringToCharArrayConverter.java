@@ -19,7 +19,7 @@ package io.microsphere.convert;
 import io.microsphere.annotation.Nonnull;
 
 /**
- * The class to convert {@link String} to <code>char[]</code>
+ * The class to convert {@link String} to {@code char[]}
  *
  * @since 1.0.0
  */

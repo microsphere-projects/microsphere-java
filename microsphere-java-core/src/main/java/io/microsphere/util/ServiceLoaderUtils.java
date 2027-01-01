@@ -613,7 +613,7 @@ public abstract class ServiceLoaderUtils implements Utils {
      * and services implementing the {@link io.microsphere.lang.Prioritized} interface are sorted by priority.</p>
      * <p>
      * Design Purpose : Using the hierarchy of {@link ClassLoader}, each level of ClassLoader will be able to access the configuration files under its class path
-     * /META-INF/services/<code>serviceType</code>.
+     * /META-INF/services/{@code serviceType}.
      * Then, override the first implementation class of the configuration file under the class path of ClassLoader,
      * thereby providing a mechanism for overriding the implementation class.
      *

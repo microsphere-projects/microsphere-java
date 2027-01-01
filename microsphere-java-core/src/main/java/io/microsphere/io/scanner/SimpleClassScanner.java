@@ -78,11 +78,11 @@ public class SimpleClassScanner {
 
     /**
      * It's equal to invoke {@link #scan(ClassLoader, String, boolean, boolean)} method with
-     * <code>requiredLoad=false</code> and <code>recursive=false</code>
+     * {@code requiredLoad=false} and {@code recursive=false}
      *
      * @param classLoader {@link ClassLoader}
      * @param packageName the name of package
-     * @return {@link #scan(ClassLoader, String, boolean, boolean)} method with <code>requiredLoad=false</code>
+     * @return {@link #scan(ClassLoader, String, boolean, boolean)} method with {@code requiredLoad=false}
      * @throws IllegalArgumentException scanned source is not legal
      * @throws IllegalStateException    scanned source's state is not valid
      */
@@ -94,12 +94,12 @@ public class SimpleClassScanner {
 
     /**
      * It's equal to invoke {@link #scan(ClassLoader, String, boolean, boolean)} method with
-     * <code>requiredLoad=false</code>
+     * {@code requiredLoad=false}
      *
      * @param classLoader {@link ClassLoader}
      * @param packageName the name of package
      * @param recursive   included sub-package
-     * @return {@link #scan(ClassLoader, String, boolean, boolean)} method with <code>requiredLoad=false</code>
+     * @return {@link #scan(ClassLoader, String, boolean, boolean)} method with {@code requiredLoad=false}
      * @throws IllegalArgumentException scanned source is not legal
      * @throws IllegalStateException    scanned source's state is not valid
      */
@@ -111,7 +111,7 @@ public class SimpleClassScanner {
 
     /**
      * scan {@link Class} set under specified package name or its' sub-packages in {@link ClassLoader}, if
-     * <code>requiredLoad</code> indicates <code>true</code> , try to load those classes.
+     * {@code requiredLoad} indicates {@code true} , try to load those classes.
      *
      * @param classLoader  {@link ClassLoader}
      * @param packageName  the name of package

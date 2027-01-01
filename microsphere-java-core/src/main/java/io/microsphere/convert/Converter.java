@@ -77,7 +77,7 @@ public interface Converter<S, T> extends Prioritized {
      *
      * @param sourceType the source type
      * @param targetType the target type
-     * @return if accepted, return <code>true</code>, or <code>false</code>
+     * @return if accepted, return {@code true}, or {@code false}
      */
     default boolean accept(@Nullable Class<?> sourceType, @Nullable Class<?> targetType) {
         return isAssignableFrom(getSourceType(), sourceType) && isAssignableFrom(getTargetType(), targetType);

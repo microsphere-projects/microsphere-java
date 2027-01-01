@@ -42,7 +42,7 @@ public interface MultiValueConverter<S> extends Prioritized {
      *
      * @param sourceType     the source type
      * @param multiValueType the multi-value type
-     * @return if accepted, return <code>true</code>, or <code>false</code>
+     * @return if accepted, return {@code true}, or {@code false}
      */
     boolean accept(@Nullable Class<S> sourceType, @Nullable Class<?> multiValueType);
 
@@ -72,7 +72,7 @@ public interface MultiValueConverter<S> extends Prioritized {
      *
      * @param sourceType the source type
      * @param targetType the target type
-     * @return <code>null</code> if not found
+     * @return {@code null} if not found
      */
     @Nullable
     static MultiValueConverter<?> find(@Nullable Class<?> sourceType, @Nullable Class<?> targetType) {

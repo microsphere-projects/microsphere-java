@@ -65,7 +65,7 @@ import io.microsphere.annotation.Nullable;
 public interface Logger {
 
     /**
-     * Return the name of this <code>Logger</code> instance.
+     * Return the name of this {@code Logger} instance.
      *
      * @return name of this logger instance
      */
@@ -93,7 +93,7 @@ public interface Logger {
      * <p>
      * <p>This form avoids superfluous string concatenation when the logger
      * is disabled for the TRACE level. However, this variant incurs the hidden
-     * (and relatively small) cost of creating an <code>Object[]</code> before invoking the method,
+     * (and relatively small) cost of creating an {@code Object[]} before invoking the method,
      * even if this logger is disabled for TRACE.
      *
      * @param format    the format string

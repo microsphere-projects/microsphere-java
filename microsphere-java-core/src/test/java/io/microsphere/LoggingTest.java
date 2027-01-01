@@ -31,7 +31,7 @@ import static ch.qos.logback.classic.Level.valueOf;
 import static org.slf4j.LoggerFactory.getILoggerFactory;
 
 /**
- * The abstract class for loggging with repeated levels
+ * The abstract class for logging with repeated levels
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see LoggerContext

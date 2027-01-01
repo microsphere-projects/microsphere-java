@@ -41,7 +41,7 @@ public class FileChangedEvent extends Event {
      *
      * @param file The object on which the Event initially occurred.
      * @param kind the kind of {@link File} changed
-     * @throws IllegalArgumentException if <code>file</code> or <code>kind</code> is null.
+     * @throws IllegalArgumentException if {@code file} or {@code kind} is null.
      */
     public FileChangedEvent(@Nonnull File file, @Nonnull Kind kind) throws IllegalArgumentException {
         super(file);

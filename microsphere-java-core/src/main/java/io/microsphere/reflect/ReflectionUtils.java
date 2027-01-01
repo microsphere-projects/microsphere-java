@@ -168,7 +168,7 @@ public abstract class ReflectionUtils implements Utils {
 
     /**
      * The {@link Class class} of {@linkplain java.lang.reflect.InaccessibleObjectException} since JDK 9.
-     * It may be <code>null</code> if the JDK version is less than 9.
+     * It may be {@code null} if the JDK version is less than 9.
      */
     @Nullable
     public static final Class<? extends Throwable> INACCESSIBLE_OBJECT_EXCEPTION_CLASS = (Class<? extends Throwable>) resolveClass(INACCESSIBLE_OBJECT_EXCEPTION_CLASS_NAME);
@@ -224,8 +224,8 @@ public abstract class ReflectionUtils implements Utils {
      * }
      * }</pre>
      *
-     * @return <code>true</code> if the current JVM supports the {@code sun.reflect.Reflection} class;
-     * <code>false</code> otherwise.
+     * @return {@code true} if the current JVM supports the {@code sun.reflect.Reflection} class;
+     * {@code false} otherwise.
      */
     public static boolean isSupportedSunReflectReflection() {
         return supportedSunReflectReflection;
@@ -594,8 +594,8 @@ public abstract class ReflectionUtils implements Utils {
      * }</pre>
      *
      * @param failure The {@link Throwable} to check.
-     * @return <code>true</code> if the specified {@link Throwable} is an instance of
-     * {@link java.lang.reflect.InaccessibleObjectException}, <code>false</code> otherwise.
+     * @return {@code true} if the specified {@link Throwable} is an instance of
+     * {@link java.lang.reflect.InaccessibleObjectException}, {@code false} otherwise.
      */
     public static boolean isInaccessibleObjectException(@Nullable Throwable failure) {
         return isInaccessibleObjectException(getType(failure));
@@ -620,8 +620,8 @@ public abstract class ReflectionUtils implements Utils {
      * }</pre>
      *
      * @param throwableClass The {@link Class} to check.
-     * @return <code>true</code> if the specified {@link Class} represents
-     * {@link java.lang.reflect.InaccessibleObjectException}, <code>false</code> otherwise.
+     * @return {@code true} if the specified {@link Class} represents
+     * {@link java.lang.reflect.InaccessibleObjectException}, {@code false} otherwise.
      */
     public static boolean isInaccessibleObjectException(@Nullable Class<?> throwableClass) {
         return isInaccessibleObjectException(getTypeName(throwableClass));

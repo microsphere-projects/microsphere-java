@@ -50,11 +50,11 @@ class MBeanAttributeInfoBuilderTest extends AbstractMBeanFeatureInfoBuilderTest<
     @Test
     void testBuild() {
         String name = "test";
-        String descrption = "NoDesc";
+        String description = "NoDesc";
         DescriptorSupport descriptor = new DescriptorSupport();
 
         assertSame(this.builder, this.builder.name(name));
-        assertSame(this.builder, this.builder.description(descrption));
+        assertSame(this.builder, this.builder.description(description));
         assertSame(this.builder, this.builder.descriptor(descriptor));
         assertSame(this.builder, this.builder.read(true));
         assertSame(this.builder, this.builder.write(true));
@@ -62,7 +62,7 @@ class MBeanAttributeInfoBuilderTest extends AbstractMBeanFeatureInfoBuilderTest<
 
         MBeanAttributeInfo info = this.builder.build();
         assertEquals(name, info.getName());
-        assertEquals(descrption, info.getDescription());
+        assertEquals(description, info.getDescription());
         assertEquals(descriptor, info.getDescriptor());
         assertEquals(Boolean.class.getName(), info.getType());
         assertTrue(info.isReadable());

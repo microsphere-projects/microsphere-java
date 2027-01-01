@@ -52,7 +52,7 @@ public interface ArtifactResourceResolver extends Prioritized {
      * Resolve an instance {@link Artifact} from {@link URL the resource} of artifact.
      *
      * @param resourceURL {@link URL the resource} of artifact, it may the archive file or the directory
-     * @return an instance {@link Artifact} if found, otherwise <code>null</code>
+     * @return an instance {@link Artifact} if found, otherwise {@code null}
      */
     @Nullable
     Artifact resolve(@Nullable URL resourceURL);

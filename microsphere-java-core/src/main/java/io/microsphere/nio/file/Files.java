@@ -32,7 +32,7 @@ import static io.microsphere.nio.charset.CharsetUtils.DEFAULT_CHARSET;
 import static java.nio.file.Files.newInputStream;
 
 /**
- * The utilties class of {@link File} based on NIO
+ * The utilities class of {@link File} based on NIO
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Path
