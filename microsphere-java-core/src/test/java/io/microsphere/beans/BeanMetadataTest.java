@@ -28,6 +28,7 @@ import java.util.Map;
 
 import static io.microsphere.beans.BeanMetadata.of;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -87,8 +88,8 @@ class BeanMetadataTest {
     @Test
     void testEquals() {
         assertEquals(of(TestBean.class), this.beanMetadata);
-        assertNotEquals(TestBean.class, this.beanMetadata);
-        assertNotNull(this.beanMetadata);
+        assertFalse(this.beanMetadata.equals(null));
+        assertFalse(this.beanMetadata.equals(TestBean.class));
     }
 
     @Test

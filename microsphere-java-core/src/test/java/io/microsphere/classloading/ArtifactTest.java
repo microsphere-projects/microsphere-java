@@ -85,7 +85,8 @@ class ArtifactTest {
         assertEquals(this.artifact, this.artifact);
         assertEquals(this.artifact, create(ARTIFACT_ID, VERSION, LOCATION));
 
-        assertNotEquals(null, this.artifact);
+        assertFalse(this.artifact.equals(null));
+        assertFalse(this.artifact.equals("test"));
         assertNotEquals(create(ARTIFACT_ID), this.artifact);
         assertNotEquals(create(ARTIFACT_ID, VERSION), this.artifact);
         assertNotEquals(create(ARTIFACT_ID, HYPHEN), this.artifact);
