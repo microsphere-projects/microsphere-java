@@ -38,6 +38,9 @@ import static io.microsphere.reflect.MethodUtils.invokeMethod;
 import static io.microsphere.util.ArrayUtils.ofArray;
 import static io.microsphere.util.ClassLoaderUtils.getDefaultClassLoader;
 import static io.microsphere.util.ClassLoaderUtils.loadClass;
+import static io.microsphere.util.ClassUtils.isArray;
+import static io.microsphere.util.ClassUtils.isEnum;
+import static io.microsphere.util.ClassUtils.isPrimitive;
 import static java.lang.Enum.valueOf;
 import static java.lang.Integer.MAX_VALUE;
 import static java.lang.Long.parseLong;
@@ -360,7 +363,7 @@ public abstract class ObjectInputFilterUtils implements Utils {
 
     @SuppressWarnings({"unchecked", "rawtypes"})
     private static Object enumConstant(Class<?> enumClass, String name) {
-        if (enumClass == null || !enumClass.isEnum()) {
+        if (enumClass == null || !isEnum(enumClass)) {
             return null;
         }
         try {
@@ -417,7 +420,7 @@ public abstract class ObjectInputFilterUtils implements Utils {
             return STATUS_REJECTED;
         }
         Class<?> type = resolveComponentType(serialClass);
-        if (type != null && !type.isPrimitive()) {
+        if (type != null && !isPrimitive(type)) {
             if (classFilter != null) {
                 return classFilter.test(type) ? STATUS_ALLOWED : STATUS_REJECTED;
             }
@@ -452,7 +455,7 @@ public abstract class ObjectInputFilterUtils implements Utils {
 
     private static Class<?> resolveComponentType(@Nullable Class<?> type) {
         Class<?> componentType = type;
-        while (componentType != null && componentType.isArray()) {
+        while (componentType != null && isArray(componentType)) {
             componentType = componentType.getComponentType();
         }
         return componentType;

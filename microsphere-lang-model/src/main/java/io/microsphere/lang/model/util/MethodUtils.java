@@ -814,7 +814,7 @@ public interface MethodUtils extends Utils {
                     .collect(toList());
         }
 
-        return filteredMethods.isEmpty() ? emptyList() : unmodifiableList(filteredMethods);
+        return isEmpty(filteredMethods) ? emptyList() : unmodifiableList(filteredMethods);
     }
 
     /**
@@ -899,7 +899,7 @@ public interface MethodUtils extends Utils {
         }
 
         List<? extends VariableElement> parameters = method.getParameters();
-        if (parameters.isEmpty()) {
+        if (isEmpty(parameters)) {
             return emptyList();
         }
 
@@ -938,7 +938,7 @@ public interface MethodUtils extends Utils {
     @Nonnull
     static String[] getMethodParameterTypeNames(@Nullable ExecutableElement method) {
         List<TypeMirror> parameterTypes = getMethodParameterTypeMirrors(method);
-        return parameterTypes.isEmpty() ? EMPTY_STRING_ARRAY :
+        return isEmpty(parameterTypes) ? EMPTY_STRING_ARRAY :
                 parameterTypes.stream().map(TypeUtils::toString).toArray(String[]::new);
     }
 

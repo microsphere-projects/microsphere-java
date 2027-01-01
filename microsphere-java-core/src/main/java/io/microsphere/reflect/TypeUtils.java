@@ -602,7 +602,7 @@ public abstract class TypeUtils implements Utils {
 
         if (sameClass) { // Fast Path
             return doResolveActualTypeArgumentsInFastPath(type);
-        } else if (!baseClass.isAssignableFrom(klass)) {
+        } else if (!ClassUtils.isAssignableFrom(baseClass, klass)) {
             // No hierarchical relationship between type and baseType
             return emptyList();
         }
@@ -1221,7 +1221,7 @@ public abstract class TypeUtils implements Utils {
     @Nonnull
     @Immutable
     public static List<Type> resolveTypeArguments(@Nullable Class<?> targetClass) {
-        if (targetClass == null || targetClass.isPrimitive() || targetClass.isArray()) {
+        if (targetClass == null || ClassUtils.isPrimitive(targetClass) || ClassUtils.isArray(targetClass)) {
             return emptyList();
         }
         LinkedList<Type> typeArguments = newLinkedList();

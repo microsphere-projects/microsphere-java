@@ -21,6 +21,7 @@ import io.microsphere.annotation.Nullable;
 import io.microsphere.convert.Converter;
 
 import static io.microsphere.convert.Converter.getConverter;
+import static io.microsphere.util.ClassUtils.isArray;
 import static java.lang.reflect.Array.newInstance;
 import static java.lang.reflect.Array.set;
 
@@ -32,7 +33,7 @@ import static java.lang.reflect.Array.set;
 public class StringToArrayConverter implements StringToMultiValueConverter {
 
     public boolean accept(@Nullable Class<String> type, @Nullable Class<?> multiValueType) {
-        return multiValueType != null && multiValueType.isArray();
+        return multiValueType != null && isArray(multiValueType);
     }
 
     @Override

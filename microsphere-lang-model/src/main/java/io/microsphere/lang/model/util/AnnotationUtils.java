@@ -811,7 +811,7 @@ public interface AnnotationUtils extends Utils {
             annotations = filterAll(annotations, annotationFilters);
         }
 
-        return annotations.isEmpty() ? emptyList() : unmodifiableList(annotations);
+        return isEmpty(annotations) ? emptyList() : unmodifiableList(annotations);
     }
 
     /**

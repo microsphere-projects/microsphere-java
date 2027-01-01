@@ -34,7 +34,6 @@ import static io.microsphere.collection.ListUtils.isList;
 import static io.microsphere.util.ArrayUtils.length;
 import static io.microsphere.util.ClassUtils.isAssignableFrom;
 import static io.microsphere.util.ObjectUtils.defaultIfNull;
-import static java.util.Collections.emptyEnumeration;
 
 /**
  * The utilities class for Java Collection
@@ -217,7 +216,7 @@ public abstract class CollectionUtils implements Utils {
     @Nonnull
     @Immutable
     public static <E> Iterator<E> singletonIterator(@Nullable E element) {
-        return element == null ? emptyIterator() : new SingletonIterator<>(element);
+        return new SingletonIterator<>(element);
     }
 
     /**
@@ -244,7 +243,7 @@ public abstract class CollectionUtils implements Utils {
     @Nonnull
     @Immutable
     public static <E> Enumeration<E> singletonEnumeration(@Nullable E element) {
-        return element == null ? emptyEnumeration() : new SingletonEnumeration<>(element);
+        return new SingletonEnumeration<>(element);
     }
 
     /**

@@ -982,7 +982,7 @@ public interface TypeUtils extends Utils {
                 .filter(and(typeFilters))
                 .collect(toList());
 
-        return declaredTypes.isEmpty() ? emptyList() : unmodifiableList(declaredTypes);
+        return isEmpty(declaredTypes) ? emptyList() : unmodifiableList(declaredTypes);
     }
 
     /**
@@ -2142,7 +2142,7 @@ public interface TypeUtils extends Utils {
                 .map(TypeElement::asType)
                 .filter(and(interfaceFilters))
                 .collect(toList());
-        return typeMirrors.isEmpty() ? emptyList() : typeMirrors;
+        return isEmpty(typeMirrors) ? emptyList() : typeMirrors;
     }
 
     /**
@@ -2215,7 +2215,7 @@ public interface TypeUtils extends Utils {
                 .map(TypeElement::asType)
                 .filter(and(interfaceFilters))
                 .collect(toList());
-        return typeMirrors.isEmpty() ? emptyList() : typeMirrors;
+        return isEmpty(typeMirrors) ? emptyList() : typeMirrors;
     }
 
     /**
@@ -2293,7 +2293,7 @@ public interface TypeUtils extends Utils {
                 .map(t -> getTypeMirror(processingEnv, t))
                 .filter(Objects::nonNull)
                 .collect(toList());
-        return typeMirrors.isEmpty() ? emptyList() : unmodifiableList(typeMirrors);
+        return isEmpty(typeMirrors) ? emptyList() : unmodifiableList(typeMirrors);
     }
 
     /**
@@ -2332,7 +2332,7 @@ public interface TypeUtils extends Utils {
                 .map(t -> getTypeElement(processingEnv, t))
                 .filter(Objects::nonNull)
                 .collect(toList());
-        return typeElements.isEmpty() ? emptyList() : unmodifiableList(typeElements);
+        return isEmpty(typeElements) ? emptyList() : unmodifiableList(typeElements);
     }
 
     /**
