@@ -119,7 +119,7 @@ public abstract class ServiceLoaderUtils implements Utils {
     public static final String SERVICES_PROVIDER_LOCATION = "META-INF/services/";
 
     /**
-     * The locatings' pattern of configuration files of the single service provider : "META-INF/services/{}",
+     * The location pattern of configuration files of the single service provider : "META-INF/services/{}",
      * where "{}" is replaced with the service type name.
      *
      * @see ServiceLoader

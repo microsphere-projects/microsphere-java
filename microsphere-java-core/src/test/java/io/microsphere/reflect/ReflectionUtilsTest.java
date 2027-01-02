@@ -52,7 +52,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * {@link ReflectionUtils} Test
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
- * @see ReflectionUtilsTest
+ * @see ReflectionUtils
  * @since 1.0.0
  */
 class ReflectionUtilsTest {

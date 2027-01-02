@@ -20,7 +20,7 @@ package io.microsphere.util;
 import io.microsphere.annotation.Nonnull;
 
 /**
- * The uitlities class for {@link Throwable}
+ * The utilities class for {@link Throwable}
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Throwable
