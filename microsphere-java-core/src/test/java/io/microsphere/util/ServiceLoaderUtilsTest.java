@@ -32,7 +32,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
  * {@link ServiceLoaderUtils} Test
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
- * @see ServiceLoaderUtilsTest
+ * @see ServiceLoaderUtils
  * @since 1.0.0
  */
 class ServiceLoaderUtilsTest extends LoggingTest {

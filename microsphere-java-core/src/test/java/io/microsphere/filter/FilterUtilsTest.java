@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  * {@link FilterUtils} Test Case
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
- * @see FilterUtilsTest
+ * @see FilterUtils
  * @since 1.0.0
  */
 class FilterUtilsTest {

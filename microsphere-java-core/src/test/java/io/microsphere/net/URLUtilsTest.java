@@ -101,7 +101,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * {@link URLUtils} Test
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
- * @see URLUtilsTest
+ * @see URLUtils
  * @since 1.0.0
  */
 class URLUtilsTest extends LoggingTest {

@@ -30,7 +30,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
  * {@link ClassPathUtils} {@link Test}
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
- * @see ClassPathUtilsTest
+ * @see ClassPathUtils
  * @since 1.0.0
  */
 class ClassPathUtilsTest implements Loggable {

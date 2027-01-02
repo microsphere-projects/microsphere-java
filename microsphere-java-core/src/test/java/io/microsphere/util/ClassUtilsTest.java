@@ -123,7 +123,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * {@link ClassUtils} Test
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
- * @see ClassUtilsTest
+ * @see ClassUtils
  * @since 1.0.0
  */
 class ClassUtilsTest extends LoggingTest {
