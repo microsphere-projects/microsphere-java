@@ -3,7 +3,7 @@ package io.microsphere.logging;
 /**
  * {@link ACLLoggerFactory} Test
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ACLLoggerFactory
  * @since 1.0.0
  */

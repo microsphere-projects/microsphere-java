@@ -53,7 +53,7 @@ import static org.springframework.util.StringUtils.delimitedListToStringArray;
 /**
  * {@link StringUtils} Test
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see StringUtils
  * @since 1.0.0
  */

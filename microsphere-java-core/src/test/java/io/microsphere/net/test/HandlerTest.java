@@ -28,7 +28,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 /**
  * {link Handler} Test for "test" protocol
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see AbstractExtendableProtocolURLStreamHandlerTest
  * @since 1.0.0
  */

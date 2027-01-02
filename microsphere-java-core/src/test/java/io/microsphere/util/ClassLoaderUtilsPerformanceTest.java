@@ -10,7 +10,7 @@ import static io.microsphere.util.ClassLoaderUtils.findLoadedClassesInClassPath;
 /**
  * {@link ClassLoaderUtils} Performance Test
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ClassLoaderUtilsPerformanceTest
  * @since 1.0.0
  */
