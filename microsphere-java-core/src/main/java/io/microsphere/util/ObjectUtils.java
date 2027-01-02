@@ -111,6 +111,7 @@ public abstract class ObjectUtils implements Utils {
      * @param <T>                    the type of the object
      * @return the object if non-null
      */
+    @Nonnull
     public static <T> T requireNonNull(@Nullable T object, @Nonnull Supplier<String> patternMessageSupplier, @Nonnull Object... args)
  {
         return requireNonNull(object, () -> format(patternMessageSupplier.get(), args));
@@ -131,6 +132,7 @@ public abstract class ObjectUtils implements Utils {
      * @param <T>                  the type of the object
      * @return the object if non-null
      */
+    @Nonnull
     public static <T> T requireNonNull(@Nullable T object, @Nonnull Supplier<String> errorMessageSupplier) {
         if (object == null) {
             throw new NullPointerException(errorMessageSupplier.get());
