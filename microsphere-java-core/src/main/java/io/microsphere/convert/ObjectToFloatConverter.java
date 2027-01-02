@@ -20,10 +20,10 @@ package io.microsphere.convert;
 import io.microsphere.annotation.Nonnull;
 import io.microsphere.annotation.Nullable;
 
-import io.microsphere.util.NumberUtils;
 
 import static io.microsphere.util.ClassUtils.isCharSequence;
 import static io.microsphere.util.ClassUtils.isNumber;
+import static io.microsphere.util.NumberUtils.toFloat;
 import static java.lang.Float.valueOf;
 
 /**
@@ -44,7 +44,7 @@ public class ObjectToFloatConverter extends AbstractConverter<Object, Float> {
     @Nullable
     protected Float doConvert(@Nonnull Object source) {
         if (isNumber(source)) {
-            return NumberUtils.toFloat(source);
+            return toFloat(source);
         }
         if (isCharSequence(source)) {
             return valueOf(source.toString().trim());

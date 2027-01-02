@@ -18,8 +18,10 @@ package io.microsphere.json;
 
 
 import io.microsphere.annotation.Nullable;
-import io.microsphere.util.NumberUtils;
 
+import static io.microsphere.util.NumberUtils.toDouble;
+import static io.microsphere.util.NumberUtils.toInteger;
+import static io.microsphere.util.NumberUtils.toLong;
 import static java.lang.Double.isInfinite;
 import static java.lang.Double.isNaN;
 
@@ -50,15 +52,15 @@ class JSON {
     }
 
     static Double toDouble(Object value) {
-        return NumberUtils.toDouble(value);
+        return toDouble(value);
     }
 
     static Integer toInteger(Object value) {
-        return NumberUtils.toInteger(value);
+        return toInteger(value);
     }
 
     static Long toLong(Object value) {
-        return NumberUtils.toLong(value);
+        return toLong(value);
     }
 
     static String toString(Object value) {

@@ -20,10 +20,10 @@ package io.microsphere.convert;
 import io.microsphere.annotation.Nonnull;
 import io.microsphere.annotation.Nullable;
 
-import io.microsphere.util.NumberUtils;
 
 import static io.microsphere.util.ClassUtils.isCharSequence;
 import static io.microsphere.util.ClassUtils.isNumber;
+import static io.microsphere.util.NumberUtils.toInteger;
 import static java.lang.Integer.valueOf;
 
 /**
@@ -44,7 +44,7 @@ public class ObjectToIntegerConverter extends AbstractConverter<Object, Integer>
     @Nullable
     protected Integer doConvert(@Nonnull Object source) {
         if (isNumber(source)) {
-            return NumberUtils.toInteger(source);
+            return toInteger(source);
         }
         if (isCharSequence(source)) {
             return valueOf(source.toString().trim());

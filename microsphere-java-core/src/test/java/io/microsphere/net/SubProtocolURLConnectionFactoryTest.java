@@ -20,11 +20,11 @@ import io.microsphere.net.console.ConsoleURLConnection;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
-import java.net.Proxy;
 import java.net.URL;
 import java.net.URLConnection;
 import java.util.List;
 
+import static java.net.Proxy.NO_PROXY;
 import static java.util.Collections.emptyList;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -42,7 +42,7 @@ class SubProtocolURLConnectionFactoryTest {
         List<String> subProtocols = emptyList();
         ConsoleSubProtocolURLConnectionFactory instance = new ConsoleSubProtocolURLConnectionFactory();
         if (instance.supports(url, subProtocols)) {
-            URLConnection urlConnection = instance.create(url, subProtocols, Proxy.NO_PROXY);
+            URLConnection urlConnection = instance.create(url, subProtocols, NO_PROXY);
             assertEquals(ConsoleURLConnection.class, urlConnection.getClass());
         }
     }
