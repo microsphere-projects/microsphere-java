@@ -544,10 +544,10 @@ class UnsafeUtilsTest {
         String fieldName = "aaaa";
         Object value = "value";
 
-        NullPointerException exception = null;
+        IllegalArgumentException exception = null;
         try {
             putObject(model, fieldName, value);
-        } catch (NullPointerException e) {
+        } catch (IllegalArgumentException e) {
             exception = e;
         }
         assertNotNull(exception);

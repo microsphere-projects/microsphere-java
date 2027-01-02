@@ -263,7 +263,10 @@ class AssertTest {
 
     @Test
     void testAssertFieldMatchTypeOnFieldNotFound() {
-        assertThrows(NullPointerException.class, () -> assertFieldMatchType("test", "hashCode", int.class));
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+                () -> assertFieldMatchType("test", "hashCode", int.class));
+        assertTrue(exception.getMessage().contains("hashCode"), "The exception message should contain the field name");
+        assertTrue(exception.getMessage().contains("java.lang.String"), "The exception message should contain the class name");
     }
 
     @Test
