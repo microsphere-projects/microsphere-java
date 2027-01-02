@@ -20,7 +20,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 /**
  * {@link ProcessManager} Test
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ProcessManager
  * @since 1.0.0
  */

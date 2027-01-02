@@ -11,7 +11,7 @@ import static java.util.logging.LogManager.getLogManager;
 /**
  * {@link JDKLoggerFactory}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see JDKLoggerFactory
  * @since 1.0.0
  */

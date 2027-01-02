@@ -23,7 +23,7 @@ import static java.util.Collections.emptyList;
 /**
  * {@link ClassDefinition} Test
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ClassDefinition
  * @since 1.0.0
  */
