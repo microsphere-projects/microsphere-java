@@ -130,7 +130,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * {@link UnsafeUtils} Test
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
- * @see UnsafeUtilsTest
+ * @see UnsafeUtils
  * @since 1.0.0
  */
 class UnsafeUtilsTest {

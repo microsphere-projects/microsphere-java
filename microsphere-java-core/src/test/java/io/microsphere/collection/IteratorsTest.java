@@ -52,7 +52,7 @@ class IteratorsTest {
         assertFalse(Iterators.equals(null, values.iterator()));
         assertFalse(Iterators.equals(values.iterator(), null));
 
-        // the same-sizz iterators
+        // the same-size iterators
         assertFalse(Iterators.equals(values.iterator(), ofList("B", "C", "A").iterator()));
     }
 }

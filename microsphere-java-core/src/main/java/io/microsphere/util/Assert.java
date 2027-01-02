@@ -444,13 +444,13 @@ public abstract class Assert {
      */
     public static void assertArrayIndex(@Nonnull Object array, int index) throws IllegalArgumentException {
         if (index < 0) {
-            String message = format("The index argument must be positive , actual is {}", index);
+            String message = format("The index argument must be positive, actual is {}", index);
             throw new ArrayIndexOutOfBoundsException(message);
         }
         assertArrayType(array);
         int length = getLength(array);
         if (index > length - 1) {
-            String message = format("The index must be less than {} , actual is {}", length, index);
+            String message = format("The index must be less than {}, actual is {}", length, index);
             throw new ArrayIndexOutOfBoundsException(message);
         }
     }

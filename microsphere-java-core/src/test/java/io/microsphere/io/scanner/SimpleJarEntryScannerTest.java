@@ -25,7 +25,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * {@link SimpleJarEntryScanner} {@link Test}
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
- * @see SimpleJarEntryScannerTest
+ * @see SimpleJarEntryScanner
  * @since 1.0.0
  */
 class SimpleJarEntryScannerTest extends AbstractTestCase {

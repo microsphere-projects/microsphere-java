@@ -31,7 +31,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * {@link ProcessExecutor} Test
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
- * @see ProcessExecutorTest
+ * @see ProcessExecutor
  * @since 1.0.0
  */
 class ProcessExecutorTest extends LoggingTest implements Loggable {
