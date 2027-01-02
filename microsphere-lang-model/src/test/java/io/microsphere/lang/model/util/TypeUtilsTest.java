@@ -31,7 +31,6 @@ import org.junit.jupiter.api.Test;
 import javax.lang.model.element.Element;
 import javax.lang.model.element.TypeElement;
 import javax.lang.model.type.DeclaredType;
-import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import java.io.Serializable;
 import java.lang.reflect.Type;
@@ -100,6 +99,7 @@ import static io.microsphere.util.ArrayUtils.combine;
 import static io.microsphere.util.ArrayUtils.length;
 import static io.microsphere.util.ArrayUtils.ofArray;
 import static java.util.Collections.emptyList;
+import static javax.lang.model.type.TypeKind.BYTE;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -372,8 +372,8 @@ class TypeUtilsTest extends UtilTest {
         assertTrue(isDeclaredType(testTypeElement));
         assertTrue(isDeclaredType(testTypeMirror));
         assertFalse(isDeclaredType(types.getNullType()));
-        assertFalse(isDeclaredType(types.getPrimitiveType(TypeKind.BYTE)));
-        assertFalse(isDeclaredType(types.getArrayType(types.getPrimitiveType(TypeKind.BYTE))));
+        assertFalse(isDeclaredType(types.getPrimitiveType(BYTE)));
+        assertFalse(isDeclaredType(types.getArrayType(types.getPrimitiveType(BYTE))));
 
         // field
         assertFalse(isDeclaredType(findField(getTypeMirror(PrimitiveTypeModel.class), "z")));
