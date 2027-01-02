@@ -876,12 +876,12 @@ public abstract class URLUtils implements Utils {
      * System.out.println(result == null); // Output: true
      * }</pre>
      *
-     * @param name   the name of the matrix parameter
+     * @param name   the name of the matrix parameter, must not be {@code null}
      * @param values an array of values to associate with the parameter
      * @return a string representing the matrix parameter, or null if no valid values are provided
      */
     @Nullable
-    public static String buildMatrixString(@Nullable String name, String... values) {
+    public static String buildMatrixString(@Nonnull String name, String... values) {
         return buildString(name, values, SEMICOLON_CHAR, EQUAL_CHAR);
     }
 
@@ -1689,7 +1689,7 @@ public abstract class URLUtils implements Utils {
     }
 
     @Nullable
-    protected static String buildString(@Nullable String name, @Nullable String[] values, char separator, char joiner) {
+    protected static String buildString(@Nonnull String name, @Nullable String[] values, char separator, char joiner) {
         int len = length(values);
 
         if (len == 0) {
