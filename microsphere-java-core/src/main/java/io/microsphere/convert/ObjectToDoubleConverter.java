@@ -20,6 +20,8 @@ package io.microsphere.convert;
 import io.microsphere.annotation.Nonnull;
 import io.microsphere.annotation.Nullable;
 
+import io.microsphere.util.NumberUtils;
+
 import static io.microsphere.util.ClassUtils.isCharSequence;
 import static io.microsphere.util.ClassUtils.isNumber;
 import static java.lang.Double.valueOf;
@@ -42,7 +44,7 @@ public class ObjectToDoubleConverter extends AbstractConverter<Object, Double> {
     @Nullable
     protected Double doConvert(@Nonnull Object source) {
         if (isNumber(source)) {
-            return ((Number) source).doubleValue();
+            return NumberUtils.toDouble(source);
         }
         if (isCharSequence(source)) {
             return valueOf(source.toString().trim());
