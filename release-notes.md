@@ -855,4 +855,46 @@ d16c2e73 Bump io.github.microsphere-projects:microsphere-all-bom
 - Protect abstract class constructors; remove redundant `NullPointerException` throws
 - Clean up obsolete code, comments, and test fixtures
 
-**Full Changelog**: https://github.com/microsphere-projects/microsphere-java/compare/0.3.22...0.3.33
+**Full Changelog**: https://github.com/microsphere-projects/microsphere-java/compare/0.3.22...0.3.33## v0.3.34
+
+## New Features
+- Add deserialization filters with configurable depth limits
+- Make `ProcessExecutor` closeable and handle execution interruptions
+- Bound buffered process output
+
+## Bug Fixes
+- Fix recursive JSON numeric conversions and return type mismatch exceptions
+- Guard `JSONTokener` against out-of-bounds reads
+- Clamp configured deserialization depth
+- Handle null class scanner resources
+- Fix class value handling and method name typo
+- Make file watcher state safe for concurrent use
+- Improve missing-field assertion errors
+- Standardize numeric conversions via `NumberUtils`
+
+## Documentation
+- Document deserialization limit properties and system property snapshot semantics
+- Document artifact metadata stream ownership and parent POM/dependencies BOM
+- Fix Javadoc typos, malformed author links, and formatting
+
+## Dependency Updates
+- Bump `microsphere-build` to 1.1.1
+- Bump `spring-framework-bom` to 7.1.1
+- Bump `maven-wrapper` to 3.4.0
+- Bump `codecov-action` to 7.2.0
+
+## Test Improvements
+- Expand core utility, edge case, object input filter, and collection test coverage
+- Extract helpers for targeted test coverage
+
+## Build and Workflow Enhancements
+- Ignore Workbuddy directories/workspace files
+- Use static imports across sources and tests
+
+## Other Changes
+- Reuse shared collection, reflection, and type-checking utilities throughout core
+- Improve JAR extraction and bundle stream resource handling
+- Align nullability annotations and mark required Java compiler as nonnull
+- Fix version validation error messages and SLF4J logger factory name
+
+**Full Changelog**: https://github.com/microsphere-projects/microsphere-java/compare/0.3.33...0.3.34
