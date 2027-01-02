@@ -18,12 +18,10 @@ package io.microsphere.json;
 
 
 import io.microsphere.annotation.Nullable;
+import io.microsphere.util.NumberUtils;
 
-import static io.microsphere.util.ClassUtils.isNumber;
 import static java.lang.Double.isInfinite;
 import static java.lang.Double.isNaN;
-import static java.lang.Double.parseDouble;
-import static java.lang.Double.valueOf;
 
 class JSON {
 
@@ -52,54 +50,15 @@ class JSON {
     }
 
     static Double toDouble(Object value) {
-        if (value instanceof Double) {
-            return (Double) value;
-        }
-        if (isNumber(value)) {
-            return ((Number) value).doubleValue();
-        }
-        if (value instanceof String) {
-            try {
-                return valueOf((String) value);
-            } catch (NumberFormatException ignored) {
-                // Not a valid number; fall through and return null
-            }
-        }
-        return null;
+        return NumberUtils.toDouble(value);
     }
 
     static Integer toInteger(Object value) {
-        if (value instanceof Integer) {
-            return (Integer) value;
-        }
-        if (isNumber(value)) {
-            return ((Number) value).intValue();
-        }
-        if (value instanceof String) {
-            try {
-                return (int) parseDouble((String) value);
-            } catch (NumberFormatException ignored) {
-                // Not a valid number; fall through and return null
-            }
-        }
-        return null;
+        return NumberUtils.toInteger(value);
     }
 
     static Long toLong(Object value) {
-        if (value instanceof Long) {
-            return (Long) value;
-        }
-        if (isNumber(value)) {
-            return ((Number) value).longValue();
-        }
-        if (value instanceof String) {
-            try {
-                return (long) parseDouble((String) value);
-            } catch (NumberFormatException ignored) {
-                // Not a valid number; fall through and return null
-            }
-        }
-        return null;
+        return NumberUtils.toLong(value);
     }
 
     static String toString(Object value) {
