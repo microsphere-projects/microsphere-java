@@ -20,6 +20,8 @@ package io.microsphere.convert;
 import io.microsphere.annotation.Nonnull;
 import io.microsphere.annotation.Nullable;
 
+import io.microsphere.util.NumberUtils;
+
 import static io.microsphere.util.ClassUtils.isCharSequence;
 import static io.microsphere.util.ClassUtils.isNumber;
 import static java.lang.Long.valueOf;
@@ -42,7 +44,7 @@ public class ObjectToLongConverter extends AbstractConverter<Object, Long> {
     @Nullable
     protected Long doConvert(@Nonnull Object source) {
         if (isNumber(source)) {
-            return ((Number) source).longValue();
+            return NumberUtils.toLong(source);
         }
         if (isCharSequence(source)) {
             return valueOf(source.toString().trim());
