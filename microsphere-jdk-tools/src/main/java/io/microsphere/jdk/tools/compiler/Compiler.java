@@ -175,7 +175,7 @@ public class Compiler {
         }
     }
 
-    static JavaCompiler requireSystemJavaCompiler(@Nullable JavaCompiler javaCompiler) {
+    static JavaCompiler requireSystemJavaCompiler(@Nonnull JavaCompiler javaCompiler) {
         assertNotNull(javaCompiler, () -> "No Java compiler available. Ensure this process is running on a JDK (not just a JRE).");
         return javaCompiler;
     }
