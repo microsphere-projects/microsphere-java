@@ -130,7 +130,7 @@ public abstract class Assert {
      * @param message the exception message to use if the assertion fails
      * @throws IllegalArgumentException if the object is {@code null}
      */
-    public static void assertNotNull(@Nullable Object object, @Nullable String message) {
+    public static void assertNotNull(@Nonnull Object object, @Nullable String message) {
         if (object == null) {
             throw new IllegalArgumentException(message);
         }
@@ -148,7 +148,7 @@ public abstract class Assert {
      *                        assertion fails
      * @throws IllegalArgumentException if the object is {@code null}
      */
-    public static void assertNotNull(@Nullable Object object, @Nullable Supplier<String> messageSupplier) {
+    public static void assertNotNull(@Nonnull Object object, @Nullable Supplier<String> messageSupplier) {
         if (object == null) {
             throw new IllegalArgumentException(nullSafeGet(messageSupplier));
         }
@@ -164,8 +164,9 @@ public abstract class Assert {
      * @param text    the text to check
      * @param message the exception message to use if the
      *                assertion fails
+     * @throws IllegalArgumentException if the text is {@code null} or empty
      */
-    public static void assertNotEmpty(@Nullable String text, @Nullable String message) {
+    public static void assertNotEmpty(@Nonnull String text, @Nullable String message) {
         if (isEmpty(text)) {
             throw new IllegalArgumentException(message);
         }
@@ -181,8 +182,9 @@ public abstract class Assert {
      * @param text            the text to check
      * @param messageSupplier a supplier for the exception message to use if the
      *                        assertion fails
+     * @throws IllegalArgumentException if the text is {@code null} or empty
      */
-    public static void assertNotEmpty(@Nullable String text, @Nullable Supplier<String> messageSupplier) {
+    public static void assertNotEmpty(@Nonnull String text, @Nullable Supplier<String> messageSupplier) {
         if (isEmpty(text)) {
             throw new IllegalArgumentException(nullSafeGet(messageSupplier));
         }
@@ -198,8 +200,9 @@ public abstract class Assert {
      * @param text    the text to check
      * @param message the exception message to use if the
      *                assertion fails
+     * @throws IllegalArgumentException if the text is {@code null} or blank
      */
-    public static void assertNotBlank(@Nullable String text, @Nullable String message) {
+    public static void assertNotBlank(@Nonnull String text, @Nullable String message) {
         if (isBlank(text)) {
             throw new IllegalArgumentException(message);
         }
@@ -215,8 +218,9 @@ public abstract class Assert {
      * @param text            the text to check
      * @param messageSupplier a supplier for the exception message to use if the
      *                        assertion fails
+     * @throws IllegalArgumentException if the text is {@code null} or blank
      */
-    public static void assertNotBlank(@Nullable String text, @Nullable Supplier<String> messageSupplier) {
+    public static void assertNotBlank(@Nonnull String text, @Nullable Supplier<String> messageSupplier) {
         if (isBlank(text)) {
             throw new IllegalArgumentException(nullSafeGet(messageSupplier));
         }
@@ -234,7 +238,7 @@ public abstract class Assert {
      * @param message the exception message to use if the assertion fails
      * @throws IllegalArgumentException if the object array is {@code null} or contains no elements
      */
-    public static void assertNotEmpty(@Nullable Object[] array, @Nullable String message) {
+    public static void assertNotEmpty(@Nonnull Object[] array, @Nullable String message) {
         if (isEmpty(array)) {
             throw new IllegalArgumentException(message);
         }
@@ -253,7 +257,7 @@ public abstract class Assert {
      *                        assertion fails
      * @throws IllegalArgumentException if the object array is {@code null} or contains no elements
      */
-    public static void assertNotEmpty(@Nullable Object[] array, @Nullable Supplier<String> messageSupplier) {
+    public static void assertNotEmpty(@Nonnull Object[] array, @Nullable Supplier<String> messageSupplier) {
         if (isEmpty(array)) {
             throw new IllegalArgumentException(nullSafeGet(messageSupplier));
         }
@@ -272,7 +276,7 @@ public abstract class Assert {
      * @throws IllegalArgumentException if the collection is {@code null} or
      *                                  contains no elements
      */
-    public static void assertNotEmpty(@Nullable Collection<?> collection, @Nullable String message) {
+    public static void assertNotEmpty(@Nonnull Collection<?> collection, @Nullable String message) {
         if (isEmpty(collection)) {
             throw new IllegalArgumentException(message);
         }
@@ -292,7 +296,7 @@ public abstract class Assert {
      * @throws IllegalArgumentException if the collection is {@code null} or
      *                                  contains no elements
      */
-    public static void assertNotEmpty(@Nullable Collection<?> collection, @Nullable Supplier<String> messageSupplier) {
+    public static void assertNotEmpty(@Nonnull Collection<?> collection, @Nullable Supplier<String> messageSupplier) {
         if (isEmpty(collection)) {
             throw new IllegalArgumentException(nullSafeGet(messageSupplier));
         }
@@ -310,7 +314,7 @@ public abstract class Assert {
      * @param message the exception message to use if the assertion fails
      * @throws IllegalArgumentException if the map is {@code null} or contains no entries
      */
-    public static void assertNotEmpty(@Nullable Map<?, ?> map, @Nullable String message) {
+    public static void assertNotEmpty(@Nonnull Map<?, ?> map, @Nullable String message) {
         if (isEmpty(map)) {
             throw new IllegalArgumentException(message);
         }
@@ -329,7 +333,7 @@ public abstract class Assert {
      *                        assertion fails
      * @throws IllegalArgumentException if the map is {@code null} or contains no entries
      */
-    public static void assertNotEmpty(@Nullable Map<?, ?> map, @Nullable Supplier<String> messageSupplier) {
+    public static void assertNotEmpty(@Nonnull Map<?, ?> map, @Nullable Supplier<String> messageSupplier) {
         if (isEmpty(map)) {
             throw new IllegalArgumentException(nullSafeGet(messageSupplier));
         }
@@ -485,14 +489,16 @@ public abstract class Assert {
      * assertFieldMatchType(example, "name", Integer.class); // throws IllegalArgumentException
      * }</pre>
      *
-     * @param object       the object whose class is to be checked
-     * @param fieldName    the name of the field
-     * @param expectedType the expected type of the field
-     * @throws IllegalArgumentException if the field's type does not match the expected type
+     * @param object       the object whose class is to be checked, must not be {@code null}
+     * @param fieldName    the name of the field, must not be {@code null}
+     * @param expectedType the expected type of the field, must not be {@code null}
+     * @throws IllegalArgumentException if the field is not found, or the field's type does not match
+     *                                  the expected type
      */
-    public static void assertFieldMatchType(@Nonnull Object object, @Nonnull String fieldName, @Nullable Class<?> expectedType) throws IllegalArgumentException {
+    public static void assertFieldMatchType(@Nonnull Object object, @Nonnull String fieldName, @Nonnull Class<?> expectedType) throws IllegalArgumentException {
         Class<?> type = object.getClass();
         Field field = findField(type, fieldName);
+        assertNotNull(field, () -> format("The field['{}'] in {} is not found", fieldName, type));
         Class<?> fieldType = field.getType();
         if (!isAssignableFrom(expectedType, fieldType)) {
             String message = format("The type['{}'] of field[name : '{}'] in Class['{}'] can't match expected type['{}']",
