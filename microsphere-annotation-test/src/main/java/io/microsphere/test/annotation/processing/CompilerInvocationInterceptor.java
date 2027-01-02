@@ -36,7 +36,7 @@ import static java.util.ServiceLoader.load;
 /**
  * {@link InvocationInterceptor} based on Java {@link Compiler}
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 class CompilerInvocationInterceptor implements InvocationInterceptor {

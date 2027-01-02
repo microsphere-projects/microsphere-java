@@ -33,7 +33,7 @@ import static io.microsphere.util.ShutdownHookUtils.shutdownHookCallbacks;
  *   // The ShutdownHookCallbacksThread will execute all registered callbacks on JVM shutdown.
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ShutdownHookUtils#registerShutdownHook()
  * @since 1.0.0
  */
